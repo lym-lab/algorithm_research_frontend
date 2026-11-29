@@ -4,7 +4,7 @@
 
 ## 运行展示
 
-安装 Node.js 及项目依赖后运行 `npm ci` 和 `npm run dev`，打开终端显示的地址并选择「AlignMark 语音水印复现」。方法 ID 为 `alignmark_repro`。输入为一段音频和一个 16 位二进制水印，输出为带水印的 WAV。实时推理接口尚未通过端到端验证。
+安装 Node.js 及项目依赖后运行 `npm ci` 和 `npm run dev`，打开终端显示的地址并选择「AlignMark 语音水印复现」。方法 ID 为 `alignmark_repro`。输入为一段音频和一个 16 位二进制水印，输出为带水印的 WAV。网页通过本机 CPU 推理服务嵌入水印。
 
 ## 实验结果
 
@@ -16,4 +16,16 @@
 
 [论文](https://arxiv.org/abs/2606.11828) · [作者代码与权重](https://huggingface.co/haiyunli/AlignMark/tree/12f44a2d325e83cabc5832e33e3e650247fa7c4c) · [实验配置](repro/protocol.json) · [前端方法配置](public/methods/alignmark_repro.json)
 
-浏览网页样例无需下载模型。重新运行训练与评测需要单独准备语料、上游模型和训练环境。后端适配器的远程连接参数由 ALIGNMARK_SSH_HOST、ALIGNMARK_SSH_PORT 和 ALIGNMARK_SSH_USER 指定。
+浏览网页样例无需下载模型。重新运行训练与评测需要单独准备语料、上游模型和训练环境。
+
+### 本机推理
+
+后端在启动时加载作者的 AlignMark 和 SpeechTokenizer 权重。本工作区默认使用相邻的 `AlignMark_本地镜像/upstream/AlignMark`。如果模型放在其他位置，将 `ALIGNMARK_MODEL_DIR` 设为含 `main.py`、`weight.pth` 和 `speechtokenizer/` 的目录。
+
+在仓库根目录用 PowerShell 启动本机已配置的推理环境，保持进程运行：
+
+```powershell
+& "$env:LOCALAPPDATA/alignmark-inference/Scripts/python.exe" backend/alignmark_service.py
+```
+
+在另一终端运行 `npm run dev`，打开 `http://127.0.0.1:5173/#/methods/alignmark_repro`。选择 60 秒以内的 WAV 或 FLAC，输入 16 位二进制水印后点击「开始处理」，即可试听或下载本机生成的 16 kHz 单声道 WAV。
