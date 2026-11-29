@@ -1,0 +1,33 @@
+{
+  "seed": 260611828,
+  "sample_rate": 16000,
+  "test_samples_per_corpus": 200,
+  "vctk_microphone": "mic1",
+  "librispeech_split": "test-clean",
+  "far_ties": "error",
+  "reconstruction": {
+    "ClearerVoice": {"model": "FRCRN_SE_16K", "input_snr_db": 10},
+    "EnCodec": {"model": "encodec_24khz", "bandwidth_kbps": 6},
+    "FACodec": {"checkpoint": "amphion/naturalspeech3_facodec", "residual_quantizers": true},
+    "SpeechTokenizer": {"checkpoint": "AlignMark/SpeechTokenizer.pt", "quantized": true},
+    "Vocos": {"checkpoint": "charactr/vocos-mel-24khz"},
+    "HiFiGAN": {"checkpoint": "speechbrain/tts-hifigan-ljspeech"}
+  },
+  "traditional": {
+    "Resampling": {"intermediate_rate": 8000},
+    "Boost Volume": {"gain_db": 6},
+    "Duck Volume": {"gain_db": -6},
+    "Highpass": {"order": 4, "cutoff_hz": 500},
+    "Lowpass": {"order": 4, "cutoff_hz": 4000},
+    "Bandpass": {"order": 4, "cutoff_hz": [500, 4000]},
+    "AAC": {"bitrate_kbps": 64},
+    "MP3": {"bitrate_kbps": 64},
+    "Echo": {"delay_ms": 100, "gain": 0.25},
+    "Crop": {"keep_fraction": 0.8},
+    "Pink Noise": {"snr_db": 20},
+    "Gaussian Noise": {"snr_db": 10},
+    "Smooth": {"window_samples": 5},
+    "Pitch Shift": {"semitones": 2},
+    "Speed Change": {"factor": 1.1}
+  }
+}

@@ -1,68 +1,19 @@
-# 算法研究平台
+# 第 18 组 · AlignMark 语音水印复现
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+毛悦琮、陈庚泉。我们复现了 AlignMark 的 16 位语音水印嵌入、提取、鲁棒性与感知质量评测。网页可试听同一条 VCTK 录音嵌入水印前后的效果。
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+## 运行展示
 
-## 文档导航
+安装 Node.js 及项目依赖后运行 `npm ci` 和 `npm run dev`，打开终端显示的地址并选择「AlignMark 语音水印复现」。方法 ID 为 `alignmark_repro`。输入为一段音频和一个 16 位二进制水印，输出为带水印的 WAV。实时推理接口尚未通过端到端验证。
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+## 实验结果
 
-## 本地运行
+[表 I–IV 汇总](results/Tables_I-IV.html) · [表 IV](results/Table_IV.csv) · [五人盲听图](results/Fig3_ABX_5_listeners.png) · [复现脚本](repro/)
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+客观评测使用 VCTK、LibriSpeech、LJSpeech 各 200 条。真人 ABX 由 5 位听者完成 300 道题。三种消融变体使用 12 轮训练预算，表 IV 的完整模型行使用作者发布权重。同预算完整模型重训未完成。
 
-```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
-```
+## 来源和依赖
 
-在浏览器打开终端打印的地址。构建与预览命令：
+[论文](https://arxiv.org/abs/2606.11828) · [作者代码与权重](https://huggingface.co/haiyunli/AlignMark/tree/12f44a2d325e83cabc5832e33e3e650247fa7c4c) · [实验配置](repro/protocol.json) · [前端方法配置](public/methods/alignmark_repro.json)
 
-```bash
-npm run build
-npm run preview
-```
-
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
-
-## 使用流程
-
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
-
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
-
-## 接入方法
-
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
-
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
-
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
-
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+浏览网页样例无需下载模型。重新运行训练与评测需要单独准备语料、上游模型和训练环境。后端适配器的远程连接参数由 ALIGNMARK_SSH_HOST、ALIGNMARK_SSH_PORT 和 ALIGNMARK_SSH_USER 指定。

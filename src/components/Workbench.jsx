@@ -51,6 +51,10 @@ export default function Workbench({ method, example }) {
   const started = useRef(0);
   const resultRef = useRef(null);
   const processing = status === 'processing';
+  useEffect(() => {
+    if (method.id === 'alignmark_repro') useSample();
+    return () => sampleController.current?.abort();
+  }, [method, example]);
   useEffect(() => () => { controller.current?.abort(); sampleController.current?.abort(); }, []);
   useEffect(() => {
     if (!processing) return;
