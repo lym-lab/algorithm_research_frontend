@@ -1,0 +1,5 @@
+Method,ACC,FAR,PESQ,STOI
+Full Model,0.96,0.13,3.15,0.95
+w/o Spectrogram Fusion,,,,
+w/o VAD Loss,,,,
+w/o Feature Pyramid,,,,

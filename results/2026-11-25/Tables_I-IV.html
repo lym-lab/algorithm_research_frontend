@@ -1,0 +1,52 @@
+<!doctype html><html lang='en'><meta charset='utf-8'>
+<title>AlignMark reproduction tables</title>
+<style>body{font:15px/1.45 system-ui,sans-serif;margin:2.2rem;color:#1c2835}h1{font-size:1.65rem}h2{font-size:1.12rem;margin:0 0 .65rem}section{margin:2rem 0;overflow-x:auto}table{border-collapse:collapse;width:max-content;font-variant-numeric:tabular-nums}th,td{padding:.32rem .7rem;text-align:right;border-bottom:1px solid #d6dde3}thead th{background:#edf3f7}thead th[colspan]{text-align:center}th:first-child,td:first-child{text-align:left}td.empty{color:#677485}tbody tr:last-child{border-bottom:2px solid #536575}</style>
+<main><h1>AlignMark reproduction results</h1>
+<p>Each reported condition includes all 600 evaluation clips. A dash marks a condition awaiting full results.</p>
+<section><h2>Table I. Robustness on speech reconstruction</h2><table><thead><tr><th scope='col' rowspan='2'>Method</th><th scope='colgroup' colspan='2'>WavMark</th><th scope='colgroup' colspan='2'>AudioSeal</th><th scope='colgroup' colspan='2'>TimbreWM</th><th scope='colgroup' colspan='2'>VoiceMark</th><th scope='colgroup' colspan='2'>WMCodec</th><th scope='colgroup' colspan='2'>Ours</th></tr><tr><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th></tr></thead><tbody>
+<tr><th scope='row'>ClearerVoice<sup>†</sup></th><td>0.50</td><td>1.00</td><td>0.61</td><td>0.97</td><td>0.74</td><td>0.91</td><td>0.81</td><td>0.63</td><td>0.70</td><td>0.86</td><td>0.95</td><td>0.18</td></tr>
+<tr><th scope='row'>EnCodec</th><td>0.50</td><td>1.00</td><td>0.61</td><td>0.99</td><td>0.61</td><td>0.99</td><td>0.96</td><td>0.16</td><td>0.52</td><td>1.00</td><td>0.99</td><td>0.04</td></tr>
+<tr><th scope='row'>FACodec<sup>†</sup></th><td>0.50</td><td>1.00</td><td>0.50</td><td>1.00</td><td>0.55</td><td>0.99</td><td>0.87</td><td>0.54</td><td>0.51</td><td>1.00</td><td>0.91</td><td>0.33</td></tr>
+<tr><th scope='row'>SpeechTokenizer<sup>†</sup></th><td>0.50</td><td>1.00</td><td>0.49</td><td>1.00</td><td>0.61</td><td>0.99</td><td>0.94</td><td>0.28</td><td>0.51</td><td>1.00</td><td>0.94</td><td>0.22</td></tr>
+<tr><th scope='row'>Vocos</th><td>0.50</td><td>1.00</td><td>0.51</td><td>1.00</td><td>1.00</td><td>0.00</td><td>0.98</td><td>0.08</td><td>0.93</td><td>0.35</td><td>0.97</td><td>0.07</td></tr>
+<tr><th scope='row'>HiFiGAN<sup>†</sup></th><td>0.50</td><td>1.00</td><td>0.50</td><td>1.00</td><td>0.99</td><td>0.12</td><td>0.98</td><td>0.10</td><td>0.85</td><td>0.62</td><td>0.96</td><td>0.11</td></tr>
+<tr><th scope='row'>Average</th><td>0.50</td><td>1.00</td><td>0.54</td><td>0.99</td><td>0.75</td><td>0.67</td><td>0.92</td><td>0.30</td><td>0.67</td><td>0.80</td><td><strong>0.96</strong></td><td><strong>0.16</strong></td></tr>
+</tbody></table>
+<p>† Reconstruction model unseen as a training distortion.</p>
+</section>
+<section><h2>Table II. Robustness against traditional audio distortions</h2><table><thead><tr><th scope='col' rowspan='2'>Method</th><th scope='colgroup' colspan='2'>WavMark</th><th scope='colgroup' colspan='2'>AudioSeal</th><th scope='colgroup' colspan='2'>TimbreWM</th><th scope='colgroup' colspan='2'>VoiceMark</th><th scope='colgroup' colspan='2'>WMCodec</th><th scope='colgroup' colspan='2'>Ours</th></tr><tr><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th></tr></thead><tbody>
+<tr><th scope='row'>Resampling</th><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.98</td><td>0.17</td><td>0.74</td><td>0.90</td><td>0.80</td><td>0.82</td><td>0.98</td><td>0.03</td></tr>
+<tr><th scope='row'>Boost Volume</th><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.97</td><td>0.16</td><td>0.93</td><td>0.34</td><td>0.99</td><td>0.03</td></tr>
+<tr><th scope='row'>Duck Volume</th><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.98</td><td>0.07</td><td>0.93</td><td>0.34</td><td>0.99</td><td>0.03</td></tr>
+<tr><th scope='row'>Highpass</th><td>1.00</td><td>0.00</td><td>0.87</td><td>0.69</td><td>1.00</td><td>0.00</td><td>0.99</td><td>0.05</td><td>0.93</td><td>0.34</td><td>1.00</td><td>0.00</td></tr>
+<tr><th scope='row'>Lowpass</th><td>1.00</td><td>0.00</td><td>0.94</td><td>0.24</td><td>1.00</td><td>0.00</td><td>0.92</td><td>0.35</td><td>0.91</td><td>0.44</td><td>0.99</td><td>0.03</td></tr>
+<tr><th scope='row'>Bandpass</th><td>1.00</td><td>0.00</td><td>0.86</td><td>0.76</td><td>1.00</td><td>0.00</td><td>0.91</td><td>0.41</td><td>0.91</td><td>0.46</td><td>1.00</td><td>0.00</td></tr>
+<tr><th scope='row'>AAC</th><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.98</td><td>0.11</td><td>0.93</td><td>0.34</td><td>0.99</td><td>0.03</td></tr>
+<tr><th scope='row'>MP3</th><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.94</td><td>0.25</td><td>0.93</td><td>0.34</td><td>1.00</td><td>0.01</td></tr>
+<tr><th scope='row'>Echo</th><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.97</td><td>0.14</td><td>0.93</td><td>0.34</td><td>0.99</td><td>0.03</td></tr>
+<tr><th scope='row'>Crop</th><td>0.98</td><td>0.04</td><td>0.62</td><td>0.91</td><td>1.00</td><td>0.00</td><td>0.98</td><td>0.10</td><td>0.93</td><td>0.34</td><td>0.98</td><td>0.04</td></tr>
+<tr><th scope='row'>Pink Noise</th><td>0.81</td><td>0.46</td><td>0.97</td><td>0.12</td><td>0.99</td><td>0.10</td><td>0.88</td><td>0.42</td><td>0.93</td><td>0.36</td><td>1.00</td><td>0.00</td></tr>
+<tr><th scope='row'>Gaussian Noise</th><td>0.50</td><td>1.00</td><td>0.77</td><td>0.80</td><td>0.67</td><td>0.97</td><td>0.52</td><td>0.99</td><td>0.66</td><td>0.91</td><td>0.99</td><td>0.05</td></tr>
+<tr><th scope='row'>Smooth</th><td>0.93</td><td>0.28</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.00</td><td>0.71</td><td>0.91</td><td>0.93</td><td>0.37</td><td>0.95</td><td>0.10</td></tr>
+<tr><th scope='row'>Pitch Shift</th><td>0.50</td><td>1.00</td><td>0.49</td><td>1.00</td><td>0.49</td><td>1.00</td><td>0.52</td><td>1.00</td><td>0.51</td><td>1.00</td><td>0.76</td><td>0.87</td></tr>
+<tr><th scope='row'>Speed Change</th><td>1.00</td><td>0.00</td><td>0.48</td><td>1.00</td><td>0.57</td><td>1.00</td><td>0.56</td><td>1.00</td><td>0.53</td><td>1.00</td><td>0.89</td><td>0.48</td></tr>
+<tr><th scope='row'>Average</th><td>0.92</td><td>0.18</td><td>0.87</td><td>0.37</td><td>0.91</td><td>0.22</td><td>0.84</td><td>0.46</td><td>0.85</td><td>0.52</td><td><strong>0.97</strong></td><td><strong>0.12</strong></td></tr>
+</tbody></table>
+</section>
+<section><h2>Table III. Objective audio quality</h2><table><thead><tr><th scope='col'>Method</th><th scope='col'>NISQA ↑</th><th scope='col'>PESQ ↑</th><th scope='col'>STOI ↑</th><th scope='col'>SI-SNR ↑</th></tr></thead><tbody>
+<tr><th scope='row'>WavMark</th><td>4.25</td><td>4.06</td><td>0.98</td><td>36.93</td></tr>
+<tr><th scope='row'>TimbreWM</th><td>4.32</td><td>3.92</td><td>0.98</td><td>25.52</td></tr>
+<tr><th scope='row'>AudioSeal</th><td>4.31</td><td>4.36</td><td>0.99</td><td>27.61</td></tr>
+<tr><th scope='row'>VoiceMark</th><td>4.37</td><td>2.17</td><td>0.90</td><td>2.06</td></tr>
+<tr><th scope='row'>WMCodec</th><td>4.20</td><td>2.33</td><td>0.91</td><td>-0.25</td></tr>
+<tr><th scope='row'>Ours</th><td>4.37</td><td>3.15</td><td>0.95</td><td>12.41</td></tr>
+</tbody></table>
+</section>
+<section><h2>Table IV. Ablation study</h2><table><thead><tr><th scope='col'>Method</th><th scope='col'>ACC ↑</th><th scope='col'>FAR ↓</th><th scope='col'>PESQ ↑</th><th scope='col'>STOI ↑</th></tr></thead><tbody>
+<tr><th scope='row'>Full Model</th><td>0.96</td><td>0.13</td><td>3.15</td><td>0.95</td></tr>
+<tr><th scope='row'>w/o Spectrogram Fusion</th><td class='empty'>—</td><td class='empty'>—</td><td class='empty'>—</td><td class='empty'>—</td></tr>
+<tr><th scope='row'>w/o VAD Loss</th><td class='empty'>—</td><td class='empty'>—</td><td class='empty'>—</td><td class='empty'>—</td></tr>
+<tr><th scope='row'>w/o Feature Pyramid</th><td class='empty'>—</td><td class='empty'>—</td><td class='empty'>—</td><td class='empty'>—</td></tr>
+</tbody></table>
+</section>
+</main></html>

@@ -1,0 +1,55 @@
+{
+  "source": "haiyunli/AlignMark",
+  "example": "example.wav",
+  "input_bit_string": "1111001110101001",
+  "decoded_bit_string": "1111001110101001",
+  "bit_errors": 0,
+  "tensor_shapes": {
+    "input": [
+      1,
+      1,
+      36241
+    ],
+    "quantized_codec_latent": [
+      1,
+      1024,
+      114
+    ],
+    "watermarked_latent": [
+      1,
+      1024,
+      114
+    ],
+    "pseudo_speech": [
+      1,
+      1,
+      36480
+    ],
+    "fused_waveform": [
+      1,
+      1,
+      36241
+    ],
+    "decoder_encoder_output": [
+      1,
+      1024,
+      114
+    ],
+    "temporal_logits": [
+      1,
+      114
+    ],
+    "hexadecimal_logits": [
+      1,
+      4,
+      16
+    ]
+  },
+  "parameter_counts": {
+    "codec_frozen": 103675586,
+    "decoder_feature_encoder": 67705856,
+    "watermark_adapter": 609538,
+    "temporal_and_pyramid_decoder": 4769808,
+    "spectrogram_fusion": 77378
+  }
+}

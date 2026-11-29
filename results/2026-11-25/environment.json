@@ -1,0 +1,78 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_bytes": 101975851008,
+  "driver": "595.71.05",
+  "python": "3.12.3",
+  "cuda": "12.8",
+  "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "torchaudio": "2.8.0",
+    "audioseal": "0.2.1",
+    "wavmark": "0.0.3",
+    "encodec": "0.1.1",
+    "vocos": "0.1.0",
+    "clearvoice": "0.1.2",
+    "speechbrain": "1.1.2",
+    "resemblyzer": "0.1.4",
+    "pesq": "0.0.4",
+    "pystoi": "0.4.1",
+    "visqol-python": "3.8.0",
+    "scipy": "1.18.1",
+    "librosa": "0.11.0",
+    "numpy": "2.2.6",
+    "soundfile": "0.14.0",
+    "matplotlib": "3.10.5",
+    "omegaconf": "2.4.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "hf_revisions": [
+    {
+      "repo": "haiyunli/AlignMark",
+      "sha": "12f44a2d325e83cabc5832e33e3e650247fa7c4c",
+      "type": "models"
+    },
+    {
+      "repo": "facebook/audioseal",
+      "sha": "3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba",
+      "type": "models"
+    },
+    {
+      "repo": "amphion/naturalspeech3_facodec",
+      "sha": "314afc3ea1455ba881a0e484ef9408b6cb996736",
+      "type": "models"
+    },
+    {
+      "repo": "alibabasglab/FRCRN_SE_16K",
+      "sha": "3766e6a64b0d8cb58f08d913d617bf129f11ed53",
+      "type": "models"
+    },
+    {
+      "repo": "speechbrain/tts-hifigan-ljspeech",
+      "sha": "17fbdc3aae35b81e1554111fa54eab5f2b70cedb",
+      "type": "models"
+    },
+    {
+      "repo": "charactr/vocos-mel-24khz",
+      "sha": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
+      "type": "models"
+    }
+  ],
+  "weight_file_sha256": {
+    "upstream/AlignMark/weight.pth": "edb5105eecd10e216252b0562092b76c745e7d1b930766f70385a6e7feed358a",
+    "upstream/AlignMark/speechtokenizer/pretrained_model/SpeechTokenizer.pt": "d04593b6c9a4b475f91ca481141a6ef5b23e6ac112f347dd2b2717f193c1c728",
+    "upstream/AudioSeal/generator_base.pth": "7a845b5fbe9364a63a3909d8ab3fe064d13a76ae4c2e983573e08c69b7b51748",
+    "upstream/AudioSeal/detector_base.pth": "8a78e8a83584113523e161fc599fcab10fd0e94c04d2eb9d2fa1e9ec91ab69d9",
+    "upstream/TimbreWeights/checkpoint_10bit.pth.tar": "59ed894d41b19b94b41a5d7459c299b7a8b94e28359baa163b175258e9c3f62e",
+    "upstream/VoiceMark/voicemark.pth": "ff9975b18ee175ad05ac0edac88583db468fd56867b3bcdd2efa6584de85bfe4",
+    "upstream/WMCodecWeights/g_00150000": "b4cf8d4d41070d152890c94d5ad7ebf2c0dc8f1ed3978d4f93b7b0b4b71bb938",
+    "upstream/FRCRN/last_best_checkpoint.pt": "b22256adbb91b68cf5a3db8f6657a4fb17066eecd5f069803e59c186c1cf3ebb",
+    "cache/torch/hub/checkpoints/encodec_24khz-d7cc33bc.th": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "upstream/FACodec/ns3_facodec_encoder.bin": "c8fa7b8d79ccd915e6c3b19cd3c9d5f4cba3fbeb794a2e598d7e31db8efee47e",
+    "upstream/FACodec/ns3_facodec_decoder.bin": "4b8f2c9a691385c1a61542585116f52263a029758dcb4a3a955ff2c190afd536",
+    "upstream/Vocos/pytorch_model.bin": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+    "upstream/HiFiGAN/generator.ckpt": "1a389f24ffdc3769e0b9c0331f9d803ad0b78185e0da4f2d094e29eedbc11640",
+    "upstream/NISQAWeights/nisqa.tar": "7ec4cf937514dd3f8860b21e66fabd8ca87a168572675ef8d979c4c4ad2e805c",
+    "upstream/WavMarkWeights/step59000_snr39.99_pesq4.35_BERP_none0.30_mean1.81_std1.81.model.pkl": "7a3d873d115c2c644685fb4cf109bdb299718296b88c871d3cf1c8e4cbc13144"
+  }
+}

@@ -1,0 +1,317 @@
+Table,Row,Column,Paper,Reproduction,Difference (reproduction - paper)
+I,ClearerVoice,WavMark ACC,0.51,0.50,-0.01
+I,ClearerVoice,WavMark FAR,1.00,1.00,0.00
+I,ClearerVoice,AudioSeal ACC,0.67,0.61,-0.06
+I,ClearerVoice,AudioSeal FAR,0.79,0.97,0.18
+I,ClearerVoice,TimbreWM ACC,0.78,0.74,-0.04
+I,ClearerVoice,TimbreWM FAR,0.65,0.91,0.26
+I,ClearerVoice,VoiceMark ACC,0.76,0.81,0.05
+I,ClearerVoice,VoiceMark FAR,0.60,0.63,0.03
+I,ClearerVoice,WMCodec ACC,0.74,0.70,-0.04
+I,ClearerVoice,WMCodec FAR,0.83,0.86,0.03
+I,ClearerVoice,Ours ACC,0.92,0.95,0.03
+I,ClearerVoice,Ours FAR,0.27,0.18,-0.09
+I,EnCodec,WavMark ACC,0.51,0.50,-0.01
+I,EnCodec,WavMark FAR,1.00,1.00,0.00
+I,EnCodec,AudioSeal ACC,0.50,0.61,0.11
+I,EnCodec,AudioSeal FAR,1.00,0.99,-0.01
+I,EnCodec,TimbreWM ACC,0.57,0.61,0.04
+I,EnCodec,TimbreWM FAR,0.99,0.99,0.00
+I,EnCodec,VoiceMark ACC,0.96,0.96,0.00
+I,EnCodec,VoiceMark FAR,0.16,0.16,0.00
+I,EnCodec,WMCodec ACC,0.51,0.52,0.01
+I,EnCodec,WMCodec FAR,1.00,1.00,0.00
+I,EnCodec,Ours ACC,0.99,0.99,0.00
+I,EnCodec,Ours FAR,0.02,0.04,0.02
+I,FACodec,WavMark ACC,0.51,0.50,-0.01
+I,FACodec,WavMark FAR,1.00,1.00,0.00
+I,FACodec,AudioSeal ACC,0.50,0.50,0.00
+I,FACodec,AudioSeal FAR,0.99,1.00,0.01
+I,FACodec,TimbreWM ACC,0.53,0.55,0.02
+I,FACodec,TimbreWM FAR,1.00,0.99,-0.01
+I,FACodec,VoiceMark ACC,0.88,0.87,-0.01
+I,FACodec,VoiceMark FAR,0.45,0.54,0.09
+I,FACodec,WMCodec ACC,0.50,0.51,0.01
+I,FACodec,WMCodec FAR,1.00,1.00,0.00
+I,FACodec,Ours ACC,0.93,0.91,-0.02
+I,FACodec,Ours FAR,0.24,0.33,0.09
+I,SpeechTokenizer,WavMark ACC,0.51,0.50,-0.01
+I,SpeechTokenizer,WavMark FAR,1.00,1.00,0.00
+I,SpeechTokenizer,AudioSeal ACC,0.50,0.49,-0.01
+I,SpeechTokenizer,AudioSeal FAR,0.99,1.00,0.01
+I,SpeechTokenizer,TimbreWM ACC,0.57,0.61,0.04
+I,SpeechTokenizer,TimbreWM FAR,0.99,0.99,0.00
+I,SpeechTokenizer,VoiceMark ACC,0.95,0.94,-0.01
+I,SpeechTokenizer,VoiceMark FAR,0.21,0.28,0.07
+I,SpeechTokenizer,WMCodec ACC,0.51,0.51,0.00
+I,SpeechTokenizer,WMCodec FAR,1.00,1.00,0.00
+I,SpeechTokenizer,Ours ACC,0.96,0.94,-0.02
+I,SpeechTokenizer,Ours FAR,0.11,0.22,0.11
+I,Vocos,WavMark ACC,0.51,0.50,-0.01
+I,Vocos,WavMark FAR,1.00,1.00,0.00
+I,Vocos,AudioSeal ACC,0.50,0.51,0.01
+I,Vocos,AudioSeal FAR,1.00,1.00,0.00
+I,Vocos,TimbreWM ACC,1.00,1.00,0.00
+I,Vocos,TimbreWM FAR,0.00,0.00,0.00
+I,Vocos,VoiceMark ACC,0.99,0.98,-0.01
+I,Vocos,VoiceMark FAR,0.04,0.08,0.04
+I,Vocos,WMCodec ACC,0.53,0.93,0.40
+I,Vocos,WMCodec FAR,1.00,0.35,-0.65
+I,Vocos,Ours ACC,1.00,0.97,-0.03
+I,Vocos,Ours FAR,0.00,0.07,0.07
+I,HiFiGAN,WavMark ACC,0.51,0.50,-0.01
+I,HiFiGAN,WavMark FAR,1.00,1.00,0.00
+I,HiFiGAN,AudioSeal ACC,0.50,0.50,0.00
+I,HiFiGAN,AudioSeal FAR,1.00,1.00,0.00
+I,HiFiGAN,TimbreWM ACC,0.92,0.99,0.07
+I,HiFiGAN,TimbreWM FAR,0.48,0.12,-0.36
+I,HiFiGAN,VoiceMark ACC,0.94,0.98,0.04
+I,HiFiGAN,VoiceMark FAR,0.22,0.10,-0.12
+I,HiFiGAN,WMCodec ACC,0.77,0.85,0.08
+I,HiFiGAN,WMCodec FAR,0.79,0.62,-0.17
+I,HiFiGAN,Ours ACC,0.99,0.96,-0.03
+I,HiFiGAN,Ours FAR,0.01,0.11,0.10
+I,Average,WavMark ACC,0.51,0.50,-0.01
+I,Average,WavMark FAR,1.00,1.00,0.00
+I,Average,AudioSeal ACC,0.53,0.54,0.01
+I,Average,AudioSeal FAR,0.96,0.99,0.03
+I,Average,TimbreWM ACC,0.73,0.75,0.02
+I,Average,TimbreWM FAR,0.69,0.67,-0.02
+I,Average,VoiceMark ACC,0.91,0.92,0.01
+I,Average,VoiceMark FAR,0.28,0.30,0.02
+I,Average,WMCodec ACC,0.59,0.67,0.08
+I,Average,WMCodec FAR,0.94,0.80,-0.14
+I,Average,Ours ACC,0.97,0.96,-0.01
+I,Average,Ours FAR,0.11,0.16,0.05
+II,Resampling,WavMark ACC,1.00,1.00,0.00
+II,Resampling,WavMark FAR,0.00,0.00,0.00
+II,Resampling,AudioSeal ACC,1.00,1.00,0.00
+II,Resampling,AudioSeal FAR,0.00,0.00,0.00
+II,Resampling,TimbreWM ACC,1.00,0.98,-0.02
+II,Resampling,TimbreWM FAR,0.00,0.17,0.17
+II,Resampling,VoiceMark ACC,0.99,0.74,-0.25
+II,Resampling,VoiceMark FAR,0.06,0.90,0.84
+II,Resampling,WMCodec ACC,1.00,0.80,-0.20
+II,Resampling,WMCodec FAR,0.01,0.82,0.81
+II,Resampling,Ours ACC,1.00,0.98,-0.02
+II,Resampling,Ours FAR,0.00,0.03,0.03
+II,Boost Volume,WavMark ACC,1.00,1.00,0.00
+II,Boost Volume,WavMark FAR,0.00,0.00,0.00
+II,Boost Volume,AudioSeal ACC,1.00,1.00,0.00
+II,Boost Volume,AudioSeal FAR,0.00,0.00,0.00
+II,Boost Volume,TimbreWM ACC,1.00,1.00,0.00
+II,Boost Volume,TimbreWM FAR,0.00,0.00,0.00
+II,Boost Volume,VoiceMark ACC,0.98,0.97,-0.01
+II,Boost Volume,VoiceMark FAR,0.09,0.16,0.07
+II,Boost Volume,WMCodec ACC,1.00,0.93,-0.07
+II,Boost Volume,WMCodec FAR,0.01,0.34,0.33
+II,Boost Volume,Ours ACC,1.00,0.99,-0.01
+II,Boost Volume,Ours FAR,0.00,0.03,0.03
+II,Duck Volume,WavMark ACC,1.00,1.00,0.00
+II,Duck Volume,WavMark FAR,0.00,0.00,0.00
+II,Duck Volume,AudioSeal ACC,1.00,1.00,0.00
+II,Duck Volume,AudioSeal FAR,0.00,0.00,0.00
+II,Duck Volume,TimbreWM ACC,1.00,1.00,0.00
+II,Duck Volume,TimbreWM FAR,0.00,0.00,0.00
+II,Duck Volume,VoiceMark ACC,0.98,0.98,0.00
+II,Duck Volume,VoiceMark FAR,0.07,0.07,0.00
+II,Duck Volume,WMCodec ACC,1.00,0.93,-0.07
+II,Duck Volume,WMCodec FAR,0.01,0.34,0.33
+II,Duck Volume,Ours ACC,1.00,0.99,-0.01
+II,Duck Volume,Ours FAR,0.01,0.03,0.02
+II,Highpass,WavMark ACC,1.00,1.00,0.00
+II,Highpass,WavMark FAR,0.00,0.00,0.00
+II,Highpass,AudioSeal ACC,1.00,0.87,-0.13
+II,Highpass,AudioSeal FAR,0.00,0.69,0.69
+II,Highpass,TimbreWM ACC,1.00,1.00,0.00
+II,Highpass,TimbreWM FAR,0.00,0.00,0.00
+II,Highpass,VoiceMark ACC,0.99,0.99,0.00
+II,Highpass,VoiceMark FAR,0.05,0.05,0.00
+II,Highpass,WMCodec ACC,1.00,0.93,-0.07
+II,Highpass,WMCodec FAR,0.01,0.34,0.33
+II,Highpass,Ours ACC,1.00,1.00,0.00
+II,Highpass,Ours FAR,0.00,0.00,0.00
+II,Lowpass,WavMark ACC,1.00,1.00,0.00
+II,Lowpass,WavMark FAR,0.00,0.00,0.00
+II,Lowpass,AudioSeal ACC,1.00,0.94,-0.06
+II,Lowpass,AudioSeal FAR,0.00,0.24,0.24
+II,Lowpass,TimbreWM ACC,1.00,1.00,0.00
+II,Lowpass,TimbreWM FAR,0.02,0.00,-0.02
+II,Lowpass,VoiceMark ACC,0.76,0.92,0.16
+II,Lowpass,VoiceMark FAR,0.82,0.35,-0.47
+II,Lowpass,WMCodec ACC,0.85,0.91,0.06
+II,Lowpass,WMCodec FAR,0.67,0.44,-0.23
+II,Lowpass,Ours ACC,1.00,0.99,-0.01
+II,Lowpass,Ours FAR,0.00,0.03,0.03
+II,Bandpass,WavMark ACC,1.00,1.00,0.00
+II,Bandpass,WavMark FAR,0.01,0.00,-0.01
+II,Bandpass,AudioSeal ACC,1.00,0.86,-0.14
+II,Bandpass,AudioSeal FAR,0.00,0.76,0.76
+II,Bandpass,TimbreWM ACC,0.99,1.00,0.01
+II,Bandpass,TimbreWM FAR,0.06,0.00,-0.06
+II,Bandpass,VoiceMark ACC,0.76,0.91,0.15
+II,Bandpass,VoiceMark FAR,0.72,0.41,-0.31
+II,Bandpass,WMCodec ACC,0.82,0.91,0.09
+II,Bandpass,WMCodec FAR,0.79,0.46,-0.33
+II,Bandpass,Ours ACC,1.00,1.00,0.00
+II,Bandpass,Ours FAR,0.00,0.00,0.00
+II,AAC,WavMark ACC,1.00,1.00,0.00
+II,AAC,WavMark FAR,0.00,0.00,0.00
+II,AAC,AudioSeal ACC,0.73,1.00,0.27
+II,AAC,AudioSeal FAR,0.96,0.00,-0.96
+II,AAC,TimbreWM ACC,1.00,1.00,0.00
+II,AAC,TimbreWM FAR,0.00,0.00,0.00
+II,AAC,VoiceMark ACC,0.98,0.98,0.00
+II,AAC,VoiceMark FAR,0.07,0.11,0.04
+II,AAC,WMCodec ACC,1.00,0.93,-0.07
+II,AAC,WMCodec FAR,0.01,0.34,0.33
+II,AAC,Ours ACC,0.99,0.99,0.00
+II,AAC,Ours FAR,0.02,0.03,0.01
+II,MP3,WavMark ACC,0.98,1.00,0.02
+II,MP3,WavMark FAR,0.04,0.00,-0.04
+II,MP3,AudioSeal ACC,1.00,1.00,0.00
+II,MP3,AudioSeal FAR,0.00,0.00,0.00
+II,MP3,TimbreWM ACC,1.00,1.00,0.00
+II,MP3,TimbreWM FAR,0.00,0.00,0.00
+II,MP3,VoiceMark ACC,0.85,0.94,0.09
+II,MP3,VoiceMark FAR,0.56,0.25,-0.31
+II,MP3,WMCodec ACC,0.92,0.93,0.01
+II,MP3,WMCodec FAR,0.40,0.34,-0.06
+II,MP3,Ours ACC,0.99,1.00,0.01
+II,MP3,Ours FAR,0.01,0.01,0.00
+II,Echo,WavMark ACC,0.99,1.00,0.01
+II,Echo,WavMark FAR,0.02,0.00,-0.02
+II,Echo,AudioSeal ACC,1.00,1.00,0.00
+II,Echo,AudioSeal FAR,0.00,0.00,0.00
+II,Echo,TimbreWM ACC,1.00,1.00,0.00
+II,Echo,TimbreWM FAR,0.00,0.00,0.00
+II,Echo,VoiceMark ACC,0.98,0.97,-0.01
+II,Echo,VoiceMark FAR,0.11,0.14,0.03
+II,Echo,WMCodec ACC,1.00,0.93,-0.07
+II,Echo,WMCodec FAR,0.01,0.34,0.33
+II,Echo,Ours ACC,1.00,0.99,-0.01
+II,Echo,Ours FAR,0.01,0.03,0.02
+II,Crop,WavMark ACC,0.98,0.98,0.00
+II,Crop,WavMark FAR,0.03,0.04,0.01
+II,Crop,AudioSeal ACC,0.62,0.62,0.00
+II,Crop,AudioSeal FAR,0.91,0.91,0.00
+II,Crop,TimbreWM ACC,1.00,1.00,0.00
+II,Crop,TimbreWM FAR,0.00,0.00,0.00
+II,Crop,VoiceMark ACC,0.98,0.98,0.00
+II,Crop,VoiceMark FAR,0.08,0.10,0.02
+II,Crop,WMCodec ACC,1.00,0.93,-0.07
+II,Crop,WMCodec FAR,0.01,0.34,0.33
+II,Crop,Ours ACC,0.99,0.98,-0.01
+II,Crop,Ours FAR,0.02,0.04,0.02
+II,Pink Noise,WavMark ACC,0.98,0.81,-0.17
+II,Pink Noise,WavMark FAR,0.05,0.46,0.41
+II,Pink Noise,AudioSeal ACC,1.00,0.97,-0.03
+II,Pink Noise,AudioSeal FAR,0.01,0.12,0.11
+II,Pink Noise,TimbreWM ACC,1.00,0.99,-0.01
+II,Pink Noise,TimbreWM FAR,0.01,0.10,0.09
+II,Pink Noise,VoiceMark ACC,0.99,0.88,-0.11
+II,Pink Noise,VoiceMark FAR,0.05,0.42,0.37
+II,Pink Noise,WMCodec ACC,1.00,0.93,-0.07
+II,Pink Noise,WMCodec FAR,0.01,0.36,0.35
+II,Pink Noise,Ours ACC,1.00,1.00,0.00
+II,Pink Noise,Ours FAR,0.00,0.00,0.00
+II,Gaussian Noise,WavMark ACC,0.51,0.50,-0.01
+II,Gaussian Noise,WavMark FAR,1.00,1.00,0.00
+II,Gaussian Noise,AudioSeal ACC,0.77,0.77,0.00
+II,Gaussian Noise,AudioSeal FAR,0.73,0.80,0.07
+II,Gaussian Noise,TimbreWM ACC,0.87,0.67,-0.20
+II,Gaussian Noise,TimbreWM FAR,0.60,0.97,0.37
+II,Gaussian Noise,VoiceMark ACC,0.54,0.52,-0.02
+II,Gaussian Noise,VoiceMark FAR,0.99,0.99,0.00
+II,Gaussian Noise,WMCodec ACC,0.75,0.66,-0.09
+II,Gaussian Noise,WMCodec FAR,0.76,0.91,0.15
+II,Gaussian Noise,Ours ACC,0.99,0.99,0.00
+II,Gaussian Noise,Ours FAR,0.02,0.05,0.03
+II,Smooth,WavMark ACC,0.98,0.93,-0.05
+II,Smooth,WavMark FAR,0.03,0.28,0.25
+II,Smooth,AudioSeal ACC,1.00,1.00,0.00
+II,Smooth,AudioSeal FAR,0.00,0.00,0.00
+II,Smooth,TimbreWM ACC,1.00,1.00,0.00
+II,Smooth,TimbreWM FAR,0.00,0.00,0.00
+II,Smooth,VoiceMark ACC,0.76,0.71,-0.05
+II,Smooth,VoiceMark FAR,0.72,0.91,0.19
+II,Smooth,WMCodec ACC,0.97,0.93,-0.04
+II,Smooth,WMCodec FAR,0.14,0.37,0.23
+II,Smooth,Ours ACC,0.99,0.95,-0.04
+II,Smooth,Ours FAR,0.03,0.10,0.07
+II,Pitch Shift,WavMark ACC,0.52,0.50,-0.02
+II,Pitch Shift,WavMark FAR,0.97,1.00,0.03
+II,Pitch Shift,AudioSeal ACC,0.53,0.49,-0.04
+II,Pitch Shift,AudioSeal FAR,0.97,1.00,0.03
+II,Pitch Shift,TimbreWM ACC,0.54,0.49,-0.05
+II,Pitch Shift,TimbreWM FAR,0.72,1.00,0.28
+II,Pitch Shift,VoiceMark ACC,0.85,0.52,-0.33
+II,Pitch Shift,VoiceMark FAR,0.50,1.00,0.50
+II,Pitch Shift,WMCodec ACC,0.66,0.51,-0.15
+II,Pitch Shift,WMCodec FAR,0.72,1.00,0.28
+II,Pitch Shift,Ours ACC,1.00,0.76,-0.24
+II,Pitch Shift,Ours FAR,0.00,0.87,0.87
+II,Speed Change,WavMark ACC,0.51,1.00,0.49
+II,Speed Change,WavMark FAR,0.99,0.00,-0.99
+II,Speed Change,AudioSeal ACC,0.50,0.48,-0.02
+II,Speed Change,AudioSeal FAR,0.99,1.00,0.01
+II,Speed Change,TimbreWM ACC,0.50,0.57,0.07
+II,Speed Change,TimbreWM FAR,0.98,1.00,0.02
+II,Speed Change,VoiceMark ACC,0.53,0.56,0.03
+II,Speed Change,VoiceMark FAR,0.95,1.00,0.05
+II,Speed Change,WMCodec ACC,0.51,0.53,0.02
+II,Speed Change,WMCodec FAR,0.97,1.00,0.03
+II,Speed Change,Ours ACC,0.94,0.89,-0.05
+II,Speed Change,Ours FAR,0.21,0.48,0.27
+II,Average,WavMark ACC,0.90,0.92,0.02
+II,Average,WavMark FAR,0.21,0.18,-0.03
+II,Average,AudioSeal ACC,0.88,0.87,-0.01
+II,Average,AudioSeal FAR,0.30,0.37,0.07
+II,Average,TimbreWM ACC,0.93,0.91,-0.02
+II,Average,TimbreWM FAR,0.16,0.22,0.06
+II,Average,VoiceMark ACC,0.86,0.84,-0.02
+II,Average,VoiceMark FAR,0.39,0.46,0.07
+II,Average,WMCodec ACC,0.90,0.85,-0.05
+II,Average,WMCodec FAR,0.30,0.52,0.22
+II,Average,Ours ACC,0.99,0.97,-0.02
+II,Average,Ours FAR,0.02,0.12,0.10
+III,WavMark,NISQA,4.21,4.25,0.04
+III,WavMark,PESQ,4.10,4.06,-0.04
+III,WavMark,STOI,0.99,0.98,-0.01
+III,WavMark,SI-SNR,36.87,36.93,0.06
+III,TimbreWM,NISQA,4.22,4.32,0.10
+III,TimbreWM,PESQ,3.72,3.92,0.20
+III,TimbreWM,STOI,0.99,0.98,-0.01
+III,TimbreWM,SI-SNR,23.93,25.52,1.59
+III,AudioSeal,NISQA,4.28,4.31,0.03
+III,AudioSeal,PESQ,4.37,4.36,-0.01
+III,AudioSeal,STOI,0.99,0.99,0.00
+III,AudioSeal,SI-SNR,27.60,27.61,0.01
+III,VoiceMark,NISQA,4.36,4.37,0.01
+III,VoiceMark,PESQ,2.19,2.17,-0.02
+III,VoiceMark,STOI,0.90,0.90,0.00
+III,VoiceMark,SI-SNR,1.90,2.06,0.16
+III,WMCodec,NISQA,4.22,4.20,-0.02
+III,WMCodec,PESQ,2.31,2.33,0.02
+III,WMCodec,STOI,0.91,0.91,0.00
+III,WMCodec,SI-SNR,-0.62,-0.25,0.37
+III,Ours,NISQA,4.31,4.37,0.06
+III,Ours,PESQ,3.03,3.15,0.12
+III,Ours,STOI,0.95,0.95,0.00
+III,Ours,SI-SNR,12.16,12.41,0.25
+IV,Full Model,ACC,0.98,0.96,-0.02
+IV,Full Model,FAR,0.05,0.13,0.08
+IV,Full Model,PESQ,3.03,3.15,0.12
+IV,Full Model,STOI,0.95,0.95,0.00
+IV,w/o Spectrogram Fusion,ACC,0.80,,
+IV,w/o Spectrogram Fusion,FAR,0.49,,
+IV,w/o Spectrogram Fusion,PESQ,2.75,,
+IV,w/o Spectrogram Fusion,STOI,0.94,,
+IV,w/o VAD Loss,ACC,0.84,,
+IV,w/o VAD Loss,FAR,0.40,,
+IV,w/o VAD Loss,PESQ,1.89,,
+IV,w/o VAD Loss,STOI,0.85,,
+IV,w/o Feature Pyramid,ACC,0.76,,
+IV,w/o Feature Pyramid,FAR,0.73,,
+IV,w/o Feature Pyramid,PESQ,3.15,,
+IV,w/o Feature Pyramid,STOI,0.95,,
