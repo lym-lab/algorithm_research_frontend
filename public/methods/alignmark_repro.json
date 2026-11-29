@@ -4,7 +4,7 @@
   "title": "AlignMark 语音水印复现",
   "english": "Feature-Aligned Speech Watermarking",
   "summary": "比较同一段 VCTK 语音嵌入 16 位水印前后的听感。",
-  "description": "复现使用 AlignMark 作者发布权重。在 600 条测试语音上，表 IV 的完整模型 ACC 为 0.96，FAR 为 0.13。五名听者完成的 ABX 实验中，AlignMark 辨别正确率为 70%。当前可试听已生成的样例，实时推理接口地址为预留配置。",
+  "description": "复现论文《Feature-Aligned Speech Watermarking for Robustness to Reconstruction Distortions》，使用作者发布的 AlignMark 权重嵌入 16 位水印。在 VCTK、LibriSpeech、LJSpeech 共 600 条测试语音上，表 IV 的完整模型 ACC 为 0.96，FAR 为 0.13。五名听者完成的 ABX 实验中，AlignMark 辨别正确率为 70%。可直接试听已生成的样例；处理新音频需要单独启动推理服务。",
   "category": "内容水印",
   "team": "毛悦琮、陈庚泉",
   "version": "1.0.0",
