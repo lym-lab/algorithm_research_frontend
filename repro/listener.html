@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABX 语音盲听 · 听者 __NUMBER__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#1d302a;font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:680px;margin:5vh auto;padding:28px}
+h1{font-size:clamp(27px,5vw,39px);line-height:1.2;margin:0}header{display:flex;align-items:center;justify-content:space-between;gap:12px}header span{white-space:nowrap;color:#466158}
+p{margin:12px 0}section{background:#fff;border:1px solid #c5d2c9;border-radius:15px;margin:22px 0 16px;padding:clamp(18px,4vw,30px)}
+.progress{height:6px;background:#dce6dc;border-radius:4px;overflow:hidden}#bar{display:block;height:100%;background:#267159;transition:width .16s}
+.counts,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.counts{margin:0 0 7px}.secondary{font-size:14px;color:#4b6258}
+.clips,.choices{display:grid;gap:10px}.clips{grid-template-columns:repeat(3,1fr);margin:22px 0 4px}.choices{grid-template-columns:1fr 1fr}
+button,.file{font:inherit;cursor:pointer;border:1px solid #a5b9ac;border-radius:8px;background:white;color:#1d392d;padding:10px 17px}button:focus-visible,.file:focus-within{outline:3px solid #cf8c30;outline-offset:2px}
+.clips button{background:#eef4ef;text-align:center;padding:15px 0;font-size:18px;font-weight:bold}.clips button[aria-pressed=true]{background:#234d40;color:white}
+.choices button[aria-pressed=true],#download{background:#1e5d48;border-color:#1e5d48;color:white}button:disabled{opacity:.42;cursor:default}
+h2{font-size:21px;margin:21px 0 10px}nav{margin-top:24px}footer{margin-top:18px;flex-wrap:wrap;justify-content:flex-start}footer button,footer .file{font-size:14px}
+.file{position:relative}.file input{width:1px;height:1px;position:absolute;opacity:0}#message,#playing{min-height:1.5em}#message{margin-top:8px}
+@media(max-width:430px){main{padding:16px}section{margin-top:16px}footer{gap:8px}footer button,footer .file{padding:8px 10px}}
+</style>
+<main>
+  <header><h1>ABX 语音盲听</h1><span>听者 __NUMBER__</span></header>
+  <p>请戴上耳机，保持音量固定。每题先听 A 和 B，再听 X。可以反复播放，按听感选择 X 与哪一段相同。</p>
+  <section aria-label="听辨题">
+    <div class="counts"><strong id="counter"></strong><span class="secondary" id="done"></span></div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="clips" aria-label="播放音频">
+      <button type="button" data-clip="0">▶ A</button><button type="button" data-clip="1">▶ B</button><button type="button" data-clip="2">▶ X</button>
+    </div>
+    <p id="playing" class="secondary" aria-live="polite"></p>
+    <h2>X 与哪一段相同？</h2>
+    <div class="choices">
+      <button type="button" data-answer="A">X 与 A 相同</button><button type="button" data-answer="B">X 与 B 相同</button>
+    </div>
+    <nav><button id="prev">上一题</button><button id="next">下一题</button></nav>
+  </section>
+  <footer><button id="download">导出完整答卷</button><button id="backup">保存进度</button><label class="file">恢复进度<input type="file" id="import" accept=".csv,text/csv"></label></footer>
+  <p class="secondary" id="message" aria-live="polite"></p>
+</main>
+<script>
+"use strict";
+const participant = __ID__;
+const id = String(participant).padStart(2,"0");
+const clips = __AUDIO__;
+const count = clips.length;
+const key = "alignmark-abx-v1-" + id;
+const byId = name => document.getElementById(name);
+const players = [...document.querySelectorAll("[data-clip]")];
+const choices = [...document.querySelectorAll("[data-answer]")];
+const audio = new Audio();
+let answers = Array(count).fill("");
+let current = 0;
+let active = -1;
+function tell(value) { byId("message").textContent=value; }
+function persist() {
+  try { localStorage.setItem(key, JSON.stringify({current,answers})); }
+  catch { tell("这个浏览器可通过“保存进度”备份已答题目。"); }
+}
+function setPlaying(index) {
+  active=index;
+  players.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+  byId("playing").textContent=index<0 ? "" : "正在播放 " + "ABX"[index];
+}
+function stop() { audio.pause(); setPlaying(-1); }
+function render() {
+  const complete=answers.filter(Boolean).length;
+  byId("counter").textContent="第 " + (current+1) + " / " + count + " 题";
+  byId("done").textContent="已答 " + complete + " 题";
+  byId("bar").style.width=(100*complete/count)+"%";
+  byId("prev").disabled=current===0;
+  byId("next").disabled=current===count-1;
+  byId("download").disabled=complete!==count;
+  choices.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.answer===answers[current])));
+}
+function visit(index) { stop(); current=index; render(); persist(); }
+players.forEach((button,index)=>button.addEventListener("click",async()=>{
+  stop();
+  audio.src="data:audio/wav;base64," + clips[current][index];
+  setPlaying(index);
+  try { await audio.play(); }
+  catch(error) { if(error.name!=="AbortError"){stop();tell("播放失败，请用 Edge 或 Chrome 重新打开此文件。");} }
+}));
+audio.addEventListener("ended",()=>setPlaying(-1));
+choices.forEach(button=>button.addEventListener("click",()=>{
+  answers[current]=button.dataset.answer;
+  render(); persist();
+  if(answers.every(Boolean)) tell("60 题已答完。点击“导出完整答卷”，将 CSV 交给组织者。");
+}));
+byId("prev").onclick=()=>visit(Math.max(0,current-1));
+byId("next").onclick=()=>visit(Math.min(count-1,current+1));
+function exportCsv(complete) {
+  if(complete && !answers.every(Boolean)) return;
+  const lines=["participant,trial,response",...answers.map((ans,i)=>[participant,i+1,ans].join(","))];
+  const url=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.href=url; a.download=(complete ? "ABX_" : "ABX_progress_")+id+".csv";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  tell(complete?"已导出 ABX_"+id+".csv。请将文件交给组织者。":"已导出进度，可通过“恢复进度”继续。");
+}
+byId("download").onclick=()=>exportCsv(true);
+byId("backup").onclick=()=>exportCsv(false);
+byId("import").onchange=async event=>{
+  const file=event.target.files[0]; if(!file) return;
+  try {
+    const lines=(await file.text()).replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/);
+    if(lines.shift()!=="participant,trial,response" || lines.length!==count) throw Error();
+    const recovered=lines.map((line,i)=>{
+      const fields=line.split(",");
+      if(fields.length!==3 || Number(fields[0])!==participant || Number(fields[1])!==i+1 || !["","A","B"].includes(fields[2])) throw Error();
+      return fields[2];
+    });
+    answers=recovered;const nextBlank=answers.indexOf("");
+    visit(nextBlank<0?count-1:nextBlank);tell("进度已恢复。");
+  } catch { tell("请选择相同听者编号导出的 CSV 文件。"); }
+  event.target.value="";
+};
+try {
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved && Array.isArray(saved.answers) && saved.answers.length===count && saved.answers.every(v=>["","A","B"].includes(v))) {
+    answers=saved.answers; current=Math.max(0,Math.min(Number(saved.current)||0,count-1));
+  }
+} catch {}
+setPlaying(-1);render();
+</script>
+</html>

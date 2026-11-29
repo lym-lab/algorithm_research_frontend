@@ -1,0 +1,133 @@
+Method,Distortion,Scored,Expected
+WavMark,Identity,600,600
+WavMark,ClearerVoice,600,600
+WavMark,EnCodec,600,600
+WavMark,FACodec,600,600
+WavMark,SpeechTokenizer,600,600
+WavMark,Vocos,600,600
+WavMark,HiFiGAN,600,600
+WavMark,Resampling,600,600
+WavMark,Boost Volume,600,600
+WavMark,Duck Volume,600,600
+WavMark,Highpass,600,600
+WavMark,Lowpass,600,600
+WavMark,Bandpass,600,600
+WavMark,AAC,600,600
+WavMark,MP3,600,600
+WavMark,Echo,600,600
+WavMark,Crop,600,600
+WavMark,Pink Noise,600,600
+WavMark,Gaussian Noise,600,600
+WavMark,Smooth,600,600
+WavMark,Pitch Shift,600,600
+WavMark,Speed Change,600,600
+TimbreWM,Identity,600,600
+TimbreWM,ClearerVoice,600,600
+TimbreWM,EnCodec,600,600
+TimbreWM,FACodec,600,600
+TimbreWM,SpeechTokenizer,600,600
+TimbreWM,Vocos,600,600
+TimbreWM,HiFiGAN,600,600
+TimbreWM,Resampling,600,600
+TimbreWM,Boost Volume,600,600
+TimbreWM,Duck Volume,600,600
+TimbreWM,Highpass,600,600
+TimbreWM,Lowpass,600,600
+TimbreWM,Bandpass,600,600
+TimbreWM,AAC,600,600
+TimbreWM,MP3,600,600
+TimbreWM,Echo,600,600
+TimbreWM,Crop,600,600
+TimbreWM,Pink Noise,600,600
+TimbreWM,Gaussian Noise,600,600
+TimbreWM,Smooth,600,600
+TimbreWM,Pitch Shift,600,600
+TimbreWM,Speed Change,600,600
+AudioSeal,Identity,600,600
+AudioSeal,ClearerVoice,600,600
+AudioSeal,EnCodec,600,600
+AudioSeal,FACodec,600,600
+AudioSeal,SpeechTokenizer,600,600
+AudioSeal,Vocos,600,600
+AudioSeal,HiFiGAN,600,600
+AudioSeal,Resampling,600,600
+AudioSeal,Boost Volume,600,600
+AudioSeal,Duck Volume,600,600
+AudioSeal,Highpass,600,600
+AudioSeal,Lowpass,600,600
+AudioSeal,Bandpass,600,600
+AudioSeal,AAC,600,600
+AudioSeal,MP3,600,600
+AudioSeal,Echo,600,600
+AudioSeal,Crop,600,600
+AudioSeal,Pink Noise,600,600
+AudioSeal,Gaussian Noise,600,600
+AudioSeal,Smooth,600,600
+AudioSeal,Pitch Shift,600,600
+AudioSeal,Speed Change,600,600
+VoiceMark,Identity,600,600
+VoiceMark,ClearerVoice,600,600
+VoiceMark,EnCodec,600,600
+VoiceMark,FACodec,600,600
+VoiceMark,SpeechTokenizer,600,600
+VoiceMark,Vocos,600,600
+VoiceMark,HiFiGAN,600,600
+VoiceMark,Resampling,600,600
+VoiceMark,Boost Volume,600,600
+VoiceMark,Duck Volume,600,600
+VoiceMark,Highpass,600,600
+VoiceMark,Lowpass,600,600
+VoiceMark,Bandpass,600,600
+VoiceMark,AAC,600,600
+VoiceMark,MP3,600,600
+VoiceMark,Echo,600,600
+VoiceMark,Crop,600,600
+VoiceMark,Pink Noise,600,600
+VoiceMark,Gaussian Noise,600,600
+VoiceMark,Smooth,600,600
+VoiceMark,Pitch Shift,600,600
+VoiceMark,Speed Change,600,600
+WMCodec,Identity,600,600
+WMCodec,ClearerVoice,600,600
+WMCodec,EnCodec,600,600
+WMCodec,FACodec,600,600
+WMCodec,SpeechTokenizer,600,600
+WMCodec,Vocos,600,600
+WMCodec,HiFiGAN,600,600
+WMCodec,Resampling,600,600
+WMCodec,Boost Volume,600,600
+WMCodec,Duck Volume,600,600
+WMCodec,Highpass,600,600
+WMCodec,Lowpass,600,600
+WMCodec,Bandpass,600,600
+WMCodec,AAC,600,600
+WMCodec,MP3,600,600
+WMCodec,Echo,600,600
+WMCodec,Crop,600,600
+WMCodec,Pink Noise,600,600
+WMCodec,Gaussian Noise,600,600
+WMCodec,Smooth,600,600
+WMCodec,Pitch Shift,600,600
+WMCodec,Speed Change,600,600
+Ours,Identity,600,600
+Ours,ClearerVoice,600,600
+Ours,EnCodec,600,600
+Ours,FACodec,600,600
+Ours,SpeechTokenizer,600,600
+Ours,Vocos,600,600
+Ours,HiFiGAN,600,600
+Ours,Resampling,600,600
+Ours,Boost Volume,600,600
+Ours,Duck Volume,600,600
+Ours,Highpass,600,600
+Ours,Lowpass,600,600
+Ours,Bandpass,600,600
+Ours,AAC,600,600
+Ours,MP3,600,600
+Ours,Echo,600,600
+Ours,Crop,600,600
+Ours,Pink Noise,600,600
+Ours,Gaussian Noise,600,600
+Ours,Smooth,600,600
+Ours,Pitch Shift,600,600
+Ours,Speed Change,600,600

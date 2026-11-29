@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "id": "alignmark_repro",
+  "title": "AlignMark 语音水印复现",
+  "english": "Feature-Aligned Speech Watermarking",
+  "summary": "比较同一段 VCTK 语音嵌入 16 位水印前后的听感。",
+  "description": "复现论文《Feature-Aligned Speech Watermarking for Robustness to Reconstruction Distortions》，使用作者发布的 AlignMark 权重嵌入 16 位水印。在 VCTK、LibriSpeech、LJSpeech 共 600 条测试语音上，表 IV 的完整模型 ACC 为 0.96，FAR 为 0.13。五名听者完成的 ABX 实验中，AlignMark 辨别正确率为 70%。网页可试听样例，也可上传 60 秒以内的语音，在本机嵌入指定水印并下载 WAV。",
+  "category": "内容水印",
+  "team": "毛悦琮、陈庚泉",
+  "version": "1.0.0",
+  "runtime": "本机 CPU · AlignMark 推理",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "payload",
+      "label": "16 位水印",
+      "type": "text",
+      "default": "1001011011010110",
+      "required": true,
+      "max_length": 16,
+      "help": "输入 16 个二进制数字（0 或 1）。默认值为本页样例实际嵌入的水印。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "VCTK · p225_010_mic1",
+      "description": "左侧是 VCTK 0.92 的原始 mic1 录音，右侧是同一条录音在复现实验中由作者权重生成的水印音频。 请留意辅音和停顿处的差异。该样例嵌入的 16 位水印为 1001011011010110。",
+      "input": {
+        "src": "samples/alignmark_repro/original.flac",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/alignmark_repro/marked.wav",
+        "kind": "audio",
+        "label": "嵌入水印后"
+      },
+      "parameters": {
+        "payload": "1001011011010110"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/alignmark/embed"
+  }
+}
