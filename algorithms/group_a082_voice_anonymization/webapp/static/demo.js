@@ -5,7 +5,32 @@ const DETAIL_NAMES = {
   targets: '目标说话人', weights: '池化权重', length_factor: '长度因子', transcript: '转写',
   piper_speaker: '合成音色', admixture_p: '混合概率 p', drawn: '本句抽到', target: '目标说话人',
 };
-const state = { input: null, inputName: '', system: null, threshold: 0.25, maxSeconds: 30, recorder: null };
+const state = { input: null, inputName: '', system: null, threshold: 0.25, maxSeconds: 30, recorder: null, sysMap: {}, inputCleanup: null, resultCleanups: [] };
+
+async function fetchBufferWithRetry(url, tries = 3) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return await resp.arrayBuffer();
+    } catch (e) {
+      lastErr = e;
+      if (i < tries - 1) await new Promise(res => setTimeout(res, 400 * (i + 1)));
+    }
+  }
+  throw lastErr;
+}
+
+function setImgWithRetry(img, url) {
+  let retried = false;
+  img.onerror = () => {
+    if (retried) return;
+    retried = true;
+    setTimeout(() => { img.src = `${url}?r=${Date.now()}`; }, 600);
+  };
+  img.src = url;
+}
 
 function showError(msg) { const e = $('error'); e.textContent = msg; e.hidden = !msg; }
 
@@ -18,16 +43,26 @@ function el(tag, attrs = {}, ...children) {
   return n;
 }
 
-// A track: play button, title, waveform (click to seek), optional download.
+function shortSampleLabel(name) {
+  const m = name.match(/^(\d+)-\d+-(\d+)$/);
+  if (m) return `例 ${m[1]}-${m[2]}`;
+  if (name === 'sample_1320') return '样例 1320';
+  if (name === 'anon_knn1') return 'kNN-VC 样例';
+  return name;
+}
+
 function makeTrack(label, sub, samples, url, color, downloadName) {
   const audio = new Audio(url);
   const canvas = el('canvas', { 'aria-label': label + '波形' });
   const icon = () => audio.paused
-    ? '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#FFF"/></svg>'
-    : '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#FFF"/></svg>';
+    ? '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#FFF"/></svg>'
+    : '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#FFF"/></svg>';
   const play = el('button', { type: 'button', class: 'play', 'aria-label': '播放' + label, style: `background:${color}` });
   play.innerHTML = icon();
-  play.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+  play.addEventListener('click', () => {
+    if (audio.paused) audio.play().catch(e => showError(`${label}播放失败：${e.message}`));
+    else audio.pause();
+  });
   audio.addEventListener('play', () => { play.innerHTML = icon(); play.setAttribute('aria-label', '暂停' + label); });
   audio.addEventListener('pause', () => { play.innerHTML = icon(); play.setAttribute('aria-label', '播放' + label); });
   const redraw = () => drawWave(canvas, samples, color, audio.duration ? audio.currentTime / audio.duration : 0);
@@ -42,18 +77,27 @@ function makeTrack(label, sub, samples, url, color, downloadName) {
   const node = el('div', { class: 'track' }, head, canvas);
   requestAnimationFrame(redraw);
   window.addEventListener('resize', redraw);
+  node._cleanup = () => {
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    window.removeEventListener('resize', redraw);
+    if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+  };
   return node;
 }
 
-function setInput(samples, name) {
+function setInput(samples, name, activeChip = null) {
   if (samples.length > state.maxSeconds * SR) {
     showError(`音频超过 ${state.maxSeconds} 秒，请截短后再试。`); return;
   }
   showError('');
+  if (state.inputCleanup) { state.inputCleanup(); state.inputCleanup = null; }
   state.input = samples; state.inputName = name;
+  document.querySelectorAll('.sample-chip').forEach(b => b.setAttribute('aria-pressed', String(b === activeChip)));
   const box = $('input-track');
-  box.replaceChildren(makeTrack('已选输入', `${name} · ${(samples.length / SR).toFixed(1)} s`, samples,
-    URL.createObjectURL(encodeWav(samples)), COLORS.orig));
+  const track = makeTrack('已选输入', `${name} · ${(samples.length / SR).toFixed(1)} s`, samples,
+    URL.createObjectURL(encodeWav(samples)), COLORS.orig);
+  state.inputCleanup = track._cleanup;
+  box.replaceChildren(track);
   box.hidden = false;
 }
 
@@ -65,15 +109,16 @@ async function loadFile(file) {
 function renderSystems(groups) {
   const fs = $('systems');
   for (const g of groups) {
-    const wrap = el('div', {}, el('div', { class: 'group-name' }, g.name));
+    const grid = el('div', { class: 'sys-grid' });
     for (const it of g.items) {
-      const b = el('button', { type: 'button', class: 'sys', 'aria-pressed': 'false', 'data-key': it.key },
+      state.sysMap[it.key] = it;
+      const b = el('button', { type: 'button', class: 'sys', 'aria-pressed': 'false', 'data-key': it.key, title: it.desc },
         el('span', { class: 'num' }, it.num),
-        el('span', {}, el('span', { class: 'name' }, it.name), el('span', { class: 'desc' }, it.desc)));
+        el('span', { class: 'name' }, it.name));
       b.addEventListener('click', () => selectSystem(it.key));
-      wrap.append(b);
+      grid.append(b);
     }
-    fs.append(wrap);
+    fs.append(el('div', { class: 'sys-group' }, el('div', { class: 'group-name' }, g.name), grid));
   }
   const first = groups[0]?.items[0]?.key;
   if (first) selectSystem(first);
@@ -83,6 +128,12 @@ function renderSystems(groups) {
 function selectSystem(key) {
   state.system = key;
   document.querySelectorAll('.sys').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
+  const it = state.sysMap[key];
+  const sum = $('sys-summary');
+  if (it) {
+    sum.replaceChildren(el('b', {}, `ID ${it.num} · ${it.name}`), it.desc);
+    sum.hidden = false;
+  }
   $('mixbox').hidden = key !== 'mix';
 }
 
@@ -92,12 +143,12 @@ function detailRows(r) {
     if (k === 'drawn') { rows.push([DETAIL_NAMES[k], v === 'tts' ? '级联' : 'kNN-VC']); continue; }
     rows.push([DETAIL_NAMES[k] || k, Array.isArray(v) ? v.join(', ') : String(v)]);
   }
-  rows.push(['时长（输入 → 输出）', `${r.seconds_in} s → ${r.seconds_out} s`], ['处理时间', `${r.elapsed} s`]);
+  rows.push(['时长（入 → 出）', `${r.seconds_in} s → ${r.seconds_out} s`], ['处理耗时', `${r.elapsed} s`]);
   return rows.map(([k, v]) => el('div', { class: 'kv' }, el('span', {}, k), el('span', {}, v)));
 }
 
 async function run() {
-  if (!state.input) { showError('请先上传、录制或选一段示例语音。'); return; }
+  if (!state.input) { showError('请先选择示例、上传或录制一段语音。'); return; }
   showError('');
   const go = $('go');
   go.disabled = true; go.replaceChildren(el('span', { class: 'spinner', 'aria-hidden': 'true' }), ' 处理中…');
@@ -113,10 +164,15 @@ async function run() {
     if (!resp.ok) throw new Error(r.detail || resp.statusText);
     $('seed').value = r.seed;
     const anonUrl = `api/result/${r.id}/anon.wav`;
-    const anonSamples = await decodeToMono16k(await (await fetch(anonUrl)).arrayBuffer());
-    $('tracks').replaceChildren(
-      makeTrack('原声', `${state.inputName} · ${r.seconds_in} s`, state.input, `api/result/${r.id}/orig.wav`, COLORS.orig),
-      makeTrack('匿名化', `${r.system_name} · ${r.seconds_out} s`, anonSamples, anonUrl, COLORS.anon, `anonymized_${r.system}_${r.seed}.wav`));
+    const anonBuf = await fetchBufferWithRetry(anonUrl, 3);
+    const anonSamples = await decodeToMono16k(anonBuf);
+    const origBlobUrl = URL.createObjectURL(encodeWav(state.input));
+    const anonBlobUrl = URL.createObjectURL(new Blob([anonBuf], { type: 'audio/wav' }));
+    state.resultCleanups.forEach(fn => fn());
+    const origTrack = makeTrack('原声', `${state.inputName} · ${r.seconds_in} s`, state.input, origBlobUrl, COLORS.orig);
+    const anonTrack = makeTrack('匿名化', `${r.system_name} · ${r.seconds_out} s`, anonSamples, anonBlobUrl, COLORS.anon, `anonymized_${r.system}_${r.seed}.wav`);
+    state.resultCleanups = [origTrack._cleanup, anonTrack._cleanup];
+    $('tracks').replaceChildren(origTrack, anonTrack);
     const sim = r.similarity;
     $('simcard').hidden = sim === null;
     if (sim !== null) {
@@ -124,17 +180,16 @@ async function run() {
       $('simfill').style.width = `${Math.max(0, Math.min(1, sim)) * 100}%`;
       $('simmark').hidden = !(state.threshold > 0);
       if (state.threshold > 0) $('simmark').style.left = `${state.threshold * 100}%`;
-      $('simnote').textContent =
-        '数值越低越不像同一个人：同一段音频自比为 1.00；匿名化后通常落在 0.1–0.4，具体取决于抽到的目标说话人。';
+      $('simnote').textContent = '同人自比为 1.00；匿名化后一般降至 0.1–0.4。';
     }
     $('details').replaceChildren(...detailRows(r));
-    $('spec-orig').src = `api/result/${r.id}/orig.png`;
-    $('spec-anon').src = `api/result/${r.id}/anon.png`;
+    setImgWithRetry($('spec-orig'), `api/result/${r.id}/orig.png`);
+    setImgWithRetry($('spec-anon'), `api/result/${r.id}/anon.png`);
     $('empty').hidden = true; $('out').hidden = false;
   } catch (e) {
     showError('处理失败：' + e.message);
   } finally {
-    go.disabled = false; go.textContent = '匿名化';
+    go.disabled = false; go.textContent = '开始匿名化';
   }
 }
 
@@ -159,6 +214,13 @@ async function init() {
       }
     } catch (e) { state.recorder = null; showError('无法使用麦克风：' + e.message); }
   });
+  const strip = $('samples');
+  strip.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
   try {
     const sys = await (await fetch('api/systems')).json();
     state.threshold = sys.threshold; state.maxSeconds = sys.max_seconds;
@@ -166,10 +228,12 @@ async function init() {
     renderSystems(sys.groups);
     const smp = await (await fetch('api/samples')).json();
     for (const s of smp.samples) {
-      $('sources').append(el('button', { type: 'button', class: 'btn small', onclick: async () => {
-        try { setInput(await decodeToMono16k(await (await fetch(s.url)).arrayBuffer()), s.name); }
+      const chip = el('button', { type: 'button', class: 'sample-chip', 'aria-pressed': 'false', title: `点击加载示例：${s.name}` }, shortSampleLabel(s.name));
+      chip.addEventListener('click', async () => {
+        try { setInput(await decodeToMono16k(await (await fetch(s.url)).arrayBuffer()), s.name, chip); }
         catch (e) { showError('示例加载失败：' + e.message); }
-      } }, '示例：' + s.name));
+      });
+      strip.append(chip);
     }
   } catch (e) { showError('连不上后端：' + e.message); }
 }

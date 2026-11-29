@@ -1,10 +1,30 @@
-// Results page: Table 1, privacy-utility scatter and the admixture comparison, from /api/results.
+// Results page: Table 1, privacy-utility scatter (with pairing lines & tooltip), and admixture bars.
 const GROUP_COLOR = (row) => row === '0' ? '#15202B' : ['1', '2', '3'].includes(row) ? '#1F5FA8'
   : (row === '4' || row.startsWith('mix')) ? '#C25B12' : '#6B4FA0';
 const SHORT = (row) => row.startsWith('mix') ? 'p' + row.slice(3).replace('0.', '.') : row;
 const fmt = (x) => (x === null || x === undefined) ? null : Number(x).toFixed(2);
+const xPct = (eer) => 4 + Math.max(0, Math.min(50, eer)) / 50 * 92;
+const yPct = (uar) => 6 + Math.max(0, Math.min(50, 75 - uar)) / 50 * 86;
+
+// Exact per-point label offsets [dx_px, dy_px, tx_pct, ty_pct] to avoid overlaps on overlay plot
+const LBL_OFF = {
+  '0_p': [-9,   0, -100, -50], '0_o': [ 9,   0,    0, -50],
+  '1_p': [-6, -10, -100, -50], '1_o': [-2, -12,  -50, -50],
+  '2_p': [-9,   4, -100, -50], '2_o': [ 9,  -8,    0, -50],
+  '5_p': [ 9,   7,    0, -50], '5_o': [-9,   7, -100, -50],
+  '6_p': [-9,  -3, -100, -50], '6_o': [ 9,   2,    0, -50],
+  '7_p': [-9,   2, -100, -50], '7_o': [-9,   0, -100, -50],
+  '8_p': [ 9,   2,    0, -50], '8_o': [ 0,  11,  -50, -50],
+  '3_p': [ 9,   6,    0, -50], '3_o': [ 9,  -7,    0, -50],
+  'mix0.2_p':   [ 9, -4, 0, -50], 'mix0.2_o':   [ 9,  5, 0, -50],
+  'mix0.325_p': [ 9, -4, 0, -50], 'mix0.325_o': [ 9,  5, 0, -50],
+  'mix0.4_p':   [ 9, -4, 0, -50], 'mix0.4_o':   [ 9,  6, 0, -50],
+  '4_p': [-9,   6, -100, -50], '4_o': [-9,  -8, -100, -50],
+};
+
 let DATA = null;
-let VIEW = 'paper';
+let VIEW = 'both';
+let ACTIVE_ROW = null;
 
 function cell(text, cls) {
   const td = document.createElement('td');
@@ -15,20 +35,23 @@ function cell(text, cls) {
 
 function verdictCell(v) {
   const td = document.createElement('td');
-  const span = document.createElement('span');
-  span.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3D4B59';
-  let color = '#9AA8B6', text = '待测';
-  if (v) {
+  td.className = 'col-sep';
+  const badge = document.createElement('span');
+  if (!v) {
+    badge.className = 'vbadge na';
+    badge.textContent = '待测';
+  } else {
     const keys = Object.entries(v).filter(([k]) => ['EER', 'UAR', 'WER'].includes(k));
     const okAll = keys.every(([, s]) => s === 'ok');
-    color = okAll ? '#1D7A46' : '#B7791F';
-    text = okAll ? '复现' : keys.filter(([, s]) => s !== 'ok').map(([k, s]) => `${k} ${s}`).join('；');
-    if (v.qualitative) text += (text ? '；' : '') + v.qualitative;
+    badge.className = 'vbadge ' + (okAll ? 'ok' : 'warn');
+    if (okAll) {
+      badge.textContent = '复现';
+    } else {
+      const parts = keys.filter(([, s]) => s !== 'ok').map(([k, s]) => `${k} ${s.replace(/^off by\s*/i, '')}`);
+      badge.textContent = parts.join(' · ');
+    }
   }
-  const dot = document.createElement('i');
-  dot.className = 'dot'; dot.style.background = color;
-  span.append(dot, text);
-  td.append(span);
+  td.append(badge);
   return td;
 }
 
@@ -36,72 +59,168 @@ function renderTable(rows) {
   const body = document.getElementById('rows');
   body.replaceChildren(...rows.map(r => {
     const tr = document.createElement('tr');
-    tr.append(cell(r.row.startsWith('mix') ? '1+4' : r.row, 'id'), cell(r.name));
+    tr.append(
+      cell(r.row.startsWith('mix') ? '1+4' : r.row, 'sticky-1 id'),
+      cell(r.name, 'sticky-2 sys-col')
+    );
     for (const k of ['EER', 'UAR', 'WER']) {
-      tr.append(cell(fmt(r.paper[k]), 'num'));
+      tr.append(cell(fmt(r.paper[k]), 'num col-sep'));
       const o = r.ours ? fmt(r.ours[k]) : null;
-      tr.append(cell(o ?? '待测', 'num' + (o ? '' : ' pending')));
+      tr.append(cell(o ?? '待测', 'num col-ours' + (o ? '' : ' pending')));
     }
     tr.append(verdictCell(r.verdict));
     return tr;
   }));
 }
 
-function point(eer, uar, color, label, ours) {
+function svgEl(tag, attrs) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  return n;
+}
+
+function showTip(plot, r, anchorX, anchorY) {
+  let tip = plot.querySelector('.plot-tip');
+  if (!tip) { tip = document.createElement('div'); tip.className = 'plot-tip'; plot.append(tip); }
+  const id = r.row.startsWith('mix') ? '1+4' : r.row;
+  const pStr = `论文：EER ${fmt(r.paper.EER)} / UAR ${fmt(r.paper.UAR)} / WER ${fmt(r.paper.WER)}`;
+  const oStr = r.ours ? `我们：EER ${fmt(r.ours.EER)} / UAR ${fmt(r.ours.UAR)} / WER ${fmt(r.ours.WER)}` : '我们：待测';
+  tip.innerHTML = `<b>ID ${id} · ${r.name}</b><div class="mono">${pStr}</div><div class="mono">${oStr}</div>`;
+  tip.hidden = false;
+  tip.style.left = anchorX > 62 ? `${anchorX - 3}%` : `${anchorX + 3}%`;
+  tip.style.top = anchorY < 24 ? `${anchorY + 6}%` : `${anchorY - 4}%`;
+  tip.style.transform = `translate(${anchorX > 62 ? '-100%' : '0'}, ${anchorY < 24 ? '0' : '-100%'})`;
+}
+
+function setHighlight(plot, rowKey) {
+  ACTIVE_ROW = rowKey;
+  plot.querySelectorAll('.pt').forEach(pt => {
+    const match = !rowKey || pt.dataset.row === rowKey;
+    pt.classList.toggle('dim', !match);
+    pt.classList.toggle('active', Boolean(rowKey) && pt.dataset.row === rowKey);
+  });
+  if (!rowKey) {
+    const tip = plot.querySelector('.plot-tip');
+    if (tip) tip.hidden = true;
+  }
+}
+
+function makePoint(plot, r, eer, uar, color, ours) {
+  const x = xPct(eer), y = yPct(uar);
   const d = document.createElement('div');
   d.className = 'pt' + (ours ? ' ours' : '');
-  d.style.left = `${Math.max(0, Math.min(100, eer / 50 * 100))}%`;
-  d.style.top = `${Math.max(0, Math.min(100, (75 - uar) / 50 * 100))}%`;
-  const i = document.createElement('i');
-  i.style.background = color; i.style.boxShadow = `0 0 0 1px ${color}`;
-  if (ours) i.style.borderColor = color;
-  const b = document.createElement('b');
-  b.textContent = label + (ours ? '′' : '');
-  d.append(i, b);
+  d.dataset.row = r.row;
+  d.style.left = `${x}%`;
+  d.style.top = `${y}%`;
+  const off = LBL_OFF[`${r.row}_${ours ? 'o' : 'p'}`];
+  if (off) {
+    d.style.setProperty('--dx', `${off[0]}px`);
+    d.style.setProperty('--dy', `${off[1]}px`);
+    d.style.setProperty('--tx', `${off[2]}%`);
+    d.style.setProperty('--ty', `${off[3]}%`);
+  }
+  const dot = document.createElement('i');
+  dot.style.background = color; dot.style.boxShadow = `0 0 0 1px ${color}`;
+  if (ours) dot.style.borderColor = color;
+  const lbl = document.createElement('b');
+  lbl.textContent = SHORT(r.row) + (ours ? '′' : '');
+  d.append(dot, lbl);
+  d.addEventListener('mouseenter', () => { setHighlight(plot, r.row); showTip(plot, r, x, y); });
+  d.addEventListener('mouseleave', () => setHighlight(plot, null));
+  d.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (ACTIVE_ROW === r.row) setHighlight(plot, null);
+    else { setHighlight(plot, r.row); showTip(plot, r, x, y); }
+  });
   return d;
 }
 
 function renderPlot() {
   const plot = document.getElementById('plot');
+  const svg = svgEl('svg', { class: 'plot-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'none' });
+  const byRow = Object.fromEntries(DATA.rows.map(r => [r.row, r]));
+
+  // Linear tradeoff reference line between ID 1 (kNN-VC) and ID 4 (Cascade)
+  const r1 = byRow['1'], r4 = byRow['4'];
+  if (r1 && r4) {
+    if (VIEW !== 'ours') {
+      svg.append(svgEl('line', {
+        x1: xPct(r1.paper.EER), y1: yPct(r1.paper.UAR), x2: xPct(r4.paper.EER), y2: yPct(r4.paper.UAR),
+        stroke: '#94A3B8', 'stroke-width': '0.38', 'stroke-dasharray': '1.6 1.2', 'stroke-opacity': '0.85'
+      }));
+    } else if (r1.ours && r4.ours) {
+      svg.append(svgEl('line', {
+        x1: xPct(r1.ours.EER), y1: yPct(r1.ours.UAR), x2: xPct(r4.ours.EER), y2: yPct(r4.ours.UAR),
+        stroke: '#94A3B8', 'stroke-width': '0.38', 'stroke-dasharray': '1.6 1.2', 'stroke-opacity': '0.85'
+      }));
+    }
+  }
+
   const pts = [];
   let anyOurs = false;
   for (const r of DATA.rows) {
     const c = GROUP_COLOR(r.row);
-    if (VIEW !== 'ours') pts.push(point(r.paper.EER, r.paper.UAR, c, SHORT(r.row), false));
-    if (VIEW !== 'paper' && r.ours && r.ours.EER !== null && r.ours.UAR !== null) {
-      pts.push(point(r.ours.EER, r.ours.UAR, c, SHORT(r.row), true)); anyOurs = true;
+    const hasOurs = r.ours && r.ours.EER !== null && r.ours.UAR !== null;
+    if (VIEW !== 'ours') pts.push(makePoint(plot, r, r.paper.EER, r.paper.UAR, c, false));
+    if (VIEW !== 'paper' && hasOurs) {
+      pts.push(makePoint(plot, r, r.ours.EER, r.ours.UAR, c, true));
+      anyOurs = true;
     }
   }
-  plot.replaceChildren(...pts);
+  const yticks = document.createElement('div');
+  yticks.className = 'plot-yticks';
+  yticks.innerHTML = '<span>75</span><span>65</span><span>55</span><span>45</span><span>35</span><span>25</span>';
+
+  plot.replaceChildren(svg, yticks, ...pts);
+  plot.onclick = () => setHighlight(plot, null);
   document.getElementById('nodata').hidden = VIEW === 'paper' || anyOurs;
+  document.getElementById('leg-ours').hidden = VIEW === 'paper';
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === VIEW)));
 }
 
-function bar(width, color, text) {
-  const div = document.createElement('div');
-  const i = document.createElement('i');
-  i.style.width = width; i.style.background = color;
-  div.append(i, text);
-  return div;
+function makeBar(label, val, color) {
+  const row = document.createElement('div');
+  row.className = 'bar-item' + (val === null ? ' na' : '');
+  const lab = document.createElement('span');
+  lab.className = 'blab'; lab.textContent = label;
+  const track = document.createElement('div');
+  track.className = 'btrack';
+  if (val !== null) {
+    const fill = document.createElement('span');
+    fill.className = 'bfill';
+    fill.style.width = `${Math.max(0, Math.min(100, val / 50 * 100)).toFixed(1)}%`;
+    fill.style.background = color;
+    track.append(fill);
+  }
+  const v = document.createElement('span');
+  v.className = 'bval';
+  v.textContent = val === null ? '待测' : `${Number(val).toFixed(2)}%`;
+  row.append(lab, track, v);
+  return row;
 }
 
 function renderMix() {
   const byRow = Object.fromEntries(DATA.rows.map(r => [r.row, r]));
   const k = byRow['1'].paper.EER, t = byRow['4'].paper.EER;
   const sep = (DATA.bonus && DATA.bonus.mix_separated) || {};
+  const zeroPoison = { '0.4': 32.85 };
   const out = ['0.2', '0.325', '0.4'].map(p => {
-    const lin = (1 - p) * k + p * t, act = byRow['mix' + p].paper.EER;
-    const w = (x) => `${(x / 50 * 100).toFixed(1)}%`;
+    const lin = (1 - Number(p)) * k + Number(p) * t;
+    const act = byRow['mix' + p].paper.EER;
     const row = document.createElement('div');
     row.className = 'mixrow';
-    const lab = document.createElement('span');
-    lab.className = 'mono'; lab.style.cssText = 'font-size:14px;font-weight:500';
-    lab.textContent = `p = ${p}`;
+    const lab = document.createElement('div');
+    lab.className = 'plab'; lab.textContent = `p = ${p}`;
     const bars = document.createElement('div');
     bars.className = 'bars';
-    bars.append(bar(w(lin), '#9AA8B6', `线性插值 ${lin.toFixed(2)}`), bar(w(act), '#C25B12', `论文实测 ${act.toFixed(2)}`),
-      sep[p] !== undefined ? bar(w(sep[p]), '#1D7A46', `攻击者分离后 ${Number(sep[p]).toFixed(2)}`)
-                           : bar('2px', '#1D7A46', '攻击者分离后 待测'));
+    bars.append(
+      makeBar('线性插值', lin, '#94A3B8'),
+      makeBar('论文实测', act, '#C25B12')
+    );
+    if (zeroPoison[p] !== undefined) {
+      bars.append(makeBar('零投毒（注册稀释）', zeroPoison[p], '#D97706'));
+    }
+    bars.append(makeBar('攻击者分离后', sep[p] !== undefined ? Number(sep[p]) : null, '#1D7A46'));
     row.append(lab, bars);
     return row;
   });
