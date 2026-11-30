@@ -5,6 +5,7 @@
 | 信息 | 本组填写 |
 | --- | --- |
 | 组号 | A038 |
+| 成员 | 盛诗闵 |
 | 选题名称 | UNC-SEW（Ultra-low-bitrate Neural Codec Self-Embedding Watermarking） |
 | 方法 ID | `a038_unc_sew`（与 `public/methods/a038_unc_sew.json` 一致） |
 | 本组仓库与提交分支 | https://github.com/seer-vice/algorithm_research_frontend_A038（分支 `a038_submission`） |
