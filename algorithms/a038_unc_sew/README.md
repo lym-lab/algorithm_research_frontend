@@ -1,8 +1,8 @@
 # UNC-SEW 算法服务（A038 自包含实现）
 
-A038 复现工程（论文 arXiv 2608.25289，复现报告见仓库根 README）的服务器化：
-FastAPI 薄适配层 + `src/` 内 12 个纯算法模块（与复现报告**同源零改动**，
-P7 改进默认开启：CRC 完整性通道 + LSB 标尺定位）。
+论文复现与改进工程（arXiv 2608.25289）的服务器化：
+FastAPI 薄适配层 + `src/` 内 12 个纯算法模块（与算法文档**同源零改动**，
+检测层增强默认开启：CRC 完整性通道 + LSB 标尺定位；判决分含逐句归一化平滑）。
 
 ## 目录
 
@@ -10,7 +10,7 @@ P7 改进默认开启：CRC 完整性通道 + LSB 标尺定位）。
 app.py            平台契约层（POST /process、/files 静态结果、CORS、TTL 清理、GPU 串行锁）
 service.py        算法适配（embed/verify、判决规则、报告/曲线/恢复输出）
 smoke_test.py     CPU 冒烟自检（13 项，mock codec，无需 GPU）
-src/              A038 纯算法模块（publisher/verifier/extractor/payload/lsb/dtw/codec_io...）
+src/              纯算法模块（publisher/verifier/extractor/payload/lsb/dtw/codec_io...）
 requirements.txt
 ```
 
@@ -61,13 +61,13 @@ SNAC 权重首次下载需 `export HF_ENDPOINT=https://hf-mirror.com`。
 - 展示样例为静态提交（`public/samples/a038_unc_sew/`，12 条贴满契约上限），
   无需生成步骤即可跑通方法页与冒烟自检。
 
-## 已知边界（与复现报告口径一致）
+## 已知边界
 
 - 水印承载在 float32 LSB：**任何有损转码/重量化会摧毁水印**（触发完整性
   报警，判决 UNMARKED_OR_CHANNEL）；请以 float32 WAV 传递水印信号。
 - verify 对"从未水印"与"水印被信道摧毁"不可区分（论文理想信道口径）；
-  两者均判 UNMARKED_OR_CHANNEL（fail-safe 报警侧）。同代码独立对照复核
-  （2026-10-31）：legacy 失效检测率 0% vs P7 100%（300/300），完好水印
-  零误报；详见复现报告 §6.3 表 2b。
+  两者均判 UNMARKED_OR_CHANNEL（fail-safe 报警侧）。同代码独立对照复核：
+  原布局失效检测率 0%（静默）vs 增强布局 100%（300/300），完好水印零误报；
+  详见本目录 `docs/复现报告_A038.md` §6.3 表 2b。
 - 理论可被提取并重绘 LSB 的自适应攻击者绕过（水印无密钥）。
 - 同步等待式契约：单次 3-30s 音频在 T4 上约 5-40s；更长的音频会被拒绝。

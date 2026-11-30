@@ -77,7 +77,10 @@ npm install && npm run dev                # http://127.0.0.1:5173
 信道 8 类扰动 → 水印死亡报警 UNMARKED_OR_CHANNEL）。每条样例的 description
 含原句转写、篡改区间真值与观察重点。
 
-复现验证（AV-Deepfake1M val，SemantiCodec 0.65 kbps，k=1）：
+复现验证（AV-Deepfake1M val，SemantiCodec 0.65 kbps，k=1）。对表 EER 为本组
+归一化平滑判决分（top-1% 帧代价均值 ÷ 本句帧代价中位数；针对评测集中
+编解码器重建失败的噪声样本提出，保证真语音不被逐句基线差误判）的结果，
+论文原式打分下总 EER 21.1% → 归一化平滑后 13.4%：
 
 | 攻击 | 论文 EER | 本组复现 | 本组改进 | 接缝误差(中位) |
 | --- | --- | --- | --- | --- |
@@ -87,9 +90,8 @@ npm install && npm run dev                # http://127.0.0.1:5173
 | 插入 insert | 18.1 | 18.0 | 3.3 | 12 ms |
 
 水印死亡报警（论文静默失效场景）：完好水印 30 例零误报、10 类信道扰动
-300 例 100% 报警（absent 262 / corrupted 38）。同代码版独立对照复核
-（2026-10-31）：legacy 布局失效检测率
-0%（静默）vs P7 **100%**；信道扰动下句级 EER 两侧均为无判别力区间
+300 例 100% 报警（absent 262 / corrupted 38）。同代码独立对照复核：原布局失效检测率
+0%（静默）vs 增强布局 **100%**；信道扰动下句级 EER 两侧均为无判别力区间
 （0.30–0.93，DTW 主通道对整段扰动本无判别力），正确主指标为失效
 检测率。判决口径：absent = 水印不存在或失效（fail-safe 报警侧）。
 透明度 x̃ PESQ 4.644（论文≈4.6）；恢复 PESQ 比 1.58（论文 1.63）。
@@ -106,6 +108,6 @@ npm install && npm run dev                # http://127.0.0.1:5173
 ## 8. 附加文档入口
 
 - 算法服务说明：[algorithms/a038_unc_sew/README.md](algorithms/a038_unc_sew/README.md)
-- 复现报告（方法定义、公式、对表与改进实验全记录）：
+- 复现报告（方法定义、归一化平滑、对表与改进实验全记录）：
   [algorithms/a038_unc_sew/docs/复现报告_A038.md](algorithms/a038_unc_sew/docs/复现报告_A038.md)
 - 提交分支：`a038_submission`
