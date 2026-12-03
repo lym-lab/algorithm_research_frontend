@@ -44,10 +44,13 @@ function verdictCell(v) {
     const keys = Object.entries(v).filter(([k]) => ['EER', 'UAR', 'WER'].includes(k));
     const okAll = keys.every(([, s]) => s === 'ok');
     badge.className = 'vbadge ' + (okAll ? 'ok' : 'warn');
-    if (okAll) {
+    const qFail = v.qualitative === 'not met';
+    if (qFail) badge.className = 'vbadge warn';
+    if (okAll && !qFail) {
       badge.textContent = '复现';
     } else {
       const parts = keys.filter(([, s]) => s !== 'ok').map(([k, s]) => `${k} ${s.replace(/^off by\s*/i, '')}`);
+      if (qFail) parts.push('定性判据不通过');
       badge.textContent = parts.join(' · ');
     }
   }
@@ -199,32 +202,36 @@ function makeBar(label, val, color) {
   return row;
 }
 
+// Admixture: our own endpoints and measurements throughout (the paper's numbers are in the table above).
 function renderMix() {
   const byRow = Object.fromEntries(DATA.rows.map(r => [r.row, r]));
-  const k = byRow['1'].paper.EER, t = byRow['4'].paper.EER;
-  const sep = (DATA.bonus && DATA.bonus.mix_separated) || {};
-  const zeroPoison = { '0.4': 32.85 };
+  if (!byRow['1'].ours || !byRow['4'].ours) return;
+  const k = byRow['1'].ours.EER, t = byRow['4'].ours.EER;
+  const b = DATA.bonus || {};
+  const knnOnly = b.mix_knn_only || {}, routed = b.mix_separated || {}, layers = b.mix_layers || {};
   const out = ['0.2', '0.325', '0.4'].map(p => {
     const lin = (1 - Number(p)) * k + Number(p) * t;
-    const act = byRow['mix' + p].paper.EER;
+    const act = byRow['mix' + p].ours ? byRow['mix' + p].ours.EER : null;
     const row = document.createElement('div');
     row.className = 'mixrow';
     const lab = document.createElement('div');
     lab.className = 'plab'; lab.textContent = `p = ${p}`;
     const bars = document.createElement('div');
     bars.className = 'bars';
-    bars.append(
-      makeBar('线性插值', lin, '#94A3B8'),
-      makeBar('论文实测', act, '#C25B12')
-    );
-    if (zeroPoison[p] !== undefined) {
-      bars.append(makeBar('零投毒（注册稀释）', zeroPoison[p], '#D97706'));
-    }
-    bars.append(makeBar('攻击者分离后', sep[p] !== undefined ? Number(sep[p]) : null, '#1D7A46'));
+    bars.append(makeBar('线性插值', lin, '#94A3B8'), makeBar('官方攻击者（实测）', act, '#C25B12'));
+    if (knnOnly[p] !== undefined) bars.append(makeBar('只训 kNN-VC 部分', Number(knnOnly[p]), '#D97706'));
+    if (routed[p] !== undefined) bars.append(makeBar('按系统路由（见注）', Number(routed[p]), '#5B6670'));
+    if (layers[p]) bars.append(makeBar('理性攻击者（估计）', Number(layers[p].rational_estimate), '#1D7A46'));
     row.append(lab, bars);
     return row;
   });
   document.getElementById('mix').replaceChildren(...out);
+  const L = layers['0.4'];
+  if (L) {
+    document.getElementById('layers').textContent =
+      `p = 0.4：线性插值 ${L.linear.toFixed(2)} → ①注册模板稀释 +${L.dilution.toFixed(2)} → ②训练集投毒 +${L.poisoning.toFixed(2)}` +
+      ` → ③单一全局阈值 +${L.threshold.toFixed(2)} = 实测 ${(L.linear + L.dilution + L.poisoning + L.threshold).toFixed(2)}`;
+  }
 }
 
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { VIEW = b.dataset.view; renderPlot(); }));

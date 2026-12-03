@@ -196,7 +196,8 @@
   "verdict": {
    "EER": "ok",
    "UAR": "ok",
-   "WER": "ok"
+   "WER": "ok",
+   "qualitative": "ok"
   }
  },
  {
@@ -216,7 +217,8 @@
   "verdict": {
    "EER": "off by -4.95",
    "UAR": "off by +3.25",
-   "WER": "off by -7.46"
+   "WER": "off by -7.46",
+   "qualitative": "not met"
   }
  },
  {
@@ -236,7 +238,8 @@
   "verdict": {
    "EER": "ok",
    "UAR": "ok",
-   "WER": "off by -8.13"
+   "WER": "off by -8.13",
+   "qualitative": "ok"
   }
  }
 ]

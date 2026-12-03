@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>复现结果 · 说话人匿名化</title>
-<link rel="stylesheet" href="style.css?v=20261129b">
+<link rel="stylesheet" href="style.css?v=20261203">
 </head>
 <body>
 <header class="top"><div class="bar">
@@ -51,7 +51,7 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="note">浅蓝底列为我方实测。窄屏可左右滑动表格，左侧 ID 与系统列保持固定。</p>
+    <p class="note">浅蓝底列为我方实测。容差依据：官方用同一批匿名化音频重训攻击者后，EER 与论文相差 0.06–0.37 个百分点；ID 6–8 另按论文的定性结论判定（例如 ID 7 应使 WER 升到 6% 以上）。窄屏可左右滑动表格。</p>
   </section>
 
   <section class="panel" aria-labelledby="f4">
@@ -91,13 +91,14 @@
   <section class="panel" aria-labelledby="poison">
     <h2 id="poison" class="title">混合系统的 EER 为什么“超出线性插值”</h2>
     <div class="mech-box">
-      <strong>原论文解释：</strong>攻击者在混合语音上训练单一识别器时，级联语音携带随机音色、与原说话人标签无关，相当于对训练集“投毒”。<br>
-      <strong>本组机理拆解：</strong>我们用分类器（准确率 99.99%）把两类训练语音彻底分流后，发现<strong>零训练投毒</strong>的攻击者在 p = 0.4 下 EER 仍高达 <strong>32.85%</strong>（远高于线性插值）。这说明超线性收益主要并非把模型训坏，而是来自<strong>注册端混入级联句导致的说话人模板稀释</strong>，以及<strong>全局单阈值下两套声学分布的打分偏移</strong>；一旦改为按说话人固定分配（可预测），EER 直接跌破线性至 <strong>19.45%</strong>。
+      <strong>原论文的解释：</strong>攻击者在混合语音上训练单一识别器，级联语音的音色与说话人标签无关，相当于对训练集"投毒"。<br>
+      <strong>我们的拆解：</strong>超出线性插值的部分可以拆成三层：<strong>注册模板被稀释</strong>（注册语音也按句抛硬币，同一人的模板里混进了级联的声音）、<strong>训练集投毒</strong>、<strong>单一全局阈值</strong>（两个系统的分数分布不在同一尺度，却共用一个阈值）。投毒只占约一成，<strong>约九成来自评测协议的结构</strong>。不受这条协议限制的攻击者按系统设阈值、按系统建注册模板，估计能把它打回线性插值附近；按说话人固定分配时实测只有 <strong>19.45%</strong>，低于线性插值。结论：作为隐私方法，按句随机混合的额外价值基本为零。<br>
+      <span id="layers" class="mono"></span>
     </div>
     <div id="mix" style="display: flex; flex-direction: column; gap: 14px"></div>
-    <p class="note">条长按 EER 0–50% 绘制。线性插值 = (1−p)·EER(kNN-VC) + p·EER(级联)。p = 0.4 中“零投毒”指仅用 kNN-VC 干净数据训练的攻击者（32.85%），“攻击者分离后”指按系统路由攻击者（37.51%）。</p>
+    <p class="note">条长按 EER 0–50% 绘制，全部是我们的数字。“只训 kNN-VC 部分”指攻击者用系统分类器分出 kNN-VC 部分、只在这部分上训练。线性插值 = (1−p)·EER(kNN-VC) + p·EER(级联)，端点用我们实测的 ID 1、ID 4。按系统路由的攻击者在两类测试句上分别只有 21.55% 和 47.70%，总 EER 偏高是我们合并分数时的归一化问题，阈值对齐约为 32.9%。理性攻击者一栏由恒等式估计，没有端到端实测。</p>
   </section>
 </main>
-<script src="results.js?v=20261129b"></script>
+<script src="results.js?v=20261203"></script>
 </body>
 </html>

@@ -43,7 +43,8 @@ def result_files(paths: list[Path]) -> dict[str, dict]:
                 found.setdefault(r["suffix"], r)
     return found
 CASE = [("original", "_orig_src"), ("ID 1  kNN-VC", "_knn1"), ("ID 3  + length + noise (δ=18)", "_knn3d18"),
-        ("ID 4  Whisper → Piper", "_tts"), ("improvement A  tts → kNN-VC", "_ttsknn")]
+        ("ID 4  Whisper → Piper", "_tts"), ("improvement A  tts → kNN-VC", "_ttsknn"),
+        ("ID 5  WavLM conversion", "_wc5"), ("ID 8  + adversarial + discrete", "_wc8")]
 
 
 def main(argv=None) -> None:

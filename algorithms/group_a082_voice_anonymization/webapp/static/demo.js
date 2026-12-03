@@ -216,7 +216,7 @@ async function init() {
   });
   const strip = $('samples');
   strip.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    if (strip.scrollWidth > strip.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       e.preventDefault();
       strip.scrollLeft += e.deltaY;
     }

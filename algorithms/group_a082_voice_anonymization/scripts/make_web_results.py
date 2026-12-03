@@ -6,7 +6,7 @@
 
 Writes
     results.json   list of rows for GET /api/results  (row, name, paper, ours, verdict)
-    bonus.json     {"mix_separated": {...}, "sysclf_accuracy": ...}
+    bonus.json     {"mix_separated", "mix_single", "mix_knn_only", "mix_layers", "sysclf_accuracy"}
 
 `ours` is null when the evaluation does not exist yet, which is what the page
 renders as "待测". Tolerances are copied from a082/eval/targets.py so that this
@@ -43,6 +43,19 @@ TOLERANCE = {
     "5": {"EER": 3.0, "UAR": 3.0, "WER": 1.0},
 }
 DEFAULT_TOL = {"EER": 3.0, "UAR": 3.0, "WER": 2.0}
+WER_CLOSE = 1.0   # a082/eval/targets.py: row 8 vs row 7, "WER close to row 7"
+
+
+def qualitative(row: str, ours: dict, by_row: dict) -> str | None:
+    """The paper's qualitative claims for rows 6-8 (same checks as a082/eval/targets.qualitative)."""
+    ref = {"6": "5", "7": "5", "8": "7"}.get(row)
+    base = by_row.get(ref) if ref else None
+    if not ours or not base:
+        return None
+    eer, wer, be, bw = ours["EER"], ours["WER"], base["EER"], base["WER"]
+    checks = {"6": [eer > be, wer > bw], "7": [eer > be, wer >= 6.0],
+              "8": [eer >= be, abs(wer - bw) <= WER_CLOSE]}[row]
+    return "ok" if all(checks) else "not met"
 
 
 def load_json_loose(path: Path):
@@ -104,6 +117,11 @@ def main(argv=None) -> int:
     order = {k: i for i, k in enumerate(["0", "1", "2", "3", "4", "mix0.2", "mix0.325", "mix0.4",
                                          "5", "6", "7", "8"])}
     rows.sort(key=lambda x: order[x["row"]])
+    by_row = {r["row"]: r["ours"] for r in rows}
+    for r in rows:
+        q = qualitative(r["row"], r["ours"], by_row)
+        if q is not None and r["verdict"] is not None:
+            r["verdict"]["qualitative"] = q
 
     bonus = {}
     if args.attack and args.attack.exists():
@@ -115,6 +133,22 @@ def main(argv=None) -> int:
             bonus["mix_separated"] = {"0.4": round(routed, 3)}
         if single is not None:
             bonus["mix_single"] = {"0.4": round(single, 3)}
+        knn_only = (avg.get("knn") or {}).get("all")
+        if knn_only is not None:
+            bonus["mix_knn_only"] = {"0.4": round(knn_only, 3)}
+        # three-layer split of the p = 0.4 EER above the linear interpolation (report 5.1). With the cascade
+        # trials uninformative, EER(p) = 100 p/2 + (1-p) EER_K when the global threshold sits at the K trials'
+        # equal-error point; the rest of the measured EER is the single-threshold layer.
+        k1, k4 = by_row.get("1"), by_row.get("4")
+        k_single = (avg.get("single") or {}).get("test_knn")
+        if None not in (k1, k4, single, knn_only, k_single):
+            p = 0.4
+            ident = lambda e: 100 * p / 2 + (1 - p) * e
+            linear = (1 - p) * k1["EER"] + p * k4["EER"]
+            bonus["mix_layers"] = {"0.4": {
+                "linear": round(linear, 2), "dilution": round(knn_only - linear, 2),
+                "poisoning": round(ident(k_single) - knn_only, 2), "threshold": round(single - ident(k_single), 2),
+                "rational_estimate": round(ident(k1["EER"]), 2)}}
     if args.sysclf and args.sysclf.exists():
         clf = load_json_loose(args.sysclf)
         vals = [v for d in clf.values() if isinstance(d, dict) for k, v in d.items() if k in ("knn", "tts")]
