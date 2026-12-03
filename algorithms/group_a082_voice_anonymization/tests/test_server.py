@@ -48,8 +48,15 @@ def test_rejects_bad_requests():
     assert c.get("/api/result/nope/anon.wav").status_code == 404
 
 
-def test_results_paper_only_and_static_pages():
-    c = client()
+def test_results_default_to_the_shipped_tables():
+    d = client().get("/api/results").json()
+    assert len(d["rows"]) == 12 and d["rows"][1]["ours"]["EER"] == 12.241
+    assert "mix_layers" in d["bonus"]
+
+
+def test_results_paper_only_and_static_pages(tmp_path):
+    missing = str(tmp_path / "none.json")
+    c = TestClient(create_app({"results_json": missing, "bonus_json": missing}, FakeService(["knn1"])))
     rows = c.get("/api/results").json()["rows"]
     assert len(rows) == 12 and rows[1]["paper"]["EER"] == 7.95 and rows[1]["ours"] is None
     for page in ("/", "/results.html", "/method.html", "/style.css", "/demo.js"):

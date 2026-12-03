@@ -12,7 +12,6 @@
 #   pool_demo/            matching sets of the demo targets (6 LibriSpeech test-clean speakers), built by a082.knnvc.pool
 #   piper/en_US-libritts_r-medium.onnx{,.json}
 #   wc/wc5.pt ... wc8.pt   (optional) WavLM-conversion checkpoints
-#   table1.json, bonus.json (optional) results for the results page
 #   samples/*.wav          (optional) example clips, public data only (no IEMOCAP)
 #   SHA256SUMS             checksums of all of the above (`sha256sum -c` format); the install stops on a mismatch
 #
@@ -55,8 +54,8 @@ wavlm_conv:
   wc8: $DEST/assets/wc/wc8.pt
 speaker_encoder: speechbrain/spkrec-ecapa-voxceleb
 speaker_encoder_dir: $DEST/assets/spk_ecapa
-results_json: $DEST/assets/table1.json
-bonus_json: $DEST/assets/bonus.json
+results_json: $DEST/code/webapp/results.json
+bonus_json: $DEST/code/webapp/bonus.json
 samples_dir: $DEST/assets/samples
 similarity_threshold: 0.0   # 0 = 不画参考竖线；该模型的余弦尺度随目标说话人变化，固定阈值会误导
 EOF

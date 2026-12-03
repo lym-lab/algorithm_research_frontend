@@ -180,14 +180,16 @@ def create_app(cfg: dict, service: AnonService | None = None) -> FastAPI:
 
     @app.get("/api/results")
     def table1():
-        path = cfg.get("results_json")
-        rows = json.loads(Path(path).read_text(encoding="utf-8")) if path and Path(path).exists() else None
+        # the tables ship with the code (webapp/results.json, bonus.json, written by scripts/make_web_results.py);
+        # the config can point elsewhere
+        path = cfg.get("results_json") or ROOT / "results.json"
+        rows = json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else None
         if rows is None:  # paper only
             rows = [{"row": k, "suffix": v[0], "name": targets.NAMES_ZH[k],
                      "paper": {"EER": v[1], "UAR": v[2], "WER": v[3]}, "ours": None, "verdict": None}
                     for k, v in targets.TABLE1.items()]
-        bonus_path = cfg.get("bonus_json")
-        bonus = json.loads(Path(bonus_path).read_text(encoding="utf-8")) if bonus_path and Path(bonus_path).exists() else {}
+        bonus_path = cfg.get("bonus_json") or ROOT / "bonus.json"
+        bonus = json.loads(Path(bonus_path).read_text(encoding="utf-8")) if Path(bonus_path).exists() else {}
         return {"rows": rows, "bonus": bonus}
 
     samples_dir = Path(cfg["samples_dir"]) if cfg.get("samples_dir") else None

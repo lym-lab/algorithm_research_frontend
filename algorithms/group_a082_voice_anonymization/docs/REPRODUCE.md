@@ -136,7 +136,7 @@ done
 python -m a082.eval.vpc report --vpc-root $R --out results/table1.md --json results/table1.json --fig4 results/fig4.png
 ```
 
-`results/table1.md` 逐行列出我们的结果、论文的数字和判定；`results/fig4.png` 是混合比例与 EER、UAR 的关系图。网页演示读取 `results/table1.json`，其目标说话人池用 LibriSpeech test-clean 的 6 个说话人（1089、1188、121、1995、2961、4507）建（网盘里已有建好的 `pool_demo/`）：
+`results/table1.md` 逐行列出我们的结果、论文的数字和判定；`results/fig4.png` 是混合比例与 EER、UAR 的关系图。再运行 `python scripts/make_web_results.py --table results/table1.json --attack <attack_mix0p4.json> --sysclf <sysclf_eval.json> --out webapp` 由它生成网页结果页的数据 `webapp/results.json`、`webapp/bonus.json`（含定性判据和 $p=0.4$ 的三层分解），服务默认读取这两个文件。网页演示的目标说话人池用 LibriSpeech test-clean 的 6 个说话人（1089、1188、121、1995、2961、4507）建（网盘里已有建好的 `pool_demo/`）：
 
 ```bash
 python -m a082.knnvc.pool scan-tree $W/corpora/LibriSpeech/test-clean $W/pool_demo_all.json --ext .flac
