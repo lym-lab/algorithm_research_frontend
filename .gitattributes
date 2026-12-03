@@ -1,0 +1,2 @@
+# Preserve training source bytes used in checkpoint and resume hashes.
+algorithms/group_a051_nmr_watermark/** -text
