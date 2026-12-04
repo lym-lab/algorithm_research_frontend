@@ -1,0 +1,21 @@
+{
+ "mix_separated": {
+  "0.4": 37.512
+ },
+ "mix_single": {
+  "0.4": 40.527
+ },
+ "mix_knn_only": {
+  "0.4": 32.849
+ },
+ "mix_layers": {
+  "0.4": {
+   "linear": 26.74,
+   "dilution": 6.11,
+   "poisoning": 1.36,
+   "threshold": 6.32,
+   "rational_estimate": 27.34
+  }
+ },
+ "sysclf_accuracy": 0.9999
+}
