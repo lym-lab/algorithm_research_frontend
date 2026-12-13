@@ -1,0 +1,46 @@
+{
+  "utterance": "p225_040",
+  "content_source": "p226_002",
+  "source_dataset": {
+    "title": "CSTR VCTK Corpus (cited via Edinburgh DataShare)",
+    "url": "https://doi.org/10.7488/ds/2645",
+    "distribution_used": "https://huggingface.co/datasets/arampacha/vctk_22kHz",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Resampled and cropped input; PCM16 export of the protected and converted derivatives."
+  },
+  "parameters": {
+    "eps": 0.05,
+    "fast_mode": false,
+    "target_speaker": "p225",
+    "method": "vg-projected",
+    "preserve_context": false
+  },
+  "experiment": "outputs/quality/refine_dev_pcm16_eval",
+  "evidence": "docs/evidence/2026-11-04/quality/refine_dev_pcm16_eval/summary.json",
+  "export": "PCM_16",
+  "metrics": {
+    "mos_defended": 3.2750256061553955,
+    "wer_defended": 0,
+    "asv_defended": "p225",
+    "asv_converted": "p246"
+  },
+  "audio_sha256": {
+    "p245-input.wav": "591c74f39b2153fb2713e0e658f84690ac200f0e22a88de2158deb703a2ac294",
+    "p245-defended.wav": "aeaee4d1740eefccba0707b2a92cdb49ef273842102acfbf9e86a0b35478b146",
+    "p245-clean-vc.wav": "57d618b8838629f21765dc5f67d4111731c330775fdb53422014e7d06d79d0b3",
+    "p245-protected-vc.wav": "b3110794d5a2e0a87f252b3e027df039be3bab1879686eb50240110d0c963b5d",
+    "input.wav": "2cd414a49fe9ac6e8b7b65ef47c508045c1703c86f4cad5c7773ff055ef5ee6d",
+    "output_defended.wav": "3eefad037999abb88f7d37553ca1d5adef1b7cdc932c02e65ed1bfa4ab024ec6",
+    "output_converted.wav": "c840fc3697d2ac28409578b7201d129a3153650f7e148f491d9ef3fb93c37421"
+  },
+  "offline": {
+    "examples": ["本人录音 · p245", "模仿结果 · p245"],
+    "utterance": "p245_098",
+    "content_source": "p227_002",
+    "experiment": "adaptive2",
+    "evidence": "docs/evidence/2026-12-13-blind/results.json",
+    "processing": "VCTK waveform resampled to 24 kHz, saved as PCM16. AdaIN-VC before and after adaptive protection.",
+    "ge2e": {"reference": "p245", "defended": "p245", "clean_vc": "p245", "protected_vc": "p246"}
+  },
+  "note": "The top-level parameters belong to the p225 example. Offline p245 examples illustrate the recorded experiment only."
+}
