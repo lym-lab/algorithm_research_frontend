@@ -1,14 +1,14 @@
-﻿# 第36组：基于压缩感知的音频半脆弱水印
+﻿# 第N036组：基于压缩感知的音频半脆弱水印
 
 ## 1. 小组与项目
 
 | 信息 | 本组填写 |
 | --- | --- |
-| 组号 | 第 36 组（选题序号 N036） |
+| 组号 | 第 N036 组 |
 | 选题名称 | 基于压缩感知的音频半脆弱水印 |
 | 成员 | 王俊贤（GitHub：[@wang-jun-xian](https://github.com/wang-jun-xian)）——论文复现、核心算法、上半场汇报；何雨晨（GitHub：[@yuluo-xc](https://github.com/yuluo-xc)）——根因溯源、工程改进、实验与平台适配、下半场汇报 |
-| 方法 ID | `group_36_audio_watermark` |
-| 本组仓库与提交分支 | 源码仓库 [yuluo-xc/N036_audio_lab](https://github.com/yuluo-xc/N036_audio_lab)（`main`，提交 [`7af0f7c`](https://github.com/yuluo-xc/N036_audio_lab/commit/7af0f7c)）；本 Fork 提交分支 [`group_36_submission`](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_36_submission) |
+| 方法 ID | `group_n036_audio_watermark` |
+| 本组仓库与提交分支 | 源码仓库 [yuluo-xc/N036_audio_lab](https://github.com/yuluo-xc/N036_audio_lab)（`main`，提交 [`2f45182`](https://github.com/yuluo-xc/N036_audio_lab/commit/2f45182)）；本 Fork 提交分支 [`group_n036_submission`](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_n036_submission) |
 
 本组复现论文《A semi fragile watermarking algorithm based on compressed sensing applied for audio tampering detection and recovery》（Hu et al., MTAP 2022）的音频半脆弱水印方法：对语音做帧级（20 ms）内容保护，既能对压缩、重采样等常规处理保持容忍，又能在内容被剪接、替换、置零时**盲检测**并定位到被篡改的帧，再尝试**恢复**被改内容。适用素材为短语音/音频（WAV、FLAC、MP3 等，≤30 秒）；目标效果是“改没改、改在哪”可靠回答，而“改前是什么”如实报告为“填过但未还原”（见第 8 节限制）。
 
@@ -83,20 +83,20 @@ python -m venv .venv
 
 ## 6. 启动与运行
 
-1. **启动算法服务 / 接口地址**：本组已把服务部署在华为云 ECS，接口为 `http://124.70.92.208:8000/platform/process`（已写入 `public/methods/group_36_audio_watermark.json` 的 `adapter.endpoint`，前端无需额外配置）。本地复现：`python -m audio_watermark serve --host 127.0.0.1 --port 8000`（或根目录 `03_web.cmd`）。
+1. **启动算法服务 / 接口地址**：本组已把服务部署在华为云 ECS，接口为 `http://124.70.92.208:8000/platform/process`（已写入 `public/methods/group_n036_audio_watermark.json` 的 `adapter.endpoint`，前端无需额外配置）。本地复现：`python -m audio_watermark serve --host 127.0.0.1 --port 8000`（或根目录 `03_web.cmd`）。
 2. **启动前端**：克隆本 Fork、切到提交分支后：
    ```bash
    git clone https://github.com/yuluo-xc/algorithm_research_frontend.git
    cd algorithm_research_frontend
-   git switch group_36_submission
+   git switch group_n036_submission
    npm install
    npm run dev
    ```
-   打开 <http://127.0.0.1:5173>，在方法列表中找到「第36组 · 基于压缩感知的音频半脆弱水印」，进入详情页。
-3. **第一次运行**：素材选 `public/samples/group_36_audio_watermark/input.wav`（或上传任意 ≤30 秒的 WAV/FLAC），参数保持默认（`preset=best_recovery`、`tamper_type=zero_range`、`tamper_start=0.3`、`tamper_end=0.6`、`tamper_ratio=0.2`），点击运行；云端首次约需 20–40 秒。
+   打开 <http://127.0.0.1:5173>，在方法列表中找到「第N036组 · 基于压缩感知的音频半脆弱水印」，进入详情页。
+3. **第一次运行**：素材选 `public/samples/group_n036_audio_watermark/input.wav`（或上传任意 ≤30 秒的 WAV/FLAC），参数保持默认（`preset=best_recovery`、`tamper_type=zero_range`、`tamper_start=0.3`、`tamper_end=0.6`、`tamper_ratio=0.2`），点击运行；云端首次约需 20–40 秒。
 4. **结果与清理**：结果在页面“结果”区预览/下载（四联图 + 3 个 WAV + `report.json`）。服务端把每次运行结果写入 `--workdir`（默认 `outputs/web/`）下的随机 `<token>/` 目录，**不会自动清理**（约 2–4 MB/次）；清理方式为删除该 `<token>/` 目录（运维/本机手工即可），不会影响其他运行。取消（离开）页面不会中断已在云端开始的计算，结果目录仍会留下；同一时刻只处理一个任务，忙时返回 `429 {"error":"算法服务正忙，请稍后重试"}`。
 
-算法配置文件：[`public/methods/group_36_audio_watermark.json`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/methods/group_36_audio_watermark.json)。
+算法配置文件：[`public/methods/group_n036_audio_watermark.json`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/methods/group_n036_audio_watermark.json)。
 
 离线/本地入口（不依赖云）：N036 仓库的 CLI（`python -m audio_watermark demo`）与本地网页 `03_web.cmd`（Basic 口令默认 `n036demo2026`，云上口令与部署者约定，不写入仓库）；实验复现见 `04_experiments.cmd` 与 docs/EXPERIMENTS.md。
 
@@ -106,10 +106,10 @@ python -m venv .venv
 
 | 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
 | --- | --- | --- | --- | --- |
-| 区间置零 0.3–0.6 s → 四联图 | [`input.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input.wav)（5.0 s） | [`detected_recovered_zero_range.png`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/detected_recovered_zero_range.png) | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | 第三联“被篡改”波形里红色高亮帧应落在 0.30–0.60 s；第四联为恢复估计。自测：帧级召回 0.94、干净误报 0、损坏区局部增益 +1.89 dB、被标记 15/260 帧、12 个组触发恢复 |
-| 20% 随机帧破坏 → 恢复音频 | [`input.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input.wav)（5.0 s） | [`recovered_random20_best_recovery.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/recovered_random20_best_recovery.wav)（5.19 s） | `best_recovery`，`random_frames`，ratio 0.2 | 试听恢复结果：恢复段可听出“被填过”的噪声，但远非原声还原。自测：召回 0.98、误报 0、损坏区增益 +1.20 dB、恢复 SNR 7.87 dB、被标记 49/260 帧。输出 5.19 s 是内部按 20 ms 帧 / 10 帧组对齐后的长度 |
-| CET4 听力片段（约 2.6× 电平）→ 恢复音频 | [`input_cet4.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input_cet4.wav)（5.0 s） | [`recovered_cet4_zero_range.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/recovered_cet4_zero_range.wav)（5.19 s） | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | 与第 1 行同参数，只换更响的宿主片段：**嵌入 SNR 31.94 dB**（第 1 行 23.85）、**损坏区局部增益 +21.27 dB**（第 1 行 +1.89）、恢复后区域 SNR 26.50 dB；召回 0.94、误报 0、被标记 15/260 帧、12 组触发。试听恢复段明显更接近原声 |
-| 同一 test 片段放大 1.9× → 四联图 | [`input_amplified_1p9x.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input_amplified_1p9x.wav)（5.0 s） | [`detected_recovered_amplified_zero_range.png`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/detected_recovered_amplified_zero_range.png) | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | **嵌入 SNR 23.85 → 29.07 dB（+5.2 dB）**，但损坏区局部增益几乎不变（+1.89 → +1.95 dB）——SNR 主要由宿主电平决定，恢复增益由“量化误差 × 条件数”决定，二者不是一回事；四联图可与第 1 行直接对比 |
+| 区间置零 0.3–0.6 s → 四联图 | [`input.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/input.wav)（5.0 s） | [`detected_recovered_zero_range.png`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/detected_recovered_zero_range.png) | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | 第三联“被篡改”波形里红色高亮帧应落在 0.30–0.60 s；第四联为恢复估计。自测：帧级召回 0.94、干净误报 0、损坏区局部增益 +1.89 dB、被标记 15/260 帧、12 个组触发恢复 |
+| 20% 随机帧破坏 → 恢复音频 | [`input.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/input.wav)（5.0 s） | [`recovered_random20_best_recovery.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/recovered_random20_best_recovery.wav)（5.19 s） | `best_recovery`，`random_frames`，ratio 0.2 | 试听恢复结果：恢复段可听出“被填过”的噪声，但远非原声还原。自测：召回 0.98、误报 0、损坏区增益 +1.20 dB、恢复 SNR 7.87 dB、被标记 49/260 帧。输出 5.19 s 是内部按 20 ms 帧 / 10 帧组对齐后的长度 |
+| CET4 听力片段（约 2.6× 电平）→ 恢复音频 | [`input_cet4.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/input_cet4.wav)（5.0 s） | [`recovered_cet4_zero_range.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/recovered_cet4_zero_range.wav)（5.19 s） | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | 与第 1 行同参数，只换更响的宿主片段：**嵌入 SNR 31.94 dB**（第 1 行 23.85）、**损坏区局部增益 +21.27 dB**（第 1 行 +1.89）、恢复后区域 SNR 26.50 dB；召回 0.94、误报 0、被标记 15/260 帧、12 组触发。试听恢复段明显更接近原声 |
+| 同一 test 片段放大 1.9× → 四联图 | [`input_amplified_1p9x.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/input_amplified_1p9x.wav)（5.0 s） | [`detected_recovered_amplified_zero_range.png`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/samples/group_n036_audio_watermark/detected_recovered_amplified_zero_range.png) | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | **嵌入 SNR 23.85 → 29.07 dB（+5.2 dB）**，但损坏区局部增益几乎不变（+1.89 → +1.95 dB）——SNR 主要由宿主电平决定，恢复增益由“量化误差 × 条件数”决定，二者不是一回事；四联图可与第 1 行直接对比 |
 
 **电平效应的读法（对照样例的目的）**：CET4 片段电平约为 test 的 2.6 倍，同一预设下嵌入 SNR 高约 8 dB、恢复增益高一个数量级；而把同一段 test 语音放大 1.9× 只把 SNR 抬了 5.2 dB，恢复增益基本不动。这说明“嵌入 SNR 高”不等于“恢复好”，也解释了论文 45.55 dB 的高 SNR 主要来自更响的宿主电平（QIM 步长 α=0.01 是绝对量），详见 N036 报告 §4.5。放大样例只作受控对照；实际录音不应靠放大到削波来“换分数”。
 
@@ -125,8 +125,8 @@ python -m venv .venv
 - 接口状态：**在线**（华为云 ECS `124.70.92.208:8000`；**计划运行至 2027-03-31**，云主机到期后端点不可用，届时按 N036 README 用 `03_web.cmd` 或 `deploy/install.sh` 自建）；自检命令：
   ```bash
   curl -i -X OPTIONS http://124.70.92.208:8000/platform/process   # 期望 204 + Access-Control-Allow-Origin: *
-  curl -s -F "audio=@public/samples/group_36_audio_watermark/input.wav" \
-       -F "method_id=group_36_audio_watermark" \
+  curl -s -F "audio=@public/samples/group_n036_audio_watermark/input.wav" \
+       -F "method_id=group_n036_audio_watermark" \
        -F 'parameters={"preset":"best_recovery","tamper_type":"zero_range"}' \
        http://124.70.92.208:8000/platform/process                    # 期望 JSON：message + artifacts×5
   ```
@@ -145,17 +145,17 @@ python -m venv .venv
 
 ## 9. 附加文档与代码入口
 
-- 本组主仓库（源码、文档、测试、实验配置）：<https://github.com/yuluo-xc/N036_audio_lab>（`main` @ [`7af0f7c`](https://github.com/yuluo-xc/N036_audio_lab/commit/7af0f7c)）
+- 本组主仓库（源码、文档、测试、实验配置）：<https://github.com/yuluo-xc/N036_audio_lab>（`main` @ [`2f45182`](https://github.com/yuluo-xc/N036_audio_lab/commit/2f45182)）
 - 完整技术报告（方法、实验、根因分析、局限）：[docs/PROJECT_REPORT.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/PROJECT_REPORT.md)（对应课程提交的 Word/PDF 版由同一内容导出）
 - 实验复现与数据说明：[docs/EXPERIMENTS.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/EXPERIMENTS.md)
 - 部署与平台端点（`/platform/*` 契约、云端同步命令）：[docs/DEPLOY.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/DEPLOY.md) 第 3、5 节
 - 论文偏离假设表（A-01～A-10）：[docs/ASSUMPTIONS.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/ASSUMPTIONS.md)
 - 仓库总览与一键命令：[README.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/README.md)
 - 平台适配源码：[platform_adapter.py](https://github.com/yuluo-xc/N036_audio_lab/blob/main/audio_watermark/platform_adapter.py)、[web.py](https://github.com/yuluo-xc/N036_audio_lab/blob/main/audio_watermark/web.py)、[tests/test_platform.py](https://github.com/yuluo-xc/N036_audio_lab/blob/main/tests/test_platform.py)、[scripts/make_platform_samples.py](https://github.com/yuluo-xc/N036_audio_lab/blob/main/scripts/make_platform_samples.py)
-- 本 Fork 方法配置与样例：[public/methods/group_36_audio_watermark.json](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/methods/group_36_audio_watermark.json)、[public/samples/group_36_audio_watermark/](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_36_submission/public/samples/group_36_audio_watermark)
+- 本 Fork 方法配置与样例：[public/methods/group_n036_audio_watermark.json](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/public/methods/group_n036_audio_watermark.json)、[public/samples/group_n036_audio_watermark/](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_n036_submission/public/samples/group_n036_audio_watermark)
 - 论文原文：Hu et al., MTAP 2022，DOI [10.1007/s11042-022-12719-0](https://doi.org/10.1007/s11042-022-12719-0)（PDF 因版权不随仓库分发）
 
-本 Fork 根 README 的完整链接：<https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/README.md>
+本 Fork 根 README 的完整链接：<https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_n036_submission/README.md>
 
 
 

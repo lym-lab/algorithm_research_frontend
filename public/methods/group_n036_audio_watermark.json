@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "id": "group_36_audio_watermark",
+  "id": "group_n036_audio_watermark",
   "title": "基于压缩感知的音频半脆弱水印：篡改检测与恢复",
   "english": "Compressive-Sensing-Based Semi-Fragile Audio Watermarking for Tamper Detection and Recovery",
   "category": "内容水印",
   "summary": "把语音/音频做帧级半脆弱水印：轻处理（压缩、重采样）尽量容忍，内容篡改可定位到 20 ms 帧，并逐组尝试恢复被改内容。输入支持 WAV / FLAC / MP3 / OGG，≤30 秒、≤10 MB。",
   "description": "复现 Hu et al. (2022, MTAP) 的音频半脆弱水印算法：发送端对 20 ms 帧做 DCT，按共享随机测量矩阵压缩成每组 k 个参考值，经 QIM 写入 DWT 细节子带，同时用伪随机定位码实现盲检测；接收端逐帧比对检测码定位篡改帧，并对确认篡改的 10 帧组用未损帧参考值反解缺失 DCT 系数、逆变换恢复。提供 paper_faithful（贴近论文）、best_balanced（恢复增强）、best_recovery（恢复最佳）三套预设。纯 CPU 信号处理，无模型权重，无需 GPU。适用范围与输入边界：输入音频经 libsndfile 解码，支持 WAV / FLAC / MP3 / OGG / AIFF 等常见格式；不支持 M4A / AAC / AMR / WMA 等需要 ffmpeg 的容器（会返回 400 与中文说明）。单文件 ≤10 MB、时长 ≤30 秒（建议 5 秒左右短语音）；服务端统一重采样到 44.1 kHz 单声道。本方法在线演示端点由课程项目云主机提供，计划运行至 2027-03-31（云主机到期）；之后可在本地按 N036 仓库 README 用 03_web.cmd 或 deploy/install.sh 自建。",
-  "team": "第36组 · 王俊贤（@wang-jun-xian）、何雨晨（@yuluo-xc）",
+  "team": "第N036组 · 王俊贤（@wang-jun-xian）、何雨晨（@yuluo-xc）",
   "version": "1.0.0",
   "runtime": "CPU · Python 3.12 · FastAPI（远端服务）",
   "inputs": [
@@ -108,12 +108,12 @@
       "title": "区间置零 0.3–0.6 s：帧级定位 + 四联图显示恢复效果",
       "description": "对 5 秒公开测试语音在 0.30–0.60 s 置零，用 best_recovery 默认预设运行。输出为四联图：原图 / 水印后 / 被篡改（红色为判定被改的帧）/ 恢复估计，可直观看到帧级定位落在真实被改区间。本组自测该组参数：帧级召回 0.94、干净误报 0、损坏区局部增益 +1.89 dB、被标记 15/260 帧（约 0.30–0.60 s）。",
       "input": {
-        "src": "samples/group_36_audio_watermark/input.wav",
+        "src": "samples/group_n036_audio_watermark/input.wav",
         "kind": "audio",
         "label": "原始 5 秒测试语音（LibriSpeech 公开测试集片段）"
       },
       "output": {
-        "src": "samples/group_36_audio_watermark/detected_recovered_zero_range.png",
+        "src": "samples/group_n036_audio_watermark/detected_recovered_zero_range.png",
         "kind": "image",
         "label": "检测与恢复四联图（0.3–0.6 s 置零）"
       },
@@ -129,12 +129,12 @@
       "title": "20% 随机帧破坏：best_recovery 的恢复音频",
       "description": "同一段语音随机破坏 20% 的帧，用 best_recovery 做组级恢复，输出恢复后的 WAV 供试听对比。自测：帧级召回 0.98、干净误报 0、损坏区局部增益 +1.20 dB；恢复段主要是带噪的“填过”信号，不保证听感还原原内容（这是论文方法的量化精度限制，详见 N036 报告 §4.2）。输出时长为 5.19 s，是内部按 20 ms 帧 / 10 帧组对齐后的长度。",
       "input": {
-        "src": "samples/group_36_audio_watermark/input.wav",
+        "src": "samples/group_n036_audio_watermark/input.wav",
         "kind": "audio",
         "label": "原始 5 秒测试语音（LibriSpeech 公开测试集片段）"
       },
       "output": {
-        "src": "samples/group_36_audio_watermark/recovered_random20_best_recovery.wav",
+        "src": "samples/group_n036_audio_watermark/recovered_random20_best_recovery.wav",
         "kind": "audio",
         "label": "20% 随机帧破坏后的恢复结果（best_recovery）"
       },
@@ -150,12 +150,12 @@
       "title": "CET4 听力片段（约 2.6× 电平）：更响的宿主 → 嵌入 SNR 与恢复增益同时大幅提升",
       "description": "与第 1 个样例同预设、同攻击（0.30–0.60 s 置零），只把输入换成电平高约 2.6 倍的公开 CET4 听力片段。自测：嵌入 SNR 31.94 dB（第 1 样例 23.85）、损坏区局部恢复增益 +21.27 dB（第 1 样例 +1.89）、恢复后区域 SNR 26.50 dB；帧级召回 0.94、干净误报 0、被标记 15/260 帧、12 个组触发恢复。输出为恢复后的 WAV（5.19 s），可试听恢复段更接近原声——这是报告 §4.5「嵌入 SNR 与恢复都受宿主电平影响」的直观对照（QIM 步长 α=0.01 是绝对量，宿主更响则相对失真更小、参考值相对量化噪声更干净）。",
       "input": {
-        "src": "samples/group_36_audio_watermark/input_cet4.wav",
+        "src": "samples/group_n036_audio_watermark/input_cet4.wav",
         "kind": "audio",
         "label": "公开 CET4 听力片段（5 秒，电平约为 test 片段的 2.6 倍）"
       },
       "output": {
-        "src": "samples/group_36_audio_watermark/recovered_cet4_zero_range.wav",
+        "src": "samples/group_n036_audio_watermark/recovered_cet4_zero_range.wav",
         "kind": "audio",
         "label": "CET4 片段 0.3–0.6 s 置零后的恢复结果（best_recovery）"
       },
@@ -171,12 +171,12 @@
       "title": "同一段 test 语音放大 1.9×：嵌入 SNR +5.2 dB，但恢复增益几乎不变",
       "description": "把第 1 个样例的输入整体放大 1.9×（峰值 0.96，不削波）后再做同样的 0.30–0.60 s 置零与恢复。自测：嵌入 SNR 从 23.85 升到 29.07 dB（+5.2 dB，与 +20·log10(1.9) 的理论增益一致），但损坏区局部增益仅从 +1.89 变为 +1.95 dB、恢复后区域 SNR 11.05 dB（原 10.85）——SNR 主要由宿主电平决定，恢复增益由「参考值量化误差 × 子矩阵条件数」决定，二者不是一回事。输出为四联图，可与第 1 个样例直接对比。",
       "input": {
-        "src": "samples/group_36_audio_watermark/input_amplified_1p9x.wav",
+        "src": "samples/group_n036_audio_watermark/input_amplified_1p9x.wav",
         "kind": "audio",
         "label": "同一段 5 秒测试语音整体放大 1.9×（峰值 0.96，不削波）"
       },
       "output": {
-        "src": "samples/group_36_audio_watermark/detected_recovered_amplified_zero_range.png",
+        "src": "samples/group_n036_audio_watermark/detected_recovered_amplified_zero_range.png",
         "kind": "image",
         "label": "放大 1.9× 后的检测与恢复四联图（0.3–0.6 s 置零）"
       },
