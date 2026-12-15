@@ -4,8 +4,8 @@
   "title": "基于压缩感知的音频半脆弱水印：篡改检测与恢复",
   "english": "Compressive-Sensing-Based Semi-Fragile Audio Watermarking for Tamper Detection and Recovery",
   "category": "内容水印",
-  "summary": "把语音/音频做帧级半脆弱水印：轻处理（压缩、重采样）尽量容忍，内容篡改可定位到 20 ms 帧，并逐组尝试恢复被改内容。",
-  "description": "复现 Hu et al. (2022, MTAP) 的音频半脆弱水印算法：发送端对 20 ms 帧做 DCT，按共享随机测量矩阵压缩成每组 k 个参考值，经 QIM 写入 DWT 细节子带，同时用伪随机定位码实现盲检测；接收端逐帧比对检测码定位篡改帧，并对确认篡改的 10 帧组用未损帧参考值反解缺失 DCT 系数、逆变换恢复。提供 paper_faithful（贴近论文）、best_balanced（恢复增强）、best_recovery（恢复最佳）三套预设。纯 CPU 信号处理，无模型权重，无需 GPU。",
+  "summary": "把语音/音频做帧级半脆弱水印：轻处理（压缩、重采样）尽量容忍，内容篡改可定位到 20 ms 帧，并逐组尝试恢复被改内容。输入支持 WAV / FLAC / MP3 / OGG，≤30 秒、≤10 MB。",
+  "description": "复现 Hu et al. (2022, MTAP) 的音频半脆弱水印算法：发送端对 20 ms 帧做 DCT，按共享随机测量矩阵压缩成每组 k 个参考值，经 QIM 写入 DWT 细节子带，同时用伪随机定位码实现盲检测；接收端逐帧比对检测码定位篡改帧，并对确认篡改的 10 帧组用未损帧参考值反解缺失 DCT 系数、逆变换恢复。提供 paper_faithful（贴近论文）、best_balanced（恢复增强）、best_recovery（恢复最佳）三套预设。纯 CPU 信号处理，无模型权重，无需 GPU。适用范围与输入边界：输入音频经 libsndfile 解码，支持 WAV / FLAC / MP3 / OGG / AIFF 等常见格式；不支持 M4A / AAC / AMR / WMA 等需要 ffmpeg 的容器（会返回 400 与中文说明）。单文件 ≤10 MB、时长 ≤30 秒（建议 5 秒左右短语音）；服务端统一重采样到 44.1 kHz 单声道。本方法在线演示端点由课程项目云主机提供，计划运行至 2027-03-31（云主机到期）；之后可在本地按 N036 仓库 README 用 03_web.cmd 或 deploy/install.sh 自建。",
   "team": "第36组 · 王俊贤（@wang-jun-xian）、何雨晨（@yuluo-xc）",
   "version": "1.0.0",
   "runtime": "CPU · Python 3.12 · FastAPI（远端服务）",
@@ -19,7 +19,7 @@
       ],
       "required": true,
       "max_mb": 10,
-      "help": "WAV / FLAC / MP3 等常见格式，时长 ≤30 秒；建议 5 秒左右短语音，演示效果最好。"
+      "help": "WAV / FLAC / MP3 / OGG / AIFF 等常见格式（不支持 M4A / AAC / AMR / WMA）；时长 ≤30 秒、单文件 ≤10 MB；建议 5 秒左右短语音，演示效果最好。"
     }
   ],
   "parameters": [

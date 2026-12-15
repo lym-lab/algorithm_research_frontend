@@ -8,7 +8,7 @@
 | 选题名称 | 基于压缩感知的音频半脆弱水印 |
 | 成员 | 王俊贤（GitHub：[@wang-jun-xian](https://github.com/wang-jun-xian)）——论文复现、核心算法、上半场汇报；何雨晨（GitHub：[@yuluo-xc](https://github.com/yuluo-xc)）——根因溯源、工程改进、实验与平台适配、下半场汇报 |
 | 方法 ID | `group_36_audio_watermark` |
-| 本组仓库与提交分支 | 源码仓库 [yuluo-xc/N036_audio_lab](https://github.com/yuluo-xc/N036_audio_lab)（`main`，提交 [`25014a1`](https://github.com/yuluo-xc/N036_audio_lab/commit/25014a1)）；本 Fork 提交分支 [`group_36_submission`](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_36_submission) |
+| 本组仓库与提交分支 | 源码仓库 [yuluo-xc/N036_audio_lab](https://github.com/yuluo-xc/N036_audio_lab)（`main`，提交 [`3cf85cb`](https://github.com/yuluo-xc/N036_audio_lab/commit/3cf85cb)）；本 Fork 提交分支 [`group_36_submission`](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_36_submission) |
 
 本组复现论文《A semi fragile watermarking algorithm based on compressed sensing applied for audio tampering detection and recovery》（Hu et al., MTAP 2022）的音频半脆弱水印方法：对语音做帧级（20 ms）内容保护，既能对压缩、重采样等常规处理保持容忍，又能在内容被剪接、替换、置零时**盲检测**并定位到被篡改的帧，再尝试**恢复**被改内容。适用素材为短语音/音频（WAV、FLAC、MP3 等，≤30 秒）；目标效果是“改没改、改在哪”可靠回答，而“改前是什么”如实报告为“填过但未还原”（见第 8 节限制）。
 
@@ -38,7 +38,7 @@
 
 | 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
 | --- | --- | --- | --- |
-| `audio` | 音频（WAV / FLAC / MP3 / OGG 等 `audio/*`；服务端用 ffmpeg/soundfile 解码并重采样到 44.1 kHz 单声道） | 是 | ≤10 MB，时长 ≤30 秒；建议 5 秒左右短语音；超长/空音频返回 400 错误 |
+| `audio` | 音频（**WAV / FLAC / MP3 / OGG / AIFF** 等 libsndfile 可读格式；**不支持 M4A / AAC / AMR / WMA** 等需 ffmpeg 解码的容器；服务端重采样到 44.1 kHz 单声道） | 是 | ≤10 MB，时长 ≤30 秒（建议 5 秒左右短语音）；超长 / 空音频 / 不支持的格式返回 400 与中文错误说明 |
 
 参数字段：
 
@@ -122,7 +122,7 @@ python -m venv .venv
 - N036 仓库 `pytest`：**44 passed**，覆盖算法原语、流水线盲检测、断点续跑、`dev`/`test` 隔离守卫、Web API 与 Basic 认证、平台契约 3 项（[`tests/test_platform.py`](https://github.com/yuluo-xc/N036_audio_lab/blob/main/tests/test_platform.py)：正常链路、错误封装与 400/413/422、CORS 预检、鉴权边界、结果文件白名单）。
 - 真实 HTTP 样例生成：`scripts/make_platform_samples.py` 以 `TestClient` 走与平台完全相同的 multipart 契约（`audio` + `method_id` + `parameters`），产物即本节样例。
 - 前端：本 Fork `npm test` 与 `npm run build` 通过；方法 JSON 经 `validateManifest`/`validateParameters` 校验（含默认参数与样例路径）。
-- 接口状态：**在线**（华为云 ECS `124.70.92.208:8000`，工作时段长期运行）；自检命令：
+- 接口状态：**在线**（华为云 ECS `124.70.92.208:8000`；**计划运行至 2027-03-31**，云主机到期后端点不可用，届时按 N036 README 用 `03_web.cmd` 或 `deploy/install.sh` 自建）；自检命令：
   ```bash
   curl -i -X OPTIONS http://124.70.92.208:8000/platform/process   # 期望 204 + Access-Control-Allow-Origin: *
   curl -s -F "audio=@public/samples/group_36_audio_watermark/input.wav" \
@@ -137,7 +137,7 @@ python -m venv .venv
 - **恢复 ≠ 还原**：20% 破坏下全局恢复 SNR 约 7–10 dB（论文 40.45 dB）。根因已定量定位：8 bit 量化误差（约 2.7×10⁻²）被 κ=134 的病态子矩阵放大约 200 倍；16 bit 时解误差降到 2%（报告 §4.2）。因此恢复音频只是“填过”，听感不还原原内容。
 - **半脆弱性未完全达成**：MP3 64k 误报仍 72.2% / 70.4%，AAC 低码率 45%–86%；8 kHz 重采样在 `best_balanced` 仍 27.4% / 10.0%。论文用 BER 报鲁棒性掩盖了这一点（报告 §4.3）。
 - **只做 20 ms 帧级定位与 10 帧组级恢复**：真实删除/插入导致帧网格错位时，系统返回 `unsupported_alignment` 明确拒绝恢复（不做伪造恢复）；≤2048 采样点的尾部填充（AAC 常见）自动裁剪后继续。
-- **输入与时长**：单文件 ≤10 MB、≤30 秒；内部按 20 ms 帧对齐，输出恢复/水印音频可能略长于输入（如 5.0 s → 5.19 s）；内部重采样到 44.1 kHz 单声道，立体声/多声道会先混为单声道。
+- **输入与时长**：单文件 ≤10 MB、≤30 秒；格式限 WAV / FLAC / MP3 / OGG / AIFF 等 libsndfile 可读格式（M4A / AAC / AMR / WMA 不支持，会返回 400 中文提示）；内部按 20 ms 帧对齐，输出恢复/水印音频可能略长于输入（如 5.0 s → 5.19 s）；内部重采样到 44.1 kHz 单声道，立体声/多声道会先混为单声道。
 - **性能与并发**：单任务锁（同刻只跑一个请求，忙时 429）；1 vCPU 云主机单次约 15–40 秒；本地 8 核单线程约 13 秒；纯 CPU，无 GPU 加速。
 - **结果文件不自动清理**：按 token 存于服务端 `outputs/web/<token>/`，需人工/运维清理；取消请求不会回滚已写入文件。
 - **无鉴权/无 HTTPS**：`/platform/*` 为公开只读接口（结果 token 随机、不可枚举）；公网为 HTTP，演示用途，不建议处理敏感音频。
@@ -145,7 +145,7 @@ python -m venv .venv
 
 ## 9. 附加文档与代码入口
 
-- 本组主仓库（源码、文档、测试、实验配置）：<https://github.com/yuluo-xc/N036_audio_lab>（`main` @ [`25014a1`](https://github.com/yuluo-xc/N036_audio_lab/commit/25014a1)）
+- 本组主仓库（源码、文档、测试、实验配置）：<https://github.com/yuluo-xc/N036_audio_lab>（`main` @ [`3cf85cb`](https://github.com/yuluo-xc/N036_audio_lab/commit/3cf85cb)）
 - 完整技术报告（方法、实验、根因分析、局限）：[docs/PROJECT_REPORT.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/PROJECT_REPORT.md)（对应课程提交的 Word/PDF 版由同一内容导出）
 - 实验复现与数据说明：[docs/EXPERIMENTS.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/EXPERIMENTS.md)
 - 部署与平台端点（`/platform/*` 契约、云端同步命令）：[docs/DEPLOY.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/DEPLOY.md) 第 3、5 节
@@ -156,4 +156,5 @@ python -m venv .venv
 - 论文原文：Hu et al., MTAP 2022，DOI [10.1007/s11042-022-12719-0](https://doi.org/10.1007/s11042-022-12719-0)（PDF 因版权不随仓库分发）
 
 本 Fork 根 README 的完整链接：<https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/README.md>
+
 
