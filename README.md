@@ -8,7 +8,7 @@
 | 选题名称 | 基于压缩感知的音频半脆弱水印 |
 | 成员 | 王俊贤（GitHub：[@wang-jun-xian](https://github.com/wang-jun-xian)）——论文复现、核心算法、上半场汇报；何雨晨（GitHub：[@yuluo-xc](https://github.com/yuluo-xc)）——根因溯源、工程改进、实验与平台适配、下半场汇报 |
 | 方法 ID | `group_36_audio_watermark` |
-| 本组仓库与提交分支 | 源码仓库 [yuluo-xc/N036_audio_lab](https://github.com/yuluo-xc/N036_audio_lab)（`main`，提交 [`aa8d0f2`](https://github.com/yuluo-xc/N036_audio_lab/commit/aa8d0f2)）；本 Fork 提交分支 [`group_36_submission`](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_36_submission) |
+| 本组仓库与提交分支 | 源码仓库 [yuluo-xc/N036_audio_lab](https://github.com/yuluo-xc/N036_audio_lab)（`main`，提交 [`25014a1`](https://github.com/yuluo-xc/N036_audio_lab/commit/25014a1)）；本 Fork 提交分支 [`group_36_submission`](https://github.com/yuluo-xc/algorithm_research_frontend/tree/group_36_submission) |
 
 本组复现论文《A semi fragile watermarking algorithm based on compressed sensing applied for audio tampering detection and recovery》（Hu et al., MTAP 2022）的音频半脆弱水印方法：对语音做帧级（20 ms）内容保护，既能对压缩、重采样等常规处理保持容忍，又能在内容被剪接、替换、置零时**盲检测**并定位到被篡改的帧，再尝试**恢复**被改内容。适用素材为短语音/音频（WAV、FLAC、MP3 等，≤30 秒）；目标效果是“改没改、改在哪”可靠回答，而“改前是什么”如实报告为“填过但未还原”（见第 8 节限制）。
 
@@ -145,7 +145,7 @@ python -m venv .venv
 
 ## 9. 附加文档与代码入口
 
-- 本组主仓库（源码、文档、测试、实验配置）：<https://github.com/yuluo-xc/N036_audio_lab>（`main` @ [`aa8d0f2`](https://github.com/yuluo-xc/N036_audio_lab/commit/aa8d0f2)）
+- 本组主仓库（源码、文档、测试、实验配置）：<https://github.com/yuluo-xc/N036_audio_lab>（`main` @ [`25014a1`](https://github.com/yuluo-xc/N036_audio_lab/commit/25014a1)）
 - 完整技术报告（方法、实验、根因分析、局限）：[docs/PROJECT_REPORT.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/PROJECT_REPORT.md)（对应课程提交的 Word/PDF 版由同一内容导出）
 - 实验复现与数据说明：[docs/EXPERIMENTS.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/EXPERIMENTS.md)
 - 部署与平台端点（`/platform/*` 契约、云端同步命令）：[docs/DEPLOY.md](https://github.com/yuluo-xc/N036_audio_lab/blob/main/docs/DEPLOY.md) 第 3、5 节
