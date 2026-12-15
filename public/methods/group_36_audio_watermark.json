@@ -14,7 +14,9 @@
       "name": "audio",
       "label": "原始音频",
       "kind": "audio",
-      "accept": ["audio/*"],
+      "accept": [
+        "audio/*"
+      ],
       "required": true,
       "max_mb": 10,
       "help": "WAV / FLAC / MP3 等常见格式，时长 ≤30 秒；建议 5 秒左右短语音，演示效果最好。"
@@ -28,9 +30,18 @@
       "default": "best_recovery",
       "required": true,
       "options": [
-        { "value": "paper_faithful", "label": "paper_faithful · 贴近论文（保真最高，基准）" },
-        { "value": "best_balanced", "label": "best_balanced · 恢复增强（保 SNR，10 bit 参考值）" },
-        { "value": "best_recovery", "label": "best_recovery · 恢复最佳（放宽 SNR，大 M + 动态检测码 + QR，综合推荐）" }
+        {
+          "value": "paper_faithful",
+          "label": "paper_faithful · 贴近论文（保真最高，基准）"
+        },
+        {
+          "value": "best_balanced",
+          "label": "best_balanced · 恢复增强（保 SNR，10 bit 参考值）"
+        },
+        {
+          "value": "best_recovery",
+          "label": "best_recovery · 恢复最佳（放宽 SNR，大 M + 动态检测码 + QR，综合推荐）"
+        }
       ],
       "help": "三套预设按恢复能力命名；best_recovery 综合推荐（本方法默认），paper_faithful 最贴近论文参数。"
     },
@@ -41,10 +52,22 @@
       "default": "zero_range",
       "required": true,
       "options": [
-        { "value": "zero_range", "label": "区间置零（默认 0.3–0.6 s）" },
-        { "value": "random_frames", "label": "随机帧破坏（按比例）" },
-        { "value": "replace", "label": "区间替换（按比例，内容替换）" },
-        { "value": "none", "label": "不改动（仅验证水印可检出）" }
+        {
+          "value": "zero_range",
+          "label": "区间置零（默认 0.3–0.6 s）"
+        },
+        {
+          "value": "random_frames",
+          "label": "随机帧破坏（按比例）"
+        },
+        {
+          "value": "replace",
+          "label": "区间替换（按比例，内容替换）"
+        },
+        {
+          "value": "none",
+          "label": "不改动（仅验证水印可检出）"
+        }
       ],
       "help": "演示用的受控篡改，用来触发检测与恢复；真实场景的篡改由检测码自行发现。"
     },
@@ -118,6 +141,48 @@
       "parameters": {
         "preset": "best_recovery",
         "tamper_type": "random_frames",
+        "tamper_start": 0.3,
+        "tamper_end": 0.6,
+        "tamper_ratio": 0.2
+      }
+    },
+    {
+      "title": "CET4 听力片段（约 2.6× 电平）：更响的宿主 → 嵌入 SNR 与恢复增益同时大幅提升",
+      "description": "与第 1 个样例同预设、同攻击（0.30–0.60 s 置零），只把输入换成电平高约 2.6 倍的公开 CET4 听力片段。自测：嵌入 SNR 31.94 dB（第 1 样例 23.85）、损坏区局部恢复增益 +21.27 dB（第 1 样例 +1.89）、恢复后区域 SNR 26.50 dB；帧级召回 0.94、干净误报 0、被标记 15/260 帧、12 个组触发恢复。输出为恢复后的 WAV（5.19 s），可试听恢复段更接近原声——这是报告 §4.5「嵌入 SNR 与恢复都受宿主电平影响」的直观对照（QIM 步长 α=0.01 是绝对量，宿主更响则相对失真更小、参考值相对量化噪声更干净）。",
+      "input": {
+        "src": "samples/group_36_audio_watermark/input_cet4.wav",
+        "kind": "audio",
+        "label": "公开 CET4 听力片段（5 秒，电平约为 test 片段的 2.6 倍）"
+      },
+      "output": {
+        "src": "samples/group_36_audio_watermark/recovered_cet4_zero_range.wav",
+        "kind": "audio",
+        "label": "CET4 片段 0.3–0.6 s 置零后的恢复结果（best_recovery）"
+      },
+      "parameters": {
+        "preset": "best_recovery",
+        "tamper_type": "zero_range",
+        "tamper_start": 0.3,
+        "tamper_end": 0.6,
+        "tamper_ratio": 0.2
+      }
+    },
+    {
+      "title": "同一段 test 语音放大 1.9×：嵌入 SNR +5.2 dB，但恢复增益几乎不变",
+      "description": "把第 1 个样例的输入整体放大 1.9×（峰值 0.96，不削波）后再做同样的 0.30–0.60 s 置零与恢复。自测：嵌入 SNR 从 23.85 升到 29.07 dB（+5.2 dB，与 +20·log10(1.9) 的理论增益一致），但损坏区局部增益仅从 +1.89 变为 +1.95 dB、恢复后区域 SNR 11.05 dB（原 10.85）——SNR 主要由宿主电平决定，恢复增益由「参考值量化误差 × 子矩阵条件数」决定，二者不是一回事。输出为四联图，可与第 1 个样例直接对比。",
+      "input": {
+        "src": "samples/group_36_audio_watermark/input_amplified_1p9x.wav",
+        "kind": "audio",
+        "label": "同一段 5 秒测试语音整体放大 1.9×（峰值 0.96，不削波）"
+      },
+      "output": {
+        "src": "samples/group_36_audio_watermark/detected_recovered_amplified_zero_range.png",
+        "kind": "image",
+        "label": "放大 1.9× 后的检测与恢复四联图（0.3–0.6 s 置零）"
+      },
+      "parameters": {
+        "preset": "best_recovery",
+        "tamper_type": "zero_range",
         "tamper_start": 0.3,
         "tamper_end": 0.6,
         "tamper_ratio": 0.2

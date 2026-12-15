@@ -1,4 +1,4 @@
-# 第36组：基于压缩感知的音频半脆弱水印
+﻿# 第36组：基于压缩感知的音频半脆弱水印
 
 ## 1. 小组与项目
 
@@ -102,12 +102,16 @@ python -m venv .venv
 
 ## 7. 样例与实际结果
 
-样例输入为公开的 LibriSpeech 测试集语音片段（CC BY 4.0，speaker 6930，5.0 s，44.1 kHz 单声道），输出均由本组线上/本地同一接口真实运行得到（`scripts/make_platform_samples.py` 经 HTTP 契约生成）：
+样例共 4 组、7 个文件（3 个输入音频 + 2 张结果图 + 2 段恢复音频，约 3.6 MB）。输入为公开语料片段：3 组用 LibriSpeech 测试集语音（CC BY 4.0，speaker 6930，5.0 s，44.1 kHz 单声道），1 组用公开 CET4 听力片段（5.0 s，电平约为 test 片段的 2.6 倍）；第 4 组的输入是把 test 片段整体放大 1.9×（峰值 0.96，不削波）。输出均由本组本地/线上同一接口真实运行得到（`scripts/make_platform_samples.py` 经 HTTP 契约生成）：
 
 | 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
 | --- | --- | --- | --- | --- |
 | 区间置零 0.3–0.6 s → 四联图 | [`input.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input.wav)（5.0 s） | [`detected_recovered_zero_range.png`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/detected_recovered_zero_range.png) | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | 第三联“被篡改”波形里红色高亮帧应落在 0.30–0.60 s；第四联为恢复估计。自测：帧级召回 0.94、干净误报 0、损坏区局部增益 +1.89 dB、被标记 15/260 帧、12 个组触发恢复 |
 | 20% 随机帧破坏 → 恢复音频 | [`input.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input.wav)（5.0 s） | [`recovered_random20_best_recovery.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/recovered_random20_best_recovery.wav)（5.19 s） | `best_recovery`，`random_frames`，ratio 0.2 | 试听恢复结果：恢复段可听出“被填过”的噪声，但远非原声还原。自测：召回 0.98、误报 0、损坏区增益 +1.20 dB、恢复 SNR 7.87 dB、被标记 49/260 帧。输出 5.19 s 是内部按 20 ms 帧 / 10 帧组对齐后的长度 |
+| CET4 听力片段（约 2.6× 电平）→ 恢复音频 | [`input_cet4.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input_cet4.wav)（5.0 s） | [`recovered_cet4_zero_range.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/recovered_cet4_zero_range.wav)（5.19 s） | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | 与第 1 行同参数，只换更响的宿主片段：**嵌入 SNR 31.94 dB**（第 1 行 23.85）、**损坏区局部增益 +21.27 dB**（第 1 行 +1.89）、恢复后区域 SNR 26.50 dB；召回 0.94、误报 0、被标记 15/260 帧、12 组触发。试听恢复段明显更接近原声 |
+| 同一 test 片段放大 1.9× → 四联图 | [`input_amplified_1p9x.wav`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/input_amplified_1p9x.wav)（5.0 s） | [`detected_recovered_amplified_zero_range.png`](https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/public/samples/group_36_audio_watermark/detected_recovered_amplified_zero_range.png) | `best_recovery`，`zero_range`，0.3/0.6 s，ratio 0.2 | **嵌入 SNR 23.85 → 29.07 dB（+5.2 dB）**，但损坏区局部增益几乎不变（+1.89 → +1.95 dB）——SNR 主要由宿主电平决定，恢复增益由“量化误差 × 条件数”决定，二者不是一回事；四联图可与第 1 行直接对比 |
+
+**电平效应的读法（对照样例的目的）**：CET4 片段电平约为 test 的 2.6 倍，同一预设下嵌入 SNR 高约 8 dB、恢复增益高一个数量级；而把同一段 test 语音放大 1.9× 只把 SNR 抬了 5.2 dB，恢复增益基本不动。这说明“嵌入 SNR 高”不等于“恢复好”，也解释了论文 45.55 dB 的高 SNR 主要来自更响的宿主电平（QIM 步长 α=0.01 是绝对量），详见 N036 报告 §4.5。放大样例只作受控对照；实际录音不应靠放大到削波来“换分数”。
 
 更全的量级参考（N036 报告 777 例三预设全量）：`best_recovery` 20% 破坏损坏区增益 test **+1.94 dB** / CET4 **+10.21 dB**；8 kHz 重采样误报 27.4% / 10.0%，16 kHz 0% / 3.3%，MP3 128k 11.4% / 17.5%（基线均 ≥49%–100%）；MP3 64k 仍 72.2% / 70.4%（未解决）。
 
@@ -152,3 +156,4 @@ python -m venv .venv
 - 论文原文：Hu et al., MTAP 2022，DOI [10.1007/s11042-022-12719-0](https://doi.org/10.1007/s11042-022-12719-0)（PDF 因版权不随仓库分发）
 
 本 Fork 根 README 的完整链接：<https://github.com/yuluo-xc/algorithm_research_frontend/blob/group_36_submission/README.md>
+
