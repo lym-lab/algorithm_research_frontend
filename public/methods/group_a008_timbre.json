@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a008_timbre",
+  "title": "音色水印实验",
+  "english": "Detecting Voice Cloning Attacks via Timbre Watermarking",
+  "category": "内容水印",
+  "summary": "为语音嵌入固定音色水印，并提取消息进行逐位匹配。",
+  "description": "基于 NDSS 2024 Timbre Watermarking 预训练模型。支持嵌入与提取。匹配率用于观察水印信号，不能单独判定语音是否被克隆。样例为论文作者公开的原音频与 wm-1 输出，来源见根目录 README。",
+  "team": "第 A008 组",
+  "version": "1.0.0",
+  "runtime": "Python · PyTorch · GPU / CPU",
+  "inputs": [{"name":"audio","label":"语音 WAV","kind":"audio","accept":["audio/wav","audio/x-wav"],"required":true,"max_mb":20}],
+  "parameters": [{"name":"operation","label":"操作","type":"select","default":"embed","required":true,"options":[{"value":"embed","label":"嵌入水印"},{"value":"extract","label":"提取水印"}],"help":"嵌入返回 WAV，提取返回固定消息的逐位匹配报告。"}],
+  "examples": [{
+    "title":"作者公开的音色水印样例",
+    "description":"论文作者发布的 LJ001-0001 原始语音与 wm-1 水印语音。用于听感对比，作者样例与本组默认 wm0 消息可能不同。",
+    "input":{"src":"https://raw.githubusercontent.com/TimbreWatermarking/timbrewatermarking.github.io/main/samples/0%2BWatermark%20Fidelity/original%20cover/LJ001-0001.wav","kind":"audio","label":"作者原始语音"},
+    "output":{"src":"https://raw.githubusercontent.com/TimbreWatermarking/timbrewatermarking.github.io/main/samples/0%2BWatermark%20Fidelity/wm-1/LJ001-0001.wav","kind":"audio","label":"作者 wm-1 语音"}
+  }],
+  "adapter":{"type":"http","endpoint":"http://127.0.0.1:7891/process"}
+}
