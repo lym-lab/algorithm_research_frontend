@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "speechguard",
+  "title": "SpeechGuard 可恢复语音隐私保护",
+  "english": "SpeechGuard",
+  "category": "主动防御",
+  "summary": "对比加密屏蔽、静音分发与授权恢复。切换六条音轨，查看各自的使用场景与频谱。",
+  "description": "复现 USENIX Security 2025 的 SpeechGuard。声纹模式无需模型。公开模式只返回静音 MP3。分角色演示在本机一次生成所有权限的结果，含可识别语音，仅供本人对比，不提供账号鉴权。英文敏感检测可能误判或遗漏。取消等待不会停止后台处理，统一接口结果最多保留 10 分钟或 32 次任务。高级演示需运行 python server.py --studio。",
+  "team": "第A104组 · 王羿博、韩旭彤",
+  "version": "1.3.0",
+  "runtime": "本地 CPU / 完整模式可用 GPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "语音 WAV（8–96 kHz，单声道或双声道）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave"
+      ],
+      "required": true,
+      "max_mb": 10
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "保护模式",
+      "type": "select",
+      "default": "voice",
+      "required": true,
+      "options": [
+        {
+          "value": "voice",
+          "label": "声纹保护（免模型）"
+        },
+        {
+          "value": "full",
+          "label": "声纹与内容保护（需模型）"
+        },
+        {
+          "value": "lab",
+          "label": "分角色演示（含可辨识的恢复音频）"
+        }
+      ]
+    },
+    {
+      "name": "level",
+      "label": "扭曲强度",
+      "type": "select",
+      "default": "standard",
+      "required": true,
+      "options": [
+        {
+          "value": "light",
+          "label": "轻度"
+        },
+        {
+          "value": "standard",
+          "label": "标准"
+        },
+        {
+          "value": "strong",
+          "label": "强"
+        }
+      ]
+    },
+    {
+      "name": "demo",
+      "label": "固定扭曲参数用于复现",
+      "type": "boolean",
+      "default": false,
+      "help": "仅供对比演示。开启后固定随机种子为 42，请勿用于真实隐私保护。"
+    },
+    {
+      "name": "ranges",
+      "label": "补充保护区间（秒，可选）",
+      "type": "text",
+      "max_length": 160,
+      "help": "内容保护和分角色模式可填 0.3-0.6,1.8-2.1。自动命中与手动区间会扩展并合并。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "同一句话的音色变化",
+      "description": "标准档，开启复现。先听元音音色，再判断词句是否仍然清晰。",
+      "input": {
+        "src": "samples/speechguard/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/speechguard/output.wav",
+        "kind": "audio",
+        "label": "保护后语音"
+      },
+      "parameters": {
+        "mode": "voice",
+        "level": "standard",
+        "demo": true
+      }
+    },
+    {
+      "title": "公开试听版中的静音片段",
+      "description": "标准档，开启复现。模型标记了一个片段。比较停顿和原音，判断是否误检。",
+      "input": {
+        "src": "samples/speechguard/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/speechguard/public.mp3",
+        "kind": "audio",
+        "label": "公开试听版"
+      },
+      "parameters": {
+        "mode": "full",
+        "level": "standard",
+        "demo": true
+      }
+    },
+    {
+      "title": "三种权限下的语音恢复",
+      "description": "在本机比较原音、变声、加密屏蔽、静音分发、合作者和管理员音轨。",
+      "input": {
+        "src": "samples/speechguard/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/speechguard/admin.wav",
+        "kind": "audio",
+        "label": "管理员恢复"
+      },
+      "parameters": {
+        "mode": "lab",
+        "level": "standard",
+        "demo": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8769/process"
+  }
+}

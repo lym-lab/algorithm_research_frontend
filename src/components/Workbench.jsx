@@ -1,3 +1,5 @@
+import Microphone from './Microphone.jsx';
+import SpeechGuard from './SpeechGuard.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Upload, ArrowUpRight, CheckCircle2, RotateCcw, Download, SlidersHorizontal, Loader2, X, Play, ShieldCheck } from 'lucide-react';
 import { MediaPreview, mediaIcons, useFileUrl } from './MediaPreview.jsx';
@@ -45,6 +47,7 @@ export default function Workbench({ method, example }) {
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
   const [elapsed, setElapsed] = useState(0);
+  const [recording, setRecording] = useState(false);
   const [loadingSample, setLoadingSample] = useState(false);
   const controller = useRef(null);
   const sampleController = useRef(null);
@@ -91,17 +94,22 @@ export default function Workbench({ method, example }) {
     } catch (problem) { if (problem.name !== 'AbortError') setError(problem.message); }
     finally { if (sampleController.current === active) setLoadingSample(false); }
   }
-  async function run(event) {
+  async function run(event, settings=values) {
     event.preventDefault();
-    const nextErrors = validateParameters(method, values);
+    if (recording) return;
+    const nextErrors = validateParameters(method, settings);
     for (const input of method.inputs) { const message = validateFile(input, files[input.name]); if (message) nextErrors[input.name] = message; }
     setErrors(nextErrors); setError('');
     if (Object.keys(nextErrors).length) { setError('请检查素材和参数后再开始处理。'); return; }
+    if (method.id==='speechguard' && settings.ranges?.trim() && settings.mode==='voice') {
+      setError('仅变声不会屏蔽内容。请点“屏蔽所选区间”。'); return;
+    }
+    if (method.id==='speechguard') document.querySelectorAll('audio').forEach(audio=>audio.pause());
     controller.current?.abort();
     const active = new AbortController(); controller.current = active;
     started.current = performance.now(); setElapsed(0); setStatus('processing'); setResult(null);
     try {
-      const next = await runAlgorithm(method, files, values, active.signal);
+      const next = await runAlgorithm(method, files, settings, active.signal);
       active.signal.throwIfAborted();
       setElapsed((performance.now() - started.current) / 1000); setResult(next); setStatus('completed');
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
@@ -114,18 +122,35 @@ export default function Workbench({ method, example }) {
     <div className="section_heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>上传素材，运行你的方法</h2><p>选择文件，再填写此方法需要的参数。</p></div><span className="pill"><ShieldCheck size={15} />{method.adapter.type === 'browser' ? '素材在浏览器本地处理' : '调用该组提供的算法服务'}</span></div>
     <form onSubmit={run} noValidate>
       <div className="workspace_grid">
-        <div className="panel upload_panel"><div className="panel_title"><span className="step_number">01</span><h3>输入素材</h3><button type="button" className="text_button" disabled={processing || loadingSample} onClick={useSample}>{loadingSample ? <Loader2 size={15} className="spin" /> : <Play size={15} />}用样例试一试</button></div>
-          {method.inputs.map(input => <FileInput key={input.name} input={input} file={files[input.name]} onChange={file => chooseFile(input.name, file)} disabled={processing || loadingSample} error={errors[input.name]} />)}
+        <div className="panel upload_panel"><div className="panel_title"><span className="step_number">01</span><h3>输入素材</h3><button type="button" className="text_button" disabled={processing || loadingSample || recording} onClick={useSample}>{loadingSample ? <Loader2 size={15} className="spin" /> : <Play size={15} />}{method.id==='speechguard'?'载入分角色样例':'用样例试一试'}</button></div>
+          {method.id==='speechguard' && <Microphone disabled={processing || loadingSample} file={files.audio} setBusy={setRecording} onReady={file=>{
+            chooseFile('audio',file);
+            setValues(prev=>({...prev,mode:prev.mode==='full'?'full':'lab',demo:false}));
+          }}/>}
+          {method.inputs.map(input => <FileInput key={input.name} input={input} file={files[input.name]} onChange={file => chooseFile(input.name, file)} disabled={processing || loadingSample || recording} error={errors[input.name]} />)}
+          {method.id==='speechguard' && files.audio && <div className="sg-mic">
+            <strong>手动屏蔽录音</strong>
+            <p>先听原音，再填要静音的起止秒数。中文、英文都可以。</p>
+            <label htmlFor="sg-cut">屏蔽区间（秒）</label>
+            <input id="sg-cut" type="text" placeholder="例如 1-2 或 0.4-1,2-3" value={values.ranges || ''} maxLength={160}
+              disabled={processing || recording || loadingSample} onChange={e=>{clearResult(); setValues({...values,ranges:e.target.value});}}/>
+            <div className="sg-mic-actions" style={{marginTop:10}}>
+              <button type="button" className="button primary" disabled={processing || recording || loadingSample || !values.ranges?.trim()}
+                onClick={e=>{const next={...values,mode:values.mode==='full'?'full':'lab'};setValues(next);run(e,next);}}>屏蔽所选区间</button>
+              <button type="button" className="text_button" disabled={processing || recording || loadingSample} onClick={()=>{clearResult();setValues({...values,ranges:''});}}>清空区间</button>
+            </div>
+            <small>点击后将录音发送到本机处理。默认分角色演示会生成可恢复音频。请在下方“处理结果”听公开版，上方原始录音始终保留。重录后请核对时间。</small>
+          </div>}
           <p className="input_note">{method.adapter.type === 'browser' ? '这个基础样例不会将文件上传到服务器；刷新或清空后会释放本页素材。' : '点击开始后，文件将发送到该方法的接口。请使用获准处理的素材。'}</p>
         </div>
         <div className="panel parameters_panel"><div className="panel_title"><span className="step_number">02</span><h3>方法参数</h3><SlidersHorizontal size={18} /></div><p className="muted">以下输入框由当前方法自行定义。</p>
-          {method.parameters.length ? method.parameters.map(parameter => <ParameterField key={parameter.name} parameter={parameter} value={values[parameter.name]} error={errors[parameter.name]} disabled={processing || loadingSample} onChange={value => { clearResult(); setValues(previous => ({ ...previous, [parameter.name]: value })); }} />) : <p className="empty_parameters">此方法无需额外参数，选择素材即可开始。</p>}
+          {method.parameters.length ? method.parameters.filter(p=>!(method.id==='speechguard' && p.name==='ranges' && files.audio)).map(parameter => <ParameterField key={parameter.name} parameter={parameter} value={values[parameter.name]} error={errors[parameter.name]} disabled={processing || loadingSample || recording} onChange={value => { clearResult(); setValues(previous => ({ ...previous, [parameter.name]: value })); }} />) : <p className="empty_parameters">此方法无需额外参数，选择素材即可开始。</p>}
         </div>
       </div>
-      <div className="run_bar"><div><strong>{processing ? '算法正在处理素材' : status === 'completed' ? '处理已完成，可下载结果' : '准备好后，即可开始'}</strong><span>{processing ? `已等待 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={processing || loadingSample}><RotateCcw size={17} />清空本页</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消等待</button> : <button key="submit" className="button primary" type="submit" disabled={loadingSample}>开始处理<ArrowUpRight size={18} /></button>}</div></div>
+      <div className="run_bar"><div><strong>{processing ? '算法正在处理素材' : status === 'completed' ? '处理已完成，可下载结果' : '准备好后，即可开始'}</strong><span>{processing ? `已等待 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={processing || loadingSample || recording}><RotateCcw size={17} />清空本页</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消等待</button> : <button key="submit" className="button primary" type="submit" disabled={loadingSample || recording}>开始处理<ArrowUpRight size={18} /></button>}</div></div>
     </form>
     {error && <div className="notice error" role="alert">{error}</div>}
     {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{method.adapter.type === 'browser' ? '正在读取并处理文件…' : '文件已提交请求，正在等待算法返回…'}</strong><p>此处显示真实等待状态，完成时间由素材和算法决定。</p><div className="indeterminate"><i /></div></div></div>}
-    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div><div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div><p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p></section>}
+    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p>{method.id==='speechguard' && result.message?.includes('共保护 0 段') && <div className="notice error" role="alert">未检测到敏感内容，本次只改变音色。中文请手动指定区间。<button type="button" onClick={()=>document.getElementById('sg-cut')?.focus()}>去手动屏蔽</button></div>}</div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div>{method.id === 'speechguard' && result.artifacts.some(a=>a.filename==='report.json') ? <SpeechGuard artifacts={result.artifacts} file={files.audio}/> : <div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div>}<p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p></section>}
   </section>;
 }

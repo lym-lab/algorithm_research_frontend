@@ -21,11 +21,11 @@ export function removeLocalMethod(id) {
 }
 
 export async function loadCatalog(signal) {
-  const response = await fetch(assetUrl('methods/index.json'), { signal });
+  const response = await fetch(assetUrl('methods/index.json'), { signal, cache: 'no-cache' });
   if (!response.ok) throw new Error('方法目录加载失败，请检查本地服务或站点文件。');
   const filenames = await response.json();
   const settled = await Promise.allSettled(filenames.map(async filename => {
-    const result = await fetch(assetUrl(`methods/${filename}`), { signal });
+    const result = await fetch(assetUrl(`methods/${filename}`), { signal, cache: 'no-cache' });
     if (!result.ok) throw new Error(`${filename} 加载失败。`);
     return validateManifest(await result.json());
   }));

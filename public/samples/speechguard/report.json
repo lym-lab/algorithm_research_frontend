@@ -1,0 +1,1 @@
+{"encrypted_mp3": true, "cipher_preview_gain": 0.045, "duration": 3.105, "masks": [[1.332, 3.105]], "words": 8, "hits": [{"category": "vocab:politics", "start": 1.6400000000000001, "end": 2.04}, {"category": "vocab:religion", "start": 2.2, "end": 3.1}], "coverage": 57.1, "frame_ms": 36, "spectrum_db": [-85, -10], "sample_rate": 16000}
