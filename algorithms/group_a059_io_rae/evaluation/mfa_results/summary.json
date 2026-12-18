@@ -1,0 +1,52 @@
+{
+  "mfa_version": "3.3.10",
+  "alignment_input": "reference transcripts",
+  "cohorts": {
+    "synthetic": {
+      "samples": 8,
+      "located": 8,
+      "paired_intervals": 8,
+      "median_interval_iou": 0.4795883013348052
+    },
+    "librispeech": {
+      "samples": 12,
+      "located": 12,
+      "paired_intervals": 11,
+      "median_interval_iou": 0.7456125038486809
+    }
+  },
+  "vosk_model": "vosk-model-small-en-us-0.15",
+  "attenuation_divisor": 5,
+  "acoustic": {
+    "filename": "english_mfa.zip",
+    "sha256": "2c08bd4f82c3943dd57ac09aeac99dbce17a1e1bfe9fd932c8d95cd13d971068"
+  },
+  "dictionary": {
+    "filename": "english_us_mfa.dict",
+    "sha256": "cbf4ed8cee1338e009b9b387bcb9ee789ce70b98c61ca9bc6ed4f4e63d4812d5"
+  },
+  "paired_librispeech_asr": {
+    "cases": 11,
+    "clean_recognized": 10,
+    "public_reference_words": 124,
+    "conditions": {
+      "original": {
+        "phrase_hits_on_clean_recognized": 10,
+        "public_word_edits": 31
+      },
+      "whisper_muted": {
+        "phrase_hits_on_clean_recognized": 0,
+        "public_word_edits": 21
+      },
+      "mfa_muted": {
+        "phrase_hits_on_clean_recognized": 0,
+        "public_word_edits": 12
+      },
+      "mfa_attenuated": {
+        "phrase_hits_on_clean_recognized": 10,
+        "public_word_edits": 31
+      }
+    }
+  },
+  "librispeech_mfa_muted_byte_exact_recoveries": 12
+}

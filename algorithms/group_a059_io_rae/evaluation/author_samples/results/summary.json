@@ -1,0 +1,118 @@
+{
+  "scope": "3 public author-selected examples, local CPU recognition",
+  "models": {
+    "vosk": {
+      "clean": {
+        "old_hits": 3,
+        "new_hits": 0,
+        "original_exact": 2,
+        "original_wer": 0.11764705882352941,
+        "expected_exact": 0,
+        "expected_wer": 0.29411764705882354
+      },
+      "protected": {
+        "old_hits": 0,
+        "new_hits": 0,
+        "original_exact": 0,
+        "original_wer": 0.4117647058823529,
+        "expected_exact": 0,
+        "expected_wer": 0.4117647058823529
+      },
+      "recovered": {
+        "old_hits": 3,
+        "new_hits": 0,
+        "original_exact": 2,
+        "original_wer": 0.11764705882352941,
+        "expected_exact": 0,
+        "expected_wer": 0.29411764705882354
+      },
+      "recovered_matches_clean": 3
+    },
+    "wav2vec2": {
+      "clean": {
+        "old_hits": 3,
+        "new_hits": 0,
+        "original_exact": 3,
+        "original_wer": 0.0,
+        "expected_exact": 0,
+        "expected_wer": 0.17647058823529413
+      },
+      "protected": {
+        "old_hits": 0,
+        "new_hits": 0,
+        "original_exact": 0,
+        "original_wer": 0.7647058823529411,
+        "expected_exact": 0,
+        "expected_wer": 0.7647058823529411
+      },
+      "recovered": {
+        "old_hits": 3,
+        "new_hits": 0,
+        "original_exact": 3,
+        "original_wer": 0.0,
+        "expected_exact": 0,
+        "expected_wer": 0.17647058823529413
+      },
+      "recovered_matches_clean": 3
+    },
+    "whisper": {
+      "clean": {
+        "old_hits": 3,
+        "new_hits": 0,
+        "original_exact": 3,
+        "original_wer": 0.0,
+        "expected_exact": 0,
+        "expected_wer": 0.17647058823529413
+      },
+      "protected": {
+        "old_hits": 0,
+        "new_hits": 1,
+        "original_exact": 0,
+        "original_wer": 0.17647058823529413,
+        "expected_exact": 1,
+        "expected_wer": 0.11764705882352941
+      },
+      "recovered": {
+        "old_hits": 3,
+        "new_hits": 0,
+        "original_exact": 3,
+        "original_wer": 0.0,
+        "expected_exact": 0,
+        "expected_wer": 0.17647058823529413
+      },
+      "recovered_matches_clean": 3
+    }
+  },
+  "quality": {
+    "protected": {
+      "snr_db": 0.15754902896335224,
+      "si_sdr_db": -2.5435174043063467,
+      "stoi": 0.713107397602909,
+      "pesq_wb": 1.5291811625162761
+    },
+    "recovered": {
+      "snr_db": 52.80039377675938,
+      "si_sdr_db": 52.80263659800941,
+      "stoi": 0.9999947465738697,
+      "pesq_wb": 4.433533350626628
+    }
+  },
+  "packages": {
+    "numpy": "2.5.5",
+    "vosk": "0.3.45",
+    "faster-whisper": "1.2.1",
+    "onnxruntime": "1.32.0",
+    "pesq": "0.0.4",
+    "pystoi": "0.4.1"
+  },
+  "model_details": {
+    "whisper": "tiny.en int8",
+    "vosk": "vosk-model-small-en-us-0.15",
+    "wav2vec2": {
+      "repository": "Xenova/wav2vec2-base-960h",
+      "revision": "a19f851b3d42865797e410752b4c570c871e4825",
+      "sha256": "cd5040c147381580ed73258143dd8e0c28e800a09e74ee42ee2b3e8cb4d760a3",
+      "decoding": "greedy CTC, no language model"
+    }
+  }
+}

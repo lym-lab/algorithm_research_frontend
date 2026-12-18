@@ -1,0 +1,65 @@
+{
+  "model_repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "version: 1.1.1-dev (build 13304, commit 2dbf557c4)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "device": "CPU",
+  "conditioning": "masked public transcript only",
+  "scoring": "structure, diversity, target token exclusion, exact context bigram exclusion",
+  "typed_codename": "synthetic cases have known label type; constrained to disjoint color groups and a fixed noun list",
+  "cohorts": {
+    "synthetic": {
+      "prompt_only": {
+        "cases": 8,
+        "valid_json_arrays": 8,
+        "cases_with_three_distinct_accepted": 2,
+        "unique_accepted_candidates": 9,
+        "attempts": 8
+      },
+      "json_grammar": {
+        "cases": 8,
+        "valid_json_arrays": 8,
+        "cases_with_three_distinct_accepted": 2,
+        "unique_accepted_candidates": 10,
+        "attempts": 8
+      },
+      "guarded_sampling": {
+        "cases": 8,
+        "valid_json_arrays": 7,
+        "cases_with_three_distinct_accepted": 6,
+        "unique_accepted_candidates": 22,
+        "attempts": 13
+      },
+      "typed_codename": {
+        "cases": 8,
+        "valid_json_arrays": 8,
+        "cases_with_three_distinct_accepted": 8,
+        "unique_accepted_candidates": 14,
+        "attempts": 8
+      }
+    },
+    "public_reading": {
+      "prompt_only": {
+        "cases": 8,
+        "valid_json_arrays": 8,
+        "cases_with_three_distinct_accepted": 0,
+        "unique_accepted_candidates": 1,
+        "attempts": 8
+      },
+      "json_grammar": {
+        "cases": 8,
+        "valid_json_arrays": 7,
+        "cases_with_three_distinct_accepted": 3,
+        "unique_accepted_candidates": 16,
+        "attempts": 8
+      },
+      "guarded_sampling": {
+        "cases": 8,
+        "valid_json_arrays": 8,
+        "cases_with_three_distinct_accepted": 8,
+        "unique_accepted_candidates": 22,
+        "attempts": 10
+      }
+    }
+  }
+}

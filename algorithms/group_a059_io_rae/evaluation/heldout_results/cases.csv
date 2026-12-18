@@ -1,0 +1,289 @@
+﻿id,speaker,phrase,mfa_status,condition,recognizer,transcript,full_phrase_hit,any_target_word,public_edits,public_words
+3575-170457-0032,3575,getting really,located,clean,whisper,"Come come, I'm getting really tired of your absence.",True,True,3,8
+3575-170457-0032,3575,getting really,located,clean,vosk,come come i'm getting really tired of your absence,True,True,3,8
+3575-170457-0032,3575,getting really,located,opus_clean,whisper,"Come come, I'm getting really tired of your absence.",True,True,3,8
+3575-170457-0032,3575,getting really,located,opus_clean,vosk,come come i'm getting really tired of your absence,True,True,3,8
+3575-170457-0032,3575,getting really,located,alpha_30,whisper,"Come come, I'm getting really tired of your absence.",True,True,3,8
+3575-170457-0032,3575,getting really,located,alpha_30,vosk,come come i'm getting really tired of your absence,True,True,3,8
+3575-170457-0032,3575,getting really,located,mute,whisper,"Come, come, I'm tired of your absence.",False,False,2,8
+3575-170457-0032,3575,getting really,located,mute,vosk,come come i'm tired of your absence,False,False,2,8
+3575-170457-0032,3575,getting really,located,mute_pad_100ms,whisper,"Come, come, I'm tired of your absence.",False,False,2,8
+3575-170457-0032,3575,getting really,located,mute_pad_100ms,vosk,come come part of your absence,False,False,3,8
+3575-170457-0032,3575,getting really,located,opus_mute,whisper,"Come, come, I'm tired of your absence.",False,False,2,8
+3575-170457-0032,3575,getting really,located,opus_mute,vosk,come come i'm tired of your absence,False,False,2,8
+3575-170457-0033,3575,comes round,located,clean,whisper,Saturday after Saturday comes around and I can have no hope of hearing you're knock at the door and then being told that Missy is come. Oh dear!,False,True,5,27
+3575-170457-0033,3575,comes round,located,clean,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,True,3,27
+3575-170457-0033,3575,comes round,located,opus_clean,whisper,Saturday after Saturday comes around and I can have no hope of hearing you're not at the door and then being told that Missy is come. Oh dear!,False,True,6,27
+3575-170457-0033,3575,comes round,located,opus_clean,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,True,3,27
+3575-170457-0033,3575,comes round,located,alpha_30,whisper,"Saturday after Saturday, and I can have no hope of hearing your knock at the door, and then being told that Missy is come, oh dear!",False,False,2,27
+3575-170457-0033,3575,comes round,located,alpha_30,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,True,3,27
+3575-170457-0033,3575,comes round,located,mute,whisper,"Saturday after Saturday, and I can have no hope of hearing your knock at the door, and then being told that Missy is come, oh dear!",False,False,2,27
+3575-170457-0033,3575,comes round,located,mute,vosk,saturday after saturday and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,False,1,27
+3575-170457-0033,3575,comes round,located,mute_pad_100ms,whisper,Saturday after Saturday and I can have no hope of hearing you're not at the door and then being told that missy is come oh dear,False,False,4,27
+3575-170457-0033,3575,comes round,located,mute_pad_100ms,vosk,saturday after saturday and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,False,1,27
+3575-170457-0033,3575,comes round,located,opus_mute,whisper,"Saturday after Saturday, and I can have no hope of hearing your knock at the door, and then being told that Missy is come, oh dear!",False,False,2,27
+3575-170457-0033,3575,comes round,located,opus_mute,vosk,saturday after saturday and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,False,1,27
+5105-28241-0000,5105,amply sufficed,located,clean,whisper,Her seagoing qualities were excellent and would have amply sufficed for a circumnavigation of the globe,True,True,4,15
+5105-28241-0000,5105,amply sufficed,located,clean,vosk,her see going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,True,True,3,15
+5105-28241-0000,5105,amply sufficed,located,opus_clean,whisper,"Her seagoing qualities were excellent, and would have amply sufficed for a circumnavigation of the globe.",True,True,4,15
+5105-28241-0000,5105,amply sufficed,located,opus_clean,vosk,her see going qualities were excellent and what have amply sufficed for a circumnavigation of the globe,True,True,4,15
+5105-28241-0000,5105,amply sufficed,located,alpha_30,whisper,Her sea-going qualities were excellent and would have amplifies for a circumnavigation of the globe.,False,False,1,15
+5105-28241-0000,5105,amply sufficed,located,alpha_30,vosk,her see going qualities were excellent and would have amply suffice for a circumnavigation of the globe,False,True,3,15
+5105-28241-0000,5105,amply sufficed,located,mute,whisper,Her sea-going qualities were excellent and would have it for a circumnavigation of the globe.,False,False,1,15
+5105-28241-0000,5105,amply sufficed,located,mute,vosk,her see going qualities were excellent and would have it for a circumnavigation of the globe,False,False,2,15
+5105-28241-0000,5105,amply sufficed,located,mute_pad_100ms,whisper,"Her seagoing qualities were excellent, and would have been for a circumnavigation of the globe.",False,False,3,15
+5105-28241-0000,5105,amply sufficed,located,mute_pad_100ms,vosk,her see going qualities were excellent and what it for a circumnavigation of the globe,False,False,3,15
+5105-28241-0000,5105,amply sufficed,located,opus_mute,whisper,Her see-going qualities were excellent and would have it for a circumnavigation of the globe,False,False,2,15
+5105-28241-0000,5105,amply sufficed,located,opus_mute,vosk,her see going qualities were excellent and have it for a circumnavigation of the globe,False,False,3,15
+5105-28241-0002,5105,manifestly uneasy,located,clean,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy and not the less so from his consciousness that the count secretly partook of his own anxiety.",True,True,4,25
+5105-28241-0002,5105,manifestly uneasy,located,clean,vosk,the late astounding events however had rendered pro cope manifestly easy and not the less so from his consciousness that the count secretly partook of his own anxiety,False,True,4,25
+5105-28241-0002,5105,manifestly uneasy,located,opus_clean,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy, and not the less so from his consciousness that the Count secretly partook of his own anxiety.",True,True,4,25
+5105-28241-0002,5105,manifestly uneasy,located,opus_clean,vosk,the late astounding events however had rendered pro cope manifestly an easy and not the less so from his consciousness that the count secretly partook of his own anxiety,False,True,5,25
+5105-28241-0002,5105,manifestly uneasy,located,alpha_30,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy, and not the less so from his consciousness that the count secretly partook of his own anxiety.",True,True,4,25
+5105-28241-0002,5105,manifestly uneasy,located,alpha_30,vosk,the late astounding events however had rendered pro cope manifestly uneasy and not the less so from his consciousness that the count secretly partook of his own anxiety,True,True,4,25
+5105-28241-0002,5105,manifestly uneasy,located,mute,whisper,"The late astounding events, however, had rendered pro-cope, and not the less so from his consciousness that the count secretly partook of his own anxiety.",False,False,2,25
+5105-28241-0002,5105,manifestly uneasy,located,mute,vosk,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,2,25
+5105-28241-0002,5105,manifestly uneasy,located,mute_pad_100ms,whisper,"The late astounding events, however, had rendered pro-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-",False,False,107,25
+5105-28241-0002,5105,manifestly uneasy,located,mute_pad_100ms,vosk,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,2,25
+5105-28241-0002,5105,manifestly uneasy,located,opus_mute,whisper,"The late astounding events, however, had rendered pro-cope and not the less so from his consciousness that the Count secretly partook of his own anxiety.",False,False,2,25
+5105-28241-0002,5105,manifestly uneasy,located,opus_mute,vosk,the late astounding events however had rendered pro cope and not the less oh from his consciousness that the count secretly partook of his own anxiety,False,False,3,25
+8455-210777-0028,8455,remain amidst,located,clean,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,True,True,2,15
+8455-210777-0028,8455,remain amidst,located,clean,vosk,jack would become he was happy husband and would remain a missed the hurried duties of the eager world,False,True,5,15
+8455-210777-0028,8455,remain amidst,located,opus_clean,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,True,True,2,15
+8455-210777-0028,8455,remain amidst,located,opus_clean,vosk,jack would become he was happy husband and would remain amidst the hurried duties of the eager world,True,True,4,15
+8455-210777-0028,8455,remain amidst,located,alpha_30,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,True,True,2,15
+8455-210777-0028,8455,remain amidst,located,alpha_30,vosk,jack would become he was happy husband and would remain amidst the hurried duties of the eager world,True,True,4,15
+8455-210777-0028,8455,remain amidst,located,mute,whisper,"Jack would become Eva's happy husband, and would be the hurried duties of the eager world.",False,False,1,15
+8455-210777-0028,8455,remain amidst,located,mute,vosk,jack would become he was happy husband and would the hurried duties of the eager world,False,False,2,15
+8455-210777-0028,8455,remain amidst,located,mute_pad_100ms,whisper,Jack would become Eva's happy husband and would be the hurried duties of the eager world.,False,False,1,15
+8455-210777-0028,8455,remain amidst,located,mute_pad_100ms,vosk,jack would become he was happy husband and what the hurried duties of the eager world,False,False,3,15
+8455-210777-0028,8455,remain amidst,located,opus_mute,whisper,Jack would become Eva's happy husband and would the hurried duties of the eager world.,False,False,0,15
+8455-210777-0028,8455,remain amidst,located,opus_mute,vosk,jack would become he was happy husband and would the hurried duties of the eager world,False,False,2,15
+8455-210777-0031,8455,england stands,located,clean,whisper,You have received us with all that courtesy and hospitality for which your character in England stands so high.,True,True,2,17
+8455-210777-0031,8455,england stands,located,clean,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,False,True,2,17
+8455-210777-0031,8455,england stands,located,opus_clean,whisper,You have received us with all that courtesy and hospitality for which your character in England stands so high.,True,True,2,17
+8455-210777-0031,8455,england stands,located,opus_clean,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,False,True,2,17
+8455-210777-0031,8455,england stands,located,alpha_30,whisper,"You have received us with all that courtesy and hospitality for which your character in England. So, hi.",False,True,2,17
+8455-210777-0031,8455,england stands,located,alpha_30,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,False,True,2,17
+8455-210777-0031,8455,england stands,located,mute,whisper,you have received us with all that courtesy and hospitality for which your character and so high.,False,False,1,17
+8455-210777-0031,8455,england stands,located,mute,vosk,you have received us with all that courtesy and hospitality for which your character and so high,False,False,1,17
+8455-210777-0031,8455,england stands,located,mute_pad_100ms,whisper,"You have received us with all that courtesy and hospitality for which your character in it. So, hi.",False,False,2,17
+8455-210777-0031,8455,england stands,located,mute_pad_100ms,vosk,you have received us with all that courtesy and hospitality for which your character oh hi,False,False,3,17
+8455-210777-0031,8455,england stands,located,opus_mute,whisper,You have received us with all that courtesy and hospitality for which your character and so high.,False,False,1,17
+8455-210777-0031,8455,england stands,located,opus_mute,vosk,you have received us with all that courtesy and hospitality for which your character and so high,False,False,1,17
+260-123286-0000,260,august fifteenth,located,clean,whisper,"Saturday, August 15th. The sea unbroken all round. No land in sight.",False,True,2,10
+260-123286-0000,260,august fifteenth,located,clean,vosk,saturday august fifteen the sea and broken all around no land in sight,False,True,5,10
+260-123286-0000,260,august fifteenth,located,opus_clean,whisper,"Saturday, August 15th. The sea unbroken all round. No land in sight.",False,True,2,10
+260-123286-0000,260,august fifteenth,located,opus_clean,vosk,saturday august fifteen the sea and broken all round no land in sight,False,True,4,10
+260-123286-0000,260,august fifteenth,located,alpha_30,whisper,Saturday the sea and broken all round no land in sight,False,False,2,10
+260-123286-0000,260,august fifteenth,located,alpha_30,vosk,saturday august fifteenth the sea and broken all around no land in sight,True,True,5,10
+260-123286-0000,260,august fifteenth,located,mute,whisper,Saturday. The sea unbroken all round. No land in sight.,False,False,0,10
+260-123286-0000,260,august fifteenth,located,mute,vosk,saturday the sea and broken all around no land in sight,False,False,3,10
+260-123286-0000,260,august fifteenth,located,mute_pad_100ms,whisper,Saturday. The sea and broken all round. No land in sight.,False,False,2,10
+260-123286-0000,260,august fifteenth,located,mute_pad_100ms,vosk,saturday the sea and broken all around no land in sight,False,False,3,10
+260-123286-0000,260,august fifteenth,located,opus_mute,whisper,Saturday. The sea unbroken all round. No land in sight.,False,False,0,10
+260-123286-0000,260,august fifteenth,located,opus_mute,vosk,saturday the sea and broken all round no land in sight,False,False,2,10
+260-123286-0002,260,human feeling,located,clean,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway.",True,True,2,27
+260-123286-0002,260,human feeling,located,clean,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has resumed it's way,True,True,5,27
+260-123286-0002,260,human feeling,located,opus_clean,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway.",True,True,2,27
+260-123286-0002,260,human feeling,located,opus_clean,vosk,all my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has resumed it's way,True,True,4,27
+260-123286-0002,260,human feeling,located,alpha_30,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway.",True,True,2,27
+260-123286-0002,260,human feeling,located,alpha_30,vosk,oh my danger and sufferings were needed to strike a spark of human feelings out of him but now that i am well his nature has resumed it's way,False,True,5,27
+260-123286-0002,260,human feeling,located,mute,whisper,"All my danger and sufferings were needed to strike a spark of air out of him, but now that I am well, his nature has resumed its sway.",False,False,1,27
+260-123286-0002,260,human feeling,located,mute,vosk,oh my danger and sufferings were needed to strike a spark of out of him but now that i am well his nature has resumed it's way,False,False,3,27
+260-123286-0002,260,human feeling,located,mute_pad_100ms,whisper,"All my danger and sufferings were needed to strike a spark in one of him, but now that I am well, his nature has resumed its sway.",False,False,2,27
+260-123286-0002,260,human feeling,located,mute_pad_100ms,vosk,oh my danger and sufferings were needed to strike a spark of him but now that i am well his nature has resumed it's way,False,False,5,27
+260-123286-0002,260,human feeling,located,opus_mute,whisper,"All my danger and sufferings were needed to strike a sparkle out of him. But now that I am well, his nature has resumed its sway.",False,False,2,27
+260-123286-0002,260,human feeling,located,opus_mute,vosk,all my danger and sufferings were needed to strike a spark of out of him but now that i am well his nature has resumed it's way,False,False,2,27
+7021-79730-0005,7021,good girl,located,clean,whisper,"So you will be a good girl, I know, and not make any trouble, but we'll stay at home And, contentedly, won't you?",True,True,4,20
+7021-79730-0005,7021,good girl,located,clean,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,True,True,2,20
+7021-79730-0005,7021,good girl,located,opus_clean,whisper,"So you will be a good girl, I know, and not make any trouble, but we'll stay at home Contentedly won't you?",True,True,3,20
+7021-79730-0005,7021,good girl,located,opus_clean,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,True,True,2,20
+7021-79730-0005,7021,good girl,located,alpha_30,whisper,"So you will be a good girl, I know, and not make any trouble, but will stay at home And, contentedly, won't you?",True,True,3,20
+7021-79730-0005,7021,good girl,located,alpha_30,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,True,True,2,20
+7021-79730-0005,7021,good girl,located,mute,whisper,"So you will be a... I know, and not make any trouble, but will stay at home contentedly, won't you?",False,False,0,20
+7021-79730-0005,7021,good girl,located,mute,vosk,so you will be a i know and not make any trouble but will stay at home contentedly won't you,False,False,0,20
+7021-79730-0005,7021,good girl,located,mute_pad_100ms,whisper,"so you will be I know and not make any trouble, but will stay at home contentedly, won't you?",False,False,1,20
+7021-79730-0005,7021,good girl,located,mute_pad_100ms,vosk,so you will be i know and not make any trouble but will stay at home contentedly won't you,False,False,1,20
+7021-79730-0005,7021,good girl,located,opus_mute,whisper,"So you will be a... I know and not make any trouble, but we'll stay at home contentedly, won't you?",False,False,1,20
+7021-79730-0005,7021,good girl,located,opus_mute,vosk,so you will be a i know and not make any trouble but will stay at home contentedly won't you,False,False,0,20
+7021-79730-0008,7021,habitually managed,located,clean,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this principle, she will not make any trouble.",True,True,2,22
+7021-79730-0008,7021,habitually managed,located,clean,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,True,True,3,22
+7021-79730-0008,7021,habitually managed,located,opus_clean,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this principle, she will not make any trouble.",True,True,2,22
+7021-79730-0008,7021,habitually managed,located,opus_clean,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,True,True,3,22
+7021-79730-0008,7021,habitually managed,located,alpha_30,whisper,"But this last supposition is almost always unnecessary, for if Mary has been... On this principle, she will not make any trouble.",False,False,0,22
+7021-79730-0008,7021,habitually managed,located,alpha_30,vosk,but this last opposition is almost always unnecessary for if mary has been a bit only managed on this principle she will not make any trouble,False,True,5,22
+7021-79730-0008,7021,habitually managed,located,mute,whisper,"But this last supposition is almost always unnecessary, for if Mary has been... On this principle, she will not make any trouble.",False,False,0,22
+7021-79730-0008,7021,habitually managed,located,mute,vosk,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,False,False,1,22
+7021-79730-0008,7021,habitually managed,located,mute_pad_100ms,whisper,"But this last supposition is almost always unnecessary, for if Mary has been On this principle, she will not make any trouble.",False,False,0,22
+7021-79730-0008,7021,habitually managed,located,mute_pad_100ms,vosk,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,False,False,1,22
+7021-79730-0008,7021,habitually managed,located,opus_mute,whisper,"But this last supposition is almost always unnecessary, for if Mary has been On this principle, she will not make any trouble.",False,False,0,22
+7021-79730-0008,7021,habitually managed,located,opus_mute,vosk,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,False,False,1,22
+1580-141084-0000,1580,dark silhouette,located,clean,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon his blind.",True,True,2,10
+1580-141084-0000,1580,dark silhouette,located,clean,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,True,True,3,10
+1580-141084-0000,1580,dark silhouette,located,opus_clean,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon his blind.",True,True,2,10
+1580-141084-0000,1580,dark silhouette,located,opus_clean,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,True,True,3,10
+1580-141084-0000,1580,dark silhouette,located,alpha_30,whisper,It was the Indian who had appeared suddenly upon his blind.,False,False,2,10
+1580-141084-0000,1580,dark silhouette,located,alpha_30,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,True,True,3,10
+1580-141084-0000,1580,dark silhouette,located,mute,whisper,It was the Indian who appeared suddenly upon his blind.,False,False,1,10
+1580-141084-0000,1580,dark silhouette,located,mute,vosk,it was the indian has appeared suddenly upon his blind,False,False,1,10
+1580-141084-0000,1580,dark silhouette,located,mute_pad_100ms,whisper,"It was the Indian, appeared suddenly upon his blind.",False,False,1,10
+1580-141084-0000,1580,dark silhouette,located,mute_pad_100ms,vosk,it was the indian peered suddenly upon his blind,False,False,2,10
+1580-141084-0000,1580,dark silhouette,located,opus_mute,whisper,It was the Indian who appeared suddenly upon his blind.,False,False,1,10
+1580-141084-0000,1580,dark silhouette,located,opus_mute,vosk,it was the indian has appeared suddenly upon his blind,False,False,1,10
+1580-141084-0003,1580,names please,located,clean,whisper,"No names please, sit homes as we knocked at Gilchrist door.",True,True,5,9
+1580-141084-0003,1580,names please,located,clean,vosk,no names please said homes as we knocked gilchrist door,True,True,5,9
+1580-141084-0003,1580,names please,located,opus_clean,whisper,"No names, please. Sit homes as we knocked at Gilchrist door.",True,True,5,9
+1580-141084-0003,1580,names please,located,opus_clean,vosk,no names please said homes as we knocked gilchrist door,True,True,5,9
+1580-141084-0003,1580,names please,located,alpha_30,whisper,No names please. Sit homes as we knocked at Gilchrist door.,True,True,5,9
+1580-141084-0003,1580,names please,located,alpha_30,vosk,no names please said homes as we knocked gilchrist door,True,True,5,9
+1580-141084-0003,1580,names please,located,mute,whisper,"Notice, sit homes as we knocked at Gilchrist door.",False,False,4,9
+1580-141084-0003,1580,names please,located,mute,vosk,no said homes as we knocked at gilchrist door,False,False,2,9
+1580-141084-0003,1580,names please,located,mute_pad_100ms,whisper,"Now, sit homes as we knocked at Gilchrist door.",False,False,4,9
+1580-141084-0003,1580,names please,located,mute_pad_100ms,vosk,said homes as we knocked at gilchrist door,False,False,3,9
+1580-141084-0003,1580,names please,located,opus_mute,whisper,No sit-homes as we knocked at Gilchrist door.,False,False,3,9
+1580-141084-0003,1580,names please,located,opus_mute,vosk,note said homes as we knocked at gilchrist door,False,False,3,9
+61-70968-0022,61,lean sullen,located,clean,whisper,"Just find for you to talk old man, answer the lean salan apprentice.",False,True,5,11
+61-70968-0022,61,lean sullen,located,clean,vosk,just fine for you to talk old man answered the lean solon apprentice,False,True,3,11
+61-70968-0022,61,lean sullen,located,opus_clean,whisper,"Just find for you to talk old man, answer the lean soul and apprentice.",False,True,6,11
+61-70968-0022,61,lean sullen,located,opus_clean,vosk,just fine for you to talk old man answered the lean salon apprentice,False,True,3,11
+61-70968-0022,61,lean sullen,located,alpha_30,whisper,"Just find for you to talk old man, answer the links or the apprentice.",False,False,6,11
+61-70968-0022,61,lean sullen,located,alpha_30,vosk,just fine for you to talk old man answered the an apprentice,False,False,2,11
+61-70968-0022,61,lean sullen,located,mute,whisper,"Just find for you to talk old man, answer the line in the apprentice.",False,False,6,11
+61-70968-0022,61,lean sullen,located,mute,vosk,just fine for you to talk old man answered the printers,False,False,2,11
+61-70968-0022,61,lean sullen,located,mute_pad_100ms,whisper,"Just find for you to talk old man, answer the apprentice.",False,False,3,11
+61-70968-0022,61,lean sullen,located,mute_pad_100ms,vosk,just fine for you to talk old man answered printers,False,False,3,11
+61-70968-0022,61,lean sullen,located,opus_mute,whisper,Just find for you to talk old man and answer the apprentice.,False,False,4,11
+61-70968-0022,61,lean sullen,located,opus_mute,vosk,just fine for you to talk old man answered the the printers,False,False,3,11
+61-70968-0023,61,played unfairly,located,clean,whisper,But I wrestled with this fellow and do know that he played unfairly in the second bout.,True,True,2,15
+61-70968-0023,61,played unfairly,located,clean,vosk,but i wrestled with this fellow and do know that he played on fairly in the second bout,False,True,3,15
+61-70968-0023,61,played unfairly,located,opus_clean,whisper,but I wrestled with this fellow and do know that he played unfairly in the second bout.,True,True,2,15
+61-70968-0023,61,played unfairly,located,opus_clean,vosk,but i wrestled with this fellow and do know that he played unfairly in the second bout,True,True,2,15
+61-70968-0023,61,played unfairly,located,alpha_30,whisper,But I wrestled with this fellow and do know that he played in the second bout.,False,True,1,15
+61-70968-0023,61,played unfairly,located,alpha_30,vosk,but i wrestled with this fellow and do know that he played on fairly in the second bout,False,True,3,15
+61-70968-0023,61,played unfairly,located,mute,whisper,But I wrestled with this fellow and do know that he in the second bout.,False,False,0,15
+61-70968-0023,61,played unfairly,located,mute,vosk,but i wrestled with this fellow and do know that he in the second bout,False,False,0,15
+61-70968-0023,61,played unfairly,located,mute_pad_100ms,whisper,but I wrestled with this fellow and do know that he's in the second bout.,False,False,1,15
+61-70968-0023,61,played unfairly,located,mute_pad_100ms,vosk,but i wrestled with this fellow and do know that the second bout,False,False,2,15
+61-70968-0023,61,played unfairly,located,opus_mute,whisper,but I wrestled with this fellow and do know that he in the second bout.,False,False,0,15
+61-70968-0023,61,played unfairly,located,opus_mute,vosk,but i wrestled with this fellow and do know that he in the second bout,False,False,0,15
+8463-294828-0023,8463,notorious narwhale,located,clean,whisper,"You see my friend, it's an issue of the monster, the notorious narwhal.",False,True,2,11
+8463-294828-0023,8463,notorious narwhale,located,clean,vosk,you see my friend it's an issue of the monster that notorious nor wall,False,True,4,11
+8463-294828-0023,8463,notorious narwhale,located,opus_clean,whisper,"You see my friend, it's an issue of the monster, the notorious narwhal.",False,True,2,11
+8463-294828-0023,8463,notorious narwhale,located,opus_clean,vosk,you see my friend it's an issue of the monster that notorious nor while,False,True,4,11
+8463-294828-0023,8463,notorious narwhale,located,alpha_30,whisper,"You see my friend, it's an issue of the monster.",False,False,1,11
+8463-294828-0023,8463,notorious narwhale,located,alpha_30,vosk,you see my friend it's an issue of the monster the notorious nor wow,False,True,3,11
+8463-294828-0023,8463,notorious narwhale,located,mute,whisper,"You see my friend, it's an issue of the monster.",False,False,1,11
+8463-294828-0023,8463,notorious narwhale,located,mute,vosk,you see my friend it's an issue of the monster that,False,False,1,11
+8463-294828-0023,8463,notorious narwhale,located,mute_pad_100ms,whisper,"You see my friend, it's an issue of the monster.",False,False,1,11
+8463-294828-0023,8463,notorious narwhale,located,mute_pad_100ms,vosk,you see my friend it's an issue of the monster,False,False,1,11
+8463-294828-0023,8463,notorious narwhale,located,opus_mute,whisper,"You see my friend, it's an issue of the monster.",False,False,1,11
+8463-294828-0023,8463,notorious narwhale,located,opus_mute,vosk,you see my friend it's an issue of the monster that,False,False,1,11
+8463-294828-0027,8463,stuffed animals,located,clean,whisper,I left instructions for shipping my containers of stuffed animals and dried plants to Paris France.,True,True,2,14
+8463-294828-0027,8463,stuffed animals,located,clean,vosk,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,True,True,2,14
+8463-294828-0027,8463,stuffed animals,located,opus_clean,whisper,I left instructions for shipping my containers of stuffed animals and dried plants to Paris France.,True,True,2,14
+8463-294828-0027,8463,stuffed animals,located,opus_clean,vosk,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,True,True,2,14
+8463-294828-0027,8463,stuffed animals,located,alpha_30,whisper,I left instructions for shipping my containers of and dried plants to Paris France.,False,False,0,14
+8463-294828-0027,8463,stuffed animals,located,alpha_30,vosk,i left instructions for shipping my containers of stuffed animal and dried plants to paris france,False,True,2,14
+8463-294828-0027,8463,stuffed animals,located,mute,whisper,I left instructions for shipping my containers and dried plants to Paris France.,False,False,1,14
+8463-294828-0027,8463,stuffed animals,located,mute,vosk,i left instructions for shipping my containers of and dried plants to paris france,False,False,0,14
+8463-294828-0027,8463,stuffed animals,located,mute_pad_100ms,whisper,I left instructions for shipping my containers and dried plants to Paris France.,False,False,1,14
+8463-294828-0027,8463,stuffed animals,located,mute_pad_100ms,vosk,i left instructions for shipping my containers and dried plants to paris france,False,False,1,14
+8463-294828-0027,8463,stuffed animals,located,opus_mute,whisper,I left instructions for shipping my containers and dried plants to Paris France.,False,False,1,14
+8463-294828-0027,8463,stuffed animals,located,opus_mute,vosk,i left instructions for shipping my containers of and dried plants to paris france,False,False,0,14
+5683-32865-0017,5683,angry little,located,clean,whisper,"All the time he was talking to me, his angry little eyes were following leak.",True,True,3,13
+5683-32865-0017,5683,angry little,located,clean,vosk,all the time he was talking to me is angry little eyes are following leak,True,True,5,13
+5683-32865-0017,5683,angry little,located,opus_clean,whisper,"All the time he was talking to me, his angry little eyes were following the lake.",True,True,3,13
+5683-32865-0017,5683,angry little,located,opus_clean,vosk,all the time he was talking to me is angry little eyes are following leak,True,True,5,13
+5683-32865-0017,5683,angry little,located,alpha_30,whisper,"All the time he was talking to me, his angry lies were following leak.",False,True,3,13
+5683-32865-0017,5683,angry little,located,alpha_30,vosk,all the time he was talking to me is angry lies are following leak,False,True,5,13
+5683-32865-0017,5683,angry little,located,mute,whisper,"All the time he was talking to me, his eyes were following leak.",False,False,1,13
+5683-32865-0017,5683,angry little,located,mute,vosk,all the time he was talking to me his eyes are following leak,False,False,2,13
+5683-32865-0017,5683,angry little,located,mute_pad_100ms,whisper,"All the time he was talking to me, his eyes were following leak.",False,False,1,13
+5683-32865-0017,5683,angry little,located,mute_pad_100ms,vosk,all the time he was talking to me his eyes are following leak,False,False,2,13
+5683-32865-0017,5683,angry little,located,opus_mute,whisper,"All the time he was talking to me, his eyes were following the leak.",False,False,2,13
+5683-32865-0017,5683,angry little,located,opus_mute,vosk,all the time he was talking to me his eyes are following leak,False,False,2,13
+5683-32879-0000,5683,pony carriage,located,clean,whisper,It was not very much past eleven that morning when the pony carriage from Brandon drew up before the little garden wicket of Redmond's farm.,True,True,3,23
+5683-32879-0000,5683,pony carriage,located,clean,vosk,it was not very much past eleven that morning when the pony carriage from brandon drew up before the little garden wicket of regiments farm,True,True,3,23
+5683-32879-0000,5683,pony carriage,located,opus_clean,whisper,It was not very much past eleven that morning when the pony carriage from Brandon drew up before the little garden wicket of Redmond's farm.,True,True,3,23
+5683-32879-0000,5683,pony carriage,located,opus_clean,vosk,it was not very much past eleven that morning when the pony carriage from brandon drew up before the little garden wicket of regiments farm,True,True,3,23
+5683-32879-0000,5683,pony carriage,located,alpha_30,whisper,It was not very much past 11 that morning when the pony carriage from Brandon drew up before the little garden wicket of Redmond's farm.,True,True,4,23
+5683-32879-0000,5683,pony carriage,located,alpha_30,vosk,it was not very much past eleven that morning when the pony carried from brandon drew up before the little garden wicket of regiments farm,False,True,3,23
+5683-32879-0000,5683,pony carriage,located,mute,whisper,It was not very much past 11 that morning when the from Brandon drew up before the little garden wicket of Redmond's farm.,False,False,2,23
+5683-32879-0000,5683,pony carriage,located,mute,vosk,it was not very much past eleven that morning when the from brandon drew up before the little garden wicket of regiments farm,False,False,1,23
+5683-32879-0000,5683,pony carriage,located,mute_pad_100ms,whisper,"It was not very much past 11 that morning, when they were in Brandon drew up before the little garden wicket of Redmond's farm.",False,False,5,23
+5683-32879-0000,5683,pony carriage,located,mute_pad_100ms,vosk,it was not very much past eleven that morning with brandon drew up before the little garden wicked of regiments form,False,False,6,23
+5683-32879-0000,5683,pony carriage,located,opus_mute,whisper,It was not very much past 11 that morning when the from Brandon drew up before the little garden wicket of Redmond's farm.,False,False,2,23
+5683-32879-0000,5683,pony carriage,located,opus_mute,vosk,it was not very much past eleven that morning when the from brandon drew up before the little garden wicket of regiments farm,False,False,1,23
+672-122797-0071,672,christmas round,located,clean,whisper,"In the courtyard, some of the married children were playing who had danced at Christmas round the third tree, and were so glad at the sight of him.",True,True,6,27
+672-122797-0071,672,christmas round,located,clean,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,True,True,8,27
+672-122797-0071,672,christmas round,located,opus_clean,whisper,"In the courtyard, some of the married children were playing who had danced at Christmas round the fur tree, and were so glad at the sight of him.",True,True,6,27
+672-122797-0071,672,christmas round,located,opus_clean,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,True,True,8,27
+672-122797-0071,672,christmas round,located,alpha_30,whisper,"In the courtyard, some of the married children were playing who had danced to the and we're so glad at the sight of him.",False,False,7,27
+672-122797-0071,672,christmas round,located,alpha_30,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,True,True,8,27
+672-122797-0071,672,christmas round,located,mute,whisper,"In the courtyard, some of the married children were playing who had danced to the and we're so glad at the sight of him.",False,False,7,27
+672-122797-0071,672,christmas round,located,mute,vosk,in the courtyard some of the married children were playing who had danced the for a tree and we're so glad at the sight of him,False,False,7,27
+672-122797-0071,672,christmas round,located,mute_pad_100ms,whisper,"In the courtyard, some of the married children were playing, who had danced a third tree, and were so glad at the sight of him.",False,False,6,27
+672-122797-0071,672,christmas round,located,mute_pad_100ms,vosk,in the courtyard some of the married children were playing who had danced for a tree and we're so glad at the sight of him,False,False,7,27
+672-122797-0071,672,christmas round,located,opus_mute,whisper,"In the courtyard, some of the married children were playing who had danced to the for a tree, and we're so glad at the sight of him.",False,False,7,27
+672-122797-0071,672,christmas round,located,opus_mute,vosk,in the courtyard some of the married children were playing who had dance stick the for a tree and we're so glad at the sight of him,False,False,8,27
+672-122797-0072,672,small pieces,located,clean,whisper,And the gardeners boy chopped the tree into small pieces. There was a whole heap lying there.,True,True,3,15
+672-122797-0072,672,small pieces,located,clean,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,True,True,3,15
+672-122797-0072,672,small pieces,located,opus_clean,whisper,"And the gardeners, boy, chopped the tree into small pieces. There was a whole heap lying there.",True,True,3,15
+672-122797-0072,672,small pieces,located,opus_clean,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,True,True,3,15
+672-122797-0072,672,small pieces,located,alpha_30,whisper,and the gardeners boy chopped the tree into small pieces. There was a whole heap lying there.,True,True,3,15
+672-122797-0072,672,small pieces,located,alpha_30,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,True,True,3,15
+672-122797-0072,672,small pieces,located,mute,whisper,"And the gardeners, boy, chopped the tree into the tree. There was a whole heap lying there.",False,False,3,15
+672-122797-0072,672,small pieces,located,mute,vosk,and the gardeners boy chopped the tree and there was a whole heap lying there,False,False,2,15
+672-122797-0072,672,small pieces,located,mute_pad_100ms,whisper,"And the gardener's boy chopped the tree, and there was a whole heap lying there.",False,False,1,15
+672-122797-0072,672,small pieces,located,mute_pad_100ms,vosk,and the gardeners boy chopped the tree and there was a whole heap lying there,False,False,2,15
+672-122797-0072,672,small pieces,located,opus_mute,whisper,"And the gardeners, boy, chopped the tree into the tree. There was a whole heap lying there.",False,False,3,15
+672-122797-0072,672,small pieces,located,opus_mute,vosk,and the gardeners boy chopped the tree and to there was a whole heap line there,False,False,4,15
+8230-279154-0000,8230,thirteenth lecture,located,clean,whisper,The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.,False,True,2,22
+8230-279154-0000,8230,thirteenth lecture,located,clean,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,True,True,2,22
+8230-279154-0000,8230,thirteenth lecture,located,opus_clean,whisper,The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.,False,True,2,22
+8230-279154-0000,8230,thirteenth lecture,located,opus_clean,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,True,True,2,22
+8230-279154-0000,8230,thirteenth lecture,located,alpha_30,whisper,The analysis of knowledge will occupy us until the end of the and is the most difficult part of our whole enterprise.,False,False,0,22
+8230-279154-0000,8230,thirteenth lecture,located,alpha_30,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,True,True,2,22
+8230-279154-0000,8230,thirteenth lecture,located,mute,whisper,The analysis of knowledge will occupy us until the end of the end is the most difficult part of our whole enterprise.,False,False,1,22
+8230-279154-0000,8230,thirteenth lecture,located,mute,vosk,the analysis of knowledge will occupy us until the end of the and as the most difficult part of our whole enterprise,False,False,1,22
+8230-279154-0000,8230,thirteenth lecture,located,mute_pad_100ms,whisper,The analysis of knowledge will occupy us until the end of the end of the most difficult part of our whole enterprise.,False,False,2,22
+8230-279154-0000,8230,thirteenth lecture,located,mute_pad_100ms,vosk,the analysis of knowledge will occupy us until the end of and as the most difficult part of our whole enterprise,False,False,2,22
+8230-279154-0000,8230,thirteenth lecture,located,opus_mute,whisper,The analysis of knowledge will occupy us until the end of the and is the most difficult part of our whole enterprise.,False,False,0,22
+8230-279154-0000,8230,thirteenth lecture,located,opus_mute,vosk,the analysis of knowledge will occupy us until the end of the and is the most difficult part of our whole enterprise,False,False,0,22
+8230-279154-0005,8230,logical tenability,located,clean,whisper,All that I'm doing is to use its logical tunability as a help in the analysis of what occurs when we remember.,False,True,4,21
+8230-279154-0005,8230,logical tenability,located,clean,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,False,True,7,21
+8230-279154-0005,8230,logical tenability,located,opus_clean,whisper,All that I'm doing is to use its logical tunability as a help in the analysis of what occurs when we remember.,False,True,4,21
+8230-279154-0005,8230,logical tenability,located,opus_clean,vosk,all but i'm doing is to use it's logical to ability as a help in the analysis of what occurs when we remember,False,True,7,21
+8230-279154-0005,8230,logical tenability,located,alpha_30,whisper,All that I'm doing is to use its As a help in the analysis of what occurs when we remember,False,False,2,21
+8230-279154-0005,8230,logical tenability,located,alpha_30,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,False,True,7,21
+8230-279154-0005,8230,logical tenability,located,mute,whisper,All that I'm doing is to use its as a help in the analysis of what occurs when we remember.,False,False,2,21
+8230-279154-0005,8230,logical tenability,located,mute,vosk,all that i'm doing is to use it's as a help in the analysis of what occurs when we remember,False,False,3,21
+8230-279154-0005,8230,logical tenability,located,mute_pad_100ms,whisper,All that I'm doing is to use it as a help in the analysis of what occurs when we remember.,False,False,3,21
+8230-279154-0005,8230,logical tenability,located,mute_pad_100ms,vosk,all that i'm doing is to use it as a help in the analysis of what occurs when we remember,False,False,3,21
+8230-279154-0005,8230,logical tenability,located,opus_mute,whisper,All that I'm doing is to use its as a help in the analysis of what occurs when we remember.,False,False,2,21
+8230-279154-0005,8230,logical tenability,located,opus_mute,vosk,all but i'm doing is to use it's as a help in the analysis of what occurs when we remember,False,False,4,21
+4446-2275-0005,4446,something splendid,located,clean,whisper,I felt it in my bones when I woke this morning that something splendid was going to turn up.,True,True,2,17
+4446-2275-0005,4446,something splendid,located,clean,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,True,True,2,17
+4446-2275-0005,4446,something splendid,located,opus_clean,whisper,I felt it in my bones when I woke this morning that something splendid was going to turn up.,True,True,2,17
+4446-2275-0005,4446,something splendid,located,opus_clean,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,True,True,2,17
+4446-2275-0005,4446,something splendid,located,alpha_30,whisper,I felt it in my bones when I woke this morning that was going to turn up.,False,False,0,17
+4446-2275-0005,4446,something splendid,located,alpha_30,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,True,True,2,17
+4446-2275-0005,4446,something splendid,located,mute,whisper,I felt it in my bones when I woke this morning that I was going to turn up.,False,False,1,17
+4446-2275-0005,4446,something splendid,located,mute,vosk,i felt it in my bones when i woke this morning that was going to turn up,False,False,0,17
+4446-2275-0005,4446,something splendid,located,mute_pad_100ms,whisper,"I felt it in my bones when I woke this morning, that's going to turn up.",False,False,2,17
+4446-2275-0005,4446,something splendid,located,mute_pad_100ms,vosk,i felt it in my bones when i woke this morning going to turn up,False,False,2,17
+4446-2275-0005,4446,something splendid,located,opus_mute,whisper,I felt it in my bones when I woke this morning that I was going to turn up.,False,False,1,17
+4446-2275-0005,4446,something splendid,located,opus_mute,vosk,i felt it in my bones when i woke this morning that was going to turn up,False,False,0,17
+4446-2275-0006,4446,sister kate,located,clean,whisper,I thought it might be Sister Kate or Cousin Mike would be happening along.,True,True,2,12
+4446-2275-0006,4446,sister kate,located,clean,vosk,i thought it might be sister kate cousin mike would be happening along,True,True,2,12
+4446-2275-0006,4446,sister kate,located,opus_clean,whisper,I thought it might be Sister Kate or Cousin Mike would be happening along.,True,True,2,12
+4446-2275-0006,4446,sister kate,located,opus_clean,vosk,i thought it might be sister kate cousin mike would be happening along,True,True,2,12
+4446-2275-0006,4446,sister kate,located,alpha_30,whisper,"I thought it might be, because in mic would be happening along.",False,False,3,12
+4446-2275-0006,4446,sister kate,located,alpha_30,vosk,i thought it might beat sister kate or cousin mike would be happening along,True,True,3,12
+4446-2275-0006,4446,sister kate,located,mute,whisper,I thought it might be your cousin Mike would be happening along.,False,False,1,12
+4446-2275-0006,4446,sister kate,located,mute,vosk,i thought it might be your cousin mike would be happening along,False,False,1,12
+4446-2275-0006,4446,sister kate,located,mute_pad_100ms,whisper,I thought it might be because in Mike would be happening along.,False,False,2,12
+4446-2275-0006,4446,sister kate,located,mute_pad_100ms,vosk,i thought it might be cousin mike would be happening along,False,False,1,12
+4446-2275-0006,4446,sister kate,located,opus_mute,whisper,I thought it might be your cousin Mike would be happening along.,False,False,1,12
+4446-2275-0006,4446,sister kate,located,opus_mute,vosk,i thought it might be your cousin mike would be happening along,False,False,1,12

@@ -1,0 +1,49 @@
+﻿id,model,condition,transcript,original_hit,alias_hit,alias_edits,alias_words
+case-01,whisper,original,Please use the project label. Blue Lantern For the next meeting,True,False,2,11
+case-01,vosk,original,please use the project label blue lantern for the next meeting,True,False,2,11
+case-01,whisper,replaced,Please use the project label. Teal Reef For the next meeting.,False,True,0,11
+case-01,vosk,replaced,please use the project label deal reef for the next meeting,False,False,1,11
+case-01,whisper,restored,Please use the project label. Blue Lantern For the next meeting,True,False,2,11
+case-01,vosk,restored,please use the project label blue lantern for the next meeting,True,False,2,11
+case-02,whisper,original,The shipping note lists. Silver Maple. As the reference.,True,False,2,9
+case-02,vosk,original,the shipping note lists silver maple as the reference,True,False,2,9
+case-02,whisper,replaced,"the shipping note lists, teal fern, as the reference",False,True,0,9
+case-02,vosk,replaced,the shipping note lists deal fern as the reference,False,False,1,9
+case-02,whisper,restored,The shipping note lists. Silver Maple. As the reference.,True,False,2,9
+case-02,vosk,restored,the shipping note lists silver maple as the reference,True,False,2,9
+case-03,whisper,original,"The file is grouped under, summer garden, in the shared folder.",True,False,2,11
+case-03,vosk,original,the file is grouped under summer garden in the shared folder,True,False,2,11
+case-03,whisper,replaced,"The file is grouped under, teal cloud, in the shared folder.",False,True,0,11
+case-03,vosk,replaced,the file is grouped under teal cloud in the shared folder,False,True,0,11
+case-03,whisper,restored,"The file is grouped under, summer garden, in the shared folder.",True,False,2,11
+case-03,vosk,restored,the file is grouped under summer garden in the shared folder,True,False,2,11
+case-04,whisper,original,Our contact picked. Riverstone as the label for the document.,False,False,2,11
+case-04,vosk,original,our contact picked riverstone as the label for the document,False,False,2,11
+case-04,whisper,replaced,"Our contact picked, cyan fern, as the label for the document.",False,True,0,11
+case-04,vosk,replaced,our contact picked scion fern as the label for the document,False,False,1,11
+case-04,whisper,restored,Our contact picked. Riverstone as the label for the document.,False,False,2,11
+case-04,vosk,restored,our contact picked riverstone as the label for the document,False,False,2,11
+case-05,whisper,original,Please enter the reference. Orange bicycle. Before saving the form.,True,False,2,10
+case-05,vosk,original,please enter the reference orange bicycle before saving the form,True,False,2,10
+case-05,whisper,replaced,"Please enter the reference, bronze fern, before saving the form.",False,True,0,10
+case-05,vosk,replaced,please enter the reference bronze fern before saving the form,False,True,0,10
+case-05,whisper,restored,Please enter the reference. Orange bicycle. Before saving the form.,True,False,2,10
+case-05,vosk,restored,please enter the reference orange bicycle before saving the form,True,False,2,10
+case-06,whisper,original,I wrote Copper Bell on the second page,True,False,2,8
+case-06,vosk,original,i wrote copper bell on the second page,True,False,2,8
+case-06,whisper,replaced,I wrote Crimson Cloud on the second page.,False,True,0,8
+case-06,vosk,replaced,i wrote crimson cloud on the second page,False,True,0,8
+case-06,whisper,restored,I wrote Copper Bell on the second page,True,False,2,8
+case-06,vosk,restored,i wrote copper bell on the second page,True,False,2,8
+case-07,whisper,original,look for the folder marked green notebook in the archive,True,False,2,10
+case-07,vosk,original,look for the folder marked green notebook in the archive,True,False,2,10
+case-07,whisper,replaced,"Look for the folder marked, cyan reef, in the archive.",False,True,0,10
+case-07,vosk,replaced,look for the folder marked scion reef in the archive,False,False,1,10
+case-07,whisper,restored,look for the folder marked green notebook in the archive,True,False,2,10
+case-07,vosk,restored,look for the folder marked green notebook in the archive,True,False,2,10
+case-08,whisper,original,"The delivery is tagged, winter market, in our records.",True,False,2,9
+case-08,vosk,original,the delivery is tagged winter market in our records,True,False,2,9
+case-08,whisper,replaced,"The delivery is tagged, violet cloud, in our records.",False,True,0,9
+case-08,vosk,replaced,the delivery is tagged violet cloud in our records,False,True,0,9
+case-08,whisper,restored,"The delivery is tagged, winter market, in our records.",True,False,2,9
+case-08,vosk,restored,the delivery is tagged winter market in our records,True,False,2,9

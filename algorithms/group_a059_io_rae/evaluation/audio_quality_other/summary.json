@@ -1,0 +1,100 @@
+{
+  "samples": 24,
+  "sample_rate_hz": 16000,
+  "stoi_package": "0.4.1",
+  "pesq_package": "0.0.4",
+  "pesq_mode": "wideband",
+  "comparison": "each original waveform",
+  "si_sdr": "orthogonal projection after subtracting sample means",
+  "exact_match_db_policy": "infinite SNR and SI-SDR are recorded as null for exact PCM",
+  "conditions": {
+    "alpha_30": {
+      "samples": 24,
+      "byte_identical_wav": 0,
+      "snr_db": {
+        "median": 9.068889545966696,
+        "min": 3.5658087790973543,
+        "max": 14.366509323611677
+      },
+      "si_sdr_db": {
+        "median": 8.494621591867201,
+        "min": 1.0556258157116776,
+        "max": 14.204831281542873
+      },
+      "stoi": {
+        "median": 0.9460174693737291,
+        "min": 0.8072199794454773,
+        "max": 0.9749533716419359
+      },
+      "pesq_wb": {
+        "median": 2.820807456970215,
+        "min": 1.9284696578979492,
+        "max": 3.4217867851257324
+      }
+    },
+    "mute": {
+      "samples": 24,
+      "byte_identical_wav": 0,
+      "snr_db": {
+        "median": 8.77442753049096,
+        "min": 3.271347287637867,
+        "max": 14.07206029167635
+      },
+      "si_sdr_db": {
+        "median": 8.155954434501984,
+        "min": 0.5073025785308206,
+        "max": 13.898592191718631
+      },
+      "stoi": {
+        "median": 0.8168769007647738,
+        "min": 0.6418964497158768,
+        "max": 0.9284222799265497
+      },
+      "pesq_wb": {
+        "median": 2.596924901008606,
+        "min": 1.6312658786773682,
+        "max": 3.3082871437072754
+      }
+    },
+    "mute_pad_100ms": {
+      "samples": 24,
+      "byte_identical_wav": 0,
+      "snr_db": {
+        "median": 8.139883834973611,
+        "min": 3.1482577769899818,
+        "max": 12.553599673365863
+      },
+      "si_sdr_db": {
+        "median": 7.416207658541872,
+        "min": 0.271901223714551,
+        "max": 12.293823436995241
+      },
+      "stoi": {
+        "median": 0.7926139320486032,
+        "min": 0.5562444113042145,
+        "max": 0.8866015615893095
+      },
+      "pesq_wb": {
+        "median": 2.373346209526062,
+        "min": 1.1304616928100586,
+        "max": 3.701117753982544
+      }
+    },
+    "restored": {
+      "samples": 24,
+      "byte_identical_wav": 24,
+      "snr_db": null,
+      "si_sdr_db": null,
+      "stoi": {
+        "median": 0.9999999999999997,
+        "min": 0.9999999999999688,
+        "max": 1.0
+      },
+      "pesq_wb": {
+        "median": 4.643888473510742,
+        "min": 4.643888473510742,
+        "max": 4.643888473510742
+      }
+    }
+  }
+}

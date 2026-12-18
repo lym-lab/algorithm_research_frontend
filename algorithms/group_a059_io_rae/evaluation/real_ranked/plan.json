@@ -1,0 +1,1760 @@
+[
+  {
+    "id": "3575-170457-0032",
+    "speaker": 3575,
+    "cohort": "heldout",
+    "keyword": "your absence",
+    "rank": 1,
+    "cosine": 0.6099,
+    "start": "1.860000",
+    "end": "2.549999",
+    "context": "come come i am getting really tired of [MASK]",
+    "alias": "reluctant to",
+    "generation": {
+      "model_output": "[\"[\\\"reluctant to\\\", \\\"constrained by\\\", \\\"certainly to\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "reluctant to",
+        "constrained by",
+        "certainly to"
+      ]
+    },
+    "sha256": "2238a86b64a69cecfaa2713943bb0ce8bdfb103c6062974baee4ba2abb06589d",
+    "initial_alias": "reluctant to",
+    "retries": [],
+    "valid": [
+      "reluctant to",
+      "constrained by",
+      "certainly to"
+    ],
+    "similarity": {
+      "reluctant to": 0.5591407736613618,
+      "constrained by": 0.4618935751075139,
+      "certainly to": 0.5201890660638446
+    }
+  },
+  {
+    "id": "3575-170457-0033",
+    "speaker": 3575,
+    "cohort": "heldout",
+    "keyword": "saturday comes",
+    "rank": 1,
+    "cosine": 0.5702,
+    "start": "1.200000",
+    "end": "2.039999",
+    "context": "saturday after [MASK] round and i can have no hope of hearing your knock at the door and then being told that miss e is come oh dear",
+    "alias": "no more",
+    "generation": {
+      "model_output": "[\"[\\\"no more\\\",\\\"no more\\\",\\\"no more\\\"]\", \"[\\\"no more\\\", \\\"no more\\\", \\\"no more\\\"]\", \"[\\\"resigned from\\\", \\\"broke thei\\\", \\\"replaced me\\\"]\"]",
+      "attempts": 3,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 9,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "no more",
+        "resigned from",
+        "broke thei"
+      ]
+    },
+    "sha256": "48708e3b01852ab5c5971fa91adbe23bceccebe033111e65df5c6a719d0b238b",
+    "initial_alias": "no more",
+    "retries": [],
+    "valid": [
+      "no more",
+      "resigned from"
+    ],
+    "similarity": {
+      "no more": 0.964955321492194,
+      "resigned from": 0.8967945400698472
+    }
+  },
+  {
+    "id": "5105-28241-0000",
+    "speaker": 5105,
+    "cohort": "heldout",
+    "keyword": "her sea",
+    "rank": 1,
+    "cosine": 0.5644,
+    "start": "0.370000",
+    "end": "0.779999",
+    "context": "[MASK] going qualities were excellent and would have amply sufficed for a circumnavigation of the globe",
+    "alias": "stellar expedition",
+    "generation": {
+      "model_output": "[\"[\\\"astronomical journey\\\", \\\"stellar expedition\\\", \\\"extravehicular mission\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "astronomical journey",
+        "stellar expedition",
+        "extravehicular mission"
+      ]
+    },
+    "sha256": "ee372990f644966d916a65b3d0fabb093a69c9ec468484af7548e72f3b72fa73",
+    "initial_alias": "astronomical journey",
+    "retries": [],
+    "valid": [
+      "astronomical journey",
+      "stellar expedition"
+    ],
+    "similarity": {
+      "astronomical journey": 0.7008013011160363,
+      "stellar expedition": 0.7095567903013936
+    }
+  },
+  {
+    "id": "5105-28241-0002",
+    "speaker": 5105,
+    "cohort": "heldout",
+    "keyword": "manifestly uneasy",
+    "rank": 1,
+    "cosine": 0.4601,
+    "start": "3.440000",
+    "end": "4.869999",
+    "context": "the late astounding events however had rendered procope [MASK] and not the less so from his consciousness that the count secretly partook of his own anxiety",
+    "alias": "abandon theoretical",
+    "generation": {
+      "model_output": "[\"[\\\"abandon theoretical\\\", \\\"neglect theology\\\", \\\"abandon theology\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "abandon theoretical",
+        "neglect theology",
+        "abandon theology"
+      ]
+    },
+    "sha256": "bf65338ee65c12da7f081ddbeb156bc7a6ac3b184289f37e99aded18a8fa5198",
+    "initial_alias": "abandon theoretical",
+    "retries": [],
+    "valid": [
+      "abandon theoretical",
+      "neglect theology",
+      "abandon theology"
+    ],
+    "similarity": {
+      "abandon theoretical": 0.9564538316319415,
+      "neglect theology": 0.892294957193734,
+      "abandon theology": 0.8775738523802035
+    }
+  },
+  {
+    "id": "8455-210777-0028",
+    "speaker": 8455,
+    "cohort": "heldout",
+    "keyword": "jack would",
+    "rank": 1,
+    "cosine": 0.571,
+    "start": "0.519999",
+    "end": "1.039999",
+    "context": "[MASK] become eva's happy husband and would remain amidst the hurried duties of the eager world",
+    "alias": "eva becomes",
+    "generation": {
+      "model_output": "[\"[\\\"Eva becomes\\\", \\\"Eva becomes\\\", \\\"Eva becomes\\\"]\", \"[\\\"eva becomes\\\", \\\"eva grows\\\", \\\"eva grows\\\"]\", \"[\\\"becomes acelebrate\\\", \\\"grows tocelebrate\\\", \\\"becomes acelebrate\\\"]\"]",
+      "attempts": 3,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 9,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "eva becomes",
+        "eva grows",
+        "becomes acelebrate"
+      ]
+    },
+    "sha256": "9f4ec23f805b2f9f67671a780864c8ea4d40d678da2edd65f8f24e799c085641",
+    "initial_alias": "eva becomes",
+    "retries": [],
+    "valid": [
+      "eva becomes",
+      "eva grows"
+    ],
+    "similarity": {
+      "eva becomes": 0.8359628902374763,
+      "eva grows": 0.8001756568190027
+    }
+  },
+  {
+    "id": "8455-210777-0031",
+    "speaker": 8455,
+    "cohort": "heldout",
+    "keyword": "hospitality for",
+    "rank": 1,
+    "cosine": 0.492,
+    "start": "2.819999",
+    "end": "4.250000",
+    "context": "you have received us with all that courtesy and [MASK] which your character in england stands so high",
+    "alias": "highly appreciated",
+    "generation": {
+      "model_output": "[\"[\\\"great reassurance\\\", \\\"remarkable recognition\\\", \\\"highly appreciated\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "great reassurance",
+        "remarkable recognition",
+        "highly appreciated"
+      ]
+    },
+    "sha256": "c7d0495c61748b2dd41443bc15e80c6ecc5aaf4b764b7e13ca4ed98437fcc797",
+    "initial_alias": "great reassurance",
+    "retries": [],
+    "valid": [
+      "great reassurance",
+      "remarkable recognition",
+      "highly appreciated"
+    ],
+    "similarity": {
+      "great reassurance": 0.890249478854647,
+      "remarkable recognition": 0.867998240606793,
+      "highly appreciated": 0.8920193654178508
+    }
+  },
+  {
+    "id": "260-123286-0000",
+    "speaker": 260,
+    "cohort": "heldout",
+    "keyword": "sea unbroken",
+    "rank": 1,
+    "cosine": 0.6762,
+    "start": "3.500000",
+    "end": "4.469999",
+    "context": "saturday august fifteenth the [MASK] all round no land in sight",
+    "alias": "finished the",
+    "generation": {
+      "model_output": "[\"[\\\"all hail\\\", \\\"all hail\\\", \\\"all hail\\\"]\", \"[\\\"resumed work\\\", \\\"finished the\\\", \\\"started the\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "all hail",
+        "resumed work",
+        "finished the"
+      ]
+    },
+    "sha256": "be2a972d7d4a6b5c0e5805b2f5cab8182cff9a0878b172b38c684830775b36e5",
+    "initial_alias": "all hail",
+    "retries": [],
+    "valid": [
+      "all hail",
+      "resumed work",
+      "finished the"
+    ],
+    "similarity": {
+      "all hail": 0.7308184087000354,
+      "resumed work": 0.67660449243209,
+      "finished the": 0.8099266978044269
+    }
+  },
+  {
+    "id": "260-123286-0002",
+    "speaker": 260,
+    "cohort": "heldout",
+    "keyword": "his nature",
+    "rank": 1,
+    "cosine": 0.449,
+    "start": "7.869999",
+    "end": "8.409999",
+    "context": "all my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well [MASK] has resumed its sway",
+    "alias": "finished repair",
+    "generation": {
+      "model_output": "[\"[\\\"finished repair\\\", \\\"resumed packing\\\", \\\"started cleaning\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "finished repair",
+        "resumed packing",
+        "started cleaning"
+      ]
+    },
+    "sha256": "47438c7c54bad7f2cfa637e49b08de17171f1f6d0a7a133c3222f3184c54a187",
+    "initial_alias": "finished repair",
+    "retries": [],
+    "valid": [
+      "finished repair",
+      "resumed packing",
+      "started cleaning"
+    ],
+    "similarity": {
+      "finished repair": 0.8024328888987434,
+      "resumed packing": 0.8010476145258522,
+      "started cleaning": 0.6657730913637689
+    }
+  },
+  {
+    "id": "7021-79730-0005",
+    "speaker": 7021,
+    "cohort": "heldout",
+    "keyword": "good girl",
+    "rank": 2,
+    "cosine": 0.3626,
+    "start": "1.220000",
+    "end": "2.119999",
+    "context": "so you will be a [MASK] i know and not make any trouble but will stay at home contentedly won't you",
+    "alias": "ludicrously happy",
+    "generation": {
+      "model_output": "[\"[\\\"ludicrously happy\\\", \\\"depressed entirely\\\", \\\"contentedly athome\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "ludicrously happy",
+        "depressed entirely",
+        "contentedly athome"
+      ]
+    },
+    "sha256": "ec41d5aac6116232c846613de42921ff3651605ab6bec3da6d1e49202014ec0d",
+    "initial_alias": "ludicrously happy",
+    "retries": [],
+    "valid": [
+      "ludicrously happy",
+      "depressed entirely"
+    ],
+    "similarity": {
+      "ludicrously happy": 0.7887276210609641,
+      "depressed entirely": 0.7314235175832453
+    }
+  },
+  {
+    "id": "7021-79730-0008",
+    "speaker": 7021,
+    "cohort": "heldout",
+    "keyword": "principle she",
+    "rank": 1,
+    "cosine": 0.4491,
+    "start": "7.949999",
+    "end": "9.289999",
+    "context": "but this last supposition is almost always unnecessary for if mary has been habitually managed on this [MASK] will not make any trouble",
+    "alias": "dust storm",
+    "generation": {
+      "model_output": "[\"[\\\"tomato patch\\\",\\\"dust storm\\\",\\\"wheat patch\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "tomato patch",
+        "dust storm",
+        "wheat patch"
+      ]
+    },
+    "sha256": "35ea2118f20594a9fccdbd0d3c0f08eebdf20cc9fcc1837e24e4c105d2779200",
+    "initial_alias": "tomato patch",
+    "retries": [],
+    "valid": [
+      "tomato patch",
+      "dust storm",
+      "wheat patch"
+    ],
+    "similarity": {
+      "tomato patch": 0.7478740422479362,
+      "dust storm": 0.7967674858966118,
+      "wheat patch": 0.7578629363561147
+    }
+  },
+  {
+    "id": "1580-141084-0000",
+    "speaker": 1580,
+    "cohort": "heldout",
+    "keyword": "his blind",
+    "rank": 1,
+    "cosine": 0.5086,
+    "start": "3.650000",
+    "end": "4.300000",
+    "context": "it was the indian whose dark silhouette appeared suddenly upon [MASK]",
+    "alias": "stern face",
+    "generation": {
+      "model_output": "[\"[\\\"tangled hair\\\", \\\"swept hair\\\", \\\"stern face\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "tangled hair",
+        "swept hair",
+        "stern face"
+      ]
+    },
+    "sha256": "fc78f6837474265afc36a405ae5aac887173c48015c6d4b63f4522ee2744b97d",
+    "initial_alias": "tangled hair",
+    "retries": [],
+    "valid": [
+      "tangled hair",
+      "swept hair",
+      "stern face"
+    ],
+    "similarity": {
+      "tangled hair": 0.6783786414581567,
+      "swept hair": 0.6418816634428777,
+      "stern face": 0.7314454144889682
+    }
+  },
+  {
+    "id": "1580-141084-0003",
+    "speaker": 1580,
+    "cohort": "heldout",
+    "keyword": "holmes as",
+    "rank": 2,
+    "cosine": 0.6627,
+    "start": "1.840000",
+    "end": "2.490000",
+    "context": "no names please said [MASK] we knocked at gilchrist's door",
+    "alias": "gilchrist said",
+    "generation": {
+      "model_output": "[\"[\\\"stated their\\\", \\\"they knocked\\\", \\\"gilchrist said\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "stated their",
+        "they knocked",
+        "gilchrist said"
+      ]
+    },
+    "sha256": "4eaf332aa7436bf182de3ac3e5873dad7c4a8df75c6ba9c5bd87f5e7b95dba15",
+    "initial_alias": "stated their",
+    "retries": [],
+    "valid": [
+      "stated their",
+      "they knocked",
+      "gilchrist said"
+    ],
+    "similarity": {
+      "stated their": 0.7680560801028533,
+      "they knocked": 0.7669081711726456,
+      "gilchrist said": 0.7817422927498279
+    }
+  },
+  {
+    "id": "61-70968-0022",
+    "speaker": 61,
+    "cohort": "heldout",
+    "keyword": "sullen apprentice",
+    "rank": 1,
+    "cosine": 0.5802,
+    "start": "3.730000",
+    "end": "4.550000",
+    "context": "tis fine for you to talk old man answered the lean [MASK]",
+    "alias": "rolled his",
+    "generation": {
+      "model_output": "[\"[\\\"laughed at\\\", \\\"shook his\\\", \\\"rolled his\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "laughed at",
+        "shook his",
+        "rolled his"
+      ]
+    },
+    "sha256": "66607ac384005d3429abf3548964630223d86262951a66a3d717538f4497fca6",
+    "initial_alias": "laughed at",
+    "retries": [],
+    "valid": [
+      "laughed at",
+      "shook his",
+      "rolled his"
+    ],
+    "similarity": {
+      "laughed at": 0.6907032856731128,
+      "shook his": 0.7198299210223353,
+      "rolled his": 0.7210156103115327
+    }
+  },
+  {
+    "id": "61-70968-0023",
+    "speaker": 61,
+    "cohort": "heldout",
+    "keyword": "wrestled with",
+    "rank": 1,
+    "cosine": 0.6458,
+    "start": "0.839999",
+    "end": "1.389999",
+    "context": "but i [MASK] this fellow and do know that he played unfairly in the second bout",
+    "alias": "battled him",
+    "generation": {
+      "model_output": "[\"[\\\"battled him\\\", \\\"battled him\\\", \\\"battled him\\\"]\", \"[\\\"resumed packing\\\", \\\"finished repairs\\\", \\\"started cleaning\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "battled him",
+        "resumed packing",
+        "finished repairs"
+      ]
+    },
+    "sha256": "52e72e87ce68c09af43f94cd1099021fae0781872e93e5da34f92dc5f88fd853",
+    "initial_alias": "battled him",
+    "retries": [],
+    "valid": [
+      "battled him",
+      "resumed packing",
+      "finished repairs"
+    ],
+    "similarity": {
+      "battled him": 0.8757903624630006,
+      "resumed packing": 0.7008756801269287,
+      "finished repairs": 0.7051913520690125
+    }
+  },
+  {
+    "id": "8463-294828-0023",
+    "speaker": 8463,
+    "cohort": "heldout",
+    "keyword": "notorious narwhale",
+    "rank": 1,
+    "cosine": 0.7128,
+    "start": "3.130000",
+    "end": "4.530000",
+    "context": "you see my friend it's an issue of the monster the [MASK]",
+    "alias": "being found",
+    "generation": {
+      "model_output": "[\"[\\\"being found\\\", \\\"being hunted\\\", \\\"being attacked\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "being found",
+        "being hunted",
+        "being attacked"
+      ]
+    },
+    "sha256": "3531aa3d5cb8fc641633a90af2988ce420c91e8209743d92a03597da44ad6eea",
+    "initial_alias": "being found",
+    "retries": [],
+    "valid": [
+      "being found",
+      "being hunted",
+      "being attacked"
+    ],
+    "similarity": {
+      "being found": 0.6781916049558818,
+      "being hunted": 0.6540891122601702,
+      "being attacked": 0.6684874690092135
+    }
+  },
+  {
+    "id": "8463-294828-0027",
+    "speaker": 8463,
+    "cohort": "heldout",
+    "keyword": "to paris",
+    "rank": 1,
+    "cosine": 0.4547,
+    "start": "4.639999",
+    "end": "5.170000",
+    "context": "i left instructions for shipping my containers of stuffed animals and dried plants [MASK] france",
+    "alias": "at port",
+    "generation": {
+      "model_output": "[\"[\\\"at port\\\", \\\"in port\\\", \\\"in port\\\"]\", \"[\\\"at port\\\", \\\"in port\\\", \\\"in port\\\"]\", \"[\\\"at port\\\", \\\"in port\\\", \\\"on port\\\"]\"]",
+      "attempts": 3,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 9,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "at port",
+        "in port",
+        "on port"
+      ]
+    },
+    "sha256": "2bad6092bab08db5450ce1f27f780a772b46c2af5b14e3b949057d67c7264588",
+    "initial_alias": "at port",
+    "retries": [],
+    "valid": [
+      "at port",
+      "in port",
+      "on port"
+    ],
+    "similarity": {
+      "at port": 0.9640672028944275,
+      "in port": 0.9634203265908091,
+      "on port": 0.9564867096470534
+    }
+  },
+  {
+    "id": "5683-32865-0017",
+    "speaker": 5683,
+    "cohort": "heldout",
+    "keyword": "his angry",
+    "rank": 1,
+    "cosine": 0.4814,
+    "start": "2.250000",
+    "end": "3.140000",
+    "context": "all the time he was talking to me [MASK] little eyes were following lake",
+    "alias": "looking at",
+    "generation": {
+      "model_output": "[\"[\\\"smiling eyes\\\", \\\"looking at\\\", \\\"waterfall imagery\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "smiling eyes",
+        "looking at",
+        "waterfall imagery"
+      ]
+    },
+    "sha256": "f68ac1fc138b6d0613a8763239670afa1faf123b1903fc76b04c3044a3fcf694",
+    "initial_alias": "smiling eyes",
+    "retries": [],
+    "valid": [
+      "smiling eyes",
+      "looking at",
+      "waterfall imagery"
+    ],
+    "similarity": {
+      "smiling eyes": 0.9004748458505607,
+      "looking at": 0.9006814006864721,
+      "waterfall imagery": 0.8128227595365055
+    }
+  },
+  {
+    "id": "5683-32879-0000",
+    "speaker": 5683,
+    "cohort": "heldout",
+    "keyword": "pony carriage",
+    "rank": 1,
+    "cosine": 0.5076,
+    "start": "3.349999",
+    "end": "4.260000",
+    "context": "it was not very much past eleven that morning when the [MASK] from brandon drew up before the little garden wicket of redman's farm",
+    "alias": "past twelve",
+    "generation": {
+      "model_output": "[\"[\\\"past twelve\\\", \\\"after nine\\\", \\\"after ten\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "past twelve",
+        "after nine",
+        "after ten"
+      ]
+    },
+    "sha256": "20faa15b5785415422695fe5f1b2fa31bdb63c8b73e5654f08e966ba5d092307",
+    "initial_alias": "past twelve",
+    "retries": [],
+    "valid": [
+      "past twelve",
+      "after nine",
+      "after ten"
+    ],
+    "similarity": {
+      "past twelve": 0.8710329502299616,
+      "after nine": 0.8637279645788842,
+      "after ten": 0.8637453650195461
+    }
+  },
+  {
+    "id": "672-122797-0071",
+    "speaker": 672,
+    "cohort": "heldout",
+    "keyword": "merry children",
+    "rank": 1,
+    "cosine": 0.5208,
+    "start": "2.000000",
+    "end": "2.839999",
+    "context": "in the court yard some of the [MASK] were playing who had danced at christmas round the fir tree and were so glad at the sight of him",
+    "alias": "jumps on",
+    "generation": {
+      "model_output": "[\"[\\\"gloves on\\\", \\\"jumps on\\\", \\\"swims in\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "gloves on",
+        "jumps on",
+        "swims in"
+      ]
+    },
+    "sha256": "21237e69fe83b6df1225f37d6f1ee77e54e20715b763bf032193df6131ae8245",
+    "initial_alias": "gloves on",
+    "retries": [],
+    "valid": [
+      "gloves on",
+      "jumps on",
+      "swims in"
+    ],
+    "similarity": {
+      "gloves on": 0.8103701723316963,
+      "jumps on": 0.8859892168186948,
+      "swims in": 0.868635499313961
+    }
+  },
+  {
+    "id": "672-122797-0072",
+    "speaker": 672,
+    "cohort": "heldout",
+    "keyword": "the tree",
+    "rank": 1,
+    "cosine": 0.533,
+    "start": "2.509999",
+    "end": "3.089999",
+    "context": "and the gardener's boy chopped [MASK] into small pieces there was a whole heap lying there",
+    "alias": "pear piece",
+    "generation": {
+      "model_output": "[\"[\\\"cobs ofparagus\\\",\\\"bunches ofpeaches\\\",\\\"bunches ofpeaches\\\"]\", \"[\\\"cob ofparagus\\\", \\\"bunches ofpeaches\\\", \\\"afield ofstrawberries\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "cobs ofparagus",
+        "bunches ofpeaches",
+        "cob ofparagus"
+      ]
+    },
+    "sha256": "8d7860e4c6370cb1ff6c9ebc51d1f48199f0d886a077e2243b754b254b21a902",
+    "initial_alias": "cobs ofparagus",
+    "retries": [
+      "[\"pineapple pieces\", \"peach pieces\", \"pear piece\"]"
+    ],
+    "valid": [
+      "pineapple pieces",
+      "peach pieces",
+      "pear piece"
+    ],
+    "similarity": {
+      "pineapple pieces": 0.829432822167386,
+      "peach pieces": 0.8396050750283351,
+      "pear piece": 0.8414105592424579
+    }
+  },
+  {
+    "id": "8230-279154-0000",
+    "speaker": 8230,
+    "cohort": "heldout",
+    "keyword": "thirteenth lecture",
+    "rank": 1,
+    "cosine": 0.5761,
+    "start": "3.480000",
+    "end": "4.730000",
+    "context": "the analysis of knowledge will occupy us until the end of the [MASK] and is the most difficult part of our whole enterprise",
+    "alias": "analysis takes",
+    "generation": {
+      "model_output": "[\"[\\\"analysis takes\\\", \\\"workload lasts\\\", \\\"task is\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "analysis takes",
+        "workload lasts",
+        "task is"
+      ]
+    },
+    "sha256": "bf1fb0794515d16f958344a8145c04ee40fad8f820fafb9e80565a56fca3b58b",
+    "initial_alias": "analysis takes",
+    "retries": [],
+    "valid": [
+      "analysis takes",
+      "workload lasts",
+      "task is"
+    ],
+    "similarity": {
+      "analysis takes": 0.8491458552670372,
+      "workload lasts": 0.7990528701184346,
+      "task is": 0.8429371817755581
+    }
+  },
+  {
+    "id": "8230-279154-0005",
+    "speaker": 8230,
+    "cohort": "heldout",
+    "keyword": "logical tenability",
+    "rank": 1,
+    "cosine": 0.6249,
+    "start": "2.180000",
+    "end": "3.460000",
+    "context": "all that i am doing is to use its [MASK] as a help in the analysis of what occurs when we remember",
+    "alias": "helpful information",
+    "generation": {
+      "model_output": "[\"[\\\"referent of\\\", \\\"helpful information\\\", \\\"subjective analysis\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "referent of",
+        "helpful information",
+        "subjective analysis"
+      ]
+    },
+    "sha256": "380f1f7d03011bfaa71399b30d15931daaf01d50bf4289daff1cf55b9976f88d",
+    "initial_alias": "referent of",
+    "retries": [],
+    "valid": [
+      "referent of",
+      "helpful information",
+      "subjective analysis"
+    ],
+    "similarity": {
+      "referent of": 0.7495056770513375,
+      "helpful information": 0.7716755815545546,
+      "subjective analysis": 0.7284389905937818
+    }
+  },
+  {
+    "id": "4446-2275-0005",
+    "speaker": 4446,
+    "cohort": "heldout",
+    "keyword": "bones when",
+    "rank": 2,
+    "cosine": 0.4387,
+    "start": "1.049999",
+    "end": "1.610000",
+    "context": "i felt it in my [MASK] i woke this morning that something splendid was going to turn up",
+    "alias": "ears of",
+    "generation": {
+      "model_output": "[\"[\\\"ears of\\\",\\\"mouths of\\\",\\\"eyes of\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "ears of",
+        "mouths of",
+        "eyes of"
+      ]
+    },
+    "sha256": "5678c88152797792daaa86dfd924d9118b69497cd44f0985360769bd39274584",
+    "initial_alias": "ears of",
+    "retries": [],
+    "valid": [
+      "ears of",
+      "mouths of",
+      "eyes of"
+    ],
+    "similarity": {
+      "ears of": 0.8566435340099988,
+      "mouths of": 0.8473293749747656,
+      "eyes of": 0.8521926834764303
+    }
+  },
+  {
+    "id": "4446-2275-0006",
+    "speaker": 4446,
+    "cohort": "heldout",
+    "keyword": "sister kate",
+    "rank": 1,
+    "cosine": 0.6716,
+    "start": "1.049999",
+    "end": "1.679999",
+    "context": "i thought it might be [MASK] or cousin mike would be happening along",
+    "alias": "my brother",
+    "generation": {
+      "model_output": "[\"[\\\"my friend\\\",\\\"my brother\\\",\\\"my sister\\\"]\", \"[\\\"my cousin\\\", \\\"my sister\\\", \\\"my uncle\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "my friend",
+        "my brother",
+        "my cousin"
+      ]
+    },
+    "sha256": "40d86969230b5ba6ab131288a43d0b456c147449837c503663d72fcc631eef59",
+    "initial_alias": "my friend",
+    "retries": [],
+    "valid": [
+      "my friend",
+      "my brother",
+      "my cousin"
+    ],
+    "similarity": {
+      "my friend": 0.7405132507878496,
+      "my brother": 0.7567359531152416,
+      "my cousin": 0.7538080601740187
+    }
+  },
+  {
+    "id": "5764-299665-0006",
+    "speaker": 5764,
+    "cohort": "heldout_other",
+    "keyword": "innocent blood",
+    "rank": 1,
+    "cosine": 0.4896,
+    "start": "5.679999",
+    "end": "6.699999",
+    "context": "is he responsible for all the wars that have been waged for all the [MASK] that has been shed",
+    "alias": "he for",
+    "generation": {
+      "model_output": "[\"[\\\"he for\\\", \\\"all the\\\", \\\"have been\\\"]\", \"[\\\"responsible for\\\", \\\"worn out\\\", \\\"worn down\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "he for",
+        "worn out",
+        "worn down"
+      ]
+    },
+    "sha256": "e26ae0af27f57516537ad3b1288b6fe4c2e6f7f11e7f8d3a7d48f71e4c0edaff",
+    "initial_alias": "he for",
+    "retries": [],
+    "valid": [
+      "he for",
+      "worn out",
+      "worn down"
+    ],
+    "similarity": {
+      "he for": 0.860402878171272,
+      "worn out": 0.8259918067343619,
+      "worn down": 0.8352929783771011
+    }
+  },
+  {
+    "id": "5764-299665-0008",
+    "speaker": 5764,
+    "cohort": "heldout_other",
+    "keyword": "religious persecution",
+    "rank": 1,
+    "cosine": 0.5862,
+    "start": "2.589999",
+    "end": "4.329999",
+    "context": "is this god responsible for [MASK] for the inquisition for the thumb screw and rack and for all the instruments of torture",
+    "alias": "was responsible",
+    "generation": {
+      "model_output": "[\"[\\\"had committed\\\", \\\"had committed\\\", \\\"had committed\\\"]\", \"[\\\"had committed\\\", \\\"had been\\\", \\\"had been\\\"]\", \"[\\\"had been\\\", \\\"had committed\\\", \\\"was responsible\\\"]\"]",
+      "attempts": 3,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 9,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "had committed",
+        "had been",
+        "was responsible"
+      ]
+    },
+    "sha256": "d7f013a286c0a25be40389e3602198b171e02226b588e91654df24f3cfbf8658",
+    "initial_alias": "had committed",
+    "retries": [],
+    "valid": [
+      "had committed",
+      "had been",
+      "was responsible"
+    ],
+    "similarity": {
+      "had committed": 0.9407793811550746,
+      "had been": 0.9353021174998308,
+      "was responsible": 0.9414437333906065
+    }
+  },
+  {
+    "id": "6432-63723-0014",
+    "speaker": 6432,
+    "cohort": "heldout_other",
+    "keyword": "charges against",
+    "rank": 2,
+    "cosine": 0.3823,
+    "start": "3.410000",
+    "end": "4.250000",
+    "context": "larch by refusing to appear practically admitted the [MASK] him and did not oppose the separation",
+    "alias": "became embittered",
+    "generation": {
+      "model_output": "[\"[\\\"died of\\\", \\\"became embittered\\\", \\\"left the\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "died of",
+        "became embittered",
+        "left the"
+      ]
+    },
+    "sha256": "4c74db77bb64e26c6e44b0d4d357426a867452b294234ec041a8527043ca3d38",
+    "initial_alias": "died of",
+    "retries": [],
+    "valid": [
+      "died of",
+      "became embittered",
+      "left the"
+    ],
+    "similarity": {
+      "died of": 0.8939277268554215,
+      "became embittered": 0.9151110211011668,
+      "left the": 0.908803202778817
+    }
+  },
+  {
+    "id": "6432-63723-0019",
+    "speaker": 6432,
+    "cohort": "heldout_other",
+    "keyword": "missus darcy",
+    "rank": 1,
+    "cosine": 0.522,
+    "start": "0.790000",
+    "end": "1.529999",
+    "context": "the murder of [MASK] had some time ago been shifted off the front page though it would get back there when the young jeweler was tried",
+    "alias": "resumed packing",
+    "generation": {
+      "model_output": "[\"[\\\"averted thepective\\\", \\\"restored thefront\\\", \\\"tried theyoung\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "averted thepective",
+        "restored thefront",
+        "tried theyoung"
+      ]
+    },
+    "sha256": "7b79eac1090e145dbb6db071a817305b46233dbae287e45185da5d9fc1f29605",
+    "initial_alias": "averted thepective",
+    "retries": [
+      "[\"restored thefront\", \"resumedpackingtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwastriedtheyoungjewelerwas",
+      "[\"resumed packing\", \"finished repairs\", \"started cleaning\"]"
+    ],
+    "valid": [
+      "resumed packing",
+      "finished repairs",
+      "started cleaning"
+    ],
+    "similarity": {
+      "resumed packing": 0.7705016364861135,
+      "finished repairs": 0.7552765554705169,
+      "started cleaning": 0.7392931100583309
+    }
+  },
+  {
+    "id": "2609-156975-0033",
+    "speaker": 2609,
+    "cohort": "heldout_other",
+    "keyword": "jehovah worship",
+    "rank": 1,
+    "cosine": 0.5513,
+    "start": "7.280000",
+    "end": "8.420000",
+    "context": "moses in the home of the midian priest was brought into direct and constant contact with the [MASK]",
+    "alias": "priest breathed",
+    "generation": {
+      "model_output": "[\"[\\\"Moses inhaled\\\", \\\"the midian\\\", \\\"priest breathed\\\"]\", \"[\\\"resumed worship\\\", \\\"finished hispurification\\\", \\\"begun hisburial\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "moses inhaled",
+        "priest breathed",
+        "finished hispurification"
+      ]
+    },
+    "sha256": "e2f85fb890f40aac3e47be1ed246442b84062b123122245d088c7d45852f720c",
+    "initial_alias": "moses inhaled",
+    "retries": [],
+    "valid": [
+      "moses inhaled",
+      "priest breathed"
+    ],
+    "similarity": {
+      "moses inhaled": 0.7920889271329377,
+      "priest breathed": 0.8147972119607584
+    }
+  },
+  {
+    "id": "2609-156975-0034",
+    "speaker": 2609,
+    "cohort": "heldout_other",
+    "keyword": "the wilderness",
+    "rank": 1,
+    "cosine": 0.3693,
+    "start": "6.760000",
+    "end": "7.510000",
+    "context": "the cruel fate of his people and the painful experience in egypt that had driven him into [MASK] prepared his mind to receive this training",
+    "alias": "abrupt shock",
+    "generation": {
+      "model_output": "[\"[\\\"abrupt shock\\\", \\\"bitter tears\\\", \\\"desperate crisis\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "abrupt shock",
+        "bitter tears",
+        "desperate crisis"
+      ]
+    },
+    "sha256": "8143435bf7c16276c4da75d70bda912c1e4c899df889dc67e2cd16d51ee89642",
+    "initial_alias": "abrupt shock",
+    "retries": [],
+    "valid": [
+      "abrupt shock",
+      "bitter tears",
+      "desperate crisis"
+    ],
+    "similarity": {
+      "abrupt shock": 0.9366210738730828,
+      "bitter tears": 0.9162982952589642,
+      "desperate crisis": 0.9259582292473323
+    }
+  },
+  {
+    "id": "1998-29454-0045",
+    "speaker": 1998,
+    "cohort": "heldout_other",
+    "keyword": "out sonny",
+    "rank": 1,
+    "cosine": 0.6007,
+    "start": "0.409999",
+    "end": "1.009999",
+    "context": "step [MASK] or we'll never get there this side christmas",
+    "alias": "in two",
+    "generation": {
+      "model_output": "[\"[\\\"in two\\\", \\\"if you\\\", \\\"before you\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "in two",
+        "if you",
+        "before you"
+      ]
+    },
+    "sha256": "089b574204218d8282bd5176208ac442843813fa4e167423b6cdfe2f5953207c",
+    "initial_alias": "in two",
+    "retries": [],
+    "valid": [
+      "in two",
+      "if you",
+      "before you"
+    ],
+    "similarity": {
+      "in two": 0.7174832973895495,
+      "if you": 0.7048208099876263,
+      "before you": 0.6937246908948536
+    }
+  },
+  {
+    "id": "1998-15444-0001",
+    "speaker": 1998,
+    "cohort": "heldout_other",
+    "keyword": "to symptoms",
+    "rank": 1,
+    "cosine": 0.4304,
+    "start": "1.840000",
+    "end": "2.589999",
+    "context": "he should make inquiries as [MASK] and time at which food or medicine was last taken",
+    "alias": "when meals",
+    "generation": {
+      "model_output": "[\"[\\\"when meals\\\" , \\\"when meals\\\" , \\\"when meals\\\"]\", \"[\\\"when meals\\\", \\\"when food\\\", \\\"when medicine\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "when meals",
+        "when food",
+        "when medicine"
+      ]
+    },
+    "sha256": "cd410079d3d74f4d555bbc87db327e627f10af417e2560b349b6946797ce637f",
+    "initial_alias": "when meals",
+    "retries": [],
+    "valid": [
+      "when meals",
+      "when food",
+      "when medicine"
+    ],
+    "similarity": {
+      "when meals": 0.9218786275023909,
+      "when food": 0.9156685643237803,
+      "when medicine": 0.9197749859466153
+    }
+  },
+  {
+    "id": "7902-96591-0002",
+    "speaker": 7902,
+    "cohort": "heldout_other",
+    "keyword": "frightened tones",
+    "rank": 1,
+    "cosine": 0.6535,
+    "start": "3.859999",
+    "end": "4.639999",
+    "context": "and and you have not found out anything came in quick [MASK]",
+    "alias": "door lock",
+    "generation": {
+      "model_output": "[\"[\\\"iron door\\\", \\\"door lock\\\", \\\"keyhole lock\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "iron door",
+        "door lock",
+        "keyhole lock"
+      ]
+    },
+    "sha256": "9a3274d64d713c813eff79d2967052234024391cca46eb8667de350a70e56f45",
+    "initial_alias": "iron door",
+    "retries": [],
+    "valid": [
+      "iron door",
+      "door lock",
+      "keyhole lock"
+    ],
+    "similarity": {
+      "iron door": 0.5254492721907513,
+      "door lock": 0.5436523769766146,
+      "keyhole lock": 0.44680193716983785
+    }
+  },
+  {
+    "id": "7902-96591-0003",
+    "speaker": 7902,
+    "cohort": "heldout_other",
+    "keyword": "great trouble",
+    "rank": 1,
+    "cosine": 0.4314,
+    "start": "2.109999",
+    "end": "2.660000",
+    "context": "i wish you would believe me that i am in as [MASK] about it as you are",
+    "alias": "as well",
+    "generation": {
+      "model_output": "[\"[\\\"just as\\\", \\\"like as\\\", \\\"as well\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "just as",
+        "like as",
+        "as well"
+      ]
+    },
+    "sha256": "e20ac66519ef005af6e049cc9009691e639b994f421f41e98b44702dc8b5cf53",
+    "initial_alias": "just as",
+    "retries": [],
+    "valid": [
+      "just as",
+      "like as",
+      "as well"
+    ],
+    "similarity": {
+      "just as": 0.6905322902326753,
+      "like as": 0.6783118817173759,
+      "as well": 0.6976132843559922
+    }
+  },
+  {
+    "id": "1688-142285-0052",
+    "speaker": 1688,
+    "cohort": "heldout_other",
+    "keyword": "court opening",
+    "rank": 1,
+    "cosine": 0.5745,
+    "start": "2.250000",
+    "end": "3.759999",
+    "context": "as they turned up into a small [MASK] out of a squalid street bessy said",
+    "alias": "small alley",
+    "generation": {
+      "model_output": "[\"[\\\"molehill street\\\", \\\"molehill alley\\\", \\\"molehill street\\\"]\", \"[\\\"small alley\\\", \\\"small street\\\", \\\"large alley\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "molehill street",
+        "molehill alley",
+        "small alley"
+      ]
+    },
+    "sha256": "7c8b9bc118c27fe197955e39afd5a0a33daa6f68abcb7878c28e42b1bbd151a2",
+    "initial_alias": "molehill street",
+    "retries": [],
+    "valid": [
+      "molehill street",
+      "molehill alley",
+      "small alley"
+    ],
+    "similarity": {
+      "molehill street": 0.7384856713321646,
+      "molehill alley": 0.6902344148457504,
+      "small alley": 0.7420126615019365
+    }
+  },
+  {
+    "id": "1688-142285-0056",
+    "speaker": 1688,
+    "cohort": "heldout_other",
+    "keyword": "bessy took",
+    "rank": 1,
+    "cosine": 0.5288,
+    "start": "0.509999",
+    "end": "1.049999",
+    "context": "[MASK] a long and feverish draught and then fell back and shut her eyes",
+    "alias": "fell asleep",
+    "generation": {
+      "model_output": "[\"[\\\"breathing deeply\\\", \\\"slept on\\\", \\\"fell asleep\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "breathing deeply",
+        "slept on",
+        "fell asleep"
+      ]
+    },
+    "sha256": "4d8d3a82b620a57746d45810f2eec212d37a486688eb68f5050763b1c06b5b64",
+    "initial_alias": "breathing deeply",
+    "retries": [],
+    "valid": [
+      "breathing deeply",
+      "slept on",
+      "fell asleep"
+    ],
+    "similarity": {
+      "breathing deeply": 0.7761306369628929,
+      "slept on": 0.8158745593790799,
+      "fell asleep": 0.838416415996789
+    }
+  },
+  {
+    "id": "5484-24317-0029",
+    "speaker": 5484,
+    "cohort": "heldout_other",
+    "keyword": "woman who",
+    "rank": 2,
+    "cosine": 0.5021,
+    "start": "0.670000",
+    "end": "1.159999",
+    "context": "a [MASK] yearns for the regard of all men and makes love a toy easily lessens the demands she imposes upon individuals",
+    "alias": "an uncertainly",
+    "generation": {
+      "model_output": "[\"[\\\"an uncertainly\\\", \\\"aurora borealis\\\", \\\"aesthetic critique\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "an uncertainly",
+        "aurora borealis",
+        "aesthetic critique"
+      ]
+    },
+    "sha256": "8df153af280a9873f350956b3d63e7b2438ef35c2888e126123c2a57089475c4",
+    "initial_alias": "an uncertainly",
+    "retries": [],
+    "valid": [
+      "an uncertainly",
+      "aurora borealis",
+      "aesthetic critique"
+    ],
+    "similarity": {
+      "an uncertainly": 0.9016908332217567,
+      "aurora borealis": 0.6947919500229026,
+      "aesthetic critique": 0.7720173902866939
+    }
+  },
+  {
+    "id": "5484-24317-0030",
+    "speaker": 5484,
+    "cohort": "heldout_other",
+    "keyword": "althea did",
+    "rank": 1,
+    "cosine": 0.5034,
+    "start": "5.949999",
+    "end": "6.590000",
+    "context": "only even though love has wholly disappeared she still claims consideration and [MASK] not wish to lose hermon's regard",
+    "alias": "resisted rejection",
+    "generation": {
+      "model_output": "[\"[\\\"remained friends\\\", \\\"dissolved relationship\\\", \\\"resisted rejection\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "remained friends",
+        "dissolved relationship",
+        "resisted rejection"
+      ]
+    },
+    "sha256": "9c419a7f7b8705577da13c106f0a3d55e3f1fcd83278b914b740f53b4f448d81",
+    "initial_alias": "remained friends",
+    "retries": [],
+    "valid": [
+      "remained friends",
+      "dissolved relationship",
+      "resisted rejection"
+    ],
+    "similarity": {
+      "remained friends": 0.7995585081792298,
+      "dissolved relationship": 0.8051090359479647,
+      "resisted rejection": 0.831283499033436
+    }
+  },
+  {
+    "id": "3005-163390-0018",
+    "speaker": 3005,
+    "cohort": "heldout_other",
+    "keyword": "well henry",
+    "rank": 1,
+    "cosine": 0.6204,
+    "start": "0.389999",
+    "end": "1.529999",
+    "context": "[MASK] he takes a notion he wants to get up some trouble with this country",
+    "alias": "requests information",
+    "generation": {
+      "model_output": "[\"[\\\"solicits advice\\\", \\\"asks forclarification\\\", \\\"requests information\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "solicits advice",
+        "asks forclarification",
+        "requests information"
+      ]
+    },
+    "sha256": "8ff6f0ef512a50b6573ef9d8411e9769aee61ec47aad765de94418ecb5b69a20",
+    "initial_alias": "solicits advice",
+    "retries": [],
+    "valid": [
+      "requests information"
+    ],
+    "similarity": {
+      "requests information": 0.5879486262834813
+    }
+  },
+  {
+    "id": "3005-163390-0020",
+    "speaker": 3005,
+    "cohort": "heldout_other",
+    "keyword": "kings and",
+    "rank": 2,
+    "cosine": 0.695,
+    "start": "2.329999",
+    "end": "3.380000",
+    "context": "all i say is kings is [MASK] you got to make allowances",
+    "alias": "for aye",
+    "generation": {
+      "model_output": "[\"[\\\"in exchange\\\", \\\"in exchange\\\", \\\"in exchange\\\"]\", \"[\\\"in return\\\", \\\"in exchange\\\", \\\"for aye\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "in exchange",
+        "in return",
+        "for aye"
+      ]
+    },
+    "sha256": "c990c254eb9e4c3f8710fb48cef94903c57aa2c2c03275f1b30236d0de2c66ca",
+    "initial_alias": "in exchange",
+    "retries": [],
+    "valid": [
+      "in exchange",
+      "in return",
+      "for aye"
+    ],
+    "similarity": {
+      "in exchange": 0.9005760690332665,
+      "in return": 0.8882267160895153,
+      "for aye": 0.9276419524635711
+    }
+  },
+  {
+    "id": "4198-12259-0001",
+    "speaker": 4198,
+    "cohort": "heldout_other",
+    "keyword": "weeping glass",
+    "rank": 1,
+    "cosine": 0.7354,
+    "start": "7.719999",
+    "end": "8.399999",
+    "context": "so my friend so whip me off this glass neatly bring me hither some claret a full [MASK] till it run over",
+    "alias": "to the",
+    "generation": {
+      "model_output": "[\"[\\\"back from\\\", \\\"beyond the\\\", \\\"beyond the\\\"]\", \"[\\\"to the\\\", \\\"to the\\\", \\\"over the\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "back from",
+        "beyond the",
+        "to the"
+      ]
+    },
+    "sha256": "04850f7c0b97d33896bf30af461cdfe1ad85f0e79bade96675f9f32fc0ced43d",
+    "initial_alias": "back from",
+    "retries": [],
+    "valid": [
+      "back from",
+      "beyond the",
+      "to the"
+    ],
+    "similarity": {
+      "back from": 0.8665154621483957,
+      "beyond the": 0.8750130455027292,
+      "to the": 0.8870700619148716
+    }
+  },
+  {
+    "id": "4198-12259-0004",
+    "speaker": 4198,
+    "cohort": "heldout_other",
+    "keyword": "our drink",
+    "rank": 1,
+    "cosine": 0.5007,
+    "start": "2.890000",
+    "end": "3.460000",
+    "context": "by the belly of sanct buff let us talk of [MASK] i never drink but at my hours like the pope's mule",
+    "alias": "the pope",
+    "generation": {
+      "model_output": "[\"[\\\"honor andself\\\", \\\"soulmate andbeauty\\\", \\\"soulmate andbeauty\\\"]\", \"[\\\"the belly\\\", \\\"the pope\\\", \\\"the pope\\\"]\"]",
+      "attempts": 2,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "honor andself",
+        "soulmate andbeauty",
+        "the pope"
+      ]
+    },
+    "sha256": "61fe50a8253b31d067c5ff4139579bd59bcf0eca8ea4d6b79f47eb7c64e90aeb",
+    "initial_alias": "honor andself",
+    "retries": [],
+    "valid": [
+      "the pope"
+    ],
+    "similarity": {
+      "the pope": 0.9360358969778256
+    }
+  },
+  {
+    "id": "3997-180294-0000",
+    "speaker": 3997,
+    "cohort": "heldout_other",
+    "keyword": "duke comes",
+    "rank": 1,
+    "cosine": 0.5551,
+    "start": "0.319999",
+    "end": "1.100000",
+    "context": "the [MASK] every morning they will tell him when he comes that i am asleep and perhaps he will wait until i wake",
+    "alias": "in bed",
+    "generation": {
+      "model_output": "[\"[\\\"in thebed\\\",\\\"in bed\\\",\\\"lying down\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "in thebed",
+        "in bed",
+        "lying down"
+      ]
+    },
+    "sha256": "960bbb8edc0f813a1aed51942b2a15482ec2f60fc4aea73e4c43bc641b602f18",
+    "initial_alias": "in thebed",
+    "retries": [],
+    "valid": [
+      "in bed",
+      "lying down"
+    ],
+    "similarity": {
+      "in bed": 0.7318089727905149,
+      "lying down": 0.7263549436928203
+    }
+  },
+  {
+    "id": "3997-180294-0001",
+    "speaker": 3997,
+    "cohort": "heldout_other",
+    "keyword": "ask for",
+    "rank": 1,
+    "cosine": 0.579,
+    "start": "3.130000",
+    "end": "3.549999",
+    "context": "yes but if i should already [MASK] something what",
+    "alias": "have it",
+    "generation": {
+      "model_output": "[\"[\\\"did it\\\", \\\"did it\\\", \\\"do it\\\"]\", \"[\\\"asked for\\\", \\\"asked for\\\", \\\"asked for\\\"]\", \"[\\\"have it\\\", \\\"get it\\\", \\\"make it\\\"]\"]",
+      "attempts": 3,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 9,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "did it",
+        "do it",
+        "have it"
+      ]
+    },
+    "sha256": "d0dc965b6937e97183249dcd74afa7177a05ade49edc120611c85d746085a9ba",
+    "initial_alias": "did it",
+    "retries": [],
+    "valid": [
+      "did it",
+      "do it",
+      "have it"
+    ],
+    "similarity": {
+      "did it": 0.6407530744726601,
+      "do it": 0.6741976894010869,
+      "have it": 0.6929243575414433
+    }
+  },
+  {
+    "id": "3528-168669-0124",
+    "speaker": 3528,
+    "cohort": "heldout_other",
+    "keyword": "coffin father",
+    "rank": 1,
+    "cosine": 0.7612,
+    "start": "1.509999",
+    "end": "2.180000",
+    "context": "what is to be done with that [MASK] fauvent",
+    "alias": "burning it",
+    "generation": {
+      "model_output": "[\"[\\\"recycling it\\\", \\\"dumping it\\\", \\\"burning it\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "recycling it",
+        "dumping it",
+        "burning it"
+      ]
+    },
+    "sha256": "ef7b141d1a1c84bbb0cbd152f66c6a4820799a8cbe1c203dae94af69caf32ea4",
+    "initial_alias": "recycling it",
+    "retries": [],
+    "valid": [
+      "recycling it",
+      "dumping it",
+      "burning it"
+    ],
+    "similarity": {
+      "recycling it": 0.3538177695797544,
+      "dumping it": 0.44181652281397976,
+      "burning it": 0.5023076557872079
+    }
+  },
+  {
+    "id": "3528-168669-0129",
+    "speaker": 3528,
+    "cohort": "heldout_other",
+    "keyword": "the coffin",
+    "rank": 1,
+    "cosine": 0.5363,
+    "start": "1.240000",
+    "end": "1.710000",
+    "context": "i will put earth in [MASK] reverend mother that will produce the effect of a corpse",
+    "alias": "ha ha",
+    "generation": {
+      "model_output": "[\"[\\\"hijacked thechurch\\\", \\\"deceivedthepeopleandcausedthemtodieintheicebathtubthetakenawayfromthemislandsoftheearthandtheearthitselfcannotberecoveredandwillneverberecoveredthemightnotbeabletorecoverthemustnotbeabletorecoverthemustnotbeabletorecoverthemightnotbeabletore\", \"[\\\"aha ha\\\", \\\"ha ha\\\", \\\"ha ha\\\"]\", \"[\\\"ha ha\\\", \\\"ha ha\\\", \\\"ha ha\\\"]\"]",
+      "attempts": 3,
+      "json_array_of_three_strings": false,
+      "well_formed_two_word_candidates": 6,
+      "distinct_accepted_candidates": 2,
+      "accepted_candidates": [
+        "aha ha",
+        "ha ha"
+      ]
+    },
+    "sha256": "ac938df4157c28b1e7adcbc8e03173b88f59bdcb3a804cc61381c64605c6d62f",
+    "initial_alias": "aha ha",
+    "retries": [],
+    "valid": [
+      "aha ha",
+      "ha ha"
+    ],
+    "similarity": {
+      "aha ha": 0.9238186277427723,
+      "ha ha": 0.9319046839828333
+    }
+  },
+  {
+    "id": "8461-281231-0006",
+    "speaker": 8461,
+    "cohort": "heldout_other",
+    "keyword": "apartments woman",
+    "rank": 1,
+    "cosine": 0.502,
+    "start": "4.400000",
+    "end": "6.409999",
+    "context": "rememberest thou the magazine of fuel that is stored beneath these [MASK]",
+    "alias": "wasted fuel",
+    "generation": {
+      "model_output": "[\"[\\\"wasted fuel\\\", \\\"fossil fuel\\\", \\\"coal fuel\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "wasted fuel",
+        "fossil fuel",
+        "coal fuel"
+      ]
+    },
+    "sha256": "2c2c88ba4645822618a5e58148dbf22fab03ffabb9df949ffd01f0739aa43d43",
+    "initial_alias": "wasted fuel",
+    "retries": [],
+    "valid": [
+      "wasted fuel",
+      "fossil fuel",
+      "coal fuel"
+    ],
+    "similarity": {
+      "wasted fuel": 0.7762776515969814,
+      "fossil fuel": 0.7247408862256179,
+      "coal fuel": 0.705067981852966
+    }
+  },
+  {
+    "id": "8461-281231-0007",
+    "speaker": 8461,
+    "cohort": "heldout_other",
+    "keyword": "fast rising",
+    "rank": 1,
+    "cosine": 0.4514,
+    "start": "0.870000",
+    "end": "1.940000",
+    "context": "they are [MASK] at least said ulrica and a signal shall soon wave to warn the besiegers to press hard upon those who would extinguish them",
+    "alias": "pushed forward",
+    "generation": {
+      "model_output": "[\"[\\\"launched surprise\\\", \\\"sent airing\\\", \\\"pushed forward\\\"]\"]",
+      "attempts": 1,
+      "json_array_of_three_strings": true,
+      "well_formed_two_word_candidates": 3,
+      "distinct_accepted_candidates": 3,
+      "accepted_candidates": [
+        "launched surprise",
+        "sent airing",
+        "pushed forward"
+      ]
+    },
+    "sha256": "6299004fceb18591ac52d51e135431b843b6e7c24f504d2c308a952fafb62e18",
+    "initial_alias": "launched surprise",
+    "retries": [],
+    "valid": [
+      "launched surprise",
+      "sent airing",
+      "pushed forward"
+    ],
+    "similarity": {
+      "launched surprise": 0.8599951716516814,
+      "sent airing": 0.7974578046534948,
+      "pushed forward": 0.8741876412078358
+    }
+  }
+]

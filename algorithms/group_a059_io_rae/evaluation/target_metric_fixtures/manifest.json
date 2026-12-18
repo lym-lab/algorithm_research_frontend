@@ -1,0 +1,55 @@
+{
+  "source": "Original synthetic corpus and independently audible SAPI phrases",
+  "tts_voice": "Microsoft Zira Desktop - English (United States)",
+  "sample_rate_hz": 16000,
+  "cases": [
+    {
+      "id": "case-01",
+      "target": "amber kite",
+      "spoken_wav": "case-01-spoken.wav",
+      "sha256": "d0fb123ce3a46a801501331ff7bafb1b632f2ea894e075de01427929405ab28c"
+    },
+    {
+      "id": "case-02",
+      "target": "velvet comet",
+      "spoken_wav": "case-02-spoken.wav",
+      "sha256": "1314e1e22e5aa8f4657da90a0b062561601c91c9ac4163b8488662808778fd13"
+    },
+    {
+      "id": "case-03",
+      "target": "misty meadow",
+      "spoken_wav": "case-03-spoken.wav",
+      "sha256": "81619a8247db38a54a9814bffe367be2d88bb93a522e9de526e9773f6ca6e586"
+    },
+    {
+      "id": "case-04",
+      "target": "purple ribbon",
+      "spoken_wav": "case-04-spoken.wav",
+      "sha256": "c476513bd95c72a2018d1e8e51d5c2c248726ebb11533022494a9e39f8e956c4"
+    },
+    {
+      "id": "case-05",
+      "target": "ivory marble",
+      "spoken_wav": "case-05-spoken.wav",
+      "sha256": "0d8001ecbfbff2af379591dca713ad6a3bcc1270ac1379e1c14ed36e786eb4b5"
+    },
+    {
+      "id": "case-06",
+      "target": "golden candle",
+      "spoken_wav": "case-06-spoken.wav",
+      "sha256": "d3bd8e6e5bc394e3bdd4de05dd24712cfe737220d559a0ee2c662efbbcaa4424"
+    },
+    {
+      "id": "case-07",
+      "target": "quiet harbor",
+      "spoken_wav": "case-07-spoken.wav",
+      "sha256": "4b79f778f7bd523e5c8e73480481be340d42adec8d10830d77cc845681a6f573"
+    },
+    {
+      "id": "case-08",
+      "target": "violet feather",
+      "spoken_wav": "case-08-spoken.wav",
+      "sha256": "e625274bbfa074a27278e13c686d559c876334b34f193ad07b3dc7e13c7c53d4"
+    }
+  ]
+}

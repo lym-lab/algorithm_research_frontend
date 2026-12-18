@@ -1,0 +1,95 @@
+{
+  "corpus": "fixed 12-utterance LibriSpeech subset",
+  "intervals": "MFA on reference transcripts",
+  "whisper_revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+  "whisper_version": "1.2.1",
+  "vosk_version": "0.3.45",
+  "vosk_model": "vosk-model-small-en-us-0.15",
+  "peak_adaptive_rule": "min(30, 5 * max(1, ceil(normalized masked peak / 0.1)))",
+  "recognizers": {
+    "whisper": {
+      "samples": 12,
+      "clean_phrase_hits": 11,
+      "conditions": {
+        "original": {
+          "phrase_hits_all": 11,
+          "phrase_hits_on_clean_recognized": 11,
+          "public_word_edits": 34,
+          "public_reference_words": 131
+        },
+        "alpha_5": {
+          "phrase_hits_all": 11,
+          "phrase_hits_on_clean_recognized": 11,
+          "public_word_edits": 33,
+          "public_reference_words": 131
+        },
+        "alpha_15": {
+          "phrase_hits_all": 7,
+          "phrase_hits_on_clean_recognized": 7,
+          "public_word_edits": 30,
+          "public_reference_words": 131
+        },
+        "alpha_30": {
+          "phrase_hits_all": 2,
+          "phrase_hits_on_clean_recognized": 2,
+          "public_word_edits": 21,
+          "public_reference_words": 131
+        },
+        "peak_adaptive": {
+          "phrase_hits_all": 6,
+          "phrase_hits_on_clean_recognized": 6,
+          "public_word_edits": 30,
+          "public_reference_words": 131
+        },
+        "mute": {
+          "phrase_hits_all": 0,
+          "phrase_hits_on_clean_recognized": 0,
+          "public_word_edits": 20,
+          "public_reference_words": 131
+        }
+      }
+    },
+    "vosk": {
+      "samples": 12,
+      "clean_phrase_hits": 10,
+      "conditions": {
+        "original": {
+          "phrase_hits_all": 10,
+          "phrase_hits_on_clean_recognized": 10,
+          "public_word_edits": 34,
+          "public_reference_words": 131
+        },
+        "alpha_5": {
+          "phrase_hits_all": 10,
+          "phrase_hits_on_clean_recognized": 10,
+          "public_word_edits": 34,
+          "public_reference_words": 131
+        },
+        "alpha_15": {
+          "phrase_hits_all": 10,
+          "phrase_hits_on_clean_recognized": 10,
+          "public_word_edits": 34,
+          "public_reference_words": 131
+        },
+        "alpha_30": {
+          "phrase_hits_all": 10,
+          "phrase_hits_on_clean_recognized": 10,
+          "public_word_edits": 34,
+          "public_reference_words": 131
+        },
+        "peak_adaptive": {
+          "phrase_hits_all": 10,
+          "phrase_hits_on_clean_recognized": 10,
+          "public_word_edits": 35,
+          "public_reference_words": 131
+        },
+        "mute": {
+          "phrase_hits_all": 0,
+          "phrase_hits_on_clean_recognized": 0,
+          "public_word_edits": 14,
+          "public_reference_words": 131
+        }
+      }
+    }
+  }
+}

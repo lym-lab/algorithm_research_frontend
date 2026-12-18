@@ -1,0 +1,62 @@
+{
+  "coefficient_range": [
+    -15,
+    15
+  ],
+  "block_size": 2,
+  "bits_per_block": 5,
+  "message_metadata_bytes": 28,
+  "regressions": {
+    "stereo_metadata_and_peak_int16": true,
+    "capacity_boundary": true,
+    "corrupt_or_truncated_rejected": true,
+    "invalid_coefficients_rejected": true
+  },
+  "cohorts": {
+    "synthetic": {
+      "samples": 8,
+      "exact_32_coefficients": 8,
+      "exact_256_coefficients": 8,
+      "exact_one_second": 0,
+      "capacity_bytes_min_median_max": [
+        3650,
+        3671.0,
+        3680
+      ],
+      "median_max_contiguous_span_ms": 528.6621315192745,
+      "pcm_rewrap_exact": 8,
+      "embedding_snr_db_min": 77.37965091141403
+    },
+    "librispeech": {
+      "samples": 12,
+      "exact_32_coefficients": 5,
+      "exact_256_coefficients": 2,
+      "exact_one_second": 0,
+      "capacity_bytes_min_median_max": [
+        8,
+        27.5,
+        217
+      ],
+      "median_max_contiguous_span_ms": 1.25,
+      "pcm_rewrap_exact": 5,
+      "embedding_snr_db_min": 71.19935374973421
+    }
+  },
+  "cumulative_spectrum_gains": [
+    {
+      "frequency_hz": 100,
+      "measured_gain_db": 28.119360407025844,
+      "predicted_gain_db": 28.11936040702585
+    },
+    {
+      "frequency_hz": 1000,
+      "measured_gain_db": 8.174685575225984,
+      "predicted_gain_db": 8.174685575225984
+    },
+    {
+      "frequency_hz": 4000,
+      "measured_gain_db": -3.0102999566398125,
+      "predicted_gain_db": -3.0102999566398125
+    }
+  ]
+}

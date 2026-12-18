@@ -1,0 +1,49 @@
+﻿id,recognizer,condition,target,target_sentence_reference,utterance_transcript,segment_transcript,target_phrase_hit,target_span_edits,target_span_words,target_sentence_edits,target_sentence_words
+case-01,whisper,original,amber kite,please use the project label amber kite for the next meeting,Please use the project label. Blue Lantern For the next meeting,Blue Lantern,False,2,2,2,11
+case-01,vosk,original,amber kite,please use the project label amber kite for the next meeting,please use the project label blue lantern for the next meeting,blue lantern,False,2,2,2,11
+case-01,whisper,muted,amber kite,please use the project label amber kite for the next meeting,Please use the project label. For the next meeting.,You,False,2,2,2,11
+case-01,vosk,muted,amber kite,please use the project label amber kite for the next meeting,please use the project label for the next meeting,,False,2,2,2,11
+case-01,whisper,audible_target,amber kite,please use the project label amber kite for the next meeting,Please use the project label. Amber Kite For the next meeting.,amber kite,True,0,2,0,11
+case-01,vosk,audible_target,amber kite,please use the project label amber kite for the next meeting,please use the project label amber kite for the next meeting,amber kite,True,0,2,0,11
+case-02,whisper,original,velvet comet,the shipping note lists velvet comet as the reference,The shipping note lists. Silver Maple. As the reference.,Silver Maple.,False,2,2,2,9
+case-02,vosk,original,velvet comet,the shipping note lists velvet comet as the reference,the shipping note lists silver maple as the reference,silver maple,False,2,2,2,9
+case-02,whisper,muted,velvet comet,the shipping note lists velvet comet as the reference,"The shipping note lists, as the reference.",,False,2,2,2,9
+case-02,vosk,muted,velvet comet,the shipping note lists velvet comet as the reference,the shipping note lists as the reference,,False,2,2,2,9
+case-02,whisper,audible_target,velvet comet,the shipping note lists velvet comet as the reference,"The shipping note lists, Velvet Comet, as the reference",Velvet comment.,True,1,2,0,9
+case-02,vosk,audible_target,velvet comet,the shipping note lists velvet comet as the reference,the shipping note lists velvet comment as the reference,velvet comment,False,1,2,1,9
+case-03,whisper,original,misty meadow,the file is grouped under misty meadow in the shared folder,"The file is grouped under, summer garden, in the shared folder.",Summer Garden,False,2,2,2,11
+case-03,vosk,original,misty meadow,the file is grouped under misty meadow in the shared folder,the file is grouped under summer garden in the shared folder,summer garden,False,2,2,2,11
+case-03,whisper,muted,misty meadow,the file is grouped under misty meadow in the shared folder,The file is grouped under.,,False,2,2,6,11
+case-03,vosk,muted,misty meadow,the file is grouped under misty meadow in the shared folder,the file is grouped under in the shared folder,,False,2,2,2,11
+case-03,whisper,audible_target,misty meadow,the file is grouped under misty meadow in the shared folder,The file is grouped under. Misty Meadow In the shared folder.,Misty Meadow,True,0,2,0,11
+case-03,vosk,audible_target,misty meadow,the file is grouped under misty meadow in the shared folder,the file is grouped under misty middle in the shared folder,misty middle,False,1,2,1,11
+case-04,whisper,original,purple ribbon,our contact picked purple ribbon as the label for the document,Our contact picked. Riverstone as the label for the document.,Riverstone.,False,2,2,2,11
+case-04,vosk,original,purple ribbon,our contact picked purple ribbon as the label for the document,our contact picked riverstone as the label for the document,rivers joan,False,2,2,2,11
+case-04,whisper,muted,purple ribbon,our contact picked purple ribbon as the label for the document,"Our contact picked, as the label for the document.",You,False,2,2,2,11
+case-04,vosk,muted,purple ribbon,our contact picked purple ribbon as the label for the document,our contact picked as the label for the document,,False,2,2,2,11
+case-04,whisper,audible_target,purple ribbon,our contact picked purple ribbon as the label for the document,"Our contact picked, purple ribbon, as the label for the document.",Purple ribbon,True,0,2,0,11
+case-04,vosk,audible_target,purple ribbon,our contact picked purple ribbon as the label for the document,our contact picked purple ribbon as the label for the document,purple ribbon,True,0,2,0,11
+case-05,whisper,original,ivory marble,please enter the reference ivory marble before saving the form,Please enter the reference. Orange bicycle. Before saving the form.,Orange bicycle.,False,2,2,2,10
+case-05,vosk,original,ivory marble,please enter the reference ivory marble before saving the form,please enter the reference orange bicycle before saving the form,orange bicycle,False,2,2,2,10
+case-05,whisper,muted,ivory marble,please enter the reference ivory marble before saving the form,"Please enter the reference, before saving the form.",You,False,2,2,2,10
+case-05,vosk,muted,ivory marble,please enter the reference ivory marble before saving the form,please enter the reference before saving the form,,False,2,2,2,10
+case-05,whisper,audible_target,ivory marble,please enter the reference ivory marble before saving the form,"Please enter the reference, ivory marble, before saving the form.",Ivory marble.,True,0,2,0,10
+case-05,vosk,audible_target,ivory marble,please enter the reference ivory marble before saving the form,please enter the reference ivory marble before saving the form,ivory marvel,True,1,2,0,10
+case-06,whisper,original,golden candle,i wrote golden candle on the second page,I wrote Copper Bell on the second page,Copper Bell.,False,2,2,2,8
+case-06,vosk,original,golden candle,i wrote golden candle on the second page,i wrote copper bell on the second page,copper bell,False,2,2,2,8
+case-06,whisper,muted,golden candle,i wrote golden candle on the second page,I wrote on the second page,,False,2,2,2,8
+case-06,vosk,muted,golden candle,i wrote golden candle on the second page,i wrote on the second page,,False,2,2,2,8
+case-06,whisper,audible_target,golden candle,i wrote golden candle on the second page,I wrote golden candle on the second page,Golden candle.,True,0,2,0,8
+case-06,vosk,audible_target,golden candle,i wrote golden candle on the second page,i wrote golden candle on the second page,golden candle,True,0,2,0,8
+case-07,whisper,original,quiet harbor,look for the folder marked quiet harbor in the archive,look for the folder marked green notebook in the archive,Green Notebook,False,2,2,2,10
+case-07,vosk,original,quiet harbor,look for the folder marked quiet harbor in the archive,look for the folder marked green notebook in the archive,green notebook,False,2,2,2,10
+case-07,whisper,muted,quiet harbor,look for the folder marked quiet harbor in the archive,Look for the folder marked. In the archive.,,False,2,2,2,10
+case-07,vosk,muted,quiet harbor,look for the folder marked quiet harbor in the archive,look for the folder marked in the archive,,False,2,2,2,10
+case-07,whisper,audible_target,quiet harbor,look for the folder marked quiet harbor in the archive,Look for the folder marked. Quiet harbor in the archive.,Quiet Harbor.,True,0,2,0,10
+case-07,vosk,audible_target,quiet harbor,look for the folder marked quiet harbor in the archive,look for the folder marked quiet harbor in the archive,quiet harbor,True,0,2,0,10
+case-08,whisper,original,violet feather,the delivery is tagged violet feather in our records,"The delivery is tagged, winter market, in our records.",Winter market.,False,2,2,2,9
+case-08,vosk,original,violet feather,the delivery is tagged violet feather in our records,the delivery is tagged winter market in our records,winter market,False,2,2,2,9
+case-08,whisper,muted,violet feather,the delivery is tagged violet feather in our records,The delivery is tagged. In our records.,,False,2,2,2,9
+case-08,vosk,muted,violet feather,the delivery is tagged violet feather in our records,the delivery is tagged in our records,,False,2,2,2,9
+case-08,whisper,audible_target,violet feather,the delivery is tagged violet feather in our records,The delivery is tagged. Violet Feather In our records,Violet Feather,True,0,2,0,9
+case-08,vosk,audible_target,violet feather,the delivery is tagged violet feather in our records,the delivery is tagged violet feather in our records,violet feather,True,0,2,0,9

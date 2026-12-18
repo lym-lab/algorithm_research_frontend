@@ -1,0 +1,24 @@
+{
+  "model_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+  "label": "preselected midpoint bigram, not a semantic salience annotation",
+  "sources": {
+    "reference": {
+      "utterances": 48,
+      "present": 48,
+      "top1": 12,
+      "top5": 26
+    },
+    "whisper": {
+      "utterances": 48,
+      "present": 34,
+      "top1": 7,
+      "top5": 15
+    },
+    "vosk": {
+      "utterances": 48,
+      "present": 33,
+      "top1": 8,
+      "top5": 16
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "recovery_case": "4446-2275-0006",
+  "recovery_case_selection": "closest to median mute STOI among cases with clean detections by both models",
+  "target_phrase": "sister kate",
+  "mfa_interval": {
+    "id": "4446-2275-0006",
+    "speaker": "4446",
+    "status": "located",
+    "start_s": "1.0499999523162842",
+    "end_s": "1.6799999475479126",
+    "mute_and_pad_recovery_exact": "True"
+  },
+  "largest_added_errors_after_padding": {
+    "whisper": {
+      "id": "5105-28241-0002",
+      "additional_edits": 105
+    },
+    "vosk": {
+      "id": "5683-32879-0000",
+      "additional_edits": 5
+    }
+  },
+  "largest_padding_case_transcripts": [
+    {
+      "id": "5105-28241-0002",
+      "speaker": "5105",
+      "phrase": "manifestly uneasy",
+      "mfa_status": "located",
+      "condition": "mute",
+      "recognizer": "whisper",
+      "transcript": "The late astounding events, however, had rendered pro-cope, and not the less so from his consciousness that the count secretly partook of his own anxiety.",
+      "full_phrase_hit": "False",
+      "any_target_word": "False",
+      "public_edits": "2",
+      "public_words": "25"
+    },
+    {
+      "id": "5105-28241-0002",
+      "speaker": "5105",
+      "phrase": "manifestly uneasy",
+      "mfa_status": "located",
+      "condition": "mute_pad_100ms",
+      "recognizer": "whisper",
+      "transcript": "The late astounding events, however, had rendered pro-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-co-",
+      "full_phrase_hit": "False",
+      "any_target_word": "False",
+      "public_edits": "107",
+      "public_words": "25"
+    },
+    {
+      "id": "5683-32879-0000",
+      "speaker": "5683",
+      "phrase": "pony carriage",
+      "mfa_status": "located",
+      "condition": "mute",
+      "recognizer": "vosk",
+      "transcript": "it was not very much past eleven that morning when the from brandon drew up before the little garden wicket of regiments farm",
+      "full_phrase_hit": "False",
+      "any_target_word": "False",
+      "public_edits": "1",
+      "public_words": "23"
+    },
+    {
+      "id": "5683-32879-0000",
+      "speaker": "5683",
+      "phrase": "pony carriage",
+      "mfa_status": "located",
+      "condition": "mute_pad_100ms",
+      "recognizer": "vosk",
+      "transcript": "it was not very much past eleven that morning with brandon drew up before the little garden wicked of regiments form",
+      "full_phrase_hit": "False",
+      "any_target_word": "False",
+      "public_edits": "6",
+      "public_words": "23"
+    }
+  ]
+}

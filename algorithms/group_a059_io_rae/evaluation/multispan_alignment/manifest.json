@@ -1,0 +1,918 @@
+{
+  "alignment": "MFA on reference transcripts",
+  "secondary_selection": "Distant unique bigram with a public word gap, chosen before ASR",
+  "cases": [
+    {
+      "cohort": "heldout",
+      "id": "3575-170457-0032",
+      "source_sha256": "2238a86b64a69cecfaa2713943bb0ce8bdfb103c6062974baee4ba2abb06589d",
+      "alignment_sha256": "664f60cbe8353b8e3b21567b9b10b4f770a4f0b34f5295ea5b66b924b08e23ef",
+      "spans": [
+        {
+          "phrase": "come come",
+          "first": 4320,
+          "last": 12640
+        },
+        {
+          "phrase": "getting really",
+          "first": 15040,
+          "last": 23360
+        }
+      ],
+      "public_reference": "i am tired of your absence"
+    },
+    {
+      "cohort": "heldout",
+      "id": "3575-170457-0033",
+      "source_sha256": "48708e3b01852ab5c5971fa91adbe23bceccebe033111e65df5c6a719d0b238b",
+      "alignment_sha256": "ba9bda7444b5a7972181de354e32cb9547b9153e1af9acd5a4a7db2de1ac45a3",
+      "spans": [
+        {
+          "phrase": "comes round",
+          "first": 26400,
+          "last": 40480
+        },
+        {
+          "phrase": "oh dear",
+          "first": 123680,
+          "last": 133600
+        }
+      ],
+      "public_reference": "saturday after saturday and i can have no hope of hearing your knock at the door and then being told that miss e is come"
+    },
+    {
+      "cohort": "heldout",
+      "id": "5105-28241-0000",
+      "source_sha256": "ee372990f644966d916a65b3d0fabb093a69c9ec468484af7548e72f3b72fa73",
+      "alignment_sha256": "368d9da780783f1cb05db63865915da2ba1e04cb69eebf9833001bfba6a6ef8d",
+      "spans": [
+        {
+          "phrase": "sea going",
+          "first": 8000,
+          "last": 17920
+        },
+        {
+          "phrase": "amply sufficed",
+          "first": 51040,
+          "last": 67040
+        }
+      ],
+      "public_reference": "her qualities were excellent and would have for a circumnavigation of the globe"
+    },
+    {
+      "cohort": "heldout",
+      "id": "5105-28241-0002",
+      "source_sha256": "bf65338ee65c12da7f081ddbeb156bc7a6ac3b184289f37e99aded18a8fa5198",
+      "alignment_sha256": "3ed7eb44abc59f625b3780d0b6e3f0ae1e3536a6bd3d3b1d57b6dcf109ab3200",
+      "spans": [
+        {
+          "phrase": "manifestly uneasy",
+          "first": 55040,
+          "last": 77920
+        },
+        {
+          "phrase": "own anxiety",
+          "first": 153280,
+          "last": 168480
+        }
+      ],
+      "public_reference": "the late astounding events however had rendered procope and not the less so from his consciousness that the count secretly partook of his"
+    },
+    {
+      "cohort": "heldout",
+      "id": "8455-210777-0028",
+      "source_sha256": "9f4ec23f805b2f9f67671a780864c8ea4d40d678da2edd65f8f24e799c085641",
+      "alignment_sha256": "11f118af7ed40131d6aefe0fba67fcd0f48889fd39512eaf492a9e25219ddea2",
+      "spans": [
+        {
+          "phrase": "jack would",
+          "first": 8320,
+          "last": 16640
+        },
+        {
+          "phrase": "remain amidst",
+          "first": 62880,
+          "last": 80960
+        }
+      ],
+      "public_reference": "become eva's happy husband and would the hurried duties of the eager world"
+    },
+    {
+      "cohort": "heldout",
+      "id": "8455-210777-0031",
+      "source_sha256": "c7d0495c61748b2dd41443bc15e80c6ecc5aaf4b764b7e13ca4ed98437fcc797",
+      "alignment_sha256": "95525a7fdab7add779b28255f42c909ec15889f681c9333ae14cea64ea4da657",
+      "spans": [
+        {
+          "phrase": "you have",
+          "first": 8800,
+          "last": 14400
+        },
+        {
+          "phrase": "england stands",
+          "first": 84480,
+          "last": 104320
+        }
+      ],
+      "public_reference": "received us with all that courtesy and hospitality for which your character in so high"
+    },
+    {
+      "cohort": "heldout",
+      "id": "260-123286-0000",
+      "source_sha256": "be2a972d7d4a6b5c0e5805b2f5cab8182cff9a0878b172b38c684830775b36e5",
+      "alignment_sha256": "e32973a0c64a34a2114d452920452adb1cdf69843a3f5c6d0b4561355260722f",
+      "spans": [
+        {
+          "phrase": "august fifteenth",
+          "first": 23360,
+          "last": 38240
+        },
+        {
+          "phrase": "in sight",
+          "first": 99680,
+          "last": 108480
+        }
+      ],
+      "public_reference": "saturday the sea unbroken all round no land"
+    },
+    {
+      "cohort": "heldout",
+      "id": "260-123286-0002",
+      "source_sha256": "47438c7c54bad7f2cfa637e49b08de17171f1f6d0a7a133c3222f3184c54a187",
+      "alignment_sha256": "222ed8decc758a53970414340114a8f7234424ba7c93717e2d0b6e834d429b85",
+      "spans": [
+        {
+          "phrase": "human feeling",
+          "first": 68000,
+          "last": 81760
+        },
+        {
+          "phrase": "its sway",
+          "first": 144640,
+          "last": 155200
+        }
+      ],
+      "public_reference": "all my danger and sufferings were needed to strike a spark of out of him but now that i am well his nature has resumed"
+    },
+    {
+      "cohort": "heldout",
+      "id": "7021-79730-0005",
+      "source_sha256": "ec41d5aac6116232c846613de42921ff3651605ab6bec3da6d1e49202014ec0d",
+      "alignment_sha256": "b15da3dde2cdd98d2e45602f2e3abc5ed86d5870687d41b4957052f8f3437bbb",
+      "spans": [
+        {
+          "phrase": "good girl",
+          "first": 19520,
+          "last": 33920
+        },
+        {
+          "phrase": "won't you",
+          "first": 118400,
+          "last": 126080
+        }
+      ],
+      "public_reference": "so you will be a i know and not make any trouble but will stay at home contentedly"
+    },
+    {
+      "cohort": "heldout",
+      "id": "7021-79730-0008",
+      "source_sha256": "35ea2118f20594a9fccdbd0d3c0f08eebdf20cc9fcc1837e24e4c105d2779200",
+      "alignment_sha256": "cbb2d66b1fdbc20351dabab9cdbdfce26b9bfa8fefcf8ff515e33c7c93452c2d",
+      "spans": [
+        {
+          "phrase": "but this",
+          "first": 3040,
+          "last": 8800
+        },
+        {
+          "phrase": "habitually managed",
+          "first": 97600,
+          "last": 117760
+        }
+      ],
+      "public_reference": "last supposition is almost always unnecessary for if mary has been on this principle she will not make any trouble"
+    },
+    {
+      "cohort": "heldout",
+      "id": "1580-141084-0000",
+      "source_sha256": "fc78f6837474265afc36a405ae5aac887173c48015c6d4b63f4522ee2744b97d",
+      "alignment_sha256": "de0c28b38cae912b5e3ef2620c4407d9bbb90a1f52082427d4770c2781f96a90",
+      "spans": [
+        {
+          "phrase": "dark silhouette",
+          "first": 29120,
+          "last": 41280
+        },
+        {
+          "phrase": "his blind",
+          "first": 58400,
+          "last": 68800
+        }
+      ],
+      "public_reference": "it was the indian whose appeared suddenly upon"
+    },
+    {
+      "cohort": "heldout",
+      "id": "1580-141084-0003",
+      "source_sha256": "4eaf332aa7436bf182de3ac3e5873dad7c4a8df75c6ba9c5bd87f5e7b95dba15",
+      "alignment_sha256": "60ee84c6eb6c45d3012019f4e43d136bfb36e334f1536ecd5b394d45616138aa",
+      "spans": [
+        {
+          "phrase": "names please",
+          "first": 11360,
+          "last": 24800
+        },
+        {
+          "phrase": "gilchrist's door",
+          "first": 47840,
+          "last": 60960
+        }
+      ],
+      "public_reference": "no said holmes as we knocked at"
+    },
+    {
+      "cohort": "heldout",
+      "id": "61-70968-0022",
+      "source_sha256": "66607ac384005d3429abf3548964630223d86262951a66a3d717538f4497fca6",
+      "alignment_sha256": "533689ccf2282c0c64689760c80c852f3b29c4d48c74fa27258f19eb109a0c8a",
+      "spans": [
+        {
+          "phrase": "tis fine",
+          "first": 7520,
+          "last": 16640
+        },
+        {
+          "phrase": "lean sullen",
+          "first": 54720,
+          "last": 64800
+        }
+      ],
+      "public_reference": "for you to talk old man answered the apprentice"
+    },
+    {
+      "cohort": "heldout",
+      "id": "61-70968-0023",
+      "source_sha256": "52e72e87ce68c09af43f94cd1099021fae0781872e93e5da34f92dc5f88fd853",
+      "alignment_sha256": "5042ef223a2db99c1996dc24f138bf5a03e11071919727c419aa2fc408b6b750",
+      "spans": [
+        {
+          "phrase": "i wrestled",
+          "first": 7040,
+          "last": 19840
+        },
+        {
+          "phrase": "played unfairly",
+          "first": 50560,
+          "last": 64960
+        }
+      ],
+      "public_reference": "but with this fellow and do know that he in the second bout"
+    },
+    {
+      "cohort": "heldout",
+      "id": "8463-294828-0023",
+      "source_sha256": "3531aa3d5cb8fc641633a90af2988ce420c91e8209743d92a03597da44ad6eea",
+      "alignment_sha256": "88bd7e8ad4b991de4172497dfc36f2e37539805710ace1cf2adadd2e5ebc8d5a",
+      "spans": [
+        {
+          "phrase": "my friend",
+          "first": 13600,
+          "last": 23360
+        },
+        {
+          "phrase": "notorious narwhale",
+          "first": 50080,
+          "last": 72480
+        }
+      ],
+      "public_reference": "you see it's an issue of the monster the"
+    },
+    {
+      "cohort": "heldout",
+      "id": "8463-294828-0027",
+      "source_sha256": "2bad6092bab08db5450ce1f27f780a772b46c2af5b14e3b949057d67c7264588",
+      "alignment_sha256": "5c4f76b9c53e11ef7fe35f8e082953a82da2ac962759df6933504ded65a84cbd",
+      "spans": [
+        {
+          "phrase": "i left",
+          "first": 4320,
+          "last": 10560
+        },
+        {
+          "phrase": "stuffed animals",
+          "first": 43520,
+          "last": 57760
+        }
+      ],
+      "public_reference": "instructions for shipping my containers of and dried plants to paris france"
+    },
+    {
+      "cohort": "heldout",
+      "id": "5683-32865-0017",
+      "source_sha256": "f68ac1fc138b6d0613a8763239670afa1faf123b1903fc76b04c3044a3fcf694",
+      "alignment_sha256": "5b595ba54f771e97f1c96606c07d062d850d8fff0e01cd2805f96bbf396b550e",
+      "spans": [
+        {
+          "phrase": "the time",
+          "first": 10720,
+          "last": 17760
+        },
+        {
+          "phrase": "angry little",
+          "first": 43840,
+          "last": 53920
+        }
+      ],
+      "public_reference": "all he was talking to me his eyes were following lake"
+    },
+    {
+      "cohort": "heldout",
+      "id": "5683-32879-0000",
+      "source_sha256": "20faa15b5785415422695fe5f1b2fa31bdb63c8b73e5654f08e966ba5d092307",
+      "alignment_sha256": "f172d8fafc60b24c135235e29bf76fccb090c7f747cad679f0a0d370e5ecd010",
+      "spans": [
+        {
+          "phrase": "pony carriage",
+          "first": 53600,
+          "last": 68160
+        },
+        {
+          "phrase": "redman's farm",
+          "first": 123040,
+          "last": 137600
+        }
+      ],
+      "public_reference": "it was not very much past eleven that morning when the from brandon drew up before the little garden wicket of"
+    },
+    {
+      "cohort": "heldout",
+      "id": "672-122797-0071",
+      "source_sha256": "21237e69fe83b6df1225f37d6f1ee77e54e20715b763bf032193df6131ae8245",
+      "alignment_sha256": "dfe4d040aa160f08671a4ec553eab1754e92d2198e5fc8e45f397bbe101a3b34",
+      "spans": [
+        {
+          "phrase": "the court",
+          "first": 10880,
+          "last": 18080
+        },
+        {
+          "phrase": "christmas round",
+          "first": 73120,
+          "last": 88160
+        }
+      ],
+      "public_reference": "in yard some of the merry children were playing who had danced at the fir tree and were so glad at the sight of him"
+    },
+    {
+      "cohort": "heldout",
+      "id": "672-122797-0072",
+      "source_sha256": "8d7860e4c6370cb1ff6c9ebc51d1f48199f0d886a077e2243b754b254b21a902",
+      "alignment_sha256": "3591bc5cffdbe3a193a2ae68e34fbfe8b605a99ffc17ef691f0210f3fa4b2575",
+      "spans": [
+        {
+          "phrase": "the gardener's",
+          "first": 10880,
+          "last": 22560
+        },
+        {
+          "phrase": "small pieces",
+          "first": 53600,
+          "last": 73920
+        }
+      ],
+      "public_reference": "and boy chopped the tree into there was a whole heap lying there"
+    },
+    {
+      "cohort": "heldout",
+      "id": "8230-279154-0000",
+      "source_sha256": "bf1fb0794515d16f958344a8145c04ee40fad8f820fafb9e80565a56fca3b58b",
+      "alignment_sha256": "2f52ea7043281384c0ba67ca924fa65b8e8f27305dd89a7b6d93f10d405d1231",
+      "spans": [
+        {
+          "phrase": "the analysis",
+          "first": 3840,
+          "last": 14880
+        },
+        {
+          "phrase": "thirteenth lecture",
+          "first": 55680,
+          "last": 75680
+        }
+      ],
+      "public_reference": "of knowledge will occupy us until the end of the and is the most difficult part of our whole enterprise"
+    },
+    {
+      "cohort": "heldout",
+      "id": "8230-279154-0005",
+      "source_sha256": "380f1f7d03011bfaa71399b30d15931daaf01d50bf4289daff1cf55b9976f88d",
+      "alignment_sha256": "20bd8f9fa5f0b2c5b16ca0c196f1631b7a3fa222ca9f614263c5f97592eea59a",
+      "spans": [
+        {
+          "phrase": "logical tenability",
+          "first": 34880,
+          "last": 55360
+        },
+        {
+          "phrase": "we remember",
+          "first": 104960,
+          "last": 118400
+        }
+      ],
+      "public_reference": "all that i am doing is to use its as a help in the analysis of what occurs when"
+    },
+    {
+      "cohort": "heldout",
+      "id": "4446-2275-0005",
+      "source_sha256": "5678c88152797792daaa86dfd924d9118b69497cd44f0985360769bd39274584",
+      "alignment_sha256": "561538ac84991ce6bca1bc546e409903ce31a170f7804f1a9f65c15c4a2e17b5",
+      "spans": [
+        {
+          "phrase": "i felt",
+          "first": 4000,
+          "last": 10880
+        },
+        {
+          "phrase": "something splendid",
+          "first": 42080,
+          "last": 54880
+        }
+      ],
+      "public_reference": "it in my bones when i woke this morning that was going to turn up"
+    },
+    {
+      "cohort": "heldout",
+      "id": "4446-2275-0006",
+      "source_sha256": "40d86969230b5ba6ab131288a43d0b456c147449837c503663d72fcc631eef59",
+      "alignment_sha256": "b8dbdaa6e1f6e844e35a7f12fe74a86fcdfada23588c6b57a0c71733ccb92ef0",
+      "spans": [
+        {
+          "phrase": "sister kate",
+          "first": 16800,
+          "last": 26880
+        },
+        {
+          "phrase": "happening along",
+          "first": 41120,
+          "last": 54880
+        }
+      ],
+      "public_reference": "i thought it might be or cousin mike would be"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "5764-299665-0006",
+      "source_sha256": "e26ae0af27f57516537ad3b1288b6fe4c2e6f7f11e7f8d3a7d48f71e4c0edaff",
+      "alignment_sha256": "c2de101303fc19eb7a42593d907c7988c2ba00c33fdb08bcd6b1de56df964031",
+      "spans": [
+        {
+          "phrase": "he responsible",
+          "first": 9920,
+          "last": 27840
+        },
+        {
+          "phrase": "innocent blood",
+          "first": 90880,
+          "last": 107200
+        }
+      ],
+      "public_reference": "is for all the wars that have been waged for all the that has been shed"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "5764-299665-0008",
+      "source_sha256": "d7f013a286c0a25be40389e3602198b171e02226b588e91654df24f3cfbf8658",
+      "alignment_sha256": "abf05c95d036398a0e0fa9c21ef51412233577a71b194cb68e16831baca8f9fc",
+      "spans": [
+        {
+          "phrase": "is this",
+          "first": 5280,
+          "last": 14400
+        },
+        {
+          "phrase": "thumb screw",
+          "first": 106560,
+          "last": 121760
+        }
+      ],
+      "public_reference": "god responsible for religious persecution for the inquisition for the and rack and for all the instruments of torture"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "6432-63723-0014",
+      "source_sha256": "4c74db77bb64e26c6e44b0d4d357426a867452b294234ec041a8527043ca3d38",
+      "alignment_sha256": "9c5ba7f679aa0f26712fbd509812e54d554ace83fc46a02b8f9f1979b6e5fc3f",
+      "spans": [
+        {
+          "phrase": "larch by",
+          "first": 6080,
+          "last": 18240
+        },
+        {
+          "phrase": "charges against",
+          "first": 54560,
+          "last": 68000
+        }
+      ],
+      "public_reference": "refusing to appear practically admitted the him and did not oppose the separation"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "6432-63723-0019",
+      "source_sha256": "7b79eac1090e145dbb6db071a817305b46233dbae287e45185da5d9fc1f29605",
+      "alignment_sha256": "870e121fc8b31a42d063d9b063f6b134bca285e0126b576373787b613d4e0125",
+      "spans": [
+        {
+          "phrase": "the murder",
+          "first": 3840,
+          "last": 11360
+        },
+        {
+          "phrase": "front page",
+          "first": 60960,
+          "last": 72960
+        }
+      ],
+      "public_reference": "of missus darcy had some time ago been shifted off the though it would get back there when the young jeweler was tried"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "2609-156975-0033",
+      "source_sha256": "e2f85fb890f40aac3e47be1ed246442b84062b123122245d088c7d45852f720c",
+      "alignment_sha256": "5b72213b3cc7ff01dbacc5fe5cea070735463744f8bc82a466dea6730a0bf4af",
+      "spans": [
+        {
+          "phrase": "midian priest",
+          "first": 39200,
+          "last": 53920
+        },
+        {
+          "phrase": "jehovah worship",
+          "first": 116480,
+          "last": 134720
+        }
+      ],
+      "public_reference": "moses in the home of the was brought into direct and constant contact with the"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "2609-156975-0034",
+      "source_sha256": "8143435bf7c16276c4da75d70bda912c1e4c899df889dc67e2cd16d51ee89642",
+      "alignment_sha256": "8fb51db9c67a14962c2b4ac37daee6954657ab955d51587cfd1d80d2b964655e",
+      "spans": [
+        {
+          "phrase": "painful experience",
+          "first": 49760,
+          "last": 70240
+        },
+        {
+          "phrase": "this training",
+          "first": 151520,
+          "last": 166080
+        }
+      ],
+      "public_reference": "the cruel fate of his people and the in egypt that had driven him into the wilderness prepared his mind to receive"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "1998-29454-0045",
+      "source_sha256": "089b574204218d8282bd5176208ac442843813fa4e167423b6cdfe2f5953207c",
+      "alignment_sha256": "b4eb73590ad0780f720d198a9a6901fdb41f287fd00f87ca654fe6ec74e9b056",
+      "spans": [
+        {
+          "phrase": "step out",
+          "first": 3200,
+          "last": 9760
+        },
+        {
+          "phrase": "side christmas",
+          "first": 35040,
+          "last": 49440
+        }
+      ],
+      "public_reference": "sonny or we'll never get there this"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "1998-15444-0001",
+      "source_sha256": "cd410079d3d74f4d555bbc87db327e627f10af417e2560b349b6946797ce637f",
+      "alignment_sha256": "2f56fb05c0ced212fd091dbca396bae41c9ee863f55f3a5fe49afe1fa8825bc7",
+      "spans": [
+        {
+          "phrase": "make inquiries",
+          "first": 10720,
+          "last": 26560
+        },
+        {
+          "phrase": "last taken",
+          "first": 77760,
+          "last": 96400
+        }
+      ],
+      "public_reference": "he should as to symptoms and time at which food or medicine was"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "7902-96591-0002",
+      "source_sha256": "9a3274d64d713c813eff79d2967052234024391cca46eb8667de350a70e56f45",
+      "alignment_sha256": "7e03f4d2749775acc791cc0e13997ba450b38ffc9adfe6b8d4aef696b382385c",
+      "spans": [
+        {
+          "phrase": "you have",
+          "first": 24000,
+          "last": 32480
+        },
+        {
+          "phrase": "anything came",
+          "first": 41920,
+          "last": 56640
+        }
+      ],
+      "public_reference": "and and not found out in quick frightened tones"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "7902-96591-0003",
+      "source_sha256": "e20ac66519ef005af6e049cc9009691e639b994f421f41e98b44702dc8b5cf53",
+      "alignment_sha256": "e3dfdfc26c885cf8c971724d849b96f747c0352eb3ad11db01f770bbff101d0f",
+      "spans": [
+        {
+          "phrase": "i wish",
+          "first": 8480,
+          "last": 12640
+        },
+        {
+          "phrase": "great trouble",
+          "first": 33760,
+          "last": 42560
+        }
+      ],
+      "public_reference": "you would believe me that i am in as about it as you are"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "1688-142285-0052",
+      "source_sha256": "7c8b9bc118c27fe197955e39afd5a0a33daa6f68abcb7878c28e42b1bbd151a2",
+      "alignment_sha256": "fb94d46fdb238003ed4a391c49a2b07728a0d9bbc42a329ef024bb28cc526b42",
+      "spans": [
+        {
+          "phrase": "as they",
+          "first": 8480,
+          "last": 13920
+        },
+        {
+          "phrase": "court opening",
+          "first": 36000,
+          "last": 60160
+        }
+      ],
+      "public_reference": "turned up into a small out of a squalid street bessy said"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "1688-142285-0056",
+      "source_sha256": "4d8d3a82b620a57746d45810f2eec212d37a486688eb68f5050763b1c06b5b64",
+      "alignment_sha256": "b8c1593ed46083772891b7feb97eb68780cf0183a6fefe0c5ccb30d6f4af17c5",
+      "spans": [
+        {
+          "phrase": "feverish draught",
+          "first": 29280,
+          "last": 49440
+        },
+        {
+          "phrase": "her eyes",
+          "first": 89600,
+          "last": 100480
+        }
+      ],
+      "public_reference": "bessy took a long and and then fell back and shut"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "5484-24317-0029",
+      "source_sha256": "8df153af280a9873f350956b3d63e7b2438ef35c2888e126123c2a57089475c4",
+      "alignment_sha256": "f39ad3de3b0cf8f17cffe9e5bb1a117fdb560a340a460e699373a44e4b40e4f9",
+      "spans": [
+        {
+          "phrase": "a woman",
+          "first": 8480,
+          "last": 16160
+        },
+        {
+          "phrase": "makes love",
+          "first": 51680,
+          "last": 58720
+        }
+      ],
+      "public_reference": "who yearns for the regard of all men and a toy easily lessens the demands she imposes upon individuals"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "5484-24317-0030",
+      "source_sha256": "9c419a7f7b8705577da13c106f0a3d55e3f1fcd83278b914b740f53b4f448d81",
+      "alignment_sha256": "0ee46a6e224d68cfb736ed8f93f9b342899c472f587ee896a987b485fd1c80f0",
+      "spans": [
+        {
+          "phrase": "only even",
+          "first": 7520,
+          "last": 25120
+        },
+        {
+          "phrase": "claims consideration",
+          "first": 64640,
+          "last": 85920
+        }
+      ],
+      "public_reference": "though love has wholly disappeared she still and althea did not wish to lose hermon's regard"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "3005-163390-0018",
+      "source_sha256": "8ff6f0ef512a50b6573ef9d8411e9769aee61ec47aad765de94418ecb5b69a20",
+      "alignment_sha256": "a28df159b16bcf446c1f898d4a0956fffb4f481e13e4a06e87daeeaf56b2d262",
+      "spans": [
+        {
+          "phrase": "well henry",
+          "first": 6240,
+          "last": 24480
+        },
+        {
+          "phrase": "this country",
+          "first": 72000,
+          "last": 82560
+        }
+      ],
+      "public_reference": "he takes a notion he wants to get up some trouble with"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "3005-163390-0020",
+      "source_sha256": "c990c254eb9e4c3f8710fb48cef94903c57aa2c2c03275f1b30236d0de2c66ca",
+      "alignment_sha256": "4f824b7ba920ab8ea83399851bc52f2976e812b40be3b19dce323e26fb67c904",
+      "spans": [
+        {
+          "phrase": "kings is",
+          "first": 29280,
+          "last": 37280
+        },
+        {
+          "phrase": "make allowances",
+          "first": 60800,
+          "last": 76320
+        }
+      ],
+      "public_reference": "all i say is kings and you got to"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "4198-12259-0001",
+      "source_sha256": "04850f7c0b97d33896bf30af461cdfe1ad85f0e79bade96675f9f32fc0ced43d",
+      "alignment_sha256": "67f4fd5df9b8e274c5bf406ce2b0f9736d668631e87781429396b65161ac8197",
+      "spans": [
+        {
+          "phrase": "neatly bring",
+          "first": 65120,
+          "last": 85600
+        },
+        {
+          "phrase": "run over",
+          "first": 138240,
+          "last": 146560
+        }
+      ],
+      "public_reference": "so my friend so whip me off this glass me hither some claret a full weeping glass till it"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "4198-12259-0004",
+      "source_sha256": "61fe50a8253b31d067c5ff4139579bd59bcf0eca8ea4d6b79f47eb7c64e90aeb",
+      "alignment_sha256": "d757135cb0d5ae088751f07dff4409976a8e7b359ba65e0627f988016117bee6",
+      "spans": [
+        {
+          "phrase": "sanct buff",
+          "first": 16640,
+          "last": 28000
+        },
+        {
+          "phrase": "pope's mule",
+          "first": 109120,
+          "last": 124640
+        }
+      ],
+      "public_reference": "by the belly of let us talk of our drink i never drink but at my hours like the"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "3997-180294-0000",
+      "source_sha256": "960bbb8edc0f813a1aed51942b2a15482ec2f60fc4aea73e4c43bc641b602f18",
+      "alignment_sha256": "25ef4e58cc2ac5fe1987ea990d31070a957009fb4378601da014b2c917e6bf3f",
+      "spans": [
+        {
+          "phrase": "every morning",
+          "first": 17600,
+          "last": 32160
+        },
+        {
+          "phrase": "i wake",
+          "first": 116480,
+          "last": 126400
+        }
+      ],
+      "public_reference": "the duke comes they will tell him when he comes that i am asleep and perhaps he will wait until"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "3997-180294-0001",
+      "source_sha256": "d0dc965b6937e97183249dcd74afa7177a05ade49edc120611c85d746085a9ba",
+      "alignment_sha256": "ce7d568bec9c6a848426bd9f7cc218d6affc17f39128b59c28ef5abf8a84bbcc",
+      "spans": [
+        {
+          "phrase": "should already",
+          "first": 35680,
+          "last": 50080
+        },
+        {
+          "phrase": "something what",
+          "first": 56800,
+          "last": 81280
+        }
+      ],
+      "public_reference": "yes but if i ask for"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "3528-168669-0124",
+      "source_sha256": "ef7b141d1a1c84bbb0cbd152f66c6a4820799a8cbe1c203dae94af69caf32ea4",
+      "alignment_sha256": "30d363e64d67f63090671d1acfe5d6de4d3180fdec6c326b6ae496e0866fc59f",
+      "spans": [
+        {
+          "phrase": "what is",
+          "first": 8000,
+          "last": 12000
+        },
+        {
+          "phrase": "coffin father",
+          "first": 24160,
+          "last": 34880
+        }
+      ],
+      "public_reference": "to be done with that fauvent"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "3528-168669-0129",
+      "source_sha256": "ac938df4157c28b1e7adcbc8e03173b88f59bdcb3a804cc61381c64605c6d62f",
+      "alignment_sha256": "58cb76551e730d59edbf0c5e18e48b894de9077b0dfb649f809c2600438ea87d",
+      "spans": [
+        {
+          "phrase": "reverend mother",
+          "first": 27360,
+          "last": 37120
+        },
+        {
+          "phrase": "a corpse",
+          "first": 59840,
+          "last": 68480
+        }
+      ],
+      "public_reference": "i will put earth in the coffin that will produce the effect of"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "8461-281231-0006",
+      "source_sha256": "2c2c88ba4645822618a5e58148dbf22fab03ffabb9df949ffd01f0739aa43d43",
+      "alignment_sha256": "a3715d981b2bf8eae3d308788157bf91a4556f8c1e186d52dcc4e7acc55e6e40",
+      "spans": [
+        {
+          "phrase": "rememberest thou",
+          "first": 8960,
+          "last": 22400
+        },
+        {
+          "phrase": "stored beneath",
+          "first": 52320,
+          "last": 66400
+        }
+      ],
+      "public_reference": "the magazine of fuel that is these apartments woman"
+    },
+    {
+      "cohort": "heldout_other",
+      "id": "8461-281231-0007",
+      "source_sha256": "6299004fceb18591ac52d51e135431b843b6e7c24f504d2c308a952fafb62e18",
+      "alignment_sha256": "0bd6185ba87fb28548239d284bd8dc5fc3c3c898775effa5148f2403bf267778",
+      "spans": [
+        {
+          "phrase": "soon wave",
+          "first": 80000,
+          "last": 96160
+        },
+        {
+          "phrase": "extinguish them",
+          "first": 141440,
+          "last": 156960
+        }
+      ],
+      "public_reference": "they are fast rising at least said ulrica and a signal shall to warn the besiegers to press hard upon those who would"
+    }
+  ]
+}

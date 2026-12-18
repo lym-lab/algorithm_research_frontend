@@ -1,0 +1,8 @@
+LibriSpeech ASR corpus (SLR12), dev-clean
+
+Creators: Vassil Panayotov, Guoguo Chen, Daniel Povey, and Sanjeev Khudanpur.
+Original publication: https://www.openslr.org/12/
+Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Distribution used: https://huggingface.co/datasets/openslr/librispeech_asr (clean, validation).
+
+Changes in this package: twelve excerpts were selected and converted to 16-bit mono PCM WAV at 16 kHz. The dataset references are included in the manifest. A two-word phrase in each public reading was designated as a test target by the project. These targets are experiment labels.

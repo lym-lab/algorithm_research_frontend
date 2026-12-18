@@ -1,0 +1,50 @@
+{
+  "variant": "bounded multilevel prediction-error expansion with histogram shifting",
+  "coefficient_bits": 5,
+  "coefficient_block_size": 2,
+  "stress_trials_byte_exact": 60,
+  "cohorts": {
+    "heldout": {
+      "4": {
+        "samples": 24,
+        "byte_exact_carrier_trials": 22,
+        "exact_one_second": 0,
+        "median_capacity_bytes": 206.5,
+        "median_span_ms": 35.6875,
+        "min_snr_db": 49.2738385873092
+      },
+      "16": {
+        "samples": 24,
+        "byte_exact_carrier_trials": 24,
+        "exact_one_second": 0,
+        "median_capacity_bytes": 828.5,
+        "median_span_ms": 160.0625,
+        "min_snr_db": 37.51510974712742
+      },
+      "64": {
+        "samples": 24,
+        "byte_exact_carrier_trials": 24,
+        "exact_one_second": 3,
+        "median_capacity_bytes": 2261.0,
+        "median_span_ms": 446.5625,
+        "min_snr_db": 25.998455722874052
+      },
+      "128": {
+        "samples": 24,
+        "byte_exact_carrier_trials": 24,
+        "exact_one_second": 5,
+        "median_capacity_bytes": 3401.5,
+        "median_span_ms": 674.6875,
+        "min_snr_db": 20.57172215154308
+      },
+      "256": {
+        "samples": 24,
+        "byte_exact_carrier_trials": 24,
+        "exact_one_second": 11,
+        "median_capacity_bytes": 4834.0,
+        "median_span_ms": 961.125,
+        "min_snr_db": 14.803815353075098
+      }
+    }
+  }
+}

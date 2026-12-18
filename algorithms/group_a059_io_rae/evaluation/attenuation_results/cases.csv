@@ -1,0 +1,145 @@
+﻿id,phrase,recognizer,condition,alpha,start_s,end_s,transcript,phrase_hit,public_edits,public_words,full_edits,full_words
+2277-149896-0000,mind owing,whisper,original,1,1.490000,2.400000,"He was in a fevered state of mind, owing to the blight his wife's action threatened to cast up on his entire future.",True,4,20,2,22
+2277-149896-0000,mind owing,vosk,original,1,1.490000,2.400000,he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future,True,2,20,0,22
+2277-149896-0000,mind owing,whisper,alpha_5,5,1.490000,2.400000,"He was in a fevered state of mind, owing to the blight his wife's action threatened to cast upon his entire future.",True,2,20,0,22
+2277-149896-0000,mind owing,vosk,alpha_5,5,1.490000,2.400000,he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future,True,2,20,0,22
+2277-149896-0000,mind owing,whisper,alpha_15,15,1.490000,2.400000,"He was in a fevered state of mind, owing to the blight his wife's action threatened to cast upon his entire future.",True,2,20,0,22
+2277-149896-0000,mind owing,vosk,alpha_15,15,1.490000,2.400000,he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future,True,2,20,0,22
+2277-149896-0000,mind owing,whisper,alpha_30,30,1.490000,2.400000,He was in a fevered state of mind to the blight his wife's action threatened to cast up on his entire future.,False,3,20,3,22
+2277-149896-0000,mind owing,vosk,alpha_30,30,1.490000,2.400000,he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future,True,2,20,0,22
+2277-149896-0000,mind owing,whisper,peak_adaptive,15,1.490000,2.400000,"He was in a fevered state of mind, owing to the blight his wife's action threatened to cast upon his entire future.",True,2,20,0,22
+2277-149896-0000,mind owing,vosk,peak_adaptive,15,1.490000,2.400000,he was in a fevered state of mind owing to the blight his wife's action threatened to cast upon his entire future,True,2,20,0,22
+2277-149896-0000,mind owing,whisper,mute,,1.490000,2.400000,He was in a fevered state of life to the blight his wife's action threatened to cast up on his entire future.,False,3,20,4,22
+2277-149896-0000,mind owing,vosk,mute,,1.490000,2.400000,he was in a fevered state of to the blight his wife's action threatened to cast upon his entire future,False,0,20,2,22
+2277-149896-0002,mentally arranging,whisper,original,1,1.690000,2.819999,"First would walk to the floor, mentally arranging the chief points of his situation.",True,6,10,4,12
+2277-149896-0002,mentally arranging,vosk,original,1,1.690000,2.819999,horst would watch the floor mentally arranging the chief points of his situation,True,5,10,3,12
+2277-149896-0002,mentally arranging,whisper,alpha_5,5,1.690000,2.819999,"First would walk to the floor, mentally arranging the chief points of his situation.",True,6,10,4,12
+2277-149896-0002,mentally arranging,vosk,alpha_5,5,1.690000,2.819999,hirst would watch the floor mentally arranging the chief points of his situation,True,5,10,3,12
+2277-149896-0002,mentally arranging,whisper,alpha_15,15,1.690000,2.819999,"First would walk to the floor, mentally arranging the chief points of his situation.",True,6,10,4,12
+2277-149896-0002,mentally arranging,vosk,alpha_15,15,1.690000,2.819999,horst would watch the floor mentally arranging the chief points of his situation,True,5,10,3,12
+2277-149896-0002,mentally arranging,whisper,alpha_30,30,1.690000,2.819999,"First would walk to the floor, the chief points of his situation.",False,4,10,6,12
+2277-149896-0002,mentally arranging,vosk,alpha_30,30,1.690000,2.819999,horst would watch the floor mentally arranging the chief points of his situation,True,5,10,3,12
+2277-149896-0002,mentally arranging,whisper,peak_adaptive,15,1.690000,2.819999,"First would walk to the floor, mentally arranging the chief points of his situation.",True,6,10,4,12
+2277-149896-0002,mentally arranging,vosk,peak_adaptive,15,1.690000,2.819999,horst would watch the floor mentally arranging the chief points of his situation,True,5,10,3,12
+2277-149896-0002,mentally arranging,whisper,mute,,1.690000,2.819999,First would walk to the floor with the chief points of his situation.,False,5,10,6,12
+2277-149896-0002,mentally arranging,vosk,mute,,1.690000,2.819999,horst would watch the floor the chief points of his situation,False,3,10,5,12
+2277-149896-0005,contemplated this,whisper,original,1,2.799999,3.829999,Many little wrinkles gathered between his eyes as he contemplated this and his brown moistened.,True,3,13,1,15
+2277-149896-0005,contemplated this,vosk,original,1,2.799999,3.829999,many little wrinkles gather between his eyes as he contemplated this and his brow moist and,True,5,13,3,15
+2277-149896-0005,contemplated this,whisper,alpha_5,5,2.799999,3.829999,Many little wrinkles gathered between his eyes as he contemplated this and his brown moistened.,True,3,13,1,15
+2277-149896-0005,contemplated this,vosk,alpha_5,5,2.799999,3.829999,many little wrinkles gather between his eyes as he contemplated this and his brow moist and,True,5,13,3,15
+2277-149896-0005,contemplated this,whisper,alpha_15,15,2.799999,3.829999,Many little wrinkles gather between his eyes as he contemplated this and his brown moistened.,True,4,13,2,15
+2277-149896-0005,contemplated this,vosk,alpha_15,15,2.799999,3.829999,many little wrinkles gather between his eyes as he contemplated this and his brow moist and,True,5,13,3,15
+2277-149896-0005,contemplated this,whisper,alpha_30,30,2.799999,3.829999,Many little wrinkles gathered between his eyes as he contemplated this and his brown moistened.,True,3,13,1,15
+2277-149896-0005,contemplated this,vosk,alpha_30,30,2.799999,3.829999,many little wrinkles gather between his eyes as he contemplated this and his brow moist and,True,5,13,3,15
+2277-149896-0005,contemplated this,whisper,peak_adaptive,15,2.799999,3.829999,Many little wrinkles gather between his eyes as he contemplated this and his brown moistened.,True,4,13,2,15
+2277-149896-0005,contemplated this,vosk,peak_adaptive,15,2.799999,3.829999,many little wrinkles gather between his eyes as he contemplated this and his brow moist and,True,5,13,3,15
+2277-149896-0005,contemplated this,whisper,mute,,2.799999,3.829999,Many little wrinkles gather between his eyes as he can and his brown moistened.,False,3,13,4,15
+2277-149896-0005,contemplated this,vosk,mute,,2.799999,3.829999,many little wrinkles gather between his eyes as he and his brow moist and,False,3,13,5,15
+6345-93302-0017,sharp sickening,whisper,original,1,2.000000,2.869999,"Following the tingle of relief came a sharp, sickening pinch of jealousy and mortification. These inspired her.",True,2,15,0,17
+6345-93302-0017,sharp sickening,vosk,original,1,2.000000,2.869999,following the tingle of relief came a sharp sickening pinch of jealousy and mortification these inspired her,True,2,15,0,17
+6345-93302-0017,sharp sickening,whisper,alpha_5,5,2.000000,2.869999,Following the tingle of relief came a sharp-sickening pinch of jealousy and mortification. These inspired her.,True,2,15,0,17
+6345-93302-0017,sharp sickening,vosk,alpha_5,5,2.000000,2.869999,following the tingle of relief came a sharp sickening pinch of jealousy and mortification these inspired her,True,2,15,0,17
+6345-93302-0017,sharp sickening,whisper,alpha_15,15,2.000000,2.869999,Following the tingle of relief came a sharp-sickening pinch of jealousy and mortification. These inspired her.,True,2,15,0,17
+6345-93302-0017,sharp sickening,vosk,alpha_15,15,2.000000,2.869999,following the tingle of relief came a sharp sickening pinch of jealousy and mortification these inspired her,True,2,15,0,17
+6345-93302-0017,sharp sickening,whisper,alpha_30,30,2.000000,2.869999,"Following the tingle of relief came a pinch of jealousy and mortification, fees inspired her.",False,1,15,3,17
+6345-93302-0017,sharp sickening,vosk,alpha_30,30,2.000000,2.869999,following the tingle of relief came a sharp sickening pinch of jealousy and mortification these inspired her,True,2,15,0,17
+6345-93302-0017,sharp sickening,whisper,peak_adaptive,20,2.000000,2.869999,Following the tingle of relief came a sharp-sickening pinch of jealousy and mortification. These inspired her.,True,2,15,0,17
+6345-93302-0017,sharp sickening,vosk,peak_adaptive,20,2.000000,2.869999,following the tingle of relief came a sharp sickening pinch of jealousy and mortification these inspired her,True,2,15,0,17
+6345-93302-0017,sharp sickening,whisper,mute,,2.000000,2.869999,Following the tingle of relief came a pinch of jealousy and mortification fees inspired her,False,1,15,3,17
+6345-93302-0017,sharp sickening,vosk,mute,,2.000000,2.869999,following the tingle of relief came up pinch of jealousy and mortification these inspired her,False,1,15,3,17
+6345-93302-0019,words wounded,whisper,original,1,1.240000,2.069999,Those four true words wounded her more than all the rest.,True,2,9,0,11
+6345-93302-0019,words wounded,vosk,original,1,1.240000,2.069999,those for true words wounded her more than all the rest,True,3,9,1,11
+6345-93302-0019,words wounded,whisper,alpha_5,5,1.240000,2.069999,Those four true words wounded her more than all the rest.,True,2,9,0,11
+6345-93302-0019,words wounded,vosk,alpha_5,5,1.240000,2.069999,those for true words wounded her more than all the rest,True,3,9,1,11
+6345-93302-0019,words wounded,whisper,alpha_15,15,1.240000,2.069999,Those four true words wounded her more than all the rest,True,2,9,0,11
+6345-93302-0019,words wounded,vosk,alpha_15,15,1.240000,2.069999,those for true words wounded her more than all the rest,True,3,9,1,11
+6345-93302-0019,words wounded,whisper,alpha_30,30,1.240000,2.069999,Those four truths are more than all the rest.,False,2,9,4,11
+6345-93302-0019,words wounded,vosk,alpha_30,30,1.240000,2.069999,those for true words wounded her more than all the rest,True,3,9,1,11
+6345-93302-0019,words wounded,whisper,peak_adaptive,25,1.240000,2.069999,Those four truths are more than all the rest.,False,2,9,4,11
+6345-93302-0019,words wounded,vosk,peak_adaptive,25,1.240000,2.069999,those for true words wounded her more than all the rest,True,3,9,1,11
+6345-93302-0019,words wounded,whisper,mute,,1.240000,2.069999,Those four truths are more than all the rest.,False,2,9,4,11
+6345-93302-0019,words wounded,vosk,mute,,1.240000,2.069999,those for true per more than all the rest,False,2,9,4,11
+6345-93302-0022,only painful,whisper,original,1,1.049999,1.659999,"No, it's only painful for both of us.",True,2,6,0,8
+6345-93302-0022,only painful,vosk,original,1,1.049999,1.659999,no it's only painful for both of us,True,2,6,0,8
+6345-93302-0022,only painful,whisper,alpha_5,5,1.049999,1.659999,"No, it's only painful for both of us.",True,2,6,0,8
+6345-93302-0022,only painful,vosk,alpha_5,5,1.049999,1.659999,no it's only painful for both of us,True,2,6,0,8
+6345-93302-0022,only painful,whisper,alpha_15,15,1.049999,1.659999,"No, it's only painful for both of us.",True,2,6,0,8
+6345-93302-0022,only painful,vosk,alpha_15,15,1.049999,1.659999,no it's only painful for both of us,True,2,6,0,8
+6345-93302-0022,only painful,whisper,alpha_30,30,1.049999,1.659999,"No, it's only painful for both of us.",True,2,6,0,8
+6345-93302-0022,only painful,vosk,alpha_30,30,1.049999,1.659999,no it's only painful for both of us,True,2,6,0,8
+6345-93302-0022,only painful,whisper,peak_adaptive,30,1.049999,1.659999,"No, it's only painful for both of us.",True,2,6,0,8
+6345-93302-0022,only painful,vosk,peak_adaptive,30,1.049999,1.659999,no it's only painful for both of us,True,2,6,0,8
+6345-93302-0022,only painful,whisper,mute,,1.049999,1.659999,"No, it's not for both of us.",False,1,6,2,8
+6345-93302-0022,only painful,vosk,mute,,1.049999,1.659999,no it's for both of us,False,0,6,2,8
+2902-9006-0006,become christian,whisper,original,1,1.629999,2.450000,"But if the emperors had become Christian, the empire had not.",True,2,9,0,11
+2902-9006-0006,become christian,vosk,original,1,1.629999,2.450000,but if the emperor's had become christian the empire had not,True,3,9,1,11
+2902-9006-0006,become christian,whisper,alpha_5,5,1.629999,2.450000,"But if the emperors had become Christian, the empire had not.",True,2,9,0,11
+2902-9006-0006,become christian,vosk,alpha_5,5,1.629999,2.450000,but if the emperor's had become christian the empire had not,True,3,9,1,11
+2902-9006-0006,become christian,whisper,alpha_15,15,1.629999,2.450000,"But if the emperors had become Christian, the Empire had not.",True,2,9,0,11
+2902-9006-0006,become christian,vosk,alpha_15,15,1.629999,2.450000,but if the emperor's had become christian the empire had not,True,3,9,1,11
+2902-9006-0006,become christian,whisper,alpha_30,30,1.629999,2.450000,But if the emperors had the empire had not.,False,0,9,2,11
+2902-9006-0006,become christian,vosk,alpha_30,30,1.629999,2.450000,but if the emperor's had become christian the empire had not,True,3,9,1,11
+2902-9006-0006,become christian,whisper,peak_adaptive,15,1.629999,2.450000,"But if the emperors had become Christian, the Empire had not.",True,2,9,0,11
+2902-9006-0006,become christian,vosk,peak_adaptive,15,1.629999,2.450000,but if the emperor's had become christian the empire had not,True,3,9,1,11
+2902-9006-0006,become christian,whisper,mute,,1.629999,2.450000,But if the emperors had... the empire had not.,False,0,9,2,11
+2902-9006-0006,become christian,vosk,mute,,1.629999,2.450000,but if the emperor's had the empire had not,False,1,9,3,11
+2902-9006-0010,must have,whisper,original,1,1.470000,1.929999,The man's sanna must have a corpus sanna to inhabit.,True,5,8,3,10
+2902-9006-0010,must have,vosk,original,1,1.470000,1.929999,the mens sana must have a corpus sanam to inhabit,True,3,8,1,10
+2902-9006-0010,must have,whisper,alpha_5,5,1.470000,1.929999,The man's sassana must have a corpus sassana to inhabit.,True,5,8,3,10
+2902-9006-0010,must have,vosk,alpha_5,5,1.470000,1.929999,the mens sana must have a corpus salem to inhabit,True,3,8,1,10
+2902-9006-0010,must have,whisper,alpha_15,15,1.470000,1.929999,"The man's sauna, but corpus saanam to inhabit.",False,4,8,6,10
+2902-9006-0010,must have,vosk,alpha_15,15,1.470000,1.929999,the mens sana must have a corpus salem to inhabit,True,3,8,1,10
+2902-9006-0010,must have,whisper,alpha_30,30,1.470000,1.929999,"The man's sauna, a corpus sauna to inhabit.",False,3,8,5,10
+2902-9006-0010,must have,vosk,alpha_30,30,1.470000,1.929999,the mens sana must have a corpus salem to inhabit,True,3,8,1,10
+2902-9006-0010,must have,whisper,peak_adaptive,15,1.470000,1.929999,"The man's sauna, but corpus saanam to inhabit.",False,4,8,6,10
+2902-9006-0010,must have,vosk,peak_adaptive,15,1.470000,1.929999,the mens sana must have a corpus salem to inhabit,True,3,8,1,10
+2902-9006-0010,must have,whisper,mute,,1.470000,1.929999,"The man's sonna, a corpus sonum to inhabit.",False,3,8,5,10
+2902-9006-0010,must have,vosk,mute,,1.470000,1.929999,the mens sana but corpus saddam to inhabit,False,2,8,4,10
+2902-9006-0011,this story,whisper,original,1,2.509999,3.190000,And the new blood at the era of this story was at hand.,True,2,11,0,13
+2902-9006-0011,this story,vosk,original,1,2.509999,3.190000,and the new blood at the era of the story was at hand,False,2,11,1,13
+2902-9006-0011,this story,whisper,alpha_5,5,2.509999,3.190000,And the new blood at the era of this story was at hand.,True,2,11,0,13
+2902-9006-0011,this story,vosk,alpha_5,5,2.509999,3.190000,and the new blood at the era of the story was at hand,False,2,11,1,13
+2902-9006-0011,this story,whisper,alpha_15,15,2.509999,3.190000,and the new blood at the era of the story was at hand.,False,2,11,1,13
+2902-9006-0011,this story,vosk,alpha_15,15,2.509999,3.190000,and the new blood at the era of the story was at hand,False,2,11,1,13
+2902-9006-0011,this story,whisper,alpha_30,30,2.509999,3.190000,And the new blood at the era of the story was at hand.,False,2,11,1,13
+2902-9006-0011,this story,vosk,alpha_30,30,2.509999,3.190000,and the new blood at the era of story was at hand,False,1,11,1,13
+2902-9006-0011,this story,whisper,peak_adaptive,15,2.509999,3.190000,and the new blood at the era of the story was at hand.,False,2,11,1,13
+2902-9006-0011,this story,vosk,peak_adaptive,15,2.509999,3.190000,and the new blood at the era of the story was at hand,False,2,11,1,13
+2902-9006-0011,this story,whisper,mute,,2.509999,3.190000,and the new blood at the era of that was at hand.,False,1,11,2,13
+2902-9006-0011,this story,vosk,mute,,2.509999,3.190000,and the new blood at the era of was at hand,False,0,11,2,13
+5694-64038-0012,fellow stayed,whisper,original,1,0.750000,1.409999,The poor fella stayed in that well all night.,False,2,7,1,9
+5694-64038-0012,fellow stayed,vosk,original,1,0.750000,1.409999,the poor fellow state and that well all night,False,3,7,2,9
+5694-64038-0012,fellow stayed,whisper,alpha_5,5,0.750000,1.409999,The four fella stayed in that well all night.,False,3,7,2,9
+5694-64038-0012,fellow stayed,vosk,alpha_5,5,0.750000,1.409999,the poor fellow state and that well all night,False,3,7,2,9
+5694-64038-0012,fellow stayed,whisper,alpha_15,15,0.750000,1.409999,The four fella stayed in that well all night.,False,3,7,2,9
+5694-64038-0012,fellow stayed,vosk,alpha_15,15,0.750000,1.409999,the poor fellow state and that well all night,False,3,7,2,9
+5694-64038-0012,fellow stayed,whisper,alpha_30,30,0.750000,1.409999,The fourth in that well all night.,False,1,7,3,9
+5694-64038-0012,fellow stayed,vosk,alpha_30,30,0.750000,1.409999,the for fellow stay and that well all night,False,4,7,3,9
+5694-64038-0012,fellow stayed,whisper,peak_adaptive,25,0.750000,1.409999,The four fella stayed in that well all night,False,3,7,2,9
+5694-64038-0012,fellow stayed,vosk,peak_adaptive,25,0.750000,1.409999,the for fellow stay and that well all night,False,4,7,3,9
+5694-64038-0012,fellow stayed,whisper,mute,,0.750000,1.409999,the fourth in that well all night.,False,1,7,3,9
+5694-64038-0012,fellow stayed,vosk,mute,,0.750000,1.409999,the for and that well all night,False,2,7,4,9
+5694-64038-0013,thought that,whisper,original,1,1.570000,1.980000,We looked all around and thought that the coast was clear.,True,2,9,0,11
+5694-64038-0013,thought that,vosk,original,1,1.570000,1.980000,we looked all around and thought that the coast was clear,True,2,9,0,11
+5694-64038-0013,thought that,whisper,alpha_5,5,1.570000,1.980000,We looked all around and thought that the coast was clear.,True,2,9,0,11
+5694-64038-0013,thought that,vosk,alpha_5,5,1.570000,1.980000,we looked all around and thought that the coast was clear,True,2,9,0,11
+5694-64038-0013,thought that,whisper,alpha_15,15,1.570000,1.980000,We looked all around and the coast was clear.,False,0,9,2,11
+5694-64038-0013,thought that,vosk,alpha_15,15,1.570000,1.980000,we looked all around and thought that the coast was clear,True,2,9,0,11
+5694-64038-0013,thought that,whisper,alpha_30,30,1.570000,1.980000,We looked all around and the coast was clear.,False,0,9,2,11
+5694-64038-0013,thought that,vosk,alpha_30,30,1.570000,1.980000,we looked all around and thought that the coast was clear,True,2,9,0,11
+5694-64038-0013,thought that,whisper,peak_adaptive,20,1.570000,1.980000,We looked all around and the coast was clear.,False,0,9,2,11
+5694-64038-0013,thought that,vosk,peak_adaptive,20,1.570000,1.980000,we looked all around and thought that the coast was clear,True,2,9,0,11
+5694-64038-0013,thought that,whisper,mute,,1.570000,1.980000,We looked all around and the coast was clear.,False,0,9,2,11
+5694-64038-0013,thought that,vosk,mute,,1.570000,1.980000,we looked all around and the coast was clear,False,0,9,2,11
+5694-64038-0014,though because,whisper,original,1,1.539999,2.230000,"I don't think his gun was loaded though, because we did not hear the ball whistle.",True,2,14,0,16
+5694-64038-0014,though because,vosk,original,1,1.539999,2.230000,i don't think his gun was loaded though because we did not hear the ball whistle,True,2,14,0,16
+5694-64038-0014,though because,whisper,alpha_5,5,1.539999,2.230000,I don't think his gun was loaded though because we did not hear the ball whistle.,True,2,14,0,16
+5694-64038-0014,though because,vosk,alpha_5,5,1.539999,2.230000,i don't think his gun was loaded though because we did not hear the ball whistle,True,2,14,0,16
+5694-64038-0014,though because,whisper,alpha_15,15,1.539999,2.230000,"I don't think his gun was loaded, but we did not hear the ball whistle.",False,1,14,2,16
+5694-64038-0014,though because,vosk,alpha_15,15,1.539999,2.230000,i don't think his gun was loaded though because we did not hear the ball whistle,True,2,14,0,16
+5694-64038-0014,though because,whisper,alpha_30,30,1.539999,2.230000,I don't think his gun was loaded. We did not hear the ball whistle.,False,0,14,2,16
+5694-64038-0014,though because,vosk,alpha_30,30,1.539999,2.230000,i don't think his gun was loaded though because we did not hear the ball whistle,True,2,14,0,16
+5694-64038-0014,though because,whisper,peak_adaptive,25,1.539999,2.230000,"I don't think his gun was loaded, but we did not hear the ball whistle.",False,1,14,2,16
+5694-64038-0014,though because,vosk,peak_adaptive,25,1.539999,2.230000,i don't think his gun was loaded though because we did not hear the ball whistle,True,2,14,0,16
+5694-64038-0014,though because,whisper,mute,,1.539999,2.230000,I don't think his gun was loaded. We did not hear the ball whistle.,False,0,14,2,16
+5694-64038-0014,though because,vosk,mute,,1.539999,2.230000,i don't think his gun was loaded we did not hear the ball whistle,False,0,14,2,16

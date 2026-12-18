@@ -1,0 +1,224 @@
+{
+  "attempted": 48,
+  "both_located": 31,
+  "definitions": {
+    "any_word": "Utterances with any target token, including words also in public text",
+    "eligible_unique": "Utterances with at least one target token absent from the public reference",
+    "excess_word": "Utterances with any target token more frequent than in the public reference",
+    "full_hits": "Count of matched target phrases, two phrases per utterance",
+    "paired": "Same utterances with both automatic locations found. Mute uses the reference MFA intervals.",
+    "public_edits": "Word edits against public reference, including any remaining private words",
+    "unique_word": "Utterances with any target token that is absent from the public reference"
+  },
+  "location_outcomes": {
+    "vosk_located": 5,
+    "vosk_missing": 19,
+    "whisper_located": 72
+  },
+  "posthoc_sensitivity": {
+    "vosk": {
+      "condition": "auto_0",
+      "edits": 9,
+      "largest_edit_case": "4198-12259-0001",
+      "paired_wer_excluding_same_case": {
+        "auto_0": 0.20861678004535147,
+        "auto_40": 0.20634920634920634,
+        "auto_80": 0.19047619047619047
+      }
+    },
+    "whisper": {
+      "condition": "auto_80",
+      "edits": 113,
+      "largest_edit_case": "3575-170457-0032",
+      "paired_wer_excluding_same_case": {
+        "auto_0": 0.21145374449339208,
+        "auto_40": 0.22687224669603523,
+        "auto_80": 0.22026431718061673
+      }
+    }
+  },
+  "totals": {
+    "all/vosk/alpha_30": {
+      "any_word": 46,
+      "eligible_unique": 48,
+      "excess_word": 46,
+      "full_hits": 49,
+      "public_edits": 283,
+      "public_words": 703,
+      "unique_word": 46,
+      "utterances": 48
+    },
+    "all/vosk/alpha_5": {
+      "any_word": 48,
+      "eligible_unique": 48,
+      "excess_word": 48,
+      "full_hits": 61,
+      "public_edits": 287,
+      "public_words": 703,
+      "unique_word": 48,
+      "utterances": 48
+    },
+    "all/vosk/mute": {
+      "any_word": 11,
+      "eligible_unique": 48,
+      "excess_word": 2,
+      "full_hits": 0,
+      "public_edits": 110,
+      "public_words": 703,
+      "unique_word": 1,
+      "utterances": 48
+    },
+    "all/vosk/original": {
+      "any_word": 48,
+      "eligible_unique": 48,
+      "excess_word": 48,
+      "full_hits": 66,
+      "public_edits": 284,
+      "public_words": 703,
+      "unique_word": 48,
+      "utterances": 48
+    },
+    "all/whisper/alpha_30": {
+      "any_word": 35,
+      "eligible_unique": 48,
+      "excess_word": 35,
+      "full_hits": 37,
+      "public_edits": 196,
+      "public_words": 703,
+      "unique_word": 34,
+      "utterances": 48
+    },
+    "all/whisper/alpha_5": {
+      "any_word": 47,
+      "eligible_unique": 48,
+      "excess_word": 47,
+      "full_hits": 67,
+      "public_edits": 252,
+      "public_words": 703,
+      "unique_word": 47,
+      "utterances": 48
+    },
+    "all/whisper/mute": {
+      "any_word": 16,
+      "eligible_unique": 48,
+      "excess_word": 8,
+      "full_hits": 0,
+      "public_edits": 119,
+      "public_words": 703,
+      "unique_word": 4,
+      "utterances": 48
+    },
+    "all/whisper/original": {
+      "any_word": 48,
+      "eligible_unique": 48,
+      "excess_word": 48,
+      "full_hits": 73,
+      "public_edits": 251,
+      "public_words": 703,
+      "unique_word": 48,
+      "utterances": 48
+    },
+    "paired/vosk/auto_0": {
+      "any_word": 12,
+      "eligible_unique": 31,
+      "excess_word": 6,
+      "full_hits": 0,
+      "public_edits": 101,
+      "public_words": 460,
+      "unique_word": 6,
+      "utterances": 31
+    },
+    "paired/vosk/auto_40": {
+      "any_word": 11,
+      "eligible_unique": 31,
+      "excess_word": 2,
+      "full_hits": 0,
+      "public_edits": 100,
+      "public_words": 460,
+      "unique_word": 2,
+      "utterances": 31
+    },
+    "paired/vosk/auto_80": {
+      "any_word": 10,
+      "eligible_unique": 31,
+      "excess_word": 2,
+      "full_hits": 0,
+      "public_edits": 92,
+      "public_words": 460,
+      "unique_word": 2,
+      "utterances": 31
+    },
+    "paired/vosk/mute": {
+      "any_word": 9,
+      "eligible_unique": 31,
+      "excess_word": 2,
+      "full_hits": 0,
+      "public_edits": 63,
+      "public_words": 460,
+      "unique_word": 1,
+      "utterances": 31
+    },
+    "paired/vosk/original": {
+      "any_word": 31,
+      "eligible_unique": 31,
+      "excess_word": 31,
+      "full_hits": 51,
+      "public_edits": 177,
+      "public_words": 460,
+      "unique_word": 31,
+      "utterances": 31
+    },
+    "paired/whisper/auto_0": {
+      "any_word": 18,
+      "eligible_unique": 31,
+      "excess_word": 13,
+      "full_hits": 1,
+      "public_edits": 98,
+      "public_words": 460,
+      "unique_word": 13,
+      "utterances": 31
+    },
+    "paired/whisper/auto_40": {
+      "any_word": 16,
+      "eligible_unique": 31,
+      "excess_word": 12,
+      "full_hits": 0,
+      "public_edits": 105,
+      "public_words": 460,
+      "unique_word": 12,
+      "utterances": 31
+    },
+    "paired/whisper/auto_80": {
+      "any_word": 12,
+      "eligible_unique": 31,
+      "excess_word": 7,
+      "full_hits": 0,
+      "public_edits": 213,
+      "public_words": 460,
+      "unique_word": 6,
+      "utterances": 31
+    },
+    "paired/whisper/mute": {
+      "any_word": 12,
+      "eligible_unique": 31,
+      "excess_word": 5,
+      "full_hits": 0,
+      "public_edits": 72,
+      "public_words": 460,
+      "unique_word": 3,
+      "utterances": 31
+    },
+    "paired/whisper/original": {
+      "any_word": 31,
+      "eligible_unique": 31,
+      "excess_word": 31,
+      "full_hits": 57,
+      "public_edits": 160,
+      "public_words": 460,
+      "unique_word": 31,
+      "utterances": 31
+    }
+  },
+  "verified_carriers": 93,
+  "withheld": 17
+}

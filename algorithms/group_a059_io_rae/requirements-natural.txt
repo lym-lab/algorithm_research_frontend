@@ -1,0 +1,2 @@
+-r requirements-asr.txt
+vosk==0.3.45

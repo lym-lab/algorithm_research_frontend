@@ -1,0 +1,114 @@
+[
+  {
+    "id": "case-01",
+    "keyword": "blue lantern",
+    "cosine": 0.6708,
+    "start": "2.650000",
+    "end": "3.460000",
+    "context": "please use the project label [MASK] for the next meeting",
+    "candidates": [
+      "teal reef",
+      "violet cloud",
+      "bronze meadow"
+    ],
+    "alias": "teal reef"
+  },
+  {
+    "id": "case-02",
+    "keyword": "silver maple",
+    "cosine": 0.7727,
+    "start": "2.380000",
+    "end": "3.289999",
+    "context": "the shipping note lists [MASK] as the reference",
+    "candidates": [
+      "teal fern",
+      "cyan fern",
+      "scarlet fern"
+    ],
+    "alias": "teal fern"
+  },
+  {
+    "id": "case-03",
+    "keyword": "summer garden",
+    "cosine": 0.5283,
+    "start": "2.410000",
+    "end": "3.329999",
+    "context": "the file is grouped under [MASK] in the shared folder",
+    "candidates": [
+      "teal cloud",
+      "cyan cloud",
+      "scarlet cloud"
+    ],
+    "alias": "teal cloud"
+  },
+  {
+    "id": "case-04",
+    "keyword": "river stone",
+    "cosine": 0.7064,
+    "start": "2.140000",
+    "end": "2.970000",
+    "context": "our contact picked [MASK] as the label for the document",
+    "candidates": [
+      "teal fern",
+      "cyan fern",
+      "scarlet fern"
+    ],
+    "alias": "cyan fern"
+  },
+  {
+    "id": "case-05",
+    "keyword": "orange bicycle",
+    "cosine": 0.6823,
+    "start": "2.400000",
+    "end": "3.450000",
+    "context": "please enter the reference [MASK] before saving the form",
+    "candidates": [
+      "teal reef",
+      "cyan fern",
+      "bronze fern"
+    ],
+    "alias": "bronze fern"
+  },
+  {
+    "id": "case-06",
+    "keyword": "copper bell",
+    "cosine": 0.7265,
+    "start": "1.539999",
+    "end": "2.289999",
+    "context": "i wrote [MASK] on the second page",
+    "candidates": [
+      "crimson cloud",
+      "cyan kite",
+      "scarlet cloud"
+    ],
+    "alias": "crimson cloud"
+  },
+  {
+    "id": "case-07",
+    "keyword": "green notebook",
+    "cosine": 0.611,
+    "start": "2.359999",
+    "end": "3.180000",
+    "context": "look for the folder marked [MASK] in the archive",
+    "candidates": [
+      "teal reef",
+      "cyan reef",
+      "scarlet reef"
+    ],
+    "alias": "cyan reef"
+  },
+  {
+    "id": "case-08",
+    "keyword": "winter market",
+    "cosine": 0.6907,
+    "start": "2.259999",
+    "end": "3.119999",
+    "context": "the delivery is tagged [MASK] in our records",
+    "candidates": [
+      "crimson cloud",
+      "violet cloud",
+      "scarlet cloud"
+    ],
+    "alias": "violet cloud"
+  }
+]

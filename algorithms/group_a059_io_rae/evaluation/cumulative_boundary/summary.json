@@ -1,0 +1,11 @@
+{
+  "cases": 12,
+  "excluded_dc_bin": true,
+  "finite_window_max_relative_l2": 6.736400662575855e-14,
+  "paper_approx_max_relative_l2": {
+    "integer_periods": 2.8052889380828315e-13,
+    "noninteger_periods": 0.32997941589743257,
+    "with_dc_offset": 0.9995393445156796,
+    "noninteger_periods_centered": 1.1071449838041425e-14
+  }
+}

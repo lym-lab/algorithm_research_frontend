@@ -1,0 +1,67 @@
+{
+  "pyav": "16.1.0",
+  "pcm_carrier_payload_bytes": 48,
+  "noncanonical_header_edge_case": {
+    "untouched_tagged_wav_exact": true,
+    "flac_pcm_identical": true,
+    "flac_with_removed_metadata_rejected": true
+  },
+  "transports": {
+    "original": {
+      "samples": 20,
+      "masked_pcm_identical": 20,
+      "masked_file_identical": 20,
+      "separate_package_original_exact": 20,
+      "riff_carrier_original_exact": 20,
+      "expanded_pcm_and_message_exact": 20
+    },
+    "pcm_rewrap": {
+      "samples": 20,
+      "masked_pcm_identical": 20,
+      "masked_file_identical": 20,
+      "separate_package_original_exact": 20,
+      "riff_carrier_original_exact": 0,
+      "expanded_pcm_and_message_exact": 20
+    },
+    "flac": {
+      "samples": 20,
+      "masked_pcm_identical": 20,
+      "masked_file_identical": 20,
+      "separate_package_original_exact": 20,
+      "riff_carrier_original_exact": 0,
+      "expanded_pcm_and_message_exact": 20
+    },
+    "opus_16kbit": {
+      "samples": 20,
+      "masked_pcm_identical": 0,
+      "masked_file_identical": 0,
+      "separate_package_original_exact": 0,
+      "riff_carrier_original_exact": 0,
+      "expanded_pcm_and_message_exact": 0
+    },
+    "mp3_64kbit": {
+      "samples": 20,
+      "masked_pcm_identical": 0,
+      "masked_file_identical": 0,
+      "separate_package_original_exact": 0,
+      "riff_carrier_original_exact": 0,
+      "expanded_pcm_and_message_exact": 0
+    },
+    "resample_8khz": {
+      "samples": 20,
+      "masked_pcm_identical": 0,
+      "masked_file_identical": 0,
+      "separate_package_original_exact": 0,
+      "riff_carrier_original_exact": 0,
+      "expanded_pcm_and_message_exact": 0
+    },
+    "half_amplitude": {
+      "samples": 20,
+      "masked_pcm_identical": 0,
+      "masked_file_identical": 0,
+      "separate_package_original_exact": 0,
+      "riff_carrier_original_exact": 0,
+      "expanded_pcm_and_message_exact": 0
+    }
+  }
+}

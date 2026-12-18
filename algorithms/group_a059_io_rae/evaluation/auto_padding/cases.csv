@@ -1,0 +1,115 @@
+﻿cohort,id,speaker,margin_ms_per_side,locator,start_s,end_s,full_phrase_hit,any_target_word,public_edits,public_words,byte_exact_recovery,transcript,prior_zero_margin_transcript_agrees
+test_clean,3575-170457-0032,3575,0,whisper,1.040000,1.580000,False,False,2,8,True,come come i'm get tired of your absence,True
+test_clean,3575-170457-0032,3575,40,whisper,1.000000,1.620000,False,False,3,8,True,come come i'm heard of your absence,
+test_clean,3575-170457-0032,3575,80,whisper,0.960000,1.660000,False,False,3,8,True,come come i'm out of your absence,
+test_clean,5105-28241-0000,5105,0,whisper,3.320000,4.280000,False,False,2,15,True,her see going qualities were excellent and would have a for a circumnavigation of the globe,True
+test_clean,5105-28241-0000,5105,40,whisper,3.280000,4.320000,False,False,3,15,True,her see going qualities were excellent and would have a or circumnavigation of the globe,
+test_clean,5105-28241-0000,5105,80,whisper,3.240000,4.360000,False,False,3,15,True,her see going qualities were excellent and would have circumnavigation of the globe,
+test_clean,5105-28241-0002,5105,0,whisper,3.540000,4.900000,False,False,2,25,True,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,True
+test_clean,5105-28241-0002,5105,40,whisper,3.500000,4.940000,False,False,2,25,True,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,
+test_clean,5105-28241-0002,5105,80,whisper,3.460000,4.980000,False,False,2,25,True,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,
+test_clean,8455-210777-0028,8455,0,whisper,4.100000,5.140000,False,False,3,15,True,jack would become he was happy husband and would read the hurried duties of the eager world,True
+test_clean,8455-210777-0028,8455,40,whisper,4.060000,5.180000,False,False,3,15,True,jack would become he was happy husband and would read the hurried duties of the eager world,
+test_clean,8455-210777-0028,8455,80,whisper,4.020000,5.220000,False,False,3,15,True,jack would become he was happy husband and would read the hurried duties of the eager world,
+test_clean,8455-210777-0031,8455,0,whisper,5.300000,6.580000,False,False,3,17,True,you have received us with all that courtesy and hospitality for which your character and though hi,True
+test_clean,8455-210777-0031,8455,40,whisper,5.260000,6.620000,False,False,3,17,True,you have received us with all that courtesy and hospitality for which your character and oh hi,
+test_clean,8455-210777-0031,8455,80,whisper,5.220000,6.660000,False,False,3,17,True,you have received us with all that courtesy and hospitality for which your character oh hi,
+test_clean,260-123286-0002,260,0,whisper,4.420000,5.100000,False,False,4,27,True,oh my danger and sufferings were needed to strike a spark of he out of him but now that i am well his nature has resumed it's way,True
+test_clean,260-123286-0002,260,40,whisper,4.380000,5.140000,False,False,4,27,True,oh my danger and sufferings were needed to strike a spark of and of him but now that i am well his nature has resumed it's way,
+test_clean,260-123286-0002,260,80,whisper,4.340000,5.180000,False,False,4,27,True,oh my danger and sufferings were needed to strike a spark of and of him but now that i am well his nature has resumed it's way,
+test_clean,7021-79730-0005,7021,0,whisper,1.440000,2.140000,False,True,1,20,True,so you will be a good i know and not make any trouble but will stay at home contentedly won't you,True
+test_clean,7021-79730-0005,7021,40,whisper,1.400000,2.180000,False,False,0,20,True,so you will be a i know and not make any trouble but will stay at home contentedly won't you,
+test_clean,7021-79730-0005,7021,80,whisper,1.360000,2.220000,False,False,0,20,True,so you will be a i know and not make any trouble but will stay at home contentedly won't you,
+test_clean,7021-79730-0008,7021,0,whisper,6.280000,7.360000,False,False,1,22,True,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,True
+test_clean,7021-79730-0008,7021,40,whisper,6.240000,7.400000,False,False,1,22,True,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,
+test_clean,7021-79730-0008,7021,80,whisper,6.200000,7.440000,False,False,1,22,True,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,
+test_clean,1580-141084-0000,1580,0,whisper,1.940000,2.540000,False,False,3,10,True,it was the indian who's done it appeared suddenly upon his blind,True
+test_clean,1580-141084-0000,1580,40,whisper,1.900000,2.580000,False,False,1,10,True,it was the indian has appeared suddenly upon his blind,
+test_clean,1580-141084-0000,1580,80,whisper,1.860000,2.620000,False,False,1,10,True,it was the indian who's appeared suddenly upon his blind,
+test_clean,1580-141084-0003,1580,0,whisper,0.820000,1.720000,False,False,5,9,True,known it did homes as we knocked at gilchrist door,True
+test_clean,1580-141084-0003,1580,40,whisper,0.780000,1.760000,False,False,4,9,True,no no that homes as we knocked at gilchrist door,
+test_clean,1580-141084-0003,1580,80,whisper,0.740000,1.800000,False,False,4,9,True,note but homes as we knocked at gilchrist door,
+test_clean,61-70968-0023,61,0,whisper,3.300000,4.000000,False,False,1,15,True,but i wrestled with this fellow and do know that he the in the second bout,True
+test_clean,61-70968-0023,61,40,whisper,3.260000,4.040000,False,False,1,15,True,but i wrestled with this fellow and do know that heap in the second bout,
+test_clean,61-70968-0023,61,80,whisper,3.220000,4.080000,False,False,2,15,True,but i wrestled with this fellow and do know that heap and the second bout,
+test_clean,8463-294828-0027,8463,0,whisper,2.920000,3.540000,False,False,1,14,True,i left instructions for shipping my containers of stuff and dried plants to paris france,True
+test_clean,8463-294828-0027,8463,40,whisper,2.880000,3.580000,False,False,1,14,True,i left instructions for shipping my containers of stuff and dried plants to paris france,
+test_clean,8463-294828-0027,8463,80,whisper,2.840000,3.620000,False,False,0,14,True,i left instructions for shipping my containers of and dried plants to paris france,
+test_clean,5683-32865-0017,5683,0,whisper,2.960000,3.500000,False,False,4,13,True,all the time he was talking to me is a eyes are following leak,True
+test_clean,5683-32865-0017,5683,40,whisper,2.920000,3.540000,False,False,4,13,True,all the time he was talking to me is a eyes are following leak,
+test_clean,5683-32865-0017,5683,80,whisper,2.880000,3.580000,False,False,4,13,True,all the time he was talking to me is a eyes are following leak,
+test_clean,5683-32879-0000,5683,0,whisper,3.820000,4.240000,False,True,3,23,True,it was not very much past eleven that morning when the pony from brandon drew up before the little garden wicked of regiments farm,True
+test_clean,5683-32879-0000,5683,40,whisper,3.780000,4.280000,False,True,2,23,True,it was not very much past eleven that morning when the pony from brandon drew up before the little garden wicket of regiments farm,
+test_clean,5683-32879-0000,5683,80,whisper,3.740000,4.320000,False,True,2,23,True,it was not very much past eleven that morning when the pony from brandon drew up before the little garden wicket of regiments farm,
+test_clean,672-122797-0071,672,0,whisper,4.680000,5.560000,False,False,6,27,True,in the courtyard some of the married children were playing who had danced at the for a tree and we're so glad at the sight of him,True
+test_clean,672-122797-0071,672,40,whisper,4.640000,5.600000,False,False,8,27,True,in the courtyard some of the married children were playing who had dance stick for a tree and we're so glad at the sight of him,
+test_clean,672-122797-0071,672,80,whisper,4.600000,5.640000,False,False,7,27,True,in the courtyard some of the married children were playing who had danced for a tree and we're so glad at the sight of him,
+test_clean,672-122797-0072,672,0,whisper,3.500000,4.560000,False,False,3,15,True,and the gardeners boy chopped the tree and his there was a whole heap lying there,False
+test_clean,672-122797-0072,672,40,whisper,3.460000,4.600000,False,False,3,15,True,and the gardeners boy chopped the tree and his there was a whole heap lying there,
+test_clean,672-122797-0072,672,80,whisper,3.420000,4.640000,False,False,3,15,True,and the gardeners boy chopped the tree and his there was a whole heap lying there,
+test_clean,8230-279154-0000,8230,0,vosk,3.510000,4.710000,False,False,1,22,True,the analysis of knowledge will occupy us until the end of the and as the most difficult part of our whole enterprise,True
+test_clean,8230-279154-0000,8230,40,vosk,3.470000,4.750000,False,False,2,22,True,the analysis of knowledge will occupy us until the end of and as the most difficult part of our whole enterprise,
+test_clean,8230-279154-0000,8230,80,vosk,3.430000,4.790000,False,False,2,22,True,the analysis of knowledge will occupy us until the end of and as the most difficult part of our whole enterprise,
+test_clean,4446-2275-0005,4446,0,whisper,2.840000,3.400000,False,False,1,17,True,i felt it in my bones when i woke this morning that some was going to turn up,False
+test_clean,4446-2275-0005,4446,40,whisper,2.800000,3.440000,False,False,1,17,True,i felt it in my bones when i woke this morning that some was going to turn up,
+test_clean,4446-2275-0005,4446,80,whisper,2.760000,3.480000,False,False,0,17,True,i felt it in my bones when i woke this morning that was going to turn up,
+test_clean,4446-2275-0006,4446,0,whisper,1.220000,1.700000,False,False,1,12,True,i thought it might be a cousin mike would be happening along,True
+test_clean,4446-2275-0006,4446,40,whisper,1.180000,1.740000,False,False,2,12,True,i thought it might be because mike would be happening along,
+test_clean,4446-2275-0006,4446,80,whisper,1.140000,1.780000,False,False,1,12,True,i thought it might be cousin mike would be happening along,
+test_other,5764-299665-0006,5764,0,whisper,5.940000,6.980000,False,False,2,18,True,is he responsible for all the wars that have been waged for old the in that has been shed,True
+test_other,5764-299665-0006,5764,40,whisper,5.900000,7.020000,False,False,1,18,True,is he responsible for all the wars that have been waged for old the that has been shed,
+test_other,5764-299665-0006,5764,80,whisper,5.860000,7.060000,False,False,1,18,True,is he responsible for all the wars that have been waged for old the that has been shed,
+test_other,5764-299665-0008,5764,0,vosk,6.660000,7.561524,False,False,5,21,True,these these got responsible for religious persecution for the inquisition for the went to rack and for all the instruments of torture,True
+test_other,5764-299665-0008,5764,40,vosk,6.620000,7.601524,False,False,4,21,True,these these got responsible for religious persecution for the inquisition for the to rack and for all the instruments of torture,
+test_other,5764-299665-0008,5764,80,vosk,6.580000,7.641524,False,False,3,21,True,these these got responsible for religious persecution for the inquisition for the and rack and for all the instruments of torture,
+test_other,6432-63723-0014,6432,0,whisper,3.660000,4.260000,False,False,3,15,True,large by refusing to appear practically admitted the tried them and did not oppose the separation,False
+test_other,6432-63723-0014,6432,40,whisper,3.620000,4.300000,False,False,2,15,True,large by refusing to appear practically admitted the truck him and did not oppose the separation,
+test_other,6432-63723-0014,6432,80,whisper,3.580000,4.340000,False,False,3,15,True,large by refusing to appear practically admitted the truck and and did not oppose the separation,
+test_other,6432-63723-0019,6432,0,whisper,3.980000,4.860000,False,True,4,25,True,the murder of message darcy had some time ago been shifted off the front though it would get back there when the angular was tried,True
+test_other,6432-63723-0019,6432,40,whisper,3.940000,4.900000,False,False,3,25,True,the murder of message darcy had some time ago been shifted off the though it would get back there when the angular was tried,
+test_other,6432-63723-0019,6432,80,whisper,3.900000,4.940000,False,False,4,25,True,the murder of message darcy had some time ago been shifted off of though it would get back there when the angular was tried,
+test_other,2609-156975-0034,2609,0,whisper,3.300000,4.320000,False,False,7,24,True,the cruel fate of this people in the paint in a gyp that had driven him into the wilderness repaired his mind to received this training,True
+test_other,2609-156975-0034,2609,40,whisper,3.260000,4.360000,False,False,6,24,True,the cruel fate of this people in the in a gyp that had driven him into the wilderness repaired his mind to received this training,
+test_other,2609-156975-0034,2609,80,whisper,3.220000,4.400000,False,False,6,24,True,the cruel fate of this people in the in a gyp that had driven him into the wilderness repaired his mind to received this training,
+test_other,1998-15444-0001,1998,0,whisper,0.740000,1.560000,False,False,3,15,True,he shouldn't says to symptoms and time at which food or medicine must last taken,False
+test_other,1998-15444-0001,1998,40,whisper,0.700000,1.600000,False,False,1,15,True,he should as to symptoms and time at which food or medicine must last taken,
+test_other,1998-15444-0001,1998,80,whisper,0.660000,1.640000,False,False,1,15,True,he should as to symptoms and time at which food or medicine must last taken,
+test_other,7902-96591-0002,7902,0,whisper,2.660000,3.580000,False,False,2,11,True,and and you have not found out it the quick frightened tones,True
+test_other,7902-96591-0002,7902,40,whisper,2.620000,3.620000,False,False,1,11,True,and and you have not found out quick frightened tones,
+test_other,7902-96591-0002,7902,80,whisper,2.580000,3.660000,False,False,1,11,True,and and you have not found out quick frightened tones,
+test_other,7902-96591-0003,7902,0,whisper,2.220000,2.660000,False,False,0,16,True,i wish you would believe me that i am in as about it as you are,True
+test_other,7902-96591-0003,7902,40,whisper,2.180000,2.700000,False,False,3,16,True,i wish you would believe me that i am and as bad as you are,
+test_other,7902-96591-0003,7902,80,whisper,2.140000,2.740000,False,False,2,16,True,i wish you would believe me that i am in as but it is you are,
+test_other,1688-142285-0052,1688,0,whisper,2.440000,3.720000,False,False,8,14,True,i say turned up into a smoke the out into a squad street bet he said,True
+test_other,1688-142285-0052,1688,40,whisper,2.400000,3.760000,False,False,7,14,True,i say turned up into a smoke out into a squad street bet he said,
+test_other,1688-142285-0052,1688,80,whisper,2.360000,3.800000,False,False,7,14,True,i say turned up into a smoke out into a squad street bet he said,
+test_other,5484-24317-0029,5484,0,whisper,3.340000,3.720000,False,False,3,21,True,a woman who yearns for the record of all men and make a toy easily lessons the demands she imposes upon individuals,True
+test_other,5484-24317-0029,5484,40,whisper,3.300000,3.760000,False,False,3,21,True,a woman who yearns for the record of all men and toy easily lessons the demands she imposes upon individuals,
+test_other,5484-24317-0029,5484,80,whisper,3.260000,3.800000,False,False,3,21,True,a woman who yearns for the record of all men and toy easily lessons the demands she imposes upon individuals,
+test_other,5484-24317-0030,5484,0,whisper,4.200000,5.240000,False,False,3,18,True,only even though love has holy disappeared she still and althea did not wish to lose her mom's regard,True
+test_other,5484-24317-0030,5484,40,whisper,4.160000,5.280000,False,False,3,18,True,only even though love has holy disappeared she still and althea did not wish to lose her mom's regard,
+test_other,5484-24317-0030,5484,80,whisper,4.120000,5.320000,False,False,3,18,True,only even though love has holy disappeared she still and althea did not wish to lose her mom's regard,
+test_other,3005-163390-0018,3005,0,whisper,0.000000,1.560000,False,False,0,14,True,he takes a notion he wants to get up some trouble with this country,True
+test_other,3005-163390-0018,3005,40,whisper,0.000000,1.600000,False,False,0,14,True,he takes a notion he wants to get up some trouble with this country,
+test_other,3005-163390-0018,3005,80,whisper,0.000000,1.640000,False,False,0,14,True,he takes a notion he wants to get up some trouble with this country,
+test_other,3005-163390-0020,3005,0,whisper,3.960000,4.600000,False,True,3,11,True,all last say is kings as kings and you got to make,True
+test_other,3005-163390-0020,3005,40,whisper,3.920000,4.640000,False,False,3,11,True,all last say is kings as kings and you got to me,
+test_other,3005-163390-0020,3005,80,whisper,3.880000,4.680000,False,False,3,11,True,all last say is kings as kings and you got to me,
+test_other,4198-12259-0001,4198,0,whisper,4.160000,5.440000,False,False,8,21,True,so my friend so with me of this glass be here there's some claire it a full weeping glass till they run over,True
+test_other,4198-12259-0001,4198,40,whisper,4.120000,5.480000,False,False,7,21,True,so my friend so with me of this glass her there's some claire it a full weeping glass till they run over,
+test_other,4198-12259-0001,4198,80,whisper,4.080000,5.520000,False,False,7,21,True,so my friend so with me of this glass here there's some claire it a full weeping glass till they run over,
+test_other,3997-180294-0000,3997,0,whisper,1.200000,2.020000,False,False,5,22,True,a cure comes they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,True
+test_other,3997-180294-0000,3997,40,whisper,1.160000,2.060000,False,False,5,22,True,a cure comes they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,
+test_other,3997-180294-0000,3997,80,whisper,1.120000,2.100000,False,False,5,22,True,a cure comes they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,
+test_other,3997-180294-0001,3997,0,whisper,2.480000,3.200000,False,True,1,8,True,yes but if i should ask for something what,True
+test_other,3997-180294-0001,3997,40,whisper,2.440000,3.240000,False,True,1,8,True,yes but if i should ask for something what,
+test_other,3997-180294-0001,3997,80,whisper,2.400000,3.280000,False,True,1,8,True,yes but if i should ask for something what,
+test_other,3528-168669-0124,3528,0,vosk,1.530000,2.220000,False,False,2,8,True,what has to be done with that prevent,True
+test_other,3528-168669-0124,3528,40,vosk,1.490000,2.260000,False,False,2,8,True,what has to be done with that event,
+test_other,3528-168669-0124,3528,80,vosk,1.450000,2.300000,False,False,2,8,True,what has to be done with that,
+test_other,3528-168669-0129,3528,0,vosk,1.740000,2.310000,False,False,0,15,True,i will put earth in the coffin that will produce the effect of a corpse,True
+test_other,3528-168669-0129,3528,40,vosk,1.700000,2.350000,False,False,0,15,True,i will put earth in the coffin that will produce the effect of a corpse,
+test_other,3528-168669-0129,3528,80,vosk,1.660000,2.390000,False,False,0,15,True,i will put earth in the coffin that will produce the effect of a corpse,
+test_other,8461-281231-0007,8461,0,whisper,5.200000,6.060000,False,False,8,25,True,they are fast rising at least said rica and a signal shows toward the besieged us to press hard upon those with extinguish them,True
+test_other,8461-281231-0007,8461,40,whisper,5.160000,6.100000,False,False,7,25,True,they are fast rising at least said rica and a signal shows warn the besieged us to press hard upon those with extinguish them,
+test_other,8461-281231-0007,8461,80,whisper,5.120000,6.140000,False,False,8,25,True,they are fast rising at least said rica and a signal shows warned the besieged us to press hard upon those with extinguish them,

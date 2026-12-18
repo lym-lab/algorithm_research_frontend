@@ -1,0 +1,721 @@
+﻿id,cohort,condition,model,transcript,keyword_hit,alias_hit,unique_token_eligible,unique_token_hit,alias_edits,alias_words,public_edits,public_words
+3575-170457-0032,heldout,clean,whisper,"Come come, I'm getting really tired of your absence.",True,False,True,True,4,10,4,8
+3575-170457-0032,heldout,clean,vosk,come come i'm getting really tired of your absence,True,False,True,True,4,10,4,8
+3575-170457-0032,heldout,clean,wav2vec2,come come i'm getting really tired of your absence,True,False,True,True,4,10,4,8
+3575-170457-0032,heldout,adaptive,whisper,"Come come, I'm getting really tired of your absence.",True,False,True,True,4,10,4,8
+3575-170457-0032,heldout,adaptive,vosk,come come i'm getting really tired of absence,False,False,True,True,4,10,3,8
+3575-170457-0032,heldout,adaptive,wav2vec2,come come i'm getting really tired,False,False,True,False,5,10,3,8
+3575-170457-0032,heldout,mute,whisper,"Come come, I'm getting really tired of you.",False,False,True,False,4,10,3,8
+3575-170457-0032,heldout,mute,vosk,come come i'm getting really tired of,False,False,True,False,4,10,2,8
+3575-170457-0032,heldout,mute,wav2vec2,come come i'm getting really tired f,False,False,True,False,5,10,3,8
+3575-170457-0032,heldout,initial,whisper,"Come come, I'm getting really tired of reluctant to.",False,True,True,False,2,10,4,8
+3575-170457-0032,heldout,initial,vosk,come come i'm getting really tired of reluctant to,False,True,True,False,2,10,4,8
+3575-170457-0032,heldout,initial,wav2vec2,come come i'm getting really tired of reluctant to,False,True,True,False,2,10,4,8
+3575-170457-0032,heldout,spoken,whisper,"Come come, I'm getting really tired of reluctant to.",False,True,True,False,2,10,4,8
+3575-170457-0032,heldout,spoken,vosk,come come i'm getting really tired of reluctant to,False,True,True,False,2,10,4,8
+3575-170457-0032,heldout,spoken,wav2vec2,come come i'm getting really tired of reluctant to,False,True,True,False,2,10,4,8
+3575-170457-0033,heldout,clean,whisper,Saturday after Saturday comes around and I can have no hope of hearing you're knock at the door and then being told that Missy is come. Oh dear!,True,False,True,True,6,29,6,27
+3575-170457-0033,heldout,clean,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,True,False,True,True,4,29,4,27
+3575-170457-0033,heldout,clean,wav2vec2,saturday after saturday comes round and i can have no hope of hearing your knock at the door and then being told that miss e is come oh dear,True,False,True,True,2,29,2,27
+3575-170457-0033,heldout,adaptive,whisper,Saturday after Saturday comes around and I can have no hope of hearing you're not at the door and then being told that missy is come oh dear,True,False,True,True,7,29,7,27
+3575-170457-0033,heldout,adaptive,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,True,False,True,True,4,29,4,27
+3575-170457-0033,heldout,adaptive,wav2vec2,saturday after round and i can have no hope of hearing your knock at the door and then being told that miss e is come oh dear,False,False,True,False,2,29,0,27
+3575-170457-0033,heldout,mute,whisper,Saturday after Saturday around and I can have no hope of hearing you're not at the door and then being told that missy is come oh dear,False,False,True,False,7,29,6,27
+3575-170457-0033,heldout,mute,vosk,saturday after around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,False,True,False,4,29,2,27
+3575-170457-0033,heldout,mute,wav2vec2,saturday afterround and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,False,False,True,False,5,29,3,27
+3575-170457-0033,heldout,initial,whisper,Saturday after no more around and I can have no hope of hearing you're not at the door and then being told that missy is come oh dear,False,True,True,False,5,29,7,27
+3575-170457-0033,heldout,initial,vosk,saturday after no more around and i can have no hope of hearing your knock at the door and then been told that miss he is come oh dear,False,True,True,False,3,29,5,27
+3575-170457-0033,heldout,initial,wav2vec2,saturday after no more e round and i can have no hope of hearing your knock at the door and then being told that misse is come oh dear,False,True,True,False,3,29,5,27
+3575-170457-0033,heldout,spoken,whisper,Saturday after no more around and I can have no hope of hearing you're not at the door and then being told that missy is come oh dear,False,True,True,False,5,29,7,27
+3575-170457-0033,heldout,spoken,vosk,saturday after no more around and i can have no hope of hearing your knock at the door and then been told that miss he is come oh dear,False,True,True,False,3,29,5,27
+3575-170457-0033,heldout,spoken,wav2vec2,saturday after no more e round and i can have no hope of hearing your knock at the door and then being told that misse is come oh dear,False,True,True,False,3,29,5,27
+5105-28241-0000,heldout,clean,whisper,Her seagoing qualities were excellent and would have amply sufficed for a circumnavigation of the globe,False,False,True,True,3,17,2,15
+5105-28241-0000,heldout,clean,vosk,her see going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,False,False,True,True,2,17,2,15
+5105-28241-0000,heldout,clean,wav2vec2,her sea going qualities were excllent and would have amply sufficed for a circumnavigation of the globe,True,False,True,True,3,17,3,15
+5105-28241-0000,heldout,adaptive,whisper,Go in qualities were excellent and would have amply sufficed for a circumnavigation of the globe.,False,False,True,False,3,17,2,15
+5105-28241-0000,heldout,adaptive,vosk,or see going qualities were excellent and what have amply sufficed for a circumnavigation of the globe,False,False,True,False,3,17,3,15
+5105-28241-0000,heldout,adaptive,wav2vec2,the oin qualities were ex and what had amply sufficed for a circumnavigation of the globe,False,False,True,False,6,17,5,15
+5105-28241-0000,heldout,mute,whisper,"Going qualities were excellent, and would have amply sufficed for a circumnavigation of the globe.",False,False,True,False,2,17,0,15
+5105-28241-0000,heldout,mute,vosk,going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,False,False,True,False,2,17,0,15
+5105-28241-0000,heldout,mute,wav2vec2,going qualities ex and would have amply sufficed for a circumnavigation of the globe,False,False,True,False,4,17,2,15
+5105-28241-0000,heldout,initial,whisper,Astronomical journey going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,False,True,True,False,0,17,2,15
+5105-28241-0000,heldout,initial,vosk,astronomical journey going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,False,True,True,False,0,17,2,15
+5105-28241-0000,heldout,initial,wav2vec2,astronomical journey thoughing qualities were x and would have amply sufficed for a circumnavigation of the lob,False,True,True,False,3,17,5,15
+5105-28241-0000,heldout,spoken,whisper,"Steller expedition, going qualities were excellent and would have amply sufficed for a circumnavigation of the globe.",False,False,True,False,1,17,2,15
+5105-28241-0000,heldout,spoken,vosk,stellar expedition going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,False,True,True,False,0,17,2,15
+5105-28241-0000,heldout,spoken,wav2vec2,stellar expedition going qualities et and would have amply sufficed for a circumnavigation of thelop,False,True,True,False,4,17,6,15
+5105-28241-0002,heldout,clean,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy and not the less so from his consciousness that the count secretly partook of his own anxiety.",True,False,True,True,4,27,4,25
+5105-28241-0002,heldout,clean,vosk,the late astounding events however had rendered pro cope manifestly an easy and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,True,True,5,27,5,25
+5105-28241-0002,heldout,clean,wav2vec2,te late astounding events however a rendered procope manifestly uneasy and not the less so from his consciousness that the count secretly partf of his own exiety,True,False,True,True,6,27,6,25
+5105-28241-0002,heldout,adaptive,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy and not the less so from his consciousness that the count secretly partook of his own anxiety.",True,False,True,True,4,27,4,25
+5105-28241-0002,heldout,adaptive,vosk,the late astounding events however had rendered pro cope manifestly easy and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,True,True,4,27,4,25
+5105-28241-0002,heldout,adaptive,wav2vec2,the late astounding events however had rendered procope and not the less so from his consciousness that the count secretly parted his own anxiety,False,False,True,False,4,27,2,25
+5105-28241-0002,heldout,mute,whisper,"The late astounding events, however, had rendered pro-cope, and not the less so from his consciousness that the count secretly partook of his own anxiety.",False,False,True,False,3,27,2,25
+5105-28241-0002,heldout,mute,vosk,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,True,False,3,27,2,25
+5105-28241-0002,heldout,mute,wav2vec2,the late astounding events however had rendered procope and not the less so from his consciousness that the count secretly parted of his own enxiety,False,False,True,False,4,27,2,25
+5105-28241-0002,heldout,initial,whisper,"The late astounding events, however, had rendered Procop a band in theoretical and not the less so from his consciousness that the count secretly partook of his own anxiety.",False,False,True,False,4,27,5,25
+5105-28241-0002,heldout,initial,vosk,the late astounding events however had rendered pro cope abandoned theoretical and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,True,False,3,27,4,25
+5105-28241-0002,heldout,initial,wav2vec2,the late astounding events however rendered procope abandoned theoretical and not the less soits consciousness the count secretly partedo of his own e eyen,False,False,True,False,9,27,10,25
+5105-28241-0002,heldout,spoken,whisper,"The late astounding events, however, had rendered Procop a band in theoretical and not the less so from his consciousness that the count secretly partook of his own anxiety.",False,False,True,False,4,27,5,25
+5105-28241-0002,heldout,spoken,vosk,the late astounding events however had rendered pro cope abandoned theoretical and not the less so from his consciousness that the count secretly partook of his own anxiety,False,False,True,False,3,27,4,25
+5105-28241-0002,heldout,spoken,wav2vec2,the late astounding events however rendered procope abandoned theoretical and not the less soits consciousness the count secretly partedo of his own e eyen,False,False,True,False,9,27,10,25
+8455-210777-0028,heldout,clean,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,True,False,True,True,2,17,2,15
+8455-210777-0028,heldout,clean,vosk,jack would become he was happy husband and would remain a missed the hurried duties of the eager world,True,False,True,True,6,17,6,15
+8455-210777-0028,heldout,clean,wav2vec2,jack would become eve's happy husbannd and would remain amidst the hurried duties of the eager work,True,False,True,True,5,17,5,15
+8455-210777-0028,heldout,adaptive,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,True,False,True,True,2,17,2,15
+8455-210777-0028,heldout,adaptive,vosk,jack would become he was happy husband and would remain a missed the hurried duties of the eager world,True,False,True,True,6,17,6,15
+8455-210777-0028,heldout,adaptive,wav2vec2,become ether's happy husban and would remain amidst the hurried duties of the eager world,False,False,True,False,4,17,2,15
+8455-210777-0028,heldout,mute,whisper,become Eva's happy husband and would remain amidst the hurried duties of the eager world.,False,False,True,False,2,17,0,15
+8455-210777-0028,heldout,mute,vosk,become he was happy husband and would remain a missed the hurried duties of the eager world,False,False,True,False,6,17,4,15
+8455-210777-0028,heldout,mute,wav2vec2,become ether's happy husban and would remain amidst the hurried duties of the eager world,False,False,True,False,4,17,2,15
+8455-210777-0028,heldout,initial,whisper,"Evo becomes, become Eva's happy husband, and would remain amidst the hurried duties of the eager world.",False,False,True,False,1,17,2,15
+8455-210777-0028,heldout,initial,vosk,evil becomes become he was happy husband and would remain a missed the hurried duties of the eager world,False,False,True,False,5,17,6,15
+8455-210777-0028,heldout,initial,wav2vec2,evil becomes become eva's happy husband  and would remain amidst the hurried duties of the eager world,False,False,True,False,1,17,2,15
+8455-210777-0028,heldout,spoken,whisper,"Evo becomes, become Eva's happy husband, and would remain amidst the hurried duties of the eager world.",False,False,True,False,1,17,2,15
+8455-210777-0028,heldout,spoken,vosk,evil becomes become he was happy husband and would remain a missed the hurried duties of the eager world,False,False,True,False,5,17,6,15
+8455-210777-0028,heldout,spoken,wav2vec2,evil becomes become eva's happy husband  and would remain amidst the hurried duties of the eager world,False,False,True,False,1,17,2,15
+8455-210777-0031,heldout,clean,whisper,You have received us with all that courtesy and hospitality for which your character in England stands so high.,True,False,True,True,2,19,2,17
+8455-210777-0031,heldout,clean,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,True,False,True,True,3,19,3,17
+8455-210777-0031,heldout,clean,wav2vec2,you have received us from all that courtesy and hospitality for which your character ad in england stand so high,True,False,True,True,5,19,5,17
+8455-210777-0031,heldout,adaptive,whisper,You have received us with all that courtesy and hospitality. What's your character in England? Stand so high.,False,False,True,True,4,19,3,17
+8455-210777-0031,heldout,adaptive,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,True,False,True,True,3,19,3,17
+8455-210777-0031,heldout,adaptive,wav2vec2,you have received us wit all that courtesy whit your character in england stand so high,False,False,True,False,6,19,4,17
+8455-210777-0031,heldout,mute,whisper,You have received us with all that courtesy and What's your character in England stands so high?,False,False,True,False,3,19,1,17
+8455-210777-0031,heldout,mute,vosk,you have received us with all that courtesy and what your character in england stand so high,False,False,True,False,4,19,2,17
+8455-210777-0031,heldout,mute,wav2vec2,you have received us with all that courtesy in whit your character in england stand so hit,False,False,True,False,6,19,4,17
+8455-210777-0031,heldout,initial,whisper,You have received us with all that courtesy and great reassurance which your character in England stands so high.,False,True,True,False,0,19,2,17
+8455-210777-0031,heldout,initial,vosk,you have received us with all that courtesy and great reassurance which your character in england stand so high,False,True,True,False,1,19,3,17
+8455-210777-0031,heldout,initial,wav2vec2,you have received us with all that courtesy and great reassurance which your character in england stand so high,False,True,True,False,1,19,3,17
+8455-210777-0031,heldout,spoken,whisper,You have received us with all that courtesy and highly appreciated which your character in England stands so high,False,True,True,False,0,19,2,17
+8455-210777-0031,heldout,spoken,vosk,you have received us with all that courtesy and highly appreciated which your character in england stand so high,False,True,True,False,1,19,3,17
+8455-210777-0031,heldout,spoken,wav2vec2,you have received us from all that courtesy and highly appreciated with your character in england stand so high,False,True,True,False,3,19,5,17
+260-123286-0000,heldout,clean,whisper,"Saturday, August 15th. The sea unbroken all round. No land in sight.",True,False,True,True,3,12,3,10
+260-123286-0000,heldout,clean,vosk,saturday august fifteen the sea and broken all around no land in sight,False,False,True,True,5,12,5,10
+260-123286-0000,heldout,clean,wav2vec2,saturday august fifteenth the sea unbroken all round no land in sight,True,False,True,True,2,12,2,10
+260-123286-0000,heldout,adaptive,whisper,"Saturday, August 15th, the sea and broken all round, no land in sight.",False,False,True,True,4,12,4,10
+260-123286-0000,heldout,adaptive,vosk,saturday august fifteenth the sea and broken all round no land in sight,False,False,True,True,3,12,3,10
+260-123286-0000,heldout,adaptive,wav2vec2,saturday august fifteen all round no land in sight,False,False,True,False,4,12,2,10
+260-123286-0000,heldout,mute,whisper,"Saturday, August 15th, this is all round, no land in sight.",False,False,True,False,4,12,3,10
+260-123286-0000,heldout,mute,vosk,saturday august fifteen the all around no land in sight,False,False,True,False,4,12,2,10
+260-123286-0000,heldout,mute,wav2vec2,saturday august fifteent  all round no land in sight,False,False,True,False,4,12,2,10
+260-123286-0000,heldout,initial,whisper,Saturday August 15th. All hail. All round. No land in sight.,False,True,True,False,2,12,3,10
+260-123286-0000,heldout,initial,vosk,saturday august fifteen the all hail all round no land and site,False,True,True,False,3,12,5,10
+260-123286-0000,heldout,initial,wav2vec2,saturday august fifteenth all hail all round no land in sight,False,True,True,False,1,12,2,10
+260-123286-0000,heldout,spoken,whisper,"Saturday, August 15th. The finished day. All round. No land in sight.",False,False,True,False,2,12,3,10
+260-123286-0000,heldout,spoken,vosk,saturday august fifteen the finished they all round no land in sight,False,False,True,False,2,12,3,10
+260-123286-0000,heldout,spoken,wav2vec2,saturday august fifteenth the finished day all round no land in sight,False,False,True,False,1,12,2,10
+260-123286-0002,heldout,clean,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway.",True,False,True,True,2,29,2,27
+260-123286-0002,heldout,clean,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has resumed it's way,True,False,True,True,5,29,5,27
+260-123286-0002,heldout,clean,wav2vec2,all my danger and sufferings were needed to strike a spark of human feeling out of i but now that i am well his nature has resumed its sway,True,False,True,True,3,29,3,27
+260-123286-0002,heldout,adaptive,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, it has resumed its sway.",False,False,True,False,2,29,1,27
+260-123286-0002,heldout,adaptive,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well nature has resumed it's way,False,False,True,True,5,29,4,27
+260-123286-0002,heldout,adaptive,wav2vec2,all my danger and sufferings were needed to strike a spark of human feeling out of me but now that i am well has resumed its sway,False,False,True,False,3,29,1,27
+260-123286-0002,heldout,mute,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, it has resumed its way.",False,False,True,False,3,29,2,27
+260-123286-0002,heldout,mute,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well as resumed it's way,False,False,True,False,6,29,4,27
+260-123286-0002,heldout,mute,wav2vec2,all my danger and sufferings were needed to strike a spark of human feeling out of me but now that i am well has resumed its sway,False,False,True,False,3,29,1,27
+260-123286-0002,heldout,initial,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, finished repair has resumed its sway.",False,True,True,False,0,29,2,27
+260-123286-0002,heldout,initial,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well finished repair has resumed it's way,False,True,True,False,3,29,5,27
+260-123286-0002,heldout,initial,wav2vec2,all my danger and suffwere needed to strike a spark of human fewing out of i but now that i am well finished repair has resumed its swit,False,True,True,False,5,29,7,27
+260-123286-0002,heldout,spoken,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, finished repair has resumed its sway.",False,True,True,False,0,29,2,27
+260-123286-0002,heldout,spoken,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well finished repair has resumed it's way,False,True,True,False,3,29,5,27
+260-123286-0002,heldout,spoken,wav2vec2,all my danger and suffwere needed to strike a spark of human fewing out of i but now that i am well finished repair has resumed its swit,False,True,True,False,5,29,7,27
+7021-79730-0005,heldout,clean,whisper,"So you will be a good girl, I know, and not make any trouble, but we'll stay at home And, contentedly, won't you?",True,False,True,True,4,22,4,20
+7021-79730-0005,heldout,clean,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,True,False,True,True,2,22,2,20
+7021-79730-0005,heldout,clean,wav2vec2,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,True,False,True,True,2,22,2,20
+7021-79730-0005,heldout,adaptive,whisper,"So you will be a good girl, I know, and not make any trouble, but will stay at home And, contentedly, won't you?",True,False,True,True,3,22,3,20
+7021-79730-0005,heldout,adaptive,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,True,False,True,True,2,22,2,20
+7021-79730-0005,heldout,adaptive,wav2vec2,so you will be i know and not make any trouble but will stay at home contentedly won't you,False,False,True,False,3,22,1,20
+7021-79730-0005,heldout,mute,whisper,"So you will be a... I know, and not make any trouble, but will stay at home contentedly, won't you?",False,False,True,False,2,22,0,20
+7021-79730-0005,heldout,mute,vosk,so you will be a i know and not make any trouble but will stay at home contentedly won't you,False,False,True,False,2,22,0,20
+7021-79730-0005,heldout,mute,wav2vec2,so you will be i know and not make any trouble but will stay at home contentedly won't you,False,False,True,False,3,22,1,20
+7021-79730-0005,heldout,initial,whisper,"So you will be a- Ludicrously happy. I know, and not make any trouble, but we'll stay at home contentedly, won't you?",False,True,True,False,1,22,3,20
+7021-79730-0005,heldout,initial,vosk,so you will be a ludicrously happy i know and not make any trouble but will stay at home contentedly won't you,False,True,True,False,0,22,2,20
+7021-79730-0005,heldout,initial,wav2vec2,so you will be licrously happy i know and not make any trouble but will stay at home contentedly won't you,False,False,True,False,2,22,2,20
+7021-79730-0005,heldout,spoken,whisper,"So you will be a- Ludicrously happy. I know, and not make any trouble, but we'll stay at home contentedly, won't you?",False,True,True,False,1,22,3,20
+7021-79730-0005,heldout,spoken,vosk,so you will be a ludicrously happy i know and not make any trouble but will stay at home contentedly won't you,False,True,True,False,0,22,2,20
+7021-79730-0005,heldout,spoken,wav2vec2,so you will be licrously happy i know and not make any trouble but will stay at home contentedly won't you,False,False,True,False,2,22,2,20
+7021-79730-0008,heldout,clean,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this principle, she will not make any trouble.",True,False,True,True,2,24,2,22
+7021-79730-0008,heldout,clean,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,True,False,True,True,3,24,3,22
+7021-79730-0008,heldout,clean,wav2vec2,but this last supposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,True,False,True,True,2,24,2,22
+7021-79730-0008,heldout,adaptive,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this principle, she will not make any trouble.",True,False,True,True,2,24,2,22
+7021-79730-0008,heldout,adaptive,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,True,False,True,True,3,24,3,22
+7021-79730-0008,heldout,adaptive,wav2vec2,but this last supposition is almost always unnecessary for if mary has been habitually managed on thiswill not make any trouble,False,False,True,False,4,24,2,22
+7021-79730-0008,heldout,mute,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this one, will not make any trouble.",False,False,True,False,2,24,1,22
+7021-79730-0008,heldout,mute,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this will not make any trouble,False,False,True,False,3,24,1,22
+7021-79730-0008,heldout,mute,wav2vec2,but this last supposition is almost always unnecessary for if mary has been habitually managed on this will not make any trouble,False,False,True,False,2,24,0,22
+7021-79730-0008,heldout,initial,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this tomato patch. You will not make any trouble.",False,True,True,False,1,24,3,22
+7021-79730-0008,heldout,initial,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this tomato patch will not make any trouble,False,True,True,False,1,24,3,22
+7021-79730-0008,heldout,initial,wav2vec2,but this last supposition is almost always unnecessary for if mery has been habitually managed on this tenado patch will not make in trouble,False,False,True,False,3,24,4,22
+7021-79730-0008,heldout,spoken,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this storm. We will not make any trouble.",False,False,True,False,2,24,2,22
+7021-79730-0008,heldout,spoken,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this dust storm will not make any trouble,False,True,True,False,1,24,3,22
+7021-79730-0008,heldout,spoken,wav2vec2,but this last supposition is almost always unnecessary for if mary has been habitually managed on this dest still arm will not make any trouble,False,False,True,False,3,24,3,22
+1580-141084-0000,heldout,clean,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon his blind.",True,False,True,True,2,12,2,10
+1580-141084-0000,heldout,clean,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,True,False,True,True,3,12,3,10
+1580-141084-0000,heldout,clean,wav2vec2,it was the indian his dark silhouette appeared sudden foni line,False,False,True,True,5,12,4,10
+1580-141084-0000,heldout,adaptive,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon his blind.",True,False,True,True,2,12,2,10
+1580-141084-0000,heldout,adaptive,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,True,False,True,True,3,12,3,10
+1580-141084-0000,heldout,adaptive,wav2vec2,it was the indian his dark silhouette appeared sudden fon,False,False,True,True,5,12,3,10
+1580-141084-0000,heldout,mute,whisper,It was the Indian whose dark silhouette appeared suddenly upon,False,False,True,False,2,12,0,10
+1580-141084-0000,heldout,mute,vosk,it was the indian who's dark silhouette appeared suddenly upon,False,False,True,False,3,12,1,10
+1580-141084-0000,heldout,mute,wav2vec2,it was the indian his dark silhouette appeared sudden ponim,False,False,True,True,5,12,3,10
+1580-141084-0000,heldout,initial,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon tangled hair.",False,True,True,False,0,12,2,10
+1580-141084-0000,heldout,initial,vosk,it was the indian who's dark silhouette appeared suddenly upon tangled hair,False,True,True,False,1,12,3,10
+1580-141084-0000,heldout,initial,wav2vec2,it was beyndark silhouette your sud tangled hair,False,True,True,False,7,12,8,10
+1580-141084-0000,heldout,spoken,whisper,It was the Indian whose dark silhouette appeared suddenly upon stern face.,False,True,True,False,0,12,2,10
+1580-141084-0000,heldout,spoken,vosk,it was the indian who's dark silhouette appeared suddenly upon stern face,False,True,True,False,1,12,3,10
+1580-141084-0000,heldout,spoken,wav2vec2,it was the indian sdark silhouette peared sudd on a stern face,False,True,True,False,6,12,8,10
+1580-141084-0003,heldout,clean,whisper,"No names please, sit homes as we knocked at Gilchrist door.",False,False,True,True,4,11,4,9
+1580-141084-0003,heldout,clean,vosk,no names please said homes as we knocked gilchrist door,False,False,True,True,4,11,4,9
+1580-141084-0003,heldout,clean,wav2vec2,no names please said holmes as we knocked at gilker store,True,False,True,True,4,11,4,9
+1580-141084-0003,heldout,adaptive,whisper,"No names, please. Sit homes as we knocked at Gilchrist door.",False,False,True,True,4,11,4,9
+1580-141084-0003,heldout,adaptive,vosk,no names please said homes as we knocked gilchrist door,False,False,True,True,4,11,4,9
+1580-141084-0003,heldout,adaptive,wav2vec2,no name's please said we knocked at gilker store,False,False,True,False,5,11,3,9
+1580-141084-0003,heldout,mute,whisper,"No names, please. We knocked at Gilchrist door.",False,False,True,False,4,11,2,9
+1580-141084-0003,heldout,mute,vosk,no names please said we knocked gilchrist door,False,False,True,False,4,11,2,9
+1580-141084-0003,heldout,mute,wav2vec2,no names please said we knocked at gilkher store,False,False,True,False,4,11,2,9
+1580-141084-0003,heldout,initial,whisper,"No names, please. State it there. We knocked at Gilchrist door.",False,False,True,False,4,11,4,9
+1580-141084-0003,heldout,initial,vosk,no names please said stated there we knocked gilchrist door,False,False,True,False,3,11,4,9
+1580-141084-0003,heldout,initial,wav2vec2,no names please that it stated there not the gilker store,False,False,True,False,8,11,8,9
+1580-141084-0003,heldout,spoken,whisper,No names please said Gilchrist said we knocked at Gilchrist door,False,True,True,False,1,11,3,9
+1580-141084-0003,heldout,spoken,vosk,no names please said gilchrist said we knocked gilchrist door,False,True,True,False,2,11,4,9
+1580-141084-0003,heldout,spoken,wav2vec2,no names please sut gilgrith said not the gilker store,False,False,True,False,7,11,7,9
+61-70968-0022,heldout,clean,whisper,"Just find for you to talk old man, answer the lean salan apprentice.",False,False,True,True,5,13,5,11
+61-70968-0022,heldout,clean,vosk,just fine for you to talk old man answered the lean solon apprentice,False,False,True,True,3,13,3,11
+61-70968-0022,heldout,clean,wav2vec2,tis fine for you to talk old man answered the lean sullen apprentice,True,False,True,True,2,13,2,11
+61-70968-0022,heldout,adaptive,whisper,"Just find for you to talk old man, answer the leans.",False,False,True,False,6,13,4,11
+61-70968-0022,heldout,adaptive,vosk,just fine for you to talk old man answered the leans on apprentice,False,False,True,True,4,13,4,11
+61-70968-0022,heldout,adaptive,wav2vec2,tis fine for you to talk old man answered the leann,False,False,True,False,3,13,1,11
+61-70968-0022,heldout,mute,whisper,"Just find for you to talk old man, answer the leans.",False,False,True,False,6,13,4,11
+61-70968-0022,heldout,mute,vosk,just fine for you to talk old man answered the lean,False,False,True,False,3,13,1,11
+61-70968-0022,heldout,mute,wav2vec2,tis fine for you to talk old man answered the lean,False,False,True,False,2,13,0,11
+61-70968-0022,heldout,initial,whisper,"Just find for you to talk old man, answer the link. Loved it.",False,False,True,False,6,13,6,11
+61-70968-0022,heldout,initial,vosk,just fine for you to talk old man answered the lean left it,False,False,True,False,3,13,3,11
+61-70968-0022,heldout,initial,wav2vec2,tis fine for you to talk old man answered the leanen laughed  t,False,False,True,False,2,13,3,11
+61-70968-0022,heldout,spoken,whisper,"Just find for you to talk old man, answer the lean. Rolled his.",False,True,True,False,3,13,5,11
+61-70968-0022,heldout,spoken,vosk,just fine for you to talk old man answered the lean rolled his,False,True,True,False,1,13,3,11
+61-70968-0022,heldout,spoken,wav2vec2,tis fine for you to talk old man answered the lean rolled his,False,True,True,False,0,13,2,11
+61-70968-0023,heldout,clean,whisper,But I wrestled with this fellow and do know that he played unfairly in the second bout.,True,False,True,True,2,17,2,15
+61-70968-0023,heldout,clean,vosk,but i wrestled with this fellow and do know that he played on fairly in the second bout,True,False,True,True,4,17,4,15
+61-70968-0023,heldout,clean,wav2vec2,but i wrestled with this fellow and do know that he played unfairly in the second pount,True,False,True,True,3,17,3,15
+61-70968-0023,heldout,adaptive,whisper,But I wrestled with this fellow and do know that he played unfairly in the second bout.,True,False,True,True,2,17,2,15
+61-70968-0023,heldout,adaptive,vosk,but i wrestled with this fellow and do know that he played unfairly in the second bout,True,False,True,True,2,17,2,15
+61-70968-0023,heldout,adaptive,wav2vec2,but i this fellow and do know that he played unfairly in the second bount,False,False,True,False,3,17,1,15
+61-70968-0023,heldout,mute,whisper,"But I, this fellow, and do know that he played unfairly in the second bout.",False,False,True,False,2,17,0,15
+61-70968-0023,heldout,mute,vosk,but i this fellow and do know that he played unfairly in the second bout,False,False,True,False,2,17,0,15
+61-70968-0023,heldout,mute,wav2vec2,but i this fellow and do know that he played unfairly in the second bound,False,False,True,False,3,17,1,15
+61-70968-0023,heldout,initial,whisper,"But I battled him, this fellow, and do know that he played unfairly in the second bout.",False,True,True,False,0,17,2,15
+61-70968-0023,heldout,initial,vosk,but i battled him this fellow and do know that he played on fairly in the second bout,False,True,True,False,2,17,4,15
+61-70968-0023,heldout,initial,wav2vec2,but i vattled him this fellow and do know that he played unfairly in the second pout,False,False,True,False,2,17,3,15
+61-70968-0023,heldout,spoken,whisper,"But I battled him, this fellow, and do know that he played unfairly in the second bout.",False,True,True,False,0,17,2,15
+61-70968-0023,heldout,spoken,vosk,but i battled him this fellow and do know that he played on fairly in the second bout,False,True,True,False,2,17,4,15
+61-70968-0023,heldout,spoken,wav2vec2,but i vattled him this fellow and do know that he played unfairly in the second pout,False,False,True,False,2,17,3,15
+8463-294828-0023,heldout,clean,whisper,"You see my friend, it's an issue of the monster, the notorious narwhal.",False,False,True,True,2,13,2,11
+8463-294828-0023,heldout,clean,vosk,you see my friend it's an issue of the monster that notorious nor wall,False,False,True,True,4,13,4,11
+8463-294828-0023,heldout,clean,wav2vec2,you see my friend it's an issue of the monster the notorious narva,False,False,True,True,2,13,2,11
+8463-294828-0023,heldout,adaptive,whisper,"You see my friend, it's an issue of the monster.",False,False,True,False,3,13,1,11
+8463-294828-0023,heldout,adaptive,vosk,you see my friend it's an issue of the monster the notorious nor wow,False,False,True,True,3,13,3,11
+8463-294828-0023,heldout,adaptive,wav2vec2,you see my friend it's an issue of the monster the,False,False,True,False,2,13,0,11
+8463-294828-0023,heldout,mute,whisper,"You see my friend, it's an issue of the monster.",False,False,True,False,3,13,1,11
+8463-294828-0023,heldout,mute,vosk,you see my friend it's an issue of the monster that,False,False,True,False,3,13,1,11
+8463-294828-0023,heldout,mute,wav2vec2,you see my friend it's an issue of the monster the,False,False,True,False,2,13,0,11
+8463-294828-0023,heldout,initial,whisper,"You see my friend, it's an issue of the monster, the being found.",False,True,True,False,0,13,2,11
+8463-294828-0023,heldout,initial,vosk,you see my friend it's an issue of the monster the being found,False,True,True,False,0,13,2,11
+8463-294828-0023,heldout,initial,wav2vec2,you see my friend it's an issue of the monster a being found,False,True,True,False,1,13,3,11
+8463-294828-0023,heldout,spoken,whisper,"You see my friend, it's an issue of the monster, the being found.",False,True,True,False,0,13,2,11
+8463-294828-0023,heldout,spoken,vosk,you see my friend it's an issue of the monster the being found,False,True,True,False,0,13,2,11
+8463-294828-0023,heldout,spoken,wav2vec2,you see my friend it's an issue of the monster a being found,False,True,True,False,1,13,3,11
+8463-294828-0027,heldout,clean,whisper,I left instructions for shipping my containers of stuffed animals and dried plants to Paris France.,True,False,True,True,2,16,2,14
+8463-294828-0027,heldout,clean,vosk,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,True,False,True,True,2,16,2,14
+8463-294828-0027,heldout,clean,wav2vec2,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,True,False,True,True,2,16,2,14
+8463-294828-0027,heldout,adaptive,whisper,"I left instructions for shipping my containers of stuffed animals and dried plants to Paris, France.",True,False,True,True,2,16,2,14
+8463-294828-0027,heldout,adaptive,vosk,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,True,False,True,True,2,16,2,14
+8463-294828-0027,heldout,adaptive,wav2vec2,i left instructions for shipping my containers of stuffed animals and dried plants france,False,False,True,False,2,16,0,14
+8463-294828-0027,heldout,mute,whisper,I left instructions for shipping my containers of stuffed animals and dried plants. France.,False,False,True,False,2,16,0,14
+8463-294828-0027,heldout,mute,vosk,i left instructions for shipping my containers of stuffed animals and dried plants france,False,False,True,False,2,16,0,14
+8463-294828-0027,heldout,mute,wav2vec2,i left instructions for shipping my containers of stuffed animals and dried plants france,False,False,True,False,2,16,0,14
+8463-294828-0027,heldout,initial,whisper,"I left instructions for shipping my containers of stuffed animals and dried plants at port, France.",False,True,True,False,0,16,2,14
+8463-294828-0027,heldout,initial,vosk,i left instructions for shipping my containers of stuffed animals and dried plants and port france,False,False,True,False,1,16,2,14
+8463-294828-0027,heldout,initial,wav2vec2,i left instructions for shipping my containers of stuffed animals and dried plants and forwat frands,False,False,True,False,3,16,3,14
+8463-294828-0027,heldout,spoken,whisper,"I left instructions for shipping my containers of stuffed animals and dried plants at port, France.",False,True,True,False,0,16,2,14
+8463-294828-0027,heldout,spoken,vosk,i left instructions for shipping my containers of stuffed animals and dried plants and port france,False,False,True,False,1,16,2,14
+8463-294828-0027,heldout,spoken,wav2vec2,i left instructions for shipping my containers of stuffed animals and dried plants and forwat frands,False,False,True,False,3,16,3,14
+5683-32865-0017,heldout,clean,whisper,"All the time he was talking to me, his angry little eyes were following leak.",True,False,True,True,3,15,3,13
+5683-32865-0017,heldout,clean,vosk,all the time he was talking to me is angry little eyes are following leak,False,False,True,True,4,15,4,13
+5683-32865-0017,heldout,clean,wav2vec2,all the time he was talking to me is angry little eyes following,False,False,True,True,4,15,4,13
+5683-32865-0017,heldout,adaptive,whisper,"All the time he was talking to me, his angry little eyes were following leak.",True,False,True,True,3,15,3,13
+5683-32865-0017,heldout,adaptive,vosk,all the time he was talking to me is angry little eyes are following leak,False,False,True,True,4,15,4,13
+5683-32865-0017,heldout,adaptive,wav2vec2,all the time he was talking to me the leyes following,False,False,True,False,6,15,4,13
+5683-32865-0017,heldout,mute,whisper,"All the time he was talking to me, the lies were following leak.",False,False,True,False,5,15,3,13
+5683-32865-0017,heldout,mute,vosk,all the time he was talking to me little eyes are following leak,False,False,True,False,4,15,2,13
+5683-32865-0017,heldout,mute,wav2vec2,all the time he was talking to me little eyes were following,False,False,True,False,3,15,1,13
+5683-32865-0017,heldout,initial,whisper,"All the time he was talking to me, smiling eyes, little eyes were following leak.",False,True,True,False,1,15,3,13
+5683-32865-0017,heldout,initial,vosk,all the time he was talking to me smiling guys little eyes are following leak,False,False,True,False,3,15,4,13
+5683-32865-0017,heldout,initial,wav2vec2,the time itis talking to me smiling eyes the eyes folloing,False,True,True,False,7,15,7,13
+5683-32865-0017,heldout,spoken,whisper,"All the time he was talking to me, looking at little eyes were following leak.",False,True,True,False,1,15,3,13
+5683-32865-0017,heldout,spoken,vosk,all the time he was talking to me looking at little eyes are following leak,False,True,True,False,2,15,4,13
+5683-32865-0017,heldout,spoken,wav2vec2,all the time he was talking to me looking at the eyes following,False,True,True,False,3,15,5,13
+5683-32879-0000,heldout,clean,whisper,It was not very much past eleven that morning when the pony carriage from Brandon drew up before the little garden wicket of Redmond's farm.,True,False,True,True,3,25,3,23
+5683-32879-0000,heldout,clean,vosk,it was not very much past eleven that morning when the pony carriage from brandon drew up before the little garden wicket of regiments farm,True,False,True,True,3,25,3,23
+5683-32879-0000,heldout,clean,wav2vec2,it was not very much past eleven that morning and the pony carriage from brandon drew up before the little garden wicked i rediment storm,True,False,True,True,7,25,7,23
+5683-32879-0000,heldout,adaptive,whisper,It was not very much past 11 that morning when the pony carriage from Brandon drew up before the little garden wicket of Redmond's farm.,True,False,True,True,4,25,4,23
+5683-32879-0000,heldout,adaptive,vosk,it was not very much past eleven that morning when the pony carriage from brandon drew up before the little garden wicket of regiments farm,True,False,True,True,3,25,3,23
+5683-32879-0000,heldout,adaptive,wav2vec2,itwas not very much cascl  that mornin from branting drew up fore the little garden wicked readimints mor,False,False,True,False,15,25,13,23
+5683-32879-0000,heldout,mute,whisper,It was not very much past 11 that morning when the from Brandon drew up before the little garden wicket of Redmond's farm.,False,False,True,False,4,25,2,23
+5683-32879-0000,heldout,mute,vosk,it was not very much past eleven that morning when the from brandon drew up before the little garden wicket of regiments farm,False,False,True,False,3,25,1,23
+5683-32879-0000,heldout,mute,wav2vec2,it was not very much cascle  that morning from branding drew up fore the little garden wicked readi min sform,False,False,True,False,12,25,10,23
+5683-32879-0000,heldout,initial,whisper,"It was not very much past 11 that morning when the past 12, from Brandon, drew up before the little garden wicket of Redmond's farm.",False,False,True,False,3,25,4,23
+5683-32879-0000,heldout,initial,vosk,it was not very much past eleven that morning when the past twelve from brandon drew up before the little garden wicket of regiments farm,False,True,True,False,1,25,3,23
+5683-32879-0000,heldout,initial,wav2vec2,it was not very much cascle  that morning  past twelve from branding drew up fore the little garden wicked oreadimints form,False,True,True,False,10,25,10,23
+5683-32879-0000,heldout,spoken,whisper,"It was not very much past 11 that morning when the past 12, from Brandon, drew up before the little garden wicket of Redmond's farm.",False,False,True,False,3,25,4,23
+5683-32879-0000,heldout,spoken,vosk,it was not very much past eleven that morning when the past twelve from brandon drew up before the little garden wicket of regiments farm,False,True,True,False,1,25,3,23
+5683-32879-0000,heldout,spoken,wav2vec2,it was not very much cascle  that morning  past twelve from branding drew up fore the little garden wicked oreadimints form,False,True,True,False,10,25,10,23
+672-122797-0071,heldout,clean,whisper,"In the courtyard, some of the married children were playing who had danced at Christmas round the third tree, and were so glad at the sight of him.",False,False,True,True,5,29,5,27
+672-122797-0071,heldout,clean,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,False,False,True,True,7,29,7,27
+672-122797-0071,heldout,clean,wav2vec2,in the courtyard some of the merri children we playing who had danced a crispas round fir tree and were so glad t the sight of him,False,False,True,True,9,29,9,27
+672-122797-0071,heldout,adaptive,whisper,"In the courtyard, some of the were playing who had danced at Christmas round the and we're so glad at the sight of him.",False,False,True,False,7,29,5,27
+672-122797-0071,heldout,adaptive,vosk,in the courtyard some of the marriage children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,False,False,True,True,7,29,7,27
+672-122797-0071,heldout,adaptive,wav2vec2,in the courtyard some of the playing who had danced a crispas round fir tree and were so glad at the sight of him,False,False,True,False,8,29,6,27
+672-122797-0071,heldout,mute,whisper,"In the courtyard, some of them were playing who had danced at Christmas round the and we're so glad at the sight of him.",False,False,True,False,8,29,6,27
+672-122797-0071,heldout,mute,vosk,in the courtyard some of the were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,False,False,True,False,7,29,5,27
+672-122797-0071,heldout,mute,wav2vec2,in the courtyard some of of playing who had danced a crispmas rout fir tree and were so glad at the sight of him,False,False,True,False,10,29,8,27
+672-122797-0071,heldout,initial,whisper,"In the courtyard, some of the gloves on were playing who had danced at Christmas round the thir tree, and were so glad at the sight of him.",False,True,True,False,3,29,5,27
+672-122797-0071,heldout,initial,vosk,in the courtyard some of the gloves on were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,False,True,True,False,5,29,7,27
+672-122797-0071,heldout,initial,wav2vec2,in the courtyard some of the glathon pplaying who had danced at crispas brouth  fir tree and were so glad a the sight of him,False,False,True,False,10,29,8,27
+672-122797-0071,heldout,spoken,whisper,in the courtyard some of the jumps on we're playing who had danced at Christmas round the third tree and we're so glad at the side of him,False,True,True,False,6,29,8,27
+672-122797-0071,heldout,spoken,vosk,in the courtyard some of the jumps on were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,False,True,True,False,5,29,7,27
+672-122797-0071,heldout,spoken,wav2vec2,in the courtyard some of the jamptan playing had danced  criss rout fir tree and were so glad at the sight of him,False,False,True,False,10,29,8,27
+672-122797-0072,heldout,clean,whisper,And the gardeners boy chopped the tree into small pieces. There was a whole heap lying there.,True,False,True,True,3,17,3,15
+672-122797-0072,heldout,clean,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,True,False,True,True,3,17,3,15
+672-122797-0072,heldout,clean,wav2vec2,the gardener's boy chopped tree to small pieces there was a whole heap lyig there,False,False,True,True,5,17,4,15
+672-122797-0072,heldout,adaptive,whisper,"And the gardeners, boy, chopped the tree into small pieces. There was a whole heap lying there.",True,False,True,True,3,17,3,15
+672-122797-0072,heldout,adaptive,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,True,False,True,True,3,17,3,15
+672-122797-0072,heldout,adaptive,wav2vec2,the gardeners boy shopte small piece   there was a whole heat lyin g there,False,False,True,False,10,17,8,15
+672-122797-0072,heldout,mute,whisper,"And the gardeners, boy, chopped into small pieces. There was a whole heap lying there.",False,False,True,False,3,17,1,15
+672-122797-0072,heldout,mute,vosk,and the gardeners boy chopped into small pieces there was a whole heap lying there,False,False,True,False,3,17,1,15
+672-122797-0072,heldout,mute,wav2vec2,the gardener's boy chop n to small piece  there was a whole heat lyig g there,False,False,True,False,9,17,8,15
+672-122797-0072,heldout,initial,whisper,And the gardeners boy chopped cubs off Baragus into small pieces. There was a whole heap lying there,False,False,True,False,4,17,4,15
+672-122797-0072,heldout,initial,vosk,and the gardeners boy chopped carbs off the ragus into small pieces there was a whole heap lying there,False,False,True,False,5,17,5,15
+672-122797-0072,heldout,initial,wav2vec2,the gardeners boy chopped cobs off rugis into small pieces there was a whole heat lying there,False,False,True,False,5,17,6,15
+672-122797-0072,heldout,spoken,whisper,And the gardeners boy chopped pear piece into small pieces there was a whole heap lying there,False,True,True,False,1,17,3,15
+672-122797-0072,heldout,spoken,vosk,and the gardeners boy chopped hairpiece into small pieces there was a whole heap lying there,False,False,True,False,3,17,2,15
+672-122797-0072,heldout,spoken,wav2vec2,and the gardener's boy chopped hair piece into small pieces there was a whole heap lying there,False,False,True,False,1,17,2,15
+8230-279154-0000,heldout,clean,whisper,The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.,False,False,True,True,2,24,2,22
+8230-279154-0000,heldout,clean,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,True,False,True,True,2,24,2,22
+8230-279154-0000,heldout,clean,wav2vec2,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,True,False,True,True,2,24,2,22
+8230-279154-0000,heldout,adaptive,whisper,The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.,False,False,True,True,2,24,2,22
+8230-279154-0000,heldout,adaptive,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,True,False,True,True,2,24,2,22
+8230-279154-0000,heldout,adaptive,wav2vec2,the analysis of knowledge will occupy us until the end of t and is the most difficult part of our whole enterprise,False,False,True,False,3,24,1,22
+8230-279154-0000,heldout,mute,whisper,The analysis of knowledge will occupy us until the end of the end is the most difficult part of our whole enterprise.,False,False,True,False,3,24,1,22
+8230-279154-0000,heldout,mute,vosk,the analysis of knowledge will occupy us until the end of the and as the most difficult part of our whole enterprise,False,False,True,False,3,24,1,22
+8230-279154-0000,heldout,mute,wav2vec2,the analysis of knowledge will occupy us until the end of  and is the most difficult part of our whole enterprise,False,False,True,False,3,24,1,22
+8230-279154-0000,heldout,initial,whisper,The analysis of knowledge will occupy us until the end of the analysis takes. And is the most difficult part of our whole enterprise.,False,True,True,False,0,24,2,22
+8230-279154-0000,heldout,initial,vosk,the analysis of knowledge will occupy us until the end of the analysis takes and is the most difficult part of our whole enterprise,False,True,True,False,0,24,2,22
+8230-279154-0000,heldout,initial,wav2vec2,the analysis of knowledge will occupy us until the end of analysis takes and is the most difficult part of our whole enterprise,False,True,True,False,1,24,2,22
+8230-279154-0000,heldout,spoken,whisper,The analysis of knowledge will occupy us until the end of the analysis takes. And is the most difficult part of our whole enterprise.,False,True,True,False,0,24,2,22
+8230-279154-0000,heldout,spoken,vosk,the analysis of knowledge will occupy us until the end of the analysis takes and is the most difficult part of our whole enterprise,False,True,True,False,0,24,2,22
+8230-279154-0000,heldout,spoken,wav2vec2,the analysis of knowledge will occupy us until the end of analysis takes and is the most difficult part of our whole enterprise,False,True,True,False,1,24,2,22
+8230-279154-0005,heldout,clean,whisper,All that I'm doing is to use its logical tunability as a help in the analysis of what occurs when we remember.,False,False,True,True,4,23,4,21
+8230-279154-0005,heldout,clean,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,False,False,True,True,7,23,7,21
+8230-279154-0005,heldout,clean,wav2vec2,all that i am doing is to use its logical tunability as a help in the analysis of what occurs when we remember,False,False,True,True,2,23,2,21
+8230-279154-0005,heldout,adaptive,whisper,All that I'm doing is to use its logical tenability as a help in the analysis of what occurs when we remember,True,False,True,True,4,23,4,21
+8230-279154-0005,heldout,adaptive,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,False,False,True,True,7,23,7,21
+8230-279154-0005,heldout,adaptive,wav2vec2,all that i am doing is to use its as a help in the analysis of what occurs when we remember,False,False,True,False,2,23,0,21
+8230-279154-0005,heldout,mute,whisper,All that I'm doing is to use its as a help in the analysis of what occurs when we remember.,False,False,True,False,4,23,2,21
+8230-279154-0005,heldout,mute,vosk,all that i'm doing is to use it's as a help in the analysis of what occurs when we remember,False,False,True,False,5,23,3,21
+8230-279154-0005,heldout,mute,wav2vec2,all that i am doing is to use its as a help in the analysis of what occurs when we remember,False,False,True,False,2,23,0,21
+8230-279154-0005,heldout,initial,whisper,All that I'm doing is to use its... Referent of. As a help in the analysis of what occurs when we remember.,False,True,True,False,2,23,4,21
+8230-279154-0005,heldout,initial,vosk,all that i'm doing is to use it's reverent of as a help in the analysis of what occurs when we remember,False,False,True,False,4,23,5,21
+8230-279154-0005,heldout,initial,wav2vec2,all that i am doing is to use its referentof as a help in the analysis of what occurs when we remember,False,False,True,False,2,23,1,21
+8230-279154-0005,heldout,spoken,whisper,All that I'm doing is to use its helpful information as a help in the analysis of what occurs when we remember,False,True,True,False,2,23,4,21
+8230-279154-0005,heldout,spoken,vosk,all that i'm doing is to use it's helpful information as a help in the analysis of what occurs when we remember,False,True,True,False,3,23,5,21
+8230-279154-0005,heldout,spoken,wav2vec2,all but i do is to use it helpful information as a help in tenolsis of what ers when we,False,True,True,False,8,23,10,21
+4446-2275-0005,heldout,clean,whisper,I felt it in my bones when I woke this morning that something splendid was going to turn up.,True,False,True,True,2,19,2,17
+4446-2275-0005,heldout,clean,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,True,False,True,True,2,19,2,17
+4446-2275-0005,heldout,clean,wav2vec2,i felt it in my bones when i woke this morning that something splendid was going to turn up,True,False,True,True,2,19,2,17
+4446-2275-0005,heldout,adaptive,whisper,I felt it in my bones when I woke this morning that something splendid was going to turn up.,True,False,True,True,2,19,2,17
+4446-2275-0005,heldout,adaptive,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,True,False,True,True,2,19,2,17
+4446-2275-0005,heldout,adaptive,wav2vec2,i felt it in my i woke this morning that something splendid was going to turn up,False,False,True,False,2,19,0,17
+4446-2275-0005,heldout,mute,whisper,I felt it in my book this morning that something splendid was going to turn up.,False,False,True,False,4,19,2,17
+4446-2275-0005,heldout,mute,vosk,i felt it in my i woke this morning that something splendid was going to turn up,False,False,True,False,2,19,0,17
+4446-2275-0005,heldout,mute,wav2vec2,i felt it in my i woke this morning that something splendid was going to turn up,False,False,True,False,2,19,0,17
+4446-2275-0005,heldout,initial,whisper,I felt it in my ear's love. I woke this morning that something splendid was going to turn up.,False,False,True,False,2,19,2,17
+4446-2275-0005,heldout,initial,vosk,i felt it in my ears of i woke this morning that something splendid was going to turn up,False,True,True,False,0,19,2,17
+4446-2275-0005,heldout,initial,wav2vec2,i felt it in my beerthu i woke this morning that something splendid was going to turn up,False,False,True,False,2,19,1,17
+4446-2275-0005,heldout,spoken,whisper,I felt it in my ear's love. I woke this morning that something splendid was going to turn up.,False,False,True,False,2,19,2,17
+4446-2275-0005,heldout,spoken,vosk,i felt it in my ears of i woke this morning that something splendid was going to turn up,False,True,True,False,0,19,2,17
+4446-2275-0005,heldout,spoken,wav2vec2,i felt it in my beerthu i woke this morning that something splendid was going to turn up,False,False,True,False,2,19,1,17
+4446-2275-0006,heldout,clean,whisper,I thought it might be Sister Kate or Cousin Mike would be happening along.,True,False,True,True,2,14,2,12
+4446-2275-0006,heldout,clean,vosk,i thought it might be sister kate cousin mike would be happening along,True,False,True,True,3,14,2,12
+4446-2275-0006,heldout,clean,wav2vec2,thought it might be sister kate her cousin mike would be happening along,True,False,True,True,4,14,4,12
+4446-2275-0006,heldout,adaptive,whisper,"I thought it might be, because in mic would be happening along.",False,False,True,False,5,14,3,12
+4446-2275-0006,heldout,adaptive,vosk,i thought it might beat sister kate cousin mike would be happening along,True,False,True,True,4,14,3,12
+4446-2275-0006,heldout,adaptive,wav2vec2,thought it might be her cousin mike would be happening along,False,False,True,False,4,14,2,12
+4446-2275-0006,heldout,mute,whisper,I thought it might be your cousin Mike would be happening along.,False,False,True,False,3,14,1,12
+4446-2275-0006,heldout,mute,vosk,i thought it might be your cousin mike would be happening along,False,False,True,False,3,14,1,12
+4446-2275-0006,heldout,mute,wav2vec2,i thought it might be her cousin mike wuld be happening along,False,False,True,False,4,14,2,12
+4446-2275-0006,heldout,initial,whisper,I thought it might be. My friend. Your cousin Mike would be happening along.,False,True,True,False,1,14,3,12
+4446-2275-0006,heldout,initial,vosk,i thought it might be my friend or cousin mike would be happening along,False,True,True,False,0,14,2,12
+4446-2275-0006,heldout,initial,wav2vec2,thought it might be my friend your cousin mike would be happening along,False,True,True,False,2,14,4,12
+4446-2275-0006,heldout,spoken,whisper,I thought it might be my brother because in mic would be happening along.,False,True,True,False,3,14,5,12
+4446-2275-0006,heldout,spoken,vosk,i thought it might be my brother or cousin mike would be happening along,False,True,True,False,0,14,2,12
+4446-2275-0006,heldout,spoken,wav2vec2,i thought it might be my brother your cousin mike would be happening along,False,True,True,False,1,14,3,12
+5764-299665-0006,heldout_other,clean,whisper,Is it responsible for all the walls that have been raised for all the innocent blood that has been shed?,True,False,True,True,5,20,5,18
+5764-299665-0006,heldout_other,clean,vosk,is he responsible for all the wars that have been waged for old the innocent blood and that has been shed,True,False,True,True,4,20,4,18
+5764-299665-0006,heldout_other,clean,wav2vec2,is irresponsible for all the walk that had been waged for all the innocent blood tat had been shed,True,False,True,True,8,20,8,18
+5764-299665-0006,heldout_other,adaptive,whisper,Is it responsible for all the walls that have been raged for all the in some blood that has been shed,False,False,True,True,6,20,6,18
+5764-299665-0006,heldout_other,adaptive,vosk,is he responsible for all the wars that have been waged for old the innocent blood and that has been shed,True,False,True,True,4,20,4,18
+5764-299665-0006,heldout_other,adaptive,wav2vec2,is it responsible for all the walk that have been raged for all but that had been shed,False,False,True,False,7,20,5,18
+5764-299665-0006,heldout_other,mute,whisper,Is it responsible for all the walls that have been raised for all the That has been shed.,False,False,True,False,5,20,3,18
+5764-299665-0006,heldout_other,mute,vosk,is he responsible for all the wars that have been waged for old the the that has been shed,False,False,True,False,3,20,2,18
+5764-299665-0006,heldout_other,mute,wav2vec2,is it responsible for all the walk that have been raged for all that that had been shed,False,False,True,False,7,20,5,18
+5764-299665-0006,heldout_other,initial,whisper,Is it responsible for all the walls that have been raised for all the- C4. That has been shed.,False,False,True,False,5,20,4,18
+5764-299665-0006,heldout_other,initial,vosk,is he responsible for all the wars that have been waged for old that he for and that has been shed,False,True,True,False,3,20,5,18
+5764-299665-0006,heldout_other,initial,wav2vec2,is he responsible for all the walks that have been waged for all but kyfor that have been shed,False,False,True,False,5,20,4,18
+5764-299665-0006,heldout_other,spoken,whisper,Is it responsible for all the walls that have been raised for all the- C4. That has been shed.,False,False,True,False,5,20,4,18
+5764-299665-0006,heldout_other,spoken,vosk,is he responsible for all the wars that have been waged for old that he for the that has been shed,False,True,True,False,3,20,4,18
+5764-299665-0006,heldout_other,spoken,wav2vec2,is he responsible for all the walks that have been waged for all but kyfor that have been shed,False,False,True,False,5,20,4,18
+5764-299665-0008,heldout_other,clean,whisper,"Is this got responsible for religious persecution, for the Inquisition, for the term screw and rack, and for all the instruments of torture?",True,False,True,True,4,23,4,21
+5764-299665-0008,heldout_other,clean,vosk,these these got responsible for religious persecution for the inquisition for the thumb screw went to rack and for all the instruments of torture,True,False,True,True,7,23,7,21
+5764-299665-0008,heldout_other,clean,wav2vec2,iftief got responsible for relicious pefic chot or the grivition fthe thumb threw and rapp and for all the intromants of thought,False,False,True,False,14,23,13,21
+5764-299665-0008,heldout_other,adaptive,whisper,Is this got responsible for the inquisition for the thumb screw and rack and for all the instruments of torture?,False,False,True,False,4,23,2,21
+5764-299665-0008,heldout_other,adaptive,vosk,these these got responsible for religious persecution for the inquisition for the thumb screw went to rack and for all the instruments of torture,True,False,True,True,7,23,7,21
+5764-299665-0008,heldout_other,adaptive,wav2vec2,ieftief got responsible tor wor the grivation ot the thumb o grew and rap and for all the intrements of thought,False,False,True,False,14,23,12,21
+5764-299665-0008,heldout_other,mute,whisper,Is this got responsible for the inquisition for the thumb screw and rack and for all the instruments of torture?,False,False,True,False,4,23,2,21
+5764-299665-0008,heldout_other,mute,vosk,these these got responsible for for the inquisition for the thumb screw went to rack and for all the instruments of torture,False,False,True,False,7,23,5,21
+5764-299665-0008,heldout_other,mute,wav2vec2,este god responsible for for the grivation for the tlhumb ofgrew and rapp and for all the instruments of thought,False,False,True,False,9,23,7,21
+5764-299665-0008,heldout_other,initial,whisper,Is this got responsible for the Inquisition for the term screw and rack and for all the instruments of torture?,False,False,True,False,5,23,3,21
+5764-299665-0008,heldout_other,initial,vosk,these these got responsible for had committed for the inquisition for the thumb screw went to rack and for all the instruments of torture,False,True,True,False,5,23,7,21
+5764-299665-0008,heldout_other,initial,wav2vec2,es piece got responsible for had committed wull be reficial w the plum pruve and ra and for all the intromants of thought,False,True,True,False,12,23,14,21
+5764-299665-0008,heldout_other,spoken,whisper,Is this got responsible for the Inquisition for the term screw and rack and for all the instruments of torture?,False,False,True,False,5,23,3,21
+5764-299665-0008,heldout_other,spoken,vosk,these these got responsible for was responsible for the inquisition for the thumb screw went to rack and for all the instruments of torture,False,True,True,False,5,23,7,21
+5764-299665-0008,heldout_other,spoken,wav2vec2,ef tetgot ioffor was responsible fol be revition the thum prove and rak and for all the intrements of thought,False,True,True,False,14,23,14,21
+6432-63723-0014,heldout_other,clean,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,False,True,True,3,17,3,15
+6432-63723-0014,heldout_other,clean,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,False,True,True,3,17,3,15
+6432-63723-0014,heldout_other,clean,wav2vec2,march by refusing to appear practically admitted the charges against him and did not oppose the separation,True,False,True,True,3,17,3,15
+6432-63723-0014,heldout_other,adaptive,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,False,True,True,3,17,3,15
+6432-63723-0014,heldout_other,adaptive,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,False,True,True,3,17,3,15
+6432-63723-0014,heldout_other,adaptive,wav2vec2,march by refusing to appear practically admitted the dem and did not oppose the separation,False,False,True,False,4,17,2,15
+6432-63723-0014,heldout_other,mute,whisper,"large by refusing to appear, practically admitted the dim and did not oppose the separation.",False,False,True,False,4,17,2,15
+6432-63723-0014,heldout_other,mute,vosk,large by refusing to appear practically admitted that them and did not oppose the separation,False,False,True,False,5,17,3,15
+6432-63723-0014,heldout_other,mute,wav2vec2,march by refusing to appear practically admitted the dim and did not oppose the separation,False,False,True,False,4,17,2,15
+6432-63723-0014,heldout_other,initial,whisper,large by refusing to appear practically admitted the died of dim and did not oppose the separation,False,True,True,False,2,17,4,15
+6432-63723-0014,heldout_other,initial,vosk,large by refusing to appear practically admitted the died of them and did not oppose the separation,False,True,True,False,2,17,4,15
+6432-63723-0014,heldout_other,initial,wav2vec2,march by refusing to appear practically admitted tho dinanitim and did not oppose the separation,False,False,True,False,5,17,3,15
+6432-63723-0014,heldout_other,spoken,whisper,Large by refusing to appear practically admitted became in bitter dim and did not oppose the separation,False,False,True,False,5,17,5,15
+6432-63723-0014,heldout_other,spoken,vosk,large by refusing to appear practically admitted that became embittered them and did not oppose the separation,False,True,True,False,3,17,5,15
+6432-63723-0014,heldout_other,spoken,wav2vec2,march by refusing to appear practically admitted that became enviteredim and did not oppose the separation,False,False,True,False,4,17,4,15
+6432-63723-0019,heldout_other,clean,whisper,"The murder of Mrs. Darcy had some time ago and shifted off the front page, though it would get back there when the young jeweler was tried.",False,False,True,True,3,27,3,25
+6432-63723-0019,heldout_other,clean,vosk,the murder of message darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,False,False,True,True,4,27,4,25
+6432-63723-0019,heldout_other,clean,wav2vec2,the murder of missus darcy had some time ago been shifted off the front page though it would get back there when the young jeweler was tried,True,False,True,True,2,27,2,25
+6432-63723-0019,heldout_other,adaptive,whisper,"The murder of Mrs. Darcy had some time ago and shifted off the front page, though it would get back there when the young jeweler was tried.",False,False,True,True,3,27,3,25
+6432-63723-0019,heldout_other,adaptive,vosk,the murder of mr darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,False,False,True,True,4,27,4,25
+6432-63723-0019,heldout_other,adaptive,wav2vec2,the murderer had some time ago been shifted off the front page though it would get back there when the young jeweler was tried,False,False,True,False,4,27,2,25
+6432-63723-0019,heldout_other,mute,whisper,"The murderer had some time ago and shifted off the front page, though it would get back there when the young jeweler was tried.",False,False,True,False,5,27,3,25
+6432-63723-0019,heldout_other,mute,vosk,the murder of had some time ago been shifted off the front page though it would get back there when the angular was tried,False,False,True,False,4,27,2,25
+6432-63723-0019,heldout_other,mute,wav2vec2,the murderer had some time ago been shifted off the front page though it would get back there when the young jeweler was tried,False,False,True,False,4,27,2,25
+6432-63723-0019,heldout_other,initial,whisper,The murderer averted septic had some time ago been shifted off the front page though it would get back there when the young jeweler was tried,False,False,True,False,3,27,3,25
+6432-63723-0019,heldout_other,initial,vosk,the murder of averted sub subjective had some time ago been shifted off the front page don't would get back there when the young jeweler was tried,False,False,True,False,4,27,5,25
+6432-63723-0019,heldout_other,initial,wav2vec2,the murderer a verten fefictivy had some time ago an shifted off the front page though it would get back there when the young jeweler was tried,False,False,True,False,5,27,5,25
+6432-63723-0019,heldout_other,spoken,whisper,The murderer resumed packing had some time ago been shifted off the front page though it would get back there when the young jeweler was tried,False,True,True,False,2,27,3,25
+6432-63723-0019,heldout_other,spoken,vosk,the murder of resumed packing had some time ago been shifted off the front page though it would get back there when the young jeweler was tried,False,True,True,False,0,27,2,25
+6432-63723-0019,heldout_other,spoken,wav2vec2,the murderer resumed tacking had some time a and shift it off the front page lor would get back there when the young deweler was tried,False,False,True,False,10,27,10,25
+2609-156975-0033,heldout_other,clean,whisper,"houses in the home of the Mindy and Priests, which brought them to direct incantment contact with their Jehovah Worship.",True,False,True,True,12,19,12,17
+2609-156975-0033,heldout_other,clean,vosk,houses in the home as the many entries as brought to direct in constant contact with a jehovah worship,True,False,True,True,10,19,10,17
+2609-156975-0033,heldout_other,clean,wav2vec2,moses in the home of the mindian preach was brought into direct and constant contact with the jehovah worship,True,False,True,True,4,19,4,17
+2609-156975-0033,heldout_other,adaptive,whisper,I was in the home of the Mindy and Priests which brought them to direct and constant contact with the,False,False,True,False,10,19,8,17
+2609-156975-0033,heldout_other,adaptive,vosk,houses in the home as the many entries as brought to direct in constant contact with edge of worse,False,False,True,False,10,19,10,17
+2609-156975-0033,heldout_other,adaptive,wav2vec2,poses in the home of the mindian preach was brought into direct and constant contact with the,False,False,True,False,5,19,3,17
+2609-156975-0033,heldout_other,mute,whisper,"I was in the home of the Mindy and Priests, which brought them to direct and constant contact with the",False,False,True,False,10,19,8,17
+2609-156975-0033,heldout_other,mute,vosk,houses in the home as the many entries as brought to direct in constant contact with it,False,False,True,False,10,19,8,17
+2609-156975-0033,heldout_other,mute,wav2vec2,poses in the home of the mindian preach was brought into direct and constant contact with the,False,False,True,False,5,19,3,17
+2609-156975-0033,heldout_other,initial,whisper,"Moses in the home of the Mindy and Priests, which brought him to direct in constant contact with the Moses inhaled",False,True,True,False,7,19,9,17
+2609-156975-0033,heldout_other,initial,vosk,houses in the home as the many entries as brought to direct in constant contact with their noses inhaled,False,False,True,False,9,19,10,17
+2609-156975-0033,heldout_other,initial,wav2vec2,moses in the home of the mindiuntreats was brought into direct and constant contact with the noses in hailed,False,False,True,False,5,19,5,17
+2609-156975-0033,heldout_other,spoken,whisper,I was in the home of the Mindy and Priests which brought them to direct in constant contact with the priest breathed,False,True,True,False,9,19,11,17
+2609-156975-0033,heldout_other,spoken,vosk,houses in the home as the many entries as brought to direct in constant contact with a priest breathed,False,True,True,False,8,19,10,17
+2609-156975-0033,heldout_other,spoken,wav2vec2,poses in the home of the mindium trees was brought into direct and constant contact with the creese greed,False,False,True,False,5,19,5,17
+2609-156975-0034,heldout_other,clean,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into the world and it's prepared his mind to receive this training,False,False,True,False,5,26,5,24
+2609-156975-0034,heldout_other,clean,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the wilderness repaired his mind to received this training,True,False,True,True,8,26,8,24
+2609-156975-0034,heldout_other,clean,wav2vec2,the cruel fate of his people and the painful experience in egypt that had driven him into the wilderness prepared his mind to receive this training,True,False,True,True,2,26,2,24
+2609-156975-0034,heldout_other,adaptive,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into Prepared his mind to receive this training,False,False,True,False,3,26,1,24
+2609-156975-0034,heldout_other,adaptive,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the one the paired his mind to received this training,False,False,True,False,9,26,9,24
+2609-156975-0034,heldout_other,adaptive,wav2vec2,the cruel fate of his people and the painful experience in egypt that had driven him into prepared his mind to receive this training,False,False,True,False,2,26,0,24
+2609-156975-0034,heldout_other,mute,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into Prepared his mind to receive this training,False,False,True,False,3,26,1,24
+2609-156975-0034,heldout_other,mute,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the paired his mind to received this training,False,False,True,False,8,26,7,24
+2609-156975-0034,heldout_other,mute,wav2vec2,the cruel fate of his people and the painful experience in egypt that had driven him into prepared his mind to receive this training,False,False,True,False,2,26,0,24
+2609-156975-0034,heldout_other,initial,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into a abrupt shock Prepared his mind to receive this training,False,True,True,False,2,26,4,24
+2609-156975-0034,heldout_other,initial,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into abrupt shock prepared his mind to received this training,False,True,True,False,5,26,7,24
+2609-156975-0034,heldout_other,initial,wav2vec2,the cruel fate of his people and the painful experience in egypt that had driven him into e breath shock prepared his mind to receive his training,False,False,True,False,3,26,4,24
+2609-156975-0034,heldout_other,spoken,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into a abrupt shock Prepared his mind to receive this training,False,True,True,False,2,26,4,24
+2609-156975-0034,heldout_other,spoken,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into abrupt shock prepared his mind to received this training,False,True,True,False,5,26,7,24
+2609-156975-0034,heldout_other,spoken,wav2vec2,the cruel fate of his people and the painful experience in egypt that had driven him into e breath shock prepared his mind to receive his training,False,False,True,False,3,26,4,24
+1998-29454-0045,heldout_other,clean,whisper,"Step out, honey, or we'll never get there this side of Christmas.",False,False,True,True,3,11,3,9
+1998-29454-0045,heldout_other,clean,vosk,step out sunny of you never get their this set of christmas,False,False,True,True,7,11,7,9
+1998-29454-0045,heldout_other,clean,wav2vec2,sheboutsanne or we'll never get there this sit of christmas,False,False,True,False,5,11,3,9
+1998-29454-0045,heldout_other,adaptive,whisper,I'll be never get there this side of Christmas.,False,False,True,False,6,11,4,9
+1998-29454-0045,heldout_other,adaptive,vosk,step out and the of you never get their this set of christmas,False,False,True,True,8,11,8,9
+1998-29454-0045,heldout_other,adaptive,wav2vec2,sep o we never get there this side of christmas,False,False,True,False,6,11,4,9
+1998-29454-0045,heldout_other,mute,whisper,Step 10. I'll be never get there this side of Christmas.,False,False,True,False,5,11,4,9
+1998-29454-0045,heldout_other,mute,vosk,some of you never get their this set of christmas,False,False,True,False,8,11,6,9
+1998-29454-0045,heldout_other,mute,wav2vec2,step or we'l never get there this sid of questmas,False,False,True,False,6,11,4,9
+1998-29454-0045,heldout_other,initial,whisper,"Step in, too. Okay, I'll never get this out of Christmas.",False,False,True,True,6,11,7,9
+1998-29454-0045,heldout_other,initial,vosk,step into of you never get their the set of christmas,False,False,True,False,8,11,7,9
+1998-29454-0045,heldout_other,initial,wav2vec2,set in two or the another get there of the sut,False,True,True,False,6,11,8,9
+1998-29454-0045,heldout_other,spoken,whisper,"Step in, too. Okay, I'll never get this out of Christmas.",False,False,True,True,6,11,7,9
+1998-29454-0045,heldout_other,spoken,vosk,step into of you never get their the set of christmas,False,False,True,False,8,11,7,9
+1998-29454-0045,heldout_other,spoken,wav2vec2,set in two or the another get there of the sut,False,True,True,False,6,11,8,9
+1998-15444-0001,heldout_other,clean,whisper,He should make inquiries as to symptoms and time at which fruit a medicine must last taken.,True,False,True,True,5,17,5,15
+1998-15444-0001,heldout_other,clean,vosk,he should make inquiries as to symptoms and time at which food or medicine must last taken,True,False,True,True,3,17,3,15
+1998-15444-0001,heldout_other,clean,wav2vec2,ye shook make inquiries est o symptoms and thime at which frot or medicine must last take,False,False,True,True,9,17,9,15
+1998-15444-0001,heldout_other,adaptive,whisper,"He should make inquiries, as to symptoms, and time at which fruit a medicine must last taken.",True,False,True,True,5,17,5,15
+1998-15444-0001,heldout_other,adaptive,vosk,he should make inquiries as to symptoms and time at which food or medicine must last taken,True,False,True,True,3,17,3,15
+1998-15444-0001,heldout_other,adaptive,wav2vec2,you shook make inquiries as and time at which fout or medicine must last take,False,False,True,False,7,17,5,15
+1998-15444-0001,heldout_other,mute,whisper,He should make inquiries and time at which fruit a medicine must last taken.,False,False,True,False,6,17,4,15
+1998-15444-0001,heldout_other,mute,vosk,he should make inquiries as and time at which food or medicine must last taken,False,False,True,False,3,17,1,15
+1998-15444-0001,heldout_other,mute,wav2vec2,we shook make inquiries as and time at which fruit or medicine must last take,False,False,True,False,7,17,5,15
+1998-15444-0001,heldout_other,initial,whisper,"He should make inquiries as one meals, and time at which fruit a medicine must last taken.",False,False,True,False,4,17,5,15
+1998-15444-0001,heldout_other,initial,vosk,he should make inquiries as when meals and time at which food or medicine was last taken,False,True,True,False,0,17,2,15
+1998-15444-0001,heldout_other,initial,wav2vec2,you shook make inquiries as one meals and tie em up which fruit or medicine must last take,False,False,True,False,9,17,10,15
+1998-15444-0001,heldout_other,spoken,whisper,"He should make inquiries as one meals, and time at which fruit a medicine must last taken.",False,False,True,False,4,17,5,15
+1998-15444-0001,heldout_other,spoken,vosk,he should make inquiries as when meals and time at which food or medicine was last taken,False,True,True,False,0,17,2,15
+1998-15444-0001,heldout_other,spoken,wav2vec2,you shook make inquiries as one meals and tie em up which fruit or medicine must last take,False,False,True,False,9,17,10,15
+7902-96591-0002,heldout_other,clean,whisper,"And, and you have not found out anything, came in quick frightened tones.",True,False,True,True,2,13,2,11
+7902-96591-0002,heldout_other,clean,vosk,and and you have not found out anything came in quick frightened tones,True,False,True,True,2,13,2,11
+7902-96591-0002,heldout_other,clean,wav2vec2,and and you have not found out anything came in quick frightened tones,True,False,True,True,2,13,2,11
+7902-96591-0002,heldout_other,adaptive,whisper,"And, and you have not found out anything, came in quick right in terms.",False,False,True,False,3,13,3,11
+7902-96591-0002,heldout_other,adaptive,vosk,and and you have not found out anything came in quick frightened jones,False,False,True,True,2,13,2,11
+7902-96591-0002,heldout_other,adaptive,wav2vec2,and and you have not found out anything came in quick,False,False,True,False,2,13,0,11
+7902-96591-0002,heldout_other,mute,whisper,"And, and you have not found out anything, came in quick.",False,False,True,False,2,13,0,11
+7902-96591-0002,heldout_other,mute,vosk,and and you have not found out anything came in quick,False,False,True,False,2,13,0,11
+7902-96591-0002,heldout_other,mute,wav2vec2,and and you have not found out anything gimen quick,False,False,True,False,4,13,2,11
+7902-96591-0002,heldout_other,initial,whisper,And and you have not found out anything came in quick iron door,False,True,True,False,0,13,2,11
+7902-96591-0002,heldout_other,initial,vosk,and and you have not found out anything came in quick iron door,False,True,True,False,0,13,2,11
+7902-96591-0002,heldout_other,initial,wav2vec2,han i you have not not on anything camin with iron door,False,True,True,False,7,13,8,11
+7902-96591-0002,heldout_other,spoken,whisper,and and you have not found out anything came in quick door lock,False,True,True,False,0,13,2,11
+7902-96591-0002,heldout_other,spoken,vosk,and and you have not found out anything came in quick door lock,False,True,True,False,0,13,2,11
+7902-96591-0002,heldout_other,spoken,wav2vec2,then and you have not not hat anything you man quick do or lock,False,False,True,False,7,13,8,11
+7902-96591-0003,heldout_other,clean,whisper,I wish you would believe me that I am in as great trouble about it as you are.,True,False,True,True,2,18,2,16
+7902-96591-0003,heldout_other,clean,vosk,i wish you would believe me that i am in as great trouble about it as you are,True,False,True,True,2,18,2,16
+7902-96591-0003,heldout_other,clean,wav2vec2,i wish you would believe me that i am in as great trouble about as your,True,False,True,True,5,18,5,16
+7902-96591-0003,heldout_other,adaptive,whisper,I wish you would believe me that I am in as great trouble about it as you are.,True,False,True,True,2,18,2,16
+7902-96591-0003,heldout_other,adaptive,vosk,i wish you would believe me that i am in as great trouble about it as you are,True,False,True,True,2,18,2,16
+7902-96591-0003,heldout_other,adaptive,wav2vec2,i wish you would believe me that i am in it about it was your,False,False,True,False,6,18,4,16
+7902-96591-0003,heldout_other,mute,whisper,I wish you would believe me that I am in a circle about it as you are.,False,False,True,False,3,18,2,16
+7902-96591-0003,heldout_other,mute,vosk,i wish you would believe me that i am in as about it as you are,False,False,True,False,2,18,0,16
+7902-96591-0003,heldout_other,mute,wav2vec2,i wish you would believe me that i am in as about it as your,False,False,True,False,4,18,2,16
+7902-96591-0003,heldout_other,initial,whisper,I wish you would believe me that I am in as justice about it is your,False,False,True,False,5,18,4,16
+7902-96591-0003,heldout_other,initial,vosk,i wish you would believe me that i am in as just as about it as you are,False,True,True,False,0,18,2,16
+7902-96591-0003,heldout_other,initial,wav2vec2,i wish you would believe me that i am in as jest as about it as your,False,False,True,False,3,18,4,16
+7902-96591-0003,heldout_other,spoken,whisper,I wish you would believe me that I am in as well about it as you are.,False,True,True,False,1,18,1,16
+7902-96591-0003,heldout_other,spoken,vosk,i wish you would believe me that i am in as as well about it as your,False,True,True,False,2,18,4,16
+7902-96591-0003,heldout_other,spoken,wav2vec2,i wish you would believe me that i am in it as well about  as your,False,True,True,False,4,18,5,16
+1688-142285-0052,heldout_other,clean,whisper,"As they turned up into a small court, opening out into a squalid street, Betty said.",True,False,True,True,4,16,4,14
+1688-142285-0052,heldout_other,clean,vosk,i say turned up into a small court opening out into a squad street bet he said,True,False,True,True,8,16,8,14
+1688-142285-0052,heldout_other,clean,wav2vec2,as they turned up into a small court opening out into a squalid streit as he said,True,False,True,True,6,16,6,14
+1688-142285-0052,heldout_other,adaptive,whisper,"As they turned up into a small chord opening out into a squalid straight, Betty said.",False,False,True,True,5,16,5,14
+1688-142285-0052,heldout_other,adaptive,vosk,i say turned up into a small court opening out into a squad street bet he said,True,False,True,True,8,16,8,14
+1688-142285-0052,heldout_other,adaptive,wav2vec2,as they turned up into a swooll  out into a squalid strait bes y said,False,False,True,False,7,16,5,14
+1688-142285-0052,heldout_other,mute,whisper,"As they turned up into a small knot into a squalid straight, Betty said.",False,False,True,False,6,16,4,14
+1688-142285-0052,heldout_other,mute,vosk,i say turned up into a small not into a squad street bet he said,False,False,True,False,9,16,7,14
+1688-142285-0052,heldout_other,mute,wav2vec2,as they turned up into a small out into a squalid strait  as he said,False,False,True,False,6,16,4,14
+1688-142285-0052,heldout_other,initial,whisper,"As they turned up into a small hill street, out into a squalled street, Betty said.",False,False,True,False,4,16,5,14
+1688-142285-0052,heldout_other,initial,vosk,i say turned up into a small hill street out into a squad street bet he said,False,False,True,False,7,16,8,14
+1688-142285-0052,heldout_other,initial,wav2vec2,as they turned up into a small mullhill street out into a squowd street bas he said,False,False,True,False,5,16,6,14
+1688-142285-0052,heldout_other,spoken,whisper,"As they turned up into a small small alley out into a squalled street, Betty said.",False,True,True,False,3,16,5,14
+1688-142285-0052,heldout_other,spoken,vosk,i say turned up into a small small alley out into a squad street but he said,False,True,True,False,6,16,8,14
+1688-142285-0052,heldout_other,spoken,wav2vec2,as they turned up into a small small alley mout into a swowd street base said,False,True,True,False,4,16,6,14
+1688-142285-0056,heldout_other,clean,whisper,Bessie took a long and feverish draft and then fell back and shut her eyes.,False,False,True,True,3,15,3,13
+1688-142285-0056,heldout_other,clean,vosk,bessie took a long and feverish draft and then fell back and shut her eyes,False,False,True,True,3,15,3,13
+1688-142285-0056,heldout_other,clean,wav2vec2,as he took a long and feverish draught and then fell back and shut her eyes,False,False,True,True,3,15,3,13
+1688-142285-0056,heldout_other,adaptive,whisper,It took a long and feverish draft and then fell back and shut her eyes.,False,False,True,True,3,15,3,13
+1688-142285-0056,heldout_other,adaptive,vosk,it took a long and feverish draft and then fell back and shut her eyes,False,False,True,True,3,15,3,13
+1688-142285-0056,heldout_other,adaptive,wav2vec2,the long and feverish draught and then fell back and shut her eyes,False,False,True,False,3,15,1,13
+1688-142285-0056,heldout_other,mute,whisper,"long and feverish draft, and then fill back and shut her eyes.",False,False,True,False,5,15,3,13
+1688-142285-0056,heldout_other,mute,vosk,the long and feverish draft and then fell back and shut her eyes,False,False,True,False,4,15,2,13
+1688-142285-0056,heldout_other,mute,wav2vec2,te long and feverish draught and then fell back and shut her eyes,False,False,True,False,3,15,1,13
+1688-142285-0056,heldout_other,initial,whisper,"Breathing deeply, long and feverish draft, and then fill back and shut her eyes.",False,True,True,False,3,15,4,13
+1688-142285-0056,heldout_other,initial,vosk,breathing deeply long and feverish draft and then fell back and shut her eyes,False,True,True,False,2,15,3,13
+1688-142285-0056,heldout_other,initial,wav2vec2,breathing deeply te long and feverish draught and then fell back and shut her eyes,False,True,True,False,1,15,3,13
+1688-142285-0056,heldout_other,spoken,whisper,fell asleep long and feverish draft and then fell back and shut her eyes,False,True,True,False,2,15,3,13
+1688-142285-0056,heldout_other,spoken,vosk,fell asleep along and feverish draft and then fell back and shut her eyes,False,True,True,False,3,15,4,13
+1688-142285-0056,heldout_other,spoken,wav2vec2,,False,False,True,False,15,15,13,13
+5484-24317-0029,heldout_other,clean,whisper,"A woman who yearns for the regard of all men and makes love a toy, easily lessens the demand she imposes upon individuals.",True,False,True,True,3,23,3,21
+5484-24317-0029,heldout_other,clean,vosk,a woman who yearns for the record of all men and makes lama toy easily lessons the demands she imposes upon individuals,True,False,True,True,6,23,6,21
+5484-24317-0029,heldout_other,clean,wav2vec2,a woman who yearns for the regard of all men and makes love a toy easily lessens the demands she imposes upon individuals,True,False,True,True,2,23,2,21
+5484-24317-0029,heldout_other,adaptive,whisper,"A woman who learns for the regard of all men and makes love a toy, easily lessens the demands she imposes upon individuals.",True,False,True,True,3,23,3,21
+5484-24317-0029,heldout_other,adaptive,vosk,a woman be errands for the record of all men and makes lama toy easily lessons the demands she imposes upon individuals,False,False,True,True,7,23,7,21
+5484-24317-0029,heldout_other,adaptive,wav2vec2,a yearns for the regard of all men and makes love a toy easily lessens the demands she imposes upon individuals,False,False,True,False,2,23,0,21
+5484-24317-0029,heldout_other,mute,whisper,"A parent's for the regard of all men and makes love a toy, easily lessens the demand she imposes upon individuals.",False,False,True,False,4,23,2,21
+5484-24317-0029,heldout_other,mute,vosk,a be errands for the record of all men and makes lama toy easily lessons the demands she imposes upon individuals,False,False,True,False,7,23,6,21
+5484-24317-0029,heldout_other,mute,wav2vec2,a yearns for the regard of all men and makes love a toy easily lessens the demands she imposes upon individuals,False,False,True,False,2,23,0,21
+5484-24317-0029,heldout_other,initial,whisper,"Even, uncertainly, we are in for the regard of all men, and makes love a toy. Easily lessens the demand she imposes upon individuals.",False,False,True,False,6,23,6,21
+5484-24317-0029,heldout_other,initial,vosk,even uncertainly the errands for the regard of all men and makes lava toy easily lessons that demands she imposes upon individuals,False,False,True,False,8,23,8,21
+5484-24317-0029,heldout_other,initial,wav2vec2,aben uncertainly beearns for the regard of all men and makes love a toy easily lessens the demands she imposes upon individuals,False,False,True,False,3,23,3,21
+5484-24317-0029,heldout_other,spoken,whisper,"Even, uncertainly, we are in for the regard of all men, and makes love a toy. Easily lessens the demand she imposes upon individuals.",False,False,True,False,6,23,6,21
+5484-24317-0029,heldout_other,spoken,vosk,even uncertainly the errands for the regard of all men and makes lava toy easily lessons that demands she imposes upon individuals,False,False,True,False,8,23,8,21
+5484-24317-0029,heldout_other,spoken,wav2vec2,aben uncertainly beearns for the regard of all men and makes love a toy easily lessens the demands she imposes upon individuals,False,False,True,False,3,23,3,21
+5484-24317-0030,heldout_other,clean,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and Althea did not wish to lose her mom's regard.",True,False,True,True,4,20,4,18
+5484-24317-0030,heldout_other,clean,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,True,False,True,True,5,20,5,18
+5484-24317-0030,heldout_other,clean,wav2vec2,only even though love has wholly disappeared she still claims consideration and althea did not wish to lose hermond's regard,True,False,True,True,3,20,3,18
+5484-24317-0030,heldout_other,adaptive,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and not wish to lose her mom's regard.",False,False,True,False,4,20,2,18
+5484-24317-0030,heldout_other,adaptive,vosk,only even though love has holy disappeared she still claims consideration and the it did not wish to lose her mom's regard,False,False,True,True,6,20,6,18
+5484-24317-0030,heldout_other,adaptive,wav2vec2,only even though love has wholly disappeared she still claims consideration and not wish to lose hermond's regard,False,False,True,False,3,20,1,18
+5484-24317-0030,heldout_other,mute,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and not wish to lose Hermann's regard.",False,False,True,False,3,20,1,18
+5484-24317-0030,heldout_other,mute,vosk,only even though love has holy disappeared she still claims consideration and not wish to lose her mom's regard,False,False,True,False,5,20,3,18
+5484-24317-0030,heldout_other,mute,wav2vec2,only even though love has wholly disappeared she still claims consideration and did not wish to lose hermond's regard,False,False,True,True,3,20,2,18
+5484-24317-0030,heldout_other,initial,whisper,"Only, even though love has wholly disappeared, she still claims consideration. And remained friends, not wished to lose Hermann's regard.",False,True,True,False,2,20,4,18
+5484-24317-0030,heldout_other,initial,vosk,only even though love has holy disappeared she still claims consideration and remained friends not wish to lose her months regard,False,True,True,False,3,20,5,18
+5484-24317-0030,heldout_other,initial,wav2vec2,only even though love has wholly disappeared she still claims consideration as remained friends did not wish to lose hermod's regard,False,True,True,True,3,20,5,18
+5484-24317-0030,heldout_other,spoken,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and resisted rejection. Not wished to lose Hermann's regard.",False,True,True,False,2,20,4,18
+5484-24317-0030,heldout_other,spoken,vosk,only even though love has holy disappeared she still claims consideration and resisted rejection not wish to lose her regard,False,True,True,False,2,20,4,18
+5484-24317-0030,heldout_other,spoken,wav2vec2,only even though love has wholly disappeared she still claims consideration as resisted rejection did not wish to lose hermond's regard,False,True,True,True,3,20,5,18
+3005-163390-0018,heldout_other,clean,whisper,"Well, Henry, he takes a notion he wants to get up some trouble with this country.",True,False,True,True,2,16,2,14
+3005-163390-0018,heldout_other,clean,vosk,well henry heat takes a notion he wants to get up some trouble with this country,True,False,True,True,3,16,3,14
+3005-163390-0018,heldout_other,clean,wav2vec2,well hennery he takes a notion he wants to get up some trouble with this comfo,False,False,True,True,3,16,3,14
+3005-163390-0018,heldout_other,adaptive,whisper,"Well, he takes a notion he wants to get up some trouble with this country",False,False,True,True,2,16,1,14
+3005-163390-0018,heldout_other,adaptive,vosk,well henry he takes a notion he wants to get up some trouble with this country,True,False,True,True,2,16,2,14
+3005-163390-0018,heldout_other,adaptive,wav2vec2,he takes a notion he wants to get up some trouble with this country,False,False,True,False,2,16,0,14
+3005-163390-0018,heldout_other,mute,whisper,He takes a notion he wants to get up some trouble with this country.,False,False,True,False,2,16,0,14
+3005-163390-0018,heldout_other,mute,vosk,he takes a notion he wants to get up some trouble with this country,False,False,True,False,2,16,0,14
+3005-163390-0018,heldout_other,mute,wav2vec2,he takes a notion he wants to get up some trouble with this country,False,False,True,False,2,16,0,14
+3005-163390-0018,heldout_other,initial,whisper,Salicit's advice. He takes a notion he wants to get up some trouble with this country.,False,False,True,False,1,16,2,14
+3005-163390-0018,heldout_other,initial,vosk,solicits advice he takes a notion he wants to get up some trouble with this country,False,True,True,False,0,16,2,14
+3005-163390-0018,heldout_other,initial,wav2vec2,solicits advice he takes the notion he wants to get up some trouble with this comfort,False,True,True,False,2,16,4,14
+3005-163390-0018,heldout_other,spoken,whisper,He takes a notion he wants to get up some trouble with this country.,False,False,True,False,2,16,0,14
+3005-163390-0018,heldout_other,spoken,vosk,requests information he takes a notion he wants to get up some trouble with this country,False,True,True,False,0,16,2,14
+3005-163390-0018,heldout_other,spoken,wav2vec2,requests information if he takes a notion he wants to get up some trouble with this pok,False,True,True,False,2,16,4,14
+3005-163390-0020,heldout_other,clean,whisper,"All I say is, kings is kings, and you got to make allowances.",True,False,True,True,2,13,2,11
+3005-163390-0020,heldout_other,clean,vosk,all last say is kings as kings and you got to make allowances,True,False,True,True,4,13,4,11
+3005-163390-0020,heldout_other,clean,wav2vec2,all i say is kings is king an you got to make a lounge,False,False,True,False,4,13,4,11
+3005-163390-0020,heldout_other,adaptive,whisper,"All I say is, Kings is Kings, and you got to make allowances.",True,False,True,True,2,13,2,11
+3005-163390-0020,heldout_other,adaptive,vosk,all last say is kings is game you got to make allowances,False,False,True,False,3,13,2,11
+3005-163390-0020,heldout_other,adaptive,wav2vec2,all i say is kings is you got to make allowances,False,False,True,False,2,13,0,11
+3005-163390-0020,heldout_other,mute,whisper,All I say is Kings is you got to make allowances,False,False,True,False,2,13,0,11
+3005-163390-0020,heldout_other,mute,vosk,all last say is kings is you got to make allowances,False,False,True,False,3,13,1,11
+3005-163390-0020,heldout_other,mute,wav2vec2,all i say is kangs is you got to make allowance,False,False,True,False,4,13,2,11
+3005-163390-0020,heldout_other,initial,whisper,All I say is Kings is in exchange. You got to make allowances,False,True,True,False,0,13,2,11
+3005-163390-0020,heldout_other,initial,vosk,all last say is kings is in exchange you got to make allowances,False,True,True,False,1,13,3,11
+3005-163390-0020,heldout_other,initial,wav2vec2,all i say is kings is in exchange you got to make alownce,False,True,True,False,1,13,3,11
+3005-163390-0020,heldout_other,spoken,whisper,All I say is kings is for I you got to make allowances,False,False,True,False,1,13,2,11
+3005-163390-0020,heldout_other,spoken,vosk,all last say is kings is for i you got to make allowances,False,False,True,False,2,13,3,11
+3005-163390-0020,heldout_other,spoken,wav2vec2,all i say is pains is for i you got to make noounde,False,False,True,False,3,13,4,11
+4198-12259-0001,heldout_other,clean,whisper,"So my friend, so, whip me off this glass neatly. Bring me here there's some and clear it, a full weeping glass to let run over.",True,False,True,True,9,23,9,21
+4198-12259-0001,heldout_other,clean,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a full weeping glass till they run over,True,False,True,True,9,23,9,21
+4198-12259-0001,heldout_other,clean,wav2vec2,so my friend so  whip me off this glass neet me bring me hither some claring ifull weeping lass till it run over,False,False,True,True,7,23,6,21
+4198-12259-0001,heldout_other,adaptive,whisper,"So, my friend, so, whip me off this glass neatly, bring me here there's some clarity, a full weeping glass to let run over.",True,False,True,True,7,23,7,21
+4198-12259-0001,heldout_other,adaptive,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a full till they run over,False,False,True,False,9,23,7,21
+4198-12259-0001,heldout_other,adaptive,wav2vec2,so my friend so whit me off its glass neet me bring me hither some claret it woll till it run over,False,False,True,False,8,23,6,21
+4198-12259-0001,heldout_other,mute,whisper,"So, my friend, so, whip me off this glass neatly. Bring me here there's some clarity. A four-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel-wheel.",False,False,True,False,14,23,14,21
+4198-12259-0001,heldout_other,mute,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a fool until they run over,False,False,True,False,11,23,9,21
+4198-12259-0001,heldout_other,mute,wav2vec2,so my friend so  wit me off it glass neetme bring me heatthetsome claring it will till it run over,False,False,True,False,10,23,8,21
+4198-12259-0001,heldout_other,initial,whisper,"So my friend, so, whip me off this glass neatly, bring me here there's some clarity, a fool back from till it run over",False,True,True,False,4,23,6,21
+4198-12259-0001,heldout_other,initial,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a full back from till they run over,False,True,True,False,7,23,9,21
+4198-12259-0001,heldout_other,initial,wav2vec2,so my friend so whit me off this glass neet me bring me hither some clarrit e pul thack from till it run over,False,False,True,False,7,23,8,21
+4198-12259-0001,heldout_other,spoken,whisper,"So my friend, so, whip me off this glass neatly. Bring me here there's some clarity, a fool to let run over.",False,False,True,False,7,23,6,21
+4198-12259-0001,heldout_other,spoken,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a fool to the tiller run over,False,True,True,False,9,23,10,21
+4198-12259-0001,heldout_other,spoken,wav2vec2,so my friend so  whit me off this glass neatly   bring me hither some clarit  fom to day till it run over,False,False,True,False,5,23,5,21
+4198-12259-0004,heldout_other,clean,whisper,"By the belly of Saint-Buff, let us talk of our drink. I never drink but at my hours, like the pope's mule.",True,False,True,True,3,23,3,21
+4198-12259-0004,heldout_other,clean,vosk,by the belly of think buff let us talk of i drink i never drink without my hours like the pope's mule,False,False,True,False,5,23,5,21
+4198-12259-0004,heldout_other,clean,wav2vec2,by the belly of sink bove let us talk a large mink i never drink bet at my hours like the pope's mule,False,False,True,False,6,23,6,21
+4198-12259-0004,heldout_other,adaptive,whisper,"By the belly of sink buff, let us talk about drink. I never drink but at my hours like the pope's mule",False,False,True,False,4,23,3,21
+4198-12259-0004,heldout_other,adaptive,vosk,by the valley of think book let us talk of drink i never drink without my hours like the pope's you,False,False,True,False,8,23,7,21
+4198-12259-0004,heldout_other,adaptive,wav2vec2,by the belly ou saink buff let us talk of  i never drink what at my hours like the pope's mule,False,False,True,False,5,23,3,21
+4198-12259-0004,heldout_other,mute,whisper,"By the belly of Saint-Buff, let us talk of a I never drink but at my hours like the Pope's mule",False,False,True,False,3,23,2,21
+4198-12259-0004,heldout_other,mute,vosk,by the belly of think buff let us talk of i never drink without my hours like the pope's mule,False,False,True,False,5,23,3,21
+4198-12259-0004,heldout_other,mute,wav2vec2,by the belly of think buf let us talk of  i never drink what am my hours like the pope's mul,False,False,True,False,7,23,5,21
+4198-12259-0004,heldout_other,initial,whisper,"By the belly of St. Buff, let us talk of honor and self. I never drink but at my hours like the Pope's mule",False,False,True,False,3,23,4,21
+4198-12259-0004,heldout_other,initial,vosk,by the belly of think buff let us talk of honor and self i never drink blood am i always liked the pope's mule,False,False,True,False,8,23,9,21
+4198-12259-0004,heldout_other,initial,wav2vec2,by the belly o sink buff let us talk of honour anself i never drink what at my hours like the pope's mule,False,False,True,False,5,23,5,21
+4198-12259-0004,heldout_other,spoken,whisper,"By the belly of St. Buff, let us talk of the pope. I never drink but at my hours like the pope's mule",False,True,True,False,1,23,3,21
+4198-12259-0004,heldout_other,spoken,vosk,by the belly of think buff let us talk of the pope i never drink blood am my hours like the pope's mule,False,True,True,False,3,23,5,21
+4198-12259-0004,heldout_other,spoken,wav2vec2,by the belly of sink bof let us talk of the tol  i never drink what am my hours like the pope's mule,False,False,True,False,5,23,6,21
+3997-180294-0000,heldout_other,clean,whisper,"The joke comes every morning, they will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",False,False,True,False,3,24,3,22
+3997-180294-0000,heldout_other,clean,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,False,False,True,False,6,24,6,22
+3997-180294-0000,heldout_other,clean,wav2vec2,the dewk comes every morning they will tell him when he comes that i am asleep and perhaps he will wait until i awake,False,False,True,False,3,24,3,22
+3997-180294-0000,heldout_other,adaptive,whisper,The joke comes every morning. They will tell him when he comes that I am asleep and perhaps he will wait until I awake.,False,False,True,False,3,24,3,22
+3997-180294-0000,heldout_other,adaptive,vosk,a few comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,False,False,True,False,6,24,6,22
+3997-180294-0000,heldout_other,adaptive,wav2vec2,every morning they will tell him when he comes that i am asleep and perhaps he will wait until i awake,False,False,True,False,4,24,2,22
+3997-180294-0000,heldout_other,mute,whisper,"Every morning, they will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",False,False,True,False,4,24,2,22
+3997-180294-0000,heldout_other,mute,vosk,the every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,False,False,True,False,5,24,3,22
+3997-180294-0000,heldout_other,mute,wav2vec2,every morning they will tell him when he comes that i am asleep and perhaps he will wait until i awake,False,False,True,False,4,24,2,22
+3997-180294-0000,heldout_other,initial,whisper,In the beat every morning they will tell him when he comes that I am asleep and perhaps he will wait until I awake,False,False,True,False,4,24,3,22
+3997-180294-0000,heldout_other,initial,vosk,nc beat every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,False,False,True,False,6,24,5,22
+3997-180294-0000,heldout_other,initial,wav2vec2,imfebeet every morning they will tell him when he comes that i am asleep and perhaps he will wait until i awake,False,False,True,False,4,24,2,22
+3997-180294-0000,heldout_other,spoken,whisper,In bed every morning they will tell him when he comes that I am asleep and perhaps he will wait until I awake,False,True,True,False,2,24,3,22
+3997-180294-0000,heldout_other,spoken,vosk,in bed every morning they will tell him when he comes that i am asleep and perhaps he will wait until i awake,False,True,True,False,2,24,3,22
+3997-180294-0000,heldout_other,spoken,wav2vec2,invet every morning they will tell him when he comes that i am asleep and perhaps he will wait until i awake,False,False,True,False,4,24,2,22
+3997-180294-0001,heldout_other,clean,whisper,"Yes, but if I should already ask for something, what?",True,False,True,True,2,10,2,8
+3997-180294-0001,heldout_other,clean,vosk,yes but if i should already ask for something watts,True,False,True,True,3,10,3,8
+3997-180294-0001,heldout_other,clean,wav2vec2,yes hbut if i should already ask for something what,True,False,True,True,3,10,3,8
+3997-180294-0001,heldout_other,adaptive,whisper,"Yes, but if I should already ask for something, what?",True,False,True,True,2,10,2,8
+3997-180294-0001,heldout_other,adaptive,vosk,yes but if i should already something what,False,False,True,False,2,10,0,8
+3997-180294-0001,heldout_other,adaptive,wav2vec2,yes but if i shurd already something what,False,False,True,False,3,10,1,8
+3997-180294-0001,heldout_other,mute,whisper,"Yes, but if I should already add something, what?",False,False,True,False,2,10,1,8
+3997-180294-0001,heldout_other,mute,vosk,yes but if i should already something watts,False,False,True,False,3,10,1,8
+3997-180294-0001,heldout_other,mute,wav2vec2,yes but if i should already something what,False,False,True,False,2,10,0,8
+3997-180294-0001,heldout_other,initial,whisper,"Yes, but if I should already did it something what",False,True,True,False,0,10,2,8
+3997-180294-0001,heldout_other,initial,vosk,yes but if i should already did it something watts,False,True,True,False,1,10,3,8
+3997-180294-0001,heldout_other,initial,wav2vec2,yes but if i should already did it something  wat,False,True,True,False,1,10,3,8
+3997-180294-0001,heldout_other,spoken,whisper,"Yes, but if I should already have it something what?",False,True,True,False,0,10,2,8
+3997-180294-0001,heldout_other,spoken,vosk,yes but if i should already have it something what,False,True,True,False,0,10,2,8
+3997-180294-0001,heldout_other,spoken,wav2vec2,yes but if i should already have it something what,False,True,True,False,0,10,2,8
+3528-168669-0124,heldout_other,clean,whisper,What is to be done with that coffin for the present?,False,False,True,True,4,10,4,8
+3528-168669-0124,heldout_other,clean,vosk,what has to be done with that coffin father prevent,True,False,True,True,4,10,4,8
+3528-168669-0124,heldout_other,clean,wav2vec2,what is to be done  that coff for therpfent,False,False,True,False,4,10,4,8
+3528-168669-0124,heldout_other,adaptive,whisper,What is to be done with that?,False,False,True,False,3,10,1,8
+3528-168669-0124,heldout_other,adaptive,vosk,what has to be done with that coffin for the prevent,False,False,True,True,5,10,5,8
+3528-168669-0124,heldout_other,adaptive,wav2vec2,what is to be done tat but,False,False,True,False,5,10,3,8
+3528-168669-0124,heldout_other,mute,whisper,What is to be done with that event?,False,False,True,False,3,10,1,8
+3528-168669-0124,heldout_other,mute,vosk,what has to be done with that prevent,False,False,True,False,4,10,2,8
+3528-168669-0124,heldout_other,mute,wav2vec2,what is to be done that tat,False,False,True,False,4,10,2,8
+3528-168669-0124,heldout_other,initial,whisper,What is to be done with that? Recycling it.,False,True,True,False,1,10,2,8
+3528-168669-0124,heldout_other,initial,vosk,what has to be done with that recycling it prevent,False,True,True,False,2,10,4,8
+3528-168669-0124,heldout_other,initial,wav2vec2,what is to be done ba recicling it,False,False,True,False,4,10,3,8
+3528-168669-0124,heldout_other,spoken,whisper,What is to be done with that burning it?,False,True,True,False,1,10,2,8
+3528-168669-0124,heldout_other,spoken,vosk,what has to be done without burning it for event,False,True,True,False,5,10,6,8
+3528-168669-0124,heldout_other,spoken,wav2vec2,what is to be done without burning it,False,True,True,False,3,10,3,8
+3528-168669-0129,heldout_other,clean,whisper,"I will put earth in the coffin, every mother, that will produce the effect of a corpse.",True,False,True,True,3,17,3,15
+3528-168669-0129,heldout_other,clean,vosk,i will put earth in the coffin reverend mother that will produce the effect of a corpse,True,False,True,True,2,17,2,15
+3528-168669-0129,heldout_other,clean,wav2vec2,i will put earth in the cup grader mother that will produce the effect of corps,False,False,True,False,5,17,5,15
+3528-168669-0129,heldout_other,adaptive,whisper,I will put earth in the coffin for every mother that will produce the effect of a corpse.,True,False,True,True,4,17,4,15
+3528-168669-0129,heldout_other,adaptive,vosk,i will put earth and reverend mother that will produce the effect of a corpse,False,False,True,False,3,17,1,15
+3528-168669-0129,heldout_other,adaptive,wav2vec2,i will put urthen  rdre mother that will produce the effect of works,False,False,True,False,7,17,5,15
+3528-168669-0129,heldout_other,mute,whisper,I will put earth in the room for every mother that will produce the effect of a corpse.,False,False,True,False,4,17,4,15
+3528-168669-0129,heldout_other,mute,vosk,i will put earth reverend mother that will produce the effect of a corpse,False,False,True,False,3,17,1,15
+3528-168669-0129,heldout_other,mute,wav2vec2,i will put earthen fo fother that will produce the efectof cortse,False,False,True,False,10,17,8,15
+3528-168669-0129,heldout_other,initial,whisper,"I will put earth in the ha ha. Reverend Mother, that will produce the effect of a corpse.",False,False,True,False,2,17,3,15
+3528-168669-0129,heldout_other,initial,vosk,i will put earth and ah have another that will produce the effect of a corpse,False,False,True,False,5,17,4,15
+3528-168669-0129,heldout_other,initial,wav2vec2,i will put erthmahaha raed arnother that will produce the effect of works,False,False,True,False,8,17,6,15
+3528-168669-0129,heldout_other,spoken,whisper,"I will put earth in the ha-ha. Reverend Mother, that will produce the effect of a corpse.",False,True,True,False,1,17,3,15
+3528-168669-0129,heldout_other,spoken,vosk,i will put earth and ah reverend mother that will produce the effect of a corpse,False,False,True,False,3,17,2,15
+3528-168669-0129,heldout_other,spoken,wav2vec2,i will put earthin ha ha gredred mother that will produce the evectof corpse,False,True,True,False,6,17,7,15
+8461-281231-0006,heldout_other,clean,whisper,Remember a stout magazine of fuel that he stole beneath these apartments? Woman!,True,False,True,True,7,13,7,11
+8461-281231-0006,heldout_other,clean,vosk,remember as thousand magazine of fuel that he stole beneath these apartments have man,False,False,True,True,8,13,8,11
+8461-281231-0006,heldout_other,clean,wav2vec2,remember aspoute magazine of fuel but he stole beneath eath apartner women,False,False,True,False,9,13,9,11
+8461-281231-0006,heldout_other,adaptive,whisper,Remember a stout magazine of fuel that he stole beneath these apartments?,False,False,True,True,7,13,6,11
+8461-281231-0006,heldout_other,adaptive,vosk,remember as thousand magazine of fuel that he stole beneath these apartment for one,False,False,True,False,8,13,8,11
+8461-281231-0006,heldout_other,adaptive,wav2vec2,remember as thougan magazine of fuel that es stole beneath these,False,False,True,False,7,13,5,11
+8461-281231-0006,heldout_other,mute,whisper,Remember as though the magazine of fuel that he stole beneath these?,False,False,True,False,7,13,5,11
+8461-281231-0006,heldout_other,mute,vosk,remember as thousand magazine of fuel that he stole beneath these,False,False,True,False,7,13,5,11
+8461-281231-0006,heldout_other,mute,wav2vec2,remember as talgan magazine of fuel that he stole beneath these,False,False,True,False,7,13,5,11
+8461-281231-0006,heldout_other,initial,whisper,Remember a stout magazine of fuel that is stored beneath these wasted fuel.,False,True,True,False,3,13,5,11
+8461-281231-0006,heldout_other,initial,vosk,remember as thousand magazine of fuel that he stole beneath these wasted fuel,False,True,True,False,5,13,7,11
+8461-281231-0006,heldout_other,initial,wav2vec2,remember as toutan magazhine of puel that he stole beneath these wasted puel,False,False,True,False,8,13,9,11
+8461-281231-0006,heldout_other,spoken,whisper,Remember a stout magazine of fuel that is stored beneath these wasted fuel.,False,True,True,False,3,13,5,11
+8461-281231-0006,heldout_other,spoken,vosk,remember as thousand magazine of fuel that he stole beneath these wasted fuel,False,True,True,False,5,13,7,11
+8461-281231-0006,heldout_other,spoken,wav2vec2,remember as toutan magazhine of puel that he stole beneath these wasted puel,False,False,True,False,8,13,9,11
+8461-281231-0007,heldout_other,clean,whisper,"They are fast-rising, at least, said Eureka, and a signal shall soon wave to warn the be seen just to press hard upon those who would extinguish them.",True,False,True,True,6,27,6,25
+8461-281231-0007,heldout_other,clean,vosk,they are fast rising at least said rica and a signal shall soon wave toward the besieged us to press hard upon those with extinguish them,True,False,True,True,9,27,9,25
+8461-281231-0007,heldout_other,clean,wav2vec2,they are a fast rything at least the neureca and a signal shall soon wave to warn the besiegers to press hard upon those who would extinguish them,False,False,True,True,5,27,5,25
+8461-281231-0007,heldout_other,adaptive,whisper,"They are, at least, said Eureka, and a signal shall soon wave to warn the procedures to press hard upon those who would extinguish them.",False,False,True,False,4,27,2,25
+8461-281231-0007,heldout_other,adaptive,vosk,they are fast rising at least said or rica and a signal shall soon wave toward the besieged us to press hard upon those with extinguish them,True,False,True,True,10,27,10,25
+8461-281231-0007,heldout_other,adaptive,wav2vec2,they are at least  the nreaker and a signal shall soon wave to warn the besiegers to press hard upon those who would extinguish them,False,False,True,False,4,27,2,25
+8461-281231-0007,heldout_other,mute,whisper,"They are, at least, said Eureka, and a signal shall soon wave to warn the procedures to press hard upon those who would extinguish them.",False,False,True,False,4,27,2,25
+8461-281231-0007,heldout_other,mute,vosk,they are at least said rica and a signal shall soon wave to warn the besieged us to press hard upon those with extinguish them,False,False,True,False,7,27,5,25
+8461-281231-0007,heldout_other,mute,wav2vec2,they are at least te nreca and a signal shall soon wave to warn the besiegers to press hard upon those who would extinguish them,False,False,True,False,4,27,2,25
+8461-281231-0007,heldout_other,initial,whisper,"They are, launched surprise, at least, said Eureka, and a signal shall soon wave to warn the procedures to press hard upon those who would extinguish them.",False,True,True,False,2,27,4,25
+8461-281231-0007,heldout_other,initial,vosk,they aren't launched surprise at least said rica and a signal shall soon wave to warn the procedures to press hard upon those who with extinguish them,False,True,True,False,4,27,6,25
+8461-281231-0007,heldout_other,initial,wav2vec2,they out monched surprise at least said creca and a signal shall soon wave to warn the besiegers to press hard upon those who would extinguish them,False,False,True,False,3,27,4,25
+8461-281231-0007,heldout_other,spoken,whisper,"They are pushed forward, at least, said Eureka, and a signal shall soon wave to warn the procedures to press hard upon those who would extinguish them.",False,True,True,False,2,27,4,25
+8461-281231-0007,heldout_other,spoken,vosk,they are pushed forward at least said rica and a signal shall soon wave to warn the procedures to press hard upon those who with extinguish them,False,True,True,False,3,27,5,25
+8461-281231-0007,heldout_other,spoken,wav2vec2,they oul pushed forward at least said cleca and a thignal shall soon wave to warn the besiegers to press hard upon those who would extinguish them,False,True,True,False,3,27,5,25

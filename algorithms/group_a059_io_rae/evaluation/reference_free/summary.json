@@ -1,0 +1,23 @@
+{
+  "manifest_sha256": "5be974c5e185a95c0e56c23de3b3d39b035557fde3db641a8796f0eaf1e4c180",
+  "locator": "Whisper tiny.en word timestamps",
+  "whisper_revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+  "verification_model": "vosk-model-small-en-us-0.15",
+  "input": "16 kHz mono PCM and the user-designated phrase; no reference transcript to locator",
+  "samples": 24,
+  "located_and_protected": 18,
+  "withheld_on_no_unique_match": 6,
+  "target_full_match_on_vosk_clean_detected": {
+    "clean_detected_and_located": 14,
+    "protected_hits": 0
+  },
+  "protected_any_target_word_on_located": 2,
+  "byte_exact_recoveries": 18,
+  "paired_mfa": {
+    "cases": 18,
+    "median_iou": 0.7836258596758744,
+    "public_words": 304,
+    "automatic_location_public_edits": 47,
+    "mfa_location_public_edits": 29
+  }
+}

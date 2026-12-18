@@ -1,0 +1,25 @@
+﻿case,state,phrase,reference,public_reference,transcript,phrase_found,phrase_found_joined,edits_full,words_full,edits_public,words_public,asr_seconds
+case-01,original,blue lantern,Please use the project label blue lantern for the next meeting.,Please use the project label for the next meeting.,Please use the project label. Blue Lantern For the next meeting,1,1,0,11,2,9,0.27
+case-01,protected,blue lantern,Please use the project label blue lantern for the next meeting.,Please use the project label for the next meeting.,Please use the project label. For the next meeting.,0,0,2,11,0,9,0.24
+case-01,recovered,blue lantern,Please use the project label blue lantern for the next meeting.,Please use the project label for the next meeting.,Please use the project label. Blue Lantern For the next meeting,1,1,0,11,2,9,0.235
+case-02,original,silver maple,The shipping note lists silver maple as the reference.,The shipping note lists as the reference.,The shipping note lists. Silver Maple. As the reference.,1,1,0,9,2,7,0.227
+case-02,protected,silver maple,The shipping note lists silver maple as the reference.,The shipping note lists as the reference.,"The shipping note lists, as the reference.",0,0,2,9,0,7,0.225
+case-02,recovered,silver maple,The shipping note lists silver maple as the reference.,The shipping note lists as the reference.,The shipping note lists. Silver Maple. As the reference.,1,1,0,9,2,7,0.225
+case-03,original,summer garden,The file is grouped under summer garden in the shared folder.,The file is grouped under in the shared folder.,"The file is grouped under, summer garden, in the shared folder.",1,1,0,11,2,9,0.233
+case-03,protected,summer garden,The file is grouped under summer garden in the shared folder.,The file is grouped under in the shared folder.,The file is grouped under.,0,0,6,11,4,9,0.223
+case-03,recovered,summer garden,The file is grouped under summer garden in the shared folder.,The file is grouped under in the shared folder.,"The file is grouped under, summer garden, in the shared folder.",1,1,0,11,2,9,0.238
+case-04,original,river stone,Our contact picked river stone as the label for the document.,Our contact picked as the label for the document.,Our contact picked. Riverstone as the label for the document.,0,1,2,11,1,9,0.245
+case-04,protected,river stone,Our contact picked river stone as the label for the document.,Our contact picked as the label for the document.,"Our contact picked, as the label for the document.",0,0,2,11,0,9,0.227
+case-04,recovered,river stone,Our contact picked river stone as the label for the document.,Our contact picked as the label for the document.,Our contact picked. Riverstone as the label for the document.,0,1,2,11,1,9,0.245
+case-05,original,orange bicycle,Please enter the reference orange bicycle before saving the form.,Please enter the reference before saving the form.,Please enter the reference. Orange bicycle. Before saving the form.,1,1,0,10,2,8,0.234
+case-05,protected,orange bicycle,Please enter the reference orange bicycle before saving the form.,Please enter the reference before saving the form.,"Please enter the reference, before saving the form.",0,0,2,10,0,8,0.229
+case-05,recovered,orange bicycle,Please enter the reference orange bicycle before saving the form.,Please enter the reference before saving the form.,Please enter the reference. Orange bicycle. Before saving the form.,1,1,0,10,2,8,0.225
+case-06,original,copper bell,I wrote copper bell on the second page.,I wrote on the second page.,I wrote Copper Bell on the second page,1,1,0,8,2,6,0.217
+case-06,protected,copper bell,I wrote copper bell on the second page.,I wrote on the second page.,I wrote on the second page,0,0,2,8,0,6,0.212
+case-06,recovered,copper bell,I wrote copper bell on the second page.,I wrote on the second page.,I wrote Copper Bell on the second page,1,1,0,8,2,6,0.224
+case-07,original,green notebook,Look for the folder marked green notebook in the archive.,Look for the folder marked in the archive.,look for the folder marked green notebook in the archive,1,1,0,10,2,8,0.229
+case-07,protected,green notebook,Look for the folder marked green notebook in the archive.,Look for the folder marked in the archive.,Look for the folder marked. In the archive.,0,0,2,10,0,8,0.227
+case-07,recovered,green notebook,Look for the folder marked green notebook in the archive.,Look for the folder marked in the archive.,look for the folder marked green notebook in the archive,1,1,0,10,2,8,0.23
+case-08,original,winter market,The delivery is tagged winter market in our records.,The delivery is tagged in our records.,"The delivery is tagged, winter market, in our records.",1,1,0,9,2,7,0.227
+case-08,protected,winter market,The delivery is tagged winter market in our records.,The delivery is tagged in our records.,The delivery is tagged. In our records.,0,0,2,9,0,7,0.233
+case-08,recovered,winter market,The delivery is tagged winter market in our records.,The delivery is tagged in our records.,"The delivery is tagged, winter market, in our records.",1,1,0,9,2,7,0.228

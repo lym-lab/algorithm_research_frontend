@@ -1,0 +1,344 @@
+{
+  "corpus": [
+    {
+      "id": "case-01",
+      "frames": 137317,
+      "silent_slots": 55424,
+      "capacity_bytes": 41425
+    },
+    {
+      "id": "case-02",
+      "frames": 131260,
+      "silent_slots": 56704,
+      "capacity_bytes": 42390
+    },
+    {
+      "id": "case-03",
+      "frames": 134124,
+      "silent_slots": 55936,
+      "capacity_bytes": 41812
+    },
+    {
+      "id": "case-04",
+      "frames": 134343,
+      "silent_slots": 56192,
+      "capacity_bytes": 42003
+    },
+    {
+      "id": "case-05",
+      "frames": 141285,
+      "silent_slots": 55552,
+      "capacity_bytes": 41517
+    },
+    {
+      "id": "case-06",
+      "frames": 112410,
+      "silent_slots": 55936,
+      "capacity_bytes": 41833
+    },
+    {
+      "id": "case-07",
+      "frames": 125191,
+      "silent_slots": 55680,
+      "capacity_bytes": 41628
+    },
+    {
+      "id": "case-08",
+      "frames": 124971,
+      "silent_slots": 56576,
+      "capacity_bytes": 42301
+    }
+  ],
+  "heldout": [
+    {
+      "id": "3575-170457-0032",
+      "frames": 48480,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3575-170457-0033",
+      "frames": 136000,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5105-28241-0000",
+      "frames": 103280,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5105-28241-0002",
+      "frames": 175360,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8455-210777-0028",
+      "frames": 123760,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8455-210777-0031",
+      "frames": 122720,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "260-123286-0000",
+      "frames": 112640,
+      "silent_slots": 9728,
+      "capacity_bytes": 7177
+    },
+    {
+      "id": "260-123286-0002",
+      "frames": 159760,
+      "silent_slots": 12160,
+      "capacity_bytes": 8955
+    },
+    {
+      "id": "7021-79730-0005",
+      "frames": 128160,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "7021-79730-0008",
+      "frames": 188240,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "1580-141084-0000",
+      "frames": 73840,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "1580-141084-0003",
+      "frames": 65600,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "61-70968-0022",
+      "frames": 74720,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "61-70968-0023",
+      "frames": 80400,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8463-294828-0023",
+      "frames": 75920,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8463-294828-0027",
+      "frames": 95680,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5683-32865-0017",
+      "frames": 87280,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5683-32879-0000",
+      "frames": 142720,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "672-122797-0071",
+      "frames": 142000,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "672-122797-0072",
+      "frames": 127040,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8230-279154-0000",
+      "frames": 140880,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8230-279154-0005",
+      "frames": 123520,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "4446-2275-0005",
+      "frames": 71120,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "4446-2275-0006",
+      "frames": 56640,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    }
+  ],
+  "heldout_other": [
+    {
+      "id": "5764-299665-0006",
+      "frames": 140560,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5764-299665-0008",
+      "frames": 190800,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "6432-63723-0014",
+      "frames": 113760,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "6432-63723-0019",
+      "frames": 128880,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "2609-156975-0033",
+      "frames": 141600,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "2609-156975-0034",
+      "frames": 171040,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "1998-29454-0045",
+      "frames": 58480,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "1998-15444-0001",
+      "frames": 96400,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "7902-96591-0002",
+      "frames": 80320,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "7902-96591-0003",
+      "frames": 61280,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "1688-142285-0052",
+      "frames": 113280,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "1688-142285-0056",
+      "frames": 108640,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5484-24317-0029",
+      "frames": 132240,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "5484-24317-0030",
+      "frames": 138480,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3005-163390-0018",
+      "frames": 87360,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3005-163390-0020",
+      "frames": 80880,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "4198-12259-0001",
+      "frames": 153920,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "4198-12259-0004",
+      "frames": 129200,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3997-180294-0000",
+      "frames": 127280,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3997-180294-0001",
+      "frames": 91760,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3528-168669-0124",
+      "frames": 47360,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "3528-168669-0129",
+      "frames": 76480,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8461-281231-0006",
+      "frames": 105120,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    },
+    {
+      "id": "8461-281231-0007",
+      "frames": 162960,
+      "silent_slots": 0,
+      "capacity_bytes": 0
+    }
+  ]
+}

@@ -13,3 +13,10 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+**/.venv/
+**/.asr-cache/
+**/__pycache__/
+*.pyc
+*.pem
+*.key

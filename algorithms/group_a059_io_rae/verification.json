@@ -1,0 +1,30 @@
+{
+  "fixture": "English synthetic speech (Windows SAPI, Microsoft Zira)",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.14",
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+  },
+  "rate_hz": 22050,
+  "duration_seconds": 6.898,
+  "masked_interval_seconds": {
+    "start": "2.544172",
+    "end": "4.733469"
+  },
+  "masked_frames": 48275,
+  "masked_samples_all_zero": true,
+  "samples_outside_mask_identical": true,
+  "restored_file_byte_identical": true,
+  "original_sha256": "ce55d279f28f330bf3a6c827271ccfb860421c0c470dcf8b1ea64b3dd600e8ff",
+  "recovered_sha256": "ce55d279f28f330bf3a6c827271ccfb860421c0c470dcf8b1ea64b3dd600e8ff",
+  "wrong_password_rejected": true,
+  "package_tampering_rejected": true,
+  "public_audio_tampering_rejected": true,
+  "stereo_passed": true,
+  "out_of_range_interval_rejected": true,
+  "wav_bytes": 304226,
+  "recovery_package_bytes": 304274,
+  "cpu_repetitions": 5,
+  "protect_median_ms": 84.8,
+  "recover_median_ms": 85.0
+}

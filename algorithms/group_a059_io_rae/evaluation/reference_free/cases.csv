@@ -1,0 +1,25 @@
+﻿id,speaker,target_phrase,status,mfa_located,start_s,end_s,interval_iou,original_vosk_phrase_hit,protected_vosk_phrase_hit,protected_vosk_any_target_word,protected_vosk_transcript,public_edits,public_words,mfa_public_edits,byte_exact_recovery
+3575-170457-0032,3575,getting really,located,True,1.040000,1.580000,0.6562500571599227,True,False,False,come come i'm get tired of your absence,2,8,2,True
+3575-170457-0033,3575,comes round,missing,True,,,,False,,,,,,,
+5105-28241-0000,5105,amply sufficed,located,True,3.320000,4.280000,0.7981652320108623,True,False,False,her see going qualities were excellent and would have a for a circumnavigation of the globe,2,15,2,True
+5105-28241-0002,5105,manifestly uneasy,located,True,3.540000,4.900000,0.9109588614277848,False,False,False,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his own anxiety,2,25,2,True
+8455-210777-0028,8455,remain amidst,located,True,4.100000,5.140000,0.7933884262346556,False,False,False,jack would become he was happy husband and would read the hurried duties of the eager world,3,15,2,True
+8455-210777-0031,8455,england stands,located,True,5.300000,6.580000,0.93846167524893,False,False,False,you have received us with all that courtesy and hospitality for which your character and though hi,3,17,1,True
+260-123286-0000,260,august fifteenth,missing,True,,,,False,,,,,,,
+260-123286-0002,260,human feeling,located,True,4.420000,5.100000,0.7906975516633571,True,False,False,oh my danger and sufferings were needed to strike a spark of he out of him but now that i am well his nature has resumed it's way,4,27,3,True
+7021-79730-0005,7021,good girl,located,True,1.440000,2.140000,0.7391303333758374,True,False,True,so you will be a good i know and not make any trouble but will stay at home contentedly won't you,1,20,0,True
+7021-79730-0008,7021,habitually managed,located,True,6.280000,7.360000,0.8571427014409563,True,False,False,but this last opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,1,22,1,True
+1580-141084-0000,1580,dark silhouette,located,True,1.940000,2.540000,0.7894738179495028,True,False,False,it was the indian who's done it appeared suddenly upon his blind,3,10,1,True
+1580-141084-0003,1580,names please,located,True,0.820000,1.720000,0.7227722146606683,True,False,False,known it did homes as we knocked at gilchrist door,5,9,2,True
+61-70968-0022,61,lean sullen,missing,True,,,,False,,,,,,,
+61-70968-0023,61,played unfairly,located,True,3.300000,4.000000,0.777777901402246,False,False,False,but i wrestled with this fellow and do know that he the in the second bout,1,15,0,True
+8463-294828-0023,8463,notorious narwhale,missing,True,,,,False,,,,,,,
+8463-294828-0027,8463,stuffed animals,located,True,2.920000,3.540000,0.6966293179888186,True,False,False,i left instructions for shipping my containers of stuff and dried plants to paris france,1,14,0,True
+5683-32865-0017,5683,angry little,located,True,2.960000,3.500000,0.5394735403998719,True,False,False,all the time he was talking to me is a eyes are following leak,4,13,2,True
+5683-32879-0000,5683,pony carriage,located,True,3.820000,4.240000,0.46153829708411603,True,False,True,it was not very much past eleven that morning when the pony from brandon drew up before the little garden wicked of regiments farm,3,23,1,True
+672-122797-0071,672,christmas round,located,True,4.680000,5.560000,0.8383842149495205,True,False,False,in the courtyard some of the married children were playing who had danced at the for a tree and we're so glad at the sight of him,6,27,7,True
+672-122797-0072,672,small pieces,located,True,3.500000,4.560000,0.8346456818264587,True,False,False,and the gardeners boy chopped the tree and his there was a whole heap lying there,3,15,2,True
+8230-279154-0000,8230,thirteenth lecture,missing,True,,,,True,,,,,,,
+8230-279154-0005,8230,logical tenability,missing,True,,,,False,,,,,,,
+4446-2275-0005,4446,something splendid,located,True,2.840000,3.400000,0.7000000417232539,True,False,False,i felt it in my bones when i woke this morning that some it was going to turn up,2,17,0,True
+4446-2275-0006,4446,sister kate,located,True,1.220000,1.700000,0.7076921750808002,True,False,False,i thought it might be a cousin mike would be happening along,1,12,1,True

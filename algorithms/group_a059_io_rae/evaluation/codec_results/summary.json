@@ -1,0 +1,40 @@
+{
+  "encoding": "libmp3lame, target 64 kb/s, PCM WAV -> MP3 -> PCM WAV",
+  "pyav": "16.1.0",
+  "recognizers": {
+    "synthetic": "Whisper tiny.en",
+    "natural": "Vosk small-en-us-0.15"
+  },
+  "cohorts": {
+    "synthetic": {
+      "samples": 8,
+      "clean_hits": 8,
+      "clean_mp3_hits": 8,
+      "eligible_paired": 8,
+      "protected_paired_hits": 0,
+      "protected_mp3_paired_hits": 0,
+      "protected_all_hits": 0,
+      "protected_mp3_all_hits": 0,
+      "protected_public_edits": 4,
+      "protected_mp3_public_edits": 4,
+      "public_reference_words": 63,
+      "carrier_recovered_before": 8,
+      "carrier_recovered_after": 0
+    },
+    "natural": {
+      "samples": 11,
+      "clean_hits": 10,
+      "clean_mp3_hits": 10,
+      "eligible_paired": 10,
+      "protected_paired_hits": 0,
+      "protected_mp3_paired_hits": 0,
+      "protected_all_hits": 0,
+      "protected_mp3_all_hits": 0,
+      "protected_public_edits": 21,
+      "protected_mp3_public_edits": 22,
+      "public_reference_words": 124,
+      "carrier_recovered_before": 11,
+      "carrier_recovered_after": 0
+    }
+  }
+}

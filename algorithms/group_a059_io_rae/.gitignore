@@ -1,0 +1,9 @@
+.venv/
+.asr-cache/
+.web-deps*/
+__pycache__/
+*.pyc
+/evaluation/author_samples/audio/
+*.pem
+*.key
+.env

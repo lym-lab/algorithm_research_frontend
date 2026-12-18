@@ -1,0 +1,150 @@
+{
+  "manifest_sha256": "ddcb79f57e2dd10ff771032f85d435226a1d1cb9a6478366b3e604b26f853da0",
+  "samples": 24,
+  "speakers": 12,
+  "reference_supplied_to_mfa": true,
+  "byte_exact_mute_and_pad_recoveries": 24,
+  "whisper_revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+  "faster_whisper": "1.2.1",
+  "vosk": "0.3.45",
+  "vosk_model": "vosk-model-small-en-us-0.15",
+  "pyav": "16.1.0",
+  "recognizers": {
+    "whisper": {
+      "all_clean_utterances": 24,
+      "all_clean_full_hits": 16,
+      "mfa_located": 24,
+      "conditions_on_located_subset": {
+        "clean": {
+          "samples": 24,
+          "clean_detected": 16,
+          "full_phrase_hits_all": 16,
+          "full_phrase_hits_on_clean_detected": 16,
+          "any_target_word_all": 23,
+          "public_word_edits": 97,
+          "public_words": 393
+        },
+        "alpha_30": {
+          "samples": 24,
+          "clean_detected": 16,
+          "full_phrase_hits_all": 6,
+          "full_phrase_hits_on_clean_detected": 6,
+          "any_target_word_all": 11,
+          "public_word_edits": 81,
+          "public_words": 393
+        },
+        "mute": {
+          "samples": 24,
+          "clean_detected": 16,
+          "full_phrase_hits_all": 0,
+          "full_phrase_hits_on_clean_detected": 0,
+          "any_target_word_all": 0,
+          "public_word_edits": 61,
+          "public_words": 393
+        },
+        "mute_pad_100ms": {
+          "samples": 24,
+          "clean_detected": 16,
+          "full_phrase_hits_all": 0,
+          "full_phrase_hits_on_clean_detected": 0,
+          "any_target_word_all": 0,
+          "public_word_edits": 73,
+          "public_words": 393
+        },
+        "opus_clean": {
+          "samples": 24,
+          "clean_detected": 18,
+          "full_phrase_hits_all": 18,
+          "full_phrase_hits_on_clean_detected": 18,
+          "any_target_word_all": 23,
+          "public_word_edits": 96,
+          "public_words": 393
+        },
+        "opus_mute": {
+          "samples": 24,
+          "clean_detected": 18,
+          "full_phrase_hits_all": 0,
+          "full_phrase_hits_on_clean_detected": 0,
+          "any_target_word_all": 0,
+          "public_word_edits": 62,
+          "public_words": 393
+        }
+      },
+      "padding_minus_plain_mute_public_wer": {
+        "difference_pp": 3.053435114503817,
+        "speaker_bootstrap_95pct_pp": [
+          0.7811488018134715,
+          5.237563984774901
+        ]
+      }
+    },
+    "vosk": {
+      "all_clean_utterances": 24,
+      "all_clean_full_hits": 18,
+      "mfa_located": 24,
+      "conditions_on_located_subset": {
+        "clean": {
+          "samples": 24,
+          "clean_detected": 18,
+          "full_phrase_hits_all": 18,
+          "full_phrase_hits_on_clean_detected": 18,
+          "any_target_word_all": 23,
+          "public_word_edits": 120,
+          "public_words": 393
+        },
+        "alpha_30": {
+          "samples": 24,
+          "clean_detected": 18,
+          "full_phrase_hits_all": 10,
+          "full_phrase_hits_on_clean_detected": 10,
+          "any_target_word_all": 20,
+          "public_word_edits": 120,
+          "public_words": 393
+        },
+        "mute": {
+          "samples": 24,
+          "clean_detected": 18,
+          "full_phrase_hits_all": 0,
+          "full_phrase_hits_on_clean_detected": 0,
+          "any_target_word_all": 0,
+          "public_word_edits": 83,
+          "public_words": 393
+        },
+        "mute_pad_100ms": {
+          "samples": 24,
+          "clean_detected": 18,
+          "full_phrase_hits_all": 0,
+          "full_phrase_hits_on_clean_detected": 0,
+          "any_target_word_all": 0,
+          "public_word_edits": 99,
+          "public_words": 393
+        },
+        "opus_clean": {
+          "samples": 24,
+          "clean_detected": 17,
+          "full_phrase_hits_all": 17,
+          "full_phrase_hits_on_clean_detected": 17,
+          "any_target_word_all": 23,
+          "public_word_edits": 133,
+          "public_words": 393
+        },
+        "opus_mute": {
+          "samples": 24,
+          "clean_detected": 17,
+          "full_phrase_hits_all": 0,
+          "full_phrase_hits_on_clean_detected": 0,
+          "any_target_word_all": 0,
+          "public_word_edits": 89,
+          "public_words": 393
+        }
+      },
+      "padding_minus_plain_mute_public_wer": {
+        "difference_pp": 4.071246819338422,
+        "speaker_bootstrap_95pct_pp": [
+          1.597991905354919,
+          7.447618907290618
+        ]
+      }
+    }
+  }
+}

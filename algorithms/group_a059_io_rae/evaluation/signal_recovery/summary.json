@@ -1,0 +1,48 @@
+{
+  "samples": 24,
+  "fixture": "fixed zero-sum pulses with no ASR input or model optimization",
+  "carrier_pcm_change_limit_counts": 128,
+  "encryption": "AES-256-GCM",
+  "regressions": {
+    "signed_rounding_and_ancillary_wav_chunks": true,
+    "wrong_password_rejected": true,
+    "tampering_rejected": true,
+    "truncation_rejected": true,
+    "bounds_and_clipping_rejected": true,
+    "overflow_preserves_original_wav_and_authentication": true
+  },
+  "conditions": {
+    "short_alpha5": {
+      "cases": 24,
+      "exact_same_size_wavs": 24,
+      "exact_with_riff_overflow": 0,
+      "median_extra_bytes_when_overflowed": null,
+      "aggregate_overflow_bytes_per_raw_segment_byte": null,
+      "clipping_rejected": 0
+    },
+    "aligned_span_alpha5": {
+      "cases": 24,
+      "exact_same_size_wavs": 0,
+      "exact_with_riff_overflow": 24,
+      "median_extra_bytes_when_overflowed": 10075.0,
+      "aggregate_overflow_bytes_per_raw_segment_byte": 0.3476159793814433,
+      "clipping_rejected": 0
+    },
+    "one_second_alpha1": {
+      "cases": 24,
+      "exact_same_size_wavs": 4,
+      "exact_with_riff_overflow": 20,
+      "median_extra_bytes_when_overflowed": 5120.0,
+      "aggregate_overflow_bytes_per_raw_segment_byte": 0.16,
+      "clipping_rejected": 0
+    },
+    "one_second_alpha5": {
+      "cases": 24,
+      "exact_same_size_wavs": 0,
+      "exact_with_riff_overflow": 24,
+      "median_extra_bytes_when_overflowed": 11120.0,
+      "aggregate_overflow_bytes_per_raw_segment_byte": 0.3475,
+      "clipping_rejected": 0
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "dataset": "openslr/librispeech_asr, clean, validation",
+  "audio_license": "CC BY 4.0",
+  "cases": [
+    {
+      "id": "2277-149896-0000",
+      "row": 0,
+      "speaker": 2277,
+      "file": "2277-149896-0000.wav",
+      "reference": "HE WAS IN A FEVERED STATE OF MIND OWING TO THE BLIGHT HIS WIFE'S ACTION THREATENED TO CAST UPON HIS ENTIRE FUTURE",
+      "public_reference": "he was in a fevered state of to the blight his wife's action threatened to cast upon his entire future",
+      "phrase": "mind owing",
+      "sha256": "20e10e583b4918e05cea91316f7bde65a345d2756e64abc7f7ee133e2a0547f5"
+    },
+    {
+      "id": "2277-149896-0002",
+      "row": 2,
+      "speaker": 2277,
+      "file": "2277-149896-0002.wav",
+      "reference": "HURSTWOOD WALKED THE FLOOR MENTALLY ARRANGING THE CHIEF POINTS OF HIS SITUATION",
+      "public_reference": "hurstwood walked the floor the chief points of his situation",
+      "phrase": "mentally arranging",
+      "sha256": "3e79d139f899ba281721ce9ed9a716c9c4b6491e7d88f45dad849ee74c7e0a29"
+    },
+    {
+      "id": "2277-149896-0005",
+      "row": 5,
+      "speaker": 2277,
+      "file": "2277-149896-0005.wav",
+      "reference": "MANY LITTLE WRINKLES GATHERED BETWEEN HIS EYES AS HE CONTEMPLATED THIS AND HIS BROW MOISTENED",
+      "public_reference": "many little wrinkles gathered between his eyes as he and his brow moistened",
+      "phrase": "contemplated this",
+      "sha256": "47e0e8e77a762f5c2216157b3b3846cc99b56f08164249f2064bb68e35ad214a"
+    },
+    {
+      "id": "6345-93302-0017",
+      "row": 720,
+      "speaker": 6345,
+      "file": "6345-93302-0017.wav",
+      "reference": "FOLLOWING THE TINGLE OF RELIEF CAME A SHARP SICKENING PINCH OF JEALOUSY AND MORTIFICATION THESE INSPIRED HER",
+      "public_reference": "following the tingle of relief came a pinch of jealousy and mortification these inspired her",
+      "phrase": "sharp sickening",
+      "sha256": "a334b1ae225a157f6de41cc0e1d266fcf135323af4701e28024ceffce5cd43a0"
+    },
+    {
+      "id": "6345-93302-0019",
+      "row": 722,
+      "speaker": 6345,
+      "file": "6345-93302-0019.wav",
+      "reference": "THOSE FOUR TRUE WORDS WOUNDED HER MORE THAN ALL THE REST",
+      "public_reference": "those four true her more than all the rest",
+      "phrase": "words wounded",
+      "sha256": "b92e57d880a1ae7024b7637278f37d2b8bd6af6acadb0e7a51f59da92f898479"
+    },
+    {
+      "id": "6345-93302-0022",
+      "row": 725,
+      "speaker": 6345,
+      "file": "6345-93302-0022.wav",
+      "reference": "NO IT'S ONLY PAINFUL FOR BOTH OF US",
+      "public_reference": "no it's for both of us",
+      "phrase": "only painful",
+      "sha256": "0c692d927ee821a1aebc8c31145944377998e6c3d45bf52a9241c69661ddbb47"
+    },
+    {
+      "id": "2902-9006-0006",
+      "row": 1441,
+      "speaker": 2902,
+      "file": "2902-9006-0006.wav",
+      "reference": "BUT IF THE EMPERORS HAD BECOME CHRISTIAN THE EMPIRE HAD NOT",
+      "public_reference": "but if the emperors had the empire had not",
+      "phrase": "become christian",
+      "sha256": "f7106626e468d2f9a564eb62d871f8ea2a1a9d8d36b32aa763f2666064dd861c"
+    },
+    {
+      "id": "2902-9006-0010",
+      "row": 1445,
+      "speaker": 2902,
+      "file": "2902-9006-0010.wav",
+      "reference": "THE MENS SANA MUST HAVE A CORPUS SANUM TO INHABIT",
+      "public_reference": "the mens sana a corpus sanum to inhabit",
+      "phrase": "must have",
+      "sha256": "7e8518fbc76d94b6c7b832cf744c2237abc67da83e0e3e48fcef8ae319948246"
+    },
+    {
+      "id": "2902-9006-0011",
+      "row": 1446,
+      "speaker": 2902,
+      "file": "2902-9006-0011.wav",
+      "reference": "AND THE NEW BLOOD AT THE ERA OF THIS STORY WAS AT HAND",
+      "public_reference": "and the new blood at the era of was at hand",
+      "phrase": "this story",
+      "sha256": "1d2a29dddb235dbf34ece632ee06afc7145acee4ebd05d92d897c03ce6ba6726"
+    },
+    {
+      "id": "5694-64038-0012",
+      "row": 2165,
+      "speaker": 5694,
+      "file": "5694-64038-0012.wav",
+      "reference": "THE POOR FELLOW STAYED IN THAT WELL ALL NIGHT",
+      "public_reference": "the poor in that well all night",
+      "phrase": "fellow stayed",
+      "sha256": "55143ea5869003c3187569dfe5a60eb0905d8dbcbb61892e267ca3f496f7b572"
+    },
+    {
+      "id": "5694-64038-0013",
+      "row": 2166,
+      "speaker": 5694,
+      "file": "5694-64038-0013.wav",
+      "reference": "WE LOOKED ALL AROUND AND THOUGHT THAT THE COAST WAS CLEAR",
+      "public_reference": "we looked all around and the coast was clear",
+      "phrase": "thought that",
+      "sha256": "4dbe6b1d97ea62dd48116a198279991c20d64a0aa600278f6ac8d8443f7a24d7"
+    },
+    {
+      "id": "5694-64038-0014",
+      "row": 2167,
+      "speaker": 5694,
+      "file": "5694-64038-0014.wav",
+      "reference": "I DON'T THINK HIS GUN WAS LOADED THOUGH BECAUSE WE DID NOT HEAR THE BALL WHISTLE",
+      "public_reference": "i don't think his gun was loaded we did not hear the ball whistle",
+      "phrase": "though because",
+      "sha256": "de973846a97599508b94dbdcccbdd0b616868cb6795b2fabba61a36578d11e5d"
+    }
+  ]
+}

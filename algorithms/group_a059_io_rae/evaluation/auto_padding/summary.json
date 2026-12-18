@@ -1,0 +1,86 @@
+{
+  "locator": "frozen automatic word intervals, zero or bounded symmetric padding",
+  "verifier": "vosk-model-small-en-us-0.15",
+  "zero_margin_transcripts_matching_prior_run": 34,
+  "zero_margin_transcripts_checked": 38,
+  "cohorts": {
+    "test_clean": {
+      "0": {
+        "samples": 19,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 2,
+        "public_edits": 47,
+        "public_words": 326,
+        "byte_exact_recoveries": 19
+      },
+      "40": {
+        "samples": 19,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 1,
+        "public_edits": 48,
+        "public_words": 326,
+        "byte_exact_recoveries": 19
+      },
+      "80": {
+        "samples": 19,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 1,
+        "public_edits": 45,
+        "public_words": 326,
+        "byte_exact_recoveries": 19
+      }
+    },
+    "test_other": {
+      "0": {
+        "samples": 19,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 3,
+        "public_edits": 67,
+        "public_words": 322,
+        "byte_exact_recoveries": 19
+      },
+      "40": {
+        "samples": 19,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 1,
+        "public_edits": 59,
+        "public_words": 322,
+        "byte_exact_recoveries": 19
+      },
+      "80": {
+        "samples": 19,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 1,
+        "public_edits": 60,
+        "public_words": 322,
+        "byte_exact_recoveries": 19
+      }
+    },
+    "combined": {
+      "0": {
+        "samples": 38,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 5,
+        "public_edits": 114,
+        "public_words": 648,
+        "byte_exact_recoveries": 38
+      },
+      "40": {
+        "samples": 38,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 2,
+        "public_edits": 107,
+        "public_words": 648,
+        "byte_exact_recoveries": 38
+      },
+      "80": {
+        "samples": 38,
+        "full_phrase_hits": 0,
+        "samples_with_any_target_word": 2,
+        "public_edits": 105,
+        "public_words": 648,
+        "byte_exact_recoveries": 38
+      }
+    }
+  }
+}

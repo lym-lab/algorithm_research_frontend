@@ -1,0 +1,38 @@
+{
+  "cases": 8,
+  "byte_identical_recovery": 8,
+  "model": "Systran/faster-whisper-tiny.en",
+  "model_revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+  "model_sha256": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a",
+  "python": "3.12.14",
+  "faster_whisper": "1.2.1",
+  "ctranslate2": "4.9.1",
+  "pyav": "16.1.0",
+  "compute": "CPU int8, 4 threads",
+  "states": {
+    "original": {
+      "phrase_hits": 7,
+      "phrase_hits_joined": 8,
+      "hits_on_original_detected_cases": 7,
+      "original_detected_cases": 7,
+      "wer_full": 0.02531645569620253,
+      "wer_public": 0.23809523809523808
+    },
+    "protected": {
+      "phrase_hits": 0,
+      "phrase_hits_joined": 0,
+      "hits_on_original_detected_cases": 0,
+      "original_detected_cases": 7,
+      "wer_full": 0.25316455696202533,
+      "wer_public": 0.06349206349206349
+    },
+    "recovered": {
+      "phrase_hits": 7,
+      "phrase_hits_joined": 8,
+      "hits_on_original_detected_cases": 7,
+      "original_detected_cases": 7,
+      "wer_full": 0.02531645569620253,
+      "wer_public": 0.23809523809523808
+    }
+  }
+}

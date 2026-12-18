@@ -1,0 +1,28 @@
+2026-12-18T15:39:57+08:00
+io-rae-course-cpu
+x86_64
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+active
+active
+active
+enabled
+enabled
+enabled
+10.201.54.2/32
+10.201.54.3/32
+HTTP OK: health, mute interval, untouched context samples, wrong password, tampering, byte-exact recovery
+HTTP OK: playable single-file carrier, rejected mixed modes and wrong password, byte-exact recovery
+CPU locator model loaded; use --check-locator to probe inference latency separately.
+ECS process check OK: user=iorae-svc; listener=127.0.0.1:8765
+HTTP OK: health, mute interval, untouched context samples, wrong password, tampering, byte-exact recovery
+HTTP OK: playable single-file carrier, rejected mixed modes and wrong password, byte-exact recovery
+CPU locator model loaded; use --check-locator to probe inference latency separately.
+CPU English locator OK: 1.660000–2.400000 s; absent phrase reported
+
+External test from a local Ubuntu VM over the ECS public UDP endpoint
+Authenticated WireGuard handshake established.
+HTTP smoke tests passed for protection, wrong password and tampering rejection, and byte-exact recovery.
+CPU English phrase located at 1.660000 to 2.400000 seconds. Absent phrase reported.
+Two additional isolated test peers passed the HTTP smoke tests, and SSH access was blocked through the private interface.
+The temporary external-test peer was removed.
+FLAC bonus verifier passed for 48 full recordings and recomputed 192 capacity cases on the ECS.

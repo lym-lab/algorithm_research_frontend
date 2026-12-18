@@ -1,0 +1,385 @@
+﻿cohort,id,condition,recognizer,transcript,targets,phrase_hits,phrase_hit_flags,public_edits,public_words
+heldout,3575-170457-0032,original,whisper,"Come come, I'm getting really tired of your absence.",2,2,"[true, true]",5,6
+heldout,3575-170457-0032,original,vosk,come come i'm getting really tired of your absence,2,2,"[true, true]",5,6
+heldout,3575-170457-0032,alpha_5,whisper,"Come come, I'm getting really tired of your absence.",2,2,"[true, true]",5,6
+heldout,3575-170457-0032,alpha_5,vosk,come come i'm getting really tired of your absence,2,2,"[true, true]",5,6
+heldout,3575-170457-0032,alpha_30,whisper,Come come I'm getting really tired of your absence,2,2,"[true, true]",5,6
+heldout,3575-170457-0032,alpha_30,vosk,come come i'm getting really tired of your absence,2,2,"[true, true]",5,6
+heldout,3575-170457-0032,mute,whisper,So I'm just tired of your absence.,2,0,"[false, false]",3,6
+heldout,3575-170457-0032,mute,vosk,i'm tired of your absence,2,0,"[false, false]",2,6
+heldout,3575-170457-0033,original,whisper,Saturday after Saturday comes around and I can have no hope of hearing you're knock at the door and then being told that Missy is come. Oh dear!,2,1,"[false, true]",7,25
+heldout,3575-170457-0033,original,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,2,1,"[false, true]",5,25
+heldout,3575-170457-0033,alpha_5,whisper,Saturday after Saturday comes around and I can have no hope of hearing you're knock at the door and then being told that Missy is come oh dear,2,1,"[false, true]",7,25
+heldout,3575-170457-0033,alpha_5,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,2,1,"[false, true]",5,25
+heldout,3575-170457-0033,alpha_30,whisper,"Saturday after Saturday, and I can have no hope of hearing your knock at the door, and then being told that Missy is come.",2,0,"[false, false]",2,25
+heldout,3575-170457-0033,alpha_30,vosk,saturday after saturday comes around and i can have no hope of hearing your knock at the door and then being told that miss he is come oh dear,2,1,"[false, true]",5,25
+heldout,3575-170457-0033,mute,whisper,Saturday after Saturday and I can have no hope of hearing your knock at the door and then being told that Missy is come.,2,0,"[false, false]",2,25
+heldout,3575-170457-0033,mute,vosk,saturday after saturday and i can have no hope of hearing your knock at the door and then being told that miss he is come,2,0,"[false, false]",1,25
+heldout,5105-28241-0000,original,whisper,Her seagoing qualities were excellent and would have amply sufficed for a circumnavigation of the globe,2,2,"[true, true]",3,13
+heldout,5105-28241-0000,original,vosk,her see going qualities were excellent and would have amply sufficed for a circumnavigation of the globe,2,1,"[false, true]",4,13
+heldout,5105-28241-0000,alpha_5,whisper,"Hersea-going qualities were excellent, and would have amply sufficed for a circumnavigation of the globe.",2,1,"[false, true]",4,13
+heldout,5105-28241-0000,alpha_5,vosk,her see going qualities were excellent and what have amply sufficed for a circumnavigation of the globe,2,1,"[false, true]",5,13
+heldout,5105-28241-0000,alpha_30,whisper,Her qualities were excellent and would have amplifies for a circumnavigation of the globe,2,0,"[false, false]",1,13
+heldout,5105-28241-0000,alpha_30,vosk,her see going qualities were excellent and what have amply suffice for a circumnavigation of the globe,2,0,"[false, false]",5,13
+heldout,5105-28241-0000,mute,whisper,Her qualities were excellent and would have it for a circumnavigation of the globe,2,0,"[false, false]",1,13
+heldout,5105-28241-0000,mute,vosk,her qualities were excellent and what have it for a circumnavigation of the globe,2,0,"[false, false]",2,13
+heldout,5105-28241-0002,original,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy and not the less so from his consciousness that the count secretly partook of his own anxiety.",2,2,"[true, true]",6,23
+heldout,5105-28241-0002,original,vosk,the late astounding events however had rendered pro cope manifestly an easy and not the less so from his consciousness that the count secretly partook of his own anxiety,2,1,"[false, true]",7,23
+heldout,5105-28241-0002,alpha_5,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy, and not the less so from his consciousness that the count secretly partook of his own anxiety.",2,2,"[true, true]",6,23
+heldout,5105-28241-0002,alpha_5,vosk,the late astounding events however had rendered pro cope manifestly uneasy and not the less so from his consciousness that the count secretly partook of his own anxiety,2,2,"[true, true]",6,23
+heldout,5105-28241-0002,alpha_30,whisper,"The late astounding events, however, had rendered pro-cope manifestly uneasy, and not the less so from his consciousness that the count secretly partook of his own anxiety.",2,2,"[true, true]",6,23
+heldout,5105-28241-0002,alpha_30,vosk,the late astounding events however had rendered pro cope manifestly an easy and not the less so from his consciousness that the count secretly partook of his own anxiety,2,1,"[false, true]",7,23
+heldout,5105-28241-0002,mute,whisper,"The late astounding events, however, had rendered pro-cope, and not the less so from his consciousness that the Count secretly partook of his own.",2,0,"[false, false]",3,23
+heldout,5105-28241-0002,mute,vosk,the late astounding events however had rendered pro cope and not the less so from his consciousness that the count secretly partook of his,2,0,"[false, false]",2,23
+heldout,8455-210777-0028,original,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,2,2,"[true, true]",4,13
+heldout,8455-210777-0028,original,vosk,jack would become he was happy husband and would remain a missed the hurried duties of the eager world,2,1,"[true, false]",7,13
+heldout,8455-210777-0028,alpha_5,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.,2,2,"[true, true]",4,13
+heldout,8455-210777-0028,alpha_5,vosk,jack would become he was happy husband and would remain amidst the hurried duties of the eager world,2,2,"[true, true]",6,13
+heldout,8455-210777-0028,alpha_30,whisper,Jack would become Eva's happy husband and would remain amidst the hurried duties of the either world.,2,2,"[true, true]",5,13
+heldout,8455-210777-0028,alpha_30,vosk,jack would become he was happy husband and would remain amidst the hurried duties of the eager world,2,2,"[true, true]",6,13
+heldout,8455-210777-0028,mute,whisper,become Eve as happy husband and would be the hurried duties of the eager world.,2,0,"[false, false]",3,13
+heldout,8455-210777-0028,mute,vosk,become he was happy husband and would the hurried duties of the eager world,2,0,"[false, false]",2,13
+heldout,8455-210777-0031,original,whisper,You have received us with all that courtesy and hospitality for which your character in England stands so high.,2,2,"[true, true]",4,15
+heldout,8455-210777-0031,original,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,2,1,"[true, false]",4,15
+heldout,8455-210777-0031,alpha_5,whisper,You have received us with all that courtesy and hospitality for which your character in England stands so high.,2,2,"[true, true]",4,15
+heldout,8455-210777-0031,alpha_5,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,2,1,"[true, false]",4,15
+heldout,8455-210777-0031,alpha_30,whisper,You have received us with all that courtesy and hospitality for which your character in England stands so high.,2,2,"[true, true]",4,15
+heldout,8455-210777-0031,alpha_30,vosk,you have received us with all that courtesy and hospitality for which your character in england stand so high,2,1,"[true, false]",4,15
+heldout,8455-210777-0031,mute,whisper,"It's received us with all that courtesy and hospitality for which your character and any So, hi.",2,0,"[false, false]",4,15
+heldout,8455-210777-0031,mute,vosk,received us with all that courtesy and hospitality for which your character and so high,2,0,"[false, false]",1,15
+heldout,260-123286-0000,original,whisper,"Saturday, August 15th. The sea unbroken all round. No land in sight.",2,1,"[false, true]",4,8
+heldout,260-123286-0000,original,vosk,saturday august fifteen the sea and broken all around no land in sight,2,1,"[false, true]",7,8
+heldout,260-123286-0000,alpha_5,whisper,"Saturday, August 15th. The sea unbroken all round, no land in sight.",2,1,"[false, true]",4,8
+heldout,260-123286-0000,alpha_5,vosk,saturday august fifteenth the sea and broken all round no land in sight,2,2,"[true, true]",6,8
+heldout,260-123286-0000,alpha_30,whisper,Saturday the sea and broken all round no landing,2,0,"[false, false]",3,8
+heldout,260-123286-0000,alpha_30,vosk,saturday august fifteenth the sea and broken all around no land and site,2,1,"[true, false]",7,8
+heldout,260-123286-0000,mute,whisper,Saturday. The sea unbroken all round. No landing.,2,0,"[false, false]",1,8
+heldout,260-123286-0000,mute,vosk,saturday the sea and broken all around no land,2,0,"[false, false]",3,8
+heldout,260-123286-0002,original,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway.",2,2,"[true, true]",4,25
+heldout,260-123286-0002,original,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has resumed it's way,2,1,"[true, false]",5,25
+heldout,260-123286-0002,alpha_5,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its way.",2,1,"[true, false]",4,25
+heldout,260-123286-0002,alpha_5,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has resumed it's way,2,1,"[true, false]",5,25
+heldout,260-123286-0002,alpha_30,whisper,"All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its way.",2,1,"[true, false]",4,25
+heldout,260-123286-0002,alpha_30,vosk,oh my danger and sufferings were needed to strike a spark of human feeling out of him but now that i am well his nature has resumed it's way,2,1,"[true, false]",5,25
+heldout,260-123286-0002,mute,whisper,"All my danger and sufferings were needed to strike a spark of air out of him, but now that I am well, his nature has resumed",2,0,"[false, false]",1,25
+heldout,260-123286-0002,mute,vosk,oh my danger and sufferings were needed to strike a spark of out of him but now that i am well his nature has resumed,2,0,"[false, false]",1,25
+heldout,7021-79730-0005,original,whisper,"So you will be a good girl, I know, and not make any trouble, but we'll stay at home And, contentedly, won't you?",2,2,"[true, true]",6,18
+heldout,7021-79730-0005,original,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,2,2,"[true, true]",4,18
+heldout,7021-79730-0005,alpha_5,whisper,"So you will be a good girl, I know, and not make any trouble, but we'll stay at home And, contentedly, won't you?",2,2,"[true, true]",6,18
+heldout,7021-79730-0005,alpha_5,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,2,2,"[true, true]",4,18
+heldout,7021-79730-0005,alpha_30,whisper,"So you will be a good girl, I know, and not make any trouble, but will stay at home And, contentedly.",2,1,"[true, false]",3,18
+heldout,7021-79730-0005,alpha_30,vosk,so you will be a good girl i know and not make any trouble but will stay at home contentedly won't you,2,2,"[true, true]",4,18
+heldout,7021-79730-0005,mute,whisper,"So you will be a... I know and not make any trouble, but we'll stay at home contentedly.",2,0,"[false, false]",1,18
+heldout,7021-79730-0005,mute,vosk,so you will be a i know and not make any trouble but will stay at home contentedly,2,0,"[false, false]",0,18
+heldout,7021-79730-0008,original,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed on this principle, she will not make any trouble.",2,2,"[true, true]",4,20
+heldout,7021-79730-0008,original,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,2,2,"[true, true]",5,20
+heldout,7021-79730-0008,alpha_5,whisper,"But this last supposition is almost always unnecessary, for if Mary has been habitually managed. On this principle, she will not make any trouble.",2,2,"[true, true]",4,20
+heldout,7021-79730-0008,alpha_5,vosk,but this last opposition is almost always unnecessary for if mary has been habitually managed on this principle she will not make any trouble,2,2,"[true, true]",5,20
+heldout,7021-79730-0008,alpha_30,whisper,"The last supposition is almost always unnecessary, for if Mary has been unnessed principle, she will not make any trouble.",2,0,"[false, false]",3,20
+heldout,7021-79730-0008,alpha_30,vosk,but this last opposition is almost always unnecessary for if mary has been a bit only managed on this principle she will not make any trouble,2,1,"[true, false]",7,20
+heldout,7021-79730-0008,mute,whisper,"Last supposition is almost always unnecessary, for if Mary has been done. On this principle, she will not make any trouble.",2,0,"[false, false]",1,20
+heldout,7021-79730-0008,mute,vosk,blast opposition is almost always unnecessary for if mary has been on this principle she will not make any trouble,2,0,"[false, false]",2,20
+heldout,1580-141084-0000,original,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon his blind.",2,2,"[true, true]",4,8
+heldout,1580-141084-0000,original,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,2,2,"[true, true]",5,8
+heldout,1580-141084-0000,alpha_5,whisper,"It was the Indian, whose dark silhouette appeared suddenly upon his blind.",2,2,"[true, true]",4,8
+heldout,1580-141084-0000,alpha_5,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,2,2,"[true, true]",5,8
+heldout,1580-141084-0000,alpha_30,whisper,"It was the Indian, who has appeared suddenly upon his blind.",2,1,"[false, true]",4,8
+heldout,1580-141084-0000,alpha_30,vosk,it was the indian who's dark silhouette appeared suddenly upon his blind,2,2,"[true, true]",5,8
+heldout,1580-141084-0000,mute,whisper,It was the Indian who appeared suddenly upon,2,0,"[false, false]",1,8
+heldout,1580-141084-0000,mute,vosk,it was the indian has appeared suddenly upon,2,0,"[false, false]",1,8
+heldout,1580-141084-0003,original,whisper,"No names please, sit homes as we knocked at Gilchrist door.",2,1,"[true, false]",6,7
+heldout,1580-141084-0003,original,vosk,no names please said homes as we knocked gilchrist door,2,1,"[true, false]",5,7
+heldout,1580-141084-0003,alpha_5,whisper,"No names, please. Sit homes as we knocked at Gilchrist door.",2,1,"[true, false]",6,7
+heldout,1580-141084-0003,alpha_5,vosk,no names please said homes as we knocked gilchrist door,2,1,"[true, false]",5,7
+heldout,1580-141084-0003,alpha_30,whisper,"No names, please. Sit homes as we knocked it.",2,1,"[true, false]",5,7
+heldout,1580-141084-0003,alpha_30,vosk,no names please said homes as we knocked it gilchrist door,2,1,"[true, false]",6,7
+heldout,1580-141084-0003,mute,whisper,"Notice, sit homes as we knocked it.",2,0,"[false, false]",4,7
+heldout,1580-141084-0003,mute,vosk,no said homes as we knocked it,2,0,"[false, false]",2,7
+heldout,61-70968-0022,original,whisper,"Just find for you to talk old man, answer the lean salan apprentice.",2,0,"[false, false]",5,9
+heldout,61-70968-0022,original,vosk,just fine for you to talk old man answered the lean solon apprentice,2,0,"[false, false]",4,9
+heldout,61-70968-0022,alpha_5,whisper,"It's just fine for you to talk old man, answer the lean salan apprentice.",2,0,"[false, false]",6,9
+heldout,61-70968-0022,alpha_5,vosk,it is fine for you to talk old man answered the lean soul an apprentice,2,0,"[false, false]",6,9
+heldout,61-70968-0022,alpha_30,whisper,"And for you to talk old man, answer the line, the apprentice.",2,0,"[false, false]",4,9
+heldout,61-70968-0022,alpha_30,vosk,is fine for you to talk old man answered the means all and apprentice,2,0,"[false, false]",5,9
+heldout,61-70968-0022,mute,whisper,"For you to talk old man, answer the letter to the apprentice.",2,0,"[false, false]",4,9
+heldout,61-70968-0022,mute,vosk,for you to talk old man answered the printers,2,0,"[false, false]",1,9
+heldout,61-70968-0023,original,whisper,But I wrestled with this fellow and do know that he played unfairly in the second bout.,2,2,"[true, true]",4,13
+heldout,61-70968-0023,original,vosk,but i wrestled with this fellow and do know that he played on fairly in the second bout,2,1,"[true, false]",5,13
+heldout,61-70968-0023,alpha_5,whisper,But I wrestled with this fellow and do know that he played unfairly in the second bout.,2,2,"[true, true]",4,13
+heldout,61-70968-0023,alpha_5,vosk,but i wrestled with this fellow and do know that he played on fairly in the second bout,2,1,"[true, false]",5,13
+heldout,61-70968-0023,alpha_30,whisper,But I wrestled with this fellow and do know that he played unfairly in the second bout.,2,2,"[true, true]",4,13
+heldout,61-70968-0023,alpha_30,vosk,but i wrestled with this fellow and do know that he played on fairly in the second bout,2,1,"[true, false]",5,13
+heldout,61-70968-0023,mute,whisper,but with this fellow and do know that he's in the second pound.,2,0,"[false, false]",2,13
+heldout,61-70968-0023,mute,vosk,but with this fellow and do know that he in the second bout,2,0,"[false, false]",0,13
+heldout,8463-294828-0023,original,whisper,"You see my friend, it's an issue of the monster, the notorious narwhal.",2,1,"[true, false]",4,9
+heldout,8463-294828-0023,original,vosk,you see my friend it's an issue of the monster that notorious nor wall,2,1,"[true, false]",6,9
+heldout,8463-294828-0023,alpha_5,whisper,"You see my friend, it's an issue of the monster, the notorious narwhal.",2,1,"[true, false]",4,9
+heldout,8463-294828-0023,alpha_5,vosk,you see my friend it's an issue of the monster the notorious nor wall,2,1,"[true, false]",5,9
+heldout,8463-294828-0023,alpha_30,whisper,"You see my friend, it's an issue of the monster, the notorious narwhal.",2,1,"[true, false]",4,9
+heldout,8463-294828-0023,alpha_30,vosk,you see my friend it's an issue of the monster the notorious nor wow,2,1,"[true, false]",5,9
+heldout,8463-294828-0023,mute,whisper,"You see, it's an issue of the monster.",2,0,"[false, false]",1,9
+heldout,8463-294828-0023,mute,vosk,you said it's an issue of the monster that,2,0,"[false, false]",2,9
+heldout,8463-294828-0027,original,whisper,I left instructions for shipping my containers of stuffed animals and dried plants to Paris France.,2,2,"[true, true]",4,12
+heldout,8463-294828-0027,original,vosk,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,2,2,"[true, true]",4,12
+heldout,8463-294828-0027,alpha_5,whisper,I left instructions for shipping my containers of stuffed animals and dried plants to Paris France.,2,2,"[true, true]",4,12
+heldout,8463-294828-0027,alpha_5,vosk,i left instructions for shipping my containers of stuffed animals and dried plants to paris france,2,2,"[true, true]",4,12
+heldout,8463-294828-0027,alpha_30,whisper,"I love instructions for shipping my containers of stuffed animals and dried plants to Paris, France.",2,1,"[false, true]",4,12
+heldout,8463-294828-0027,alpha_30,vosk,i left instructions for shipping my containers of stuffed animal and dried plants to paris france,2,1,"[true, false]",4,12
+heldout,8463-294828-0027,mute,whisper,instructions for shipping my containers and dried plants to Paris France.,2,0,"[false, false]",1,12
+heldout,8463-294828-0027,mute,vosk,instructions for shipping my containers of and dried plants to paris france,2,0,"[false, false]",0,12
+heldout,5683-32865-0017,original,whisper,"All the time he was talking to me, his angry little eyes were following leak.",2,2,"[true, true]",5,11
+heldout,5683-32865-0017,original,vosk,all the time he was talking to me is angry little eyes are following leak,2,2,"[true, true]",7,11
+heldout,5683-32865-0017,alpha_5,whisper,"All the time he was talking to me, his angry little eyes were following leak.",2,2,"[true, true]",5,11
+heldout,5683-32865-0017,alpha_5,vosk,all the time he was talking to me is angry little eyes are following leak,2,2,"[true, true]",7,11
+heldout,5683-32865-0017,alpha_30,whisper,"All the time he was talking to me, his angry little eyes were following the lake.",2,2,"[true, true]",5,11
+heldout,5683-32865-0017,alpha_30,vosk,all the time he was talking to me is angry lies are following leak,2,1,"[true, false]",7,11
+heldout,5683-32865-0017,mute,whisper,All that he was talking to me is his eyes were following the leak.,2,0,"[false, false]",4,11
+heldout,5683-32865-0017,mute,vosk,he was talking to me his eyes are following leak,2,0,"[false, false]",3,11
+heldout,5683-32879-0000,original,whisper,It was not very much past eleven that morning when the pony carriage from Brandon drew up before the little garden wicket of Redmond's farm.,2,1,"[true, false]",4,21
+heldout,5683-32879-0000,original,vosk,it was not very much past eleven that morning when the pony carriage from brandon drew up before the little garden wicket of regiments farm,2,1,"[true, false]",4,21
+heldout,5683-32879-0000,alpha_5,whisper,"It was not very much past 11 that morning when the pony carriage, from Brandon, drew up before the little garden wicket of Redmond's farm.",2,1,"[true, false]",5,21
+heldout,5683-32879-0000,alpha_5,vosk,it was not very much past eleven that morning when the pony carriage from brandon drew up before the little garden wicked of regiments form,2,1,"[true, false]",5,21
+heldout,5683-32879-0000,alpha_30,whisper,It was not very much past 11 that morning when the pony carriage from Brandon drew up before the little garden wicket of,2,1,"[true, false]",3,21
+heldout,5683-32879-0000,alpha_30,vosk,it was not very much past eleven that morning when the pony carried from brandon drew up before the little garden wicked of regiments form,2,0,"[false, false]",5,21
+heldout,5683-32879-0000,mute,whisper,It was not very much past 11 that morning when the from Brandon drew up before the little garden wicket,2,0,"[false, false]",2,21
+heldout,5683-32879-0000,mute,vosk,it was not very much past eleven that morning when the from brandon drew up before the little garden wicked of,2,0,"[false, false]",1,21
+heldout,672-122797-0071,original,whisper,"In the courtyard, some of the married children were playing who had danced at Christmas round the third tree, and were so glad at the sight of him.",2,1,"[false, true]",6,25
+heldout,672-122797-0071,original,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,2,1,"[false, true]",8,25
+heldout,672-122797-0071,alpha_5,whisper,"In the courtyard, some of the married children were playing who had danced at Christmas round the third tree, and were so glad at the sight of him.",2,1,"[false, true]",6,25
+heldout,672-122797-0071,alpha_5,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,2,1,"[false, true]",8,25
+heldout,672-122797-0071,alpha_30,whisper,In the courtyard some of the married children were playing who had danced to the and we're so glad at the sight of him.,2,0,"[false, false]",7,25
+heldout,672-122797-0071,alpha_30,vosk,in the courtyard some of the married children were playing who had danced at christmas round the for a tree and we're so glad at the sight of him,2,1,"[false, true]",8,25
+heldout,672-122797-0071,mute,whisper,"In the yard, some of the married children were playing who had danced to the third tree, and were so glad at the sight of him.",2,0,"[false, false]",4,25
+heldout,672-122797-0071,mute,vosk,in yard some of the married children were playing who had danced the for a tree and we're so glad at the sight of him,2,0,"[false, false]",5,25
+heldout,672-122797-0072,original,whisper,And the gardeners boy chopped the tree into small pieces. There was a whole heap lying there.,2,1,"[false, true]",4,13
+heldout,672-122797-0072,original,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,2,1,"[false, true]",4,13
+heldout,672-122797-0072,alpha_5,whisper,and the gardeners boy chopped the tree into small pieces. There was a whole heap lying there.,2,1,"[false, true]",4,13
+heldout,672-122797-0072,alpha_5,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,2,1,"[false, true]",4,13
+heldout,672-122797-0072,alpha_30,whisper,And the gardeners boy chopped the tree into small pieces. There was a whole heap lying there,2,1,"[false, true]",4,13
+heldout,672-122797-0072,alpha_30,vosk,and the gardeners boy chopped the tree into small pieces there was a whole heap lying there,2,1,"[false, true]",4,13
+heldout,672-122797-0072,mute,whisper,And the boy chopped the tree into the tree. There was a whole heap lying there.,2,0,"[false, false]",3,13
+heldout,672-122797-0072,mute,vosk,and boy chopped the tree and there was a whole heap lying there,2,0,"[false, false]",1,13
+heldout,8230-279154-0000,original,whisper,The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.,2,1,"[true, false]",4,20
+heldout,8230-279154-0000,original,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,2,2,"[true, true]",4,20
+heldout,8230-279154-0000,alpha_5,whisper,"The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",2,1,"[true, false]",4,20
+heldout,8230-279154-0000,alpha_5,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,2,2,"[true, true]",4,20
+heldout,8230-279154-0000,alpha_30,whisper,The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.,2,1,"[true, false]",4,20
+heldout,8230-279154-0000,alpha_30,vosk,the analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise,2,2,"[true, true]",4,20
+heldout,8230-279154-0000,mute,whisper,"The knowledge will occupy us until the end of the day, and is the most difficult part of our whole enterprise.",2,0,"[false, false]",2,20
+heldout,8230-279154-0000,mute,vosk,the of knowledge will occupy us until the end of the and is the most difficult part of our whole enterprise,2,0,"[false, false]",1,20
+heldout,8230-279154-0005,original,whisper,All that I'm doing is to use its logical tunability as a help in the analysis of what occurs when we remember.,2,1,"[false, true]",6,19
+heldout,8230-279154-0005,original,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,2,1,"[false, true]",9,19
+heldout,8230-279154-0005,alpha_5,whisper,All that I'm doing is to use its logical tunability as a help in the analysis of what occurs when we remember.,2,1,"[false, true]",6,19
+heldout,8230-279154-0005,alpha_5,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,2,1,"[false, true]",9,19
+heldout,8230-279154-0005,alpha_30,whisper,All that I'm doing is to use its As a help in the analysis of what occurs when we remember,2,1,"[false, true]",4,19
+heldout,8230-279154-0005,alpha_30,vosk,all that i'm doing is to use it's logical to an ability as a help in the analysis of what occurs when we remember,2,1,"[false, true]",9,19
+heldout,8230-279154-0005,mute,whisper,All that I'm doing is to use its As a help in the analysis of what occurs when we,2,0,"[false, false]",3,19
+heldout,8230-279154-0005,mute,vosk,all that i'm doing is to use it's as a help in the analysis of what occurs when,2,0,"[false, false]",3,19
+heldout,4446-2275-0005,original,whisper,I felt it in my bones when I woke this morning that something splendid was going to turn up.,2,2,"[true, true]",4,15
+heldout,4446-2275-0005,original,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,2,2,"[true, true]",4,15
+heldout,4446-2275-0005,alpha_5,whisper,I felt it in my bones when I woke this morning that something splendid was going to turn up.,2,2,"[true, true]",4,15
+heldout,4446-2275-0005,alpha_5,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,2,2,"[true, true]",4,15
+heldout,4446-2275-0005,alpha_30,whisper,I felt it in my bones when I woke this morning that was going to turn up.,2,1,"[true, false]",2,15
+heldout,4446-2275-0005,alpha_30,vosk,i felt it in my bones when i woke this morning that something splendid was going to turn up,2,2,"[true, true]",4,15
+heldout,4446-2275-0005,mute,whisper,I did in my bones when I woke this morning that I was going to turn up.,2,0,"[false, false]",3,15
+heldout,4446-2275-0005,mute,vosk,but in my bones when i woke this morning that was going to turn up,2,0,"[false, false]",1,15
+heldout,4446-2275-0006,original,whisper,I thought it might be Sister Kate or Cousin Mike would be happening along.,2,2,"[true, true]",4,10
+heldout,4446-2275-0006,original,vosk,i thought it might be sister kate cousin mike would be happening along,2,2,"[true, true]",4,10
+heldout,4446-2275-0006,alpha_5,whisper,I thought it might be Sister Kate or Cousin Mike would be happening along.,2,2,"[true, true]",4,10
+heldout,4446-2275-0006,alpha_5,vosk,i thought it might be sister kate cousin mike would be happening along,2,2,"[true, true]",4,10
+heldout,4446-2275-0006,alpha_30,whisper,"I thought it might be, because in mic would be happening along.",2,1,"[false, true]",5,10
+heldout,4446-2275-0006,alpha_30,vosk,i thought it might beat sister kate or cousin mike would be happening along,2,2,"[true, true]",5,10
+heldout,4446-2275-0006,mute,whisper,"I thought it might be, your cousin Mike would be.",2,0,"[false, false]",1,10
+heldout,4446-2275-0006,mute,vosk,i thought it might be your cousin mike would be,2,0,"[false, false]",1,10
+heldout_other,5764-299665-0006,original,whisper,Is it responsible for all the walls that have been raised for all the innocent blood that has been shed?,2,1,"[false, true]",6,16
+heldout_other,5764-299665-0006,original,vosk,is he responsible for all the wars that have been waged for old the innocent blood and that has been shed,2,2,"[true, true]",6,16
+heldout_other,5764-299665-0006,alpha_5,whisper,Is it responsible for all the walls that have been raised for all the innocent blood that has been shed?,2,1,"[false, true]",6,16
+heldout_other,5764-299665-0006,alpha_5,vosk,he's responsible for all the wars that have been waged for old the innocent blood and that has been shed,2,1,"[false, true]",6,16
+heldout_other,5764-299665-0006,alpha_30,whisper,Is it responsible for all the walls that have been raised for all the that has been shed,2,0,"[false, false]",4,16
+heldout_other,5764-299665-0006,alpha_30,vosk,he's responsible for all the wars that have been waged for all the innocent blood and that has been shed,2,1,"[false, true]",5,16
+heldout_other,5764-299665-0006,mute,whisper,is it for all the walls that have been raised for all the That has been shed.,2,0,"[false, false]",3,16
+heldout_other,5764-299665-0006,mute,vosk,he's for all the wars that have been waged for old the and that has been shed,2,0,"[false, false]",3,16
+heldout_other,5764-299665-0008,original,whisper,"Is this got responsible for religious persecution, for the Inquisition, for the term screw and rack, and for all the instruments of torture?",2,1,"[true, false]",5,19
+heldout_other,5764-299665-0008,original,vosk,these these got responsible for religious persecution for the inquisition for the thumb screw went to rack and for all the instruments of torture,2,1,"[false, true]",7,19
+heldout_other,5764-299665-0008,alpha_5,whisper,Is this got responsible for religious persecution for the Inquisition for the times crew went to rack and for all the instruments of torture?,2,1,"[true, false]",7,19
+heldout_other,5764-299665-0008,alpha_5,vosk,these these got responsible for religious persecution for the inquisition for the them screw went to rack and for all the instruments of torture,2,0,"[false, false]",7,19
+heldout_other,5764-299665-0008,alpha_30,whisper,"It's got responsible for religious persecution, for the Inquisition, and for all the instruments of torture.",2,0,"[false, false]",6,19
+heldout_other,5764-299665-0008,alpha_30,vosk,he's the got responsible for religious persecution for the inquisition for that them went to rack and for all the instruments of torture,2,0,"[false, false]",7,19
+heldout_other,5764-299665-0008,mute,whisper,"got responsible for religious persecution, for the Inquisition, for the bent rack and for all the instruments of torture.",2,0,"[false, false]",2,19
+heldout_other,5764-299665-0008,mute,vosk,got responsible for religious persecution for the inquisition for the bench rack and for all the instruments of torture,2,0,"[false, false]",2,19
+heldout_other,6432-63723-0014,original,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,2,1,"[false, true]",4,13
+heldout_other,6432-63723-0014,original,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,2,1,"[false, true]",4,13
+heldout_other,6432-63723-0014,alpha_5,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,2,1,"[false, true]",4,13
+heldout_other,6432-63723-0014,alpha_5,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,2,1,"[false, true]",4,13
+heldout_other,6432-63723-0014,alpha_30,whisper,Refusing to appear practically admitted the charges against him and did not oppose the separation,2,1,"[false, true]",2,13
+heldout_other,6432-63723-0014,alpha_30,vosk,march by refusing to appear practically admitted the charges against him and did not oppose the separation,2,1,"[false, true]",4,13
+heldout_other,6432-63723-0014,mute,whisper,Refusing to appear practically admitted the stem and did not oppose the separation.,2,0,"[false, false]",1,13
+heldout_other,6432-63723-0014,mute,vosk,refusing to appear practically admitted that them and did not oppose the separation,2,0,"[false, false]",2,13
+heldout_other,6432-63723-0019,original,whisper,"The murder of Mrs. Darcy had some time ago and shifted off the front page, though it would get back there when the young jeweler was tried.",2,2,"[true, true]",6,23
+heldout_other,6432-63723-0019,original,vosk,the murder of message darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,2,2,"[true, true]",7,23
+heldout_other,6432-63723-0019,alpha_5,whisper,"The murder of Mrs. Darcy had some time ago been shifted off the front page, though it would get back there when the young jeweler was tried.",2,2,"[true, true]",5,23
+heldout_other,6432-63723-0019,alpha_5,vosk,the murder of message darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,2,2,"[true, true]",7,23
+heldout_other,6432-63723-0019,alpha_30,whisper,The murder of Mrs. Darcy had some time ago and shifted off the front page. Though it would get back there when the young jeweler was tried.,2,2,"[true, true]",6,23
+heldout_other,6432-63723-0019,alpha_30,vosk,the murder of message darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,2,2,"[true, true]",7,23
+heldout_other,6432-63723-0019,mute,whisper,Mr. Darcy had some time ago been shifted off the road though it would get back there when the young jeweler was tried,2,0,"[false, false]",3,23
+heldout_other,6432-63723-0019,mute,vosk,but mr darcy had some time ago been shifted off though it would get back there when the angular was tried,2,0,"[false, false]",5,23
+heldout_other,2609-156975-0033,original,whisper,"houses in the home of the Mindy and Priests, which brought them to direct incantment contact with their Jehovah Worship.",2,1,"[false, true]",12,15
+heldout_other,2609-156975-0033,original,vosk,houses in the home as the many entries as brought to direct in constant contact with a jehovah worship,2,1,"[false, true]",10,15
+heldout_other,2609-156975-0033,alpha_5,whisper,houses in the home of the mindiam trees which brought them to direct in in constant contact with the...,2,0,"[false, false]",8,15
+heldout_other,2609-156975-0033,alpha_5,vosk,houses in the home as them indian entries as brighton to direct in constant contact with ledger of worship,2,0,"[false, false]",12,15
+heldout_other,2609-156975-0033,alpha_30,whisper,This is in the home of the Which brought into direct incantment contact with it,2,0,"[false, false]",6,15
+heldout_other,2609-156975-0033,alpha_30,vosk,houses in the home of them in the increase was brought to direct in constant contact with edge of worse,2,0,"[false, false]",9,15
+heldout_other,2609-156975-0033,mute,whisper,I was in the home of the Which brought him to direct in constant contact with it,2,0,"[false, false]",7,15
+heldout_other,2609-156975-0033,mute,vosk,houses in the home as the as brighton to direct in constant contact with it,2,0,"[false, false]",7,15
+heldout_other,2609-156975-0034,original,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into the world and it's prepared his mind to receive this training,2,2,"[true, true]",8,22
+heldout_other,2609-156975-0034,original,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the wilderness repaired his mind to received this training,2,2,"[true, true]",10,22
+heldout_other,2609-156975-0034,alpha_5,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into the wilderness prepared his mind to receive this training,2,2,"[true, true]",5,22
+heldout_other,2609-156975-0034,alpha_5,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the wilderness repaired his mind to received training,2,1,"[true, false]",9,22
+heldout_other,2609-156975-0034,alpha_30,whisper,The cruel fate of this people in the pain-free experience in Egypt that had driven him into the wilderness prepared his mind to receive,2,0,"[false, false]",5,22
+heldout_other,2609-156975-0034,alpha_30,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the wilderness repaired his mind to receive trying,2,1,"[true, false]",8,22
+heldout_other,2609-156975-0034,mute,whisper,the cruel fate of this people in the in Egypt that had driven him into the wilderness prepared his mind to receive,2,0,"[false, false]",2,22
+heldout_other,2609-156975-0034,mute,vosk,the cruel fate of this people in the in a gyp that had driven him into the wilderness repaired his mind to receive,2,0,"[false, false]",5,22
+heldout_other,1998-29454-0045,original,whisper,"Step out, honey, or we'll never get there this side of Christmas.",2,1,"[true, false]",6,7
+heldout_other,1998-29454-0045,original,vosk,step out sunny of you never get their this set of christmas,2,1,"[true, false]",9,7
+heldout_other,1998-29454-0045,alpha_5,whisper,It's about tiny. I'll be never get there this side of Christmas.,2,0,"[false, false]",8,7
+heldout_other,1998-29454-0045,alpha_5,vosk,about seventy of you never get their this set of christmas,2,0,"[false, false]",8,7
+heldout_other,1998-29454-0045,alpha_30,whisper,"It's funny, I'll be never get there this time.",2,0,"[false, false]",5,7
+heldout_other,1998-29454-0045,alpha_30,vosk,about seventy of you never get their this set of christmas,2,0,"[false, false]",8,7
+heldout_other,1998-29454-0045,mute,whisper,I'll be never get there this time.,2,0,"[false, false]",4,7
+heldout_other,1998-29454-0045,mute,vosk,sunny of you never get their this,2,0,"[false, false]",4,7
+heldout_other,1998-15444-0001,original,whisper,He should make inquiries as to symptoms and time at which fruit a medicine must last taken.,2,2,"[true, true]",7,13
+heldout_other,1998-15444-0001,original,vosk,he should make inquiries as to symptoms and time at which food or medicine must last taken,2,2,"[true, true]",5,13
+heldout_other,1998-15444-0001,alpha_5,whisper,He should make inquiries as to symptoms and time at which food a medicine must last taken.,2,2,"[true, true]",6,13
+heldout_other,1998-15444-0001,alpha_5,vosk,he should make inquiries as to symptoms and time at which food or medicine must last taken,2,2,"[true, true]",5,13
+heldout_other,1998-15444-0001,alpha_30,whisper,"He should, as to symptoms, and time at which food a medicine must...",2,0,"[false, false]",2,13
+heldout_other,1998-15444-0001,alpha_30,vosk,he should make inquiries to symptoms and time at which food or medicine was taken,2,1,"[true, false]",3,13
+heldout_other,1998-15444-0001,mute,whisper,He should test his symptoms and time at which food a medicine must,2,0,"[false, false]",4,13
+heldout_other,1998-15444-0001,mute,vosk,he should as to symptoms and time at which food or medicine was,2,0,"[false, false]",0,13
+heldout_other,7902-96591-0002,original,whisper,"And, and you have not found out anything, came in quick frightened tones.",2,2,"[true, true]",4,9
+heldout_other,7902-96591-0002,original,vosk,and and you have not found out anything came in quick frightened tones,2,2,"[true, true]",4,9
+heldout_other,7902-96591-0002,alpha_5,whisper,"And, and you have not found out anything, given quick frightened tones.",2,1,"[true, false]",4,9
+heldout_other,7902-96591-0002,alpha_5,vosk,and and you have not found out anything given quick frightened tones,2,1,"[true, false]",4,9
+heldout_other,7902-96591-0002,alpha_30,whisper,"And, and you have not found out anything. Keep in quick frightened tones.",2,1,"[true, false]",4,9
+heldout_other,7902-96591-0002,alpha_30,vosk,and and you have not found out anything given quick frightened tones,2,1,"[true, false]",4,9
+heldout_other,7902-96591-0002,mute,whisper,and not found out in quick frightened tones.,2,0,"[false, false]",1,9
+heldout_other,7902-96591-0002,mute,vosk,and and not found out and quick frightened tones,2,0,"[false, false]",1,9
+heldout_other,7902-96591-0003,original,whisper,I wish you would believe me that I am in as great trouble about it as you are.,2,2,"[true, true]",4,14
+heldout_other,7902-96591-0003,original,vosk,i wish you would believe me that i am in as great trouble about it as you are,2,2,"[true, true]",4,14
+heldout_other,7902-96591-0003,alpha_5,whisper,I wish you would believe me that I am in this great trouble about it as you are.,2,2,"[true, true]",5,14
+heldout_other,7902-96591-0003,alpha_5,vosk,i wish you would believe me that i am in as great trouble about it as you are,2,2,"[true, true]",4,14
+heldout_other,7902-96591-0003,alpha_30,whisper,You would believe me that I am in as great trouble about it as you are.,2,1,"[false, true]",2,14
+heldout_other,7902-96591-0003,alpha_30,vosk,i would you believe me that i am in as great trouble about it as you are,2,1,"[false, true]",4,14
+heldout_other,7902-96591-0003,mute,whisper,You would believe me that I am in as careful about it as you are.,2,0,"[false, false]",1,14
+heldout_other,7902-96591-0003,mute,vosk,you would believe me that i am in as about it as you are,2,0,"[false, false]",0,14
+heldout_other,1688-142285-0052,original,whisper,"As they turned up into a small court, opening out into a squalid street, Betty said.",2,2,"[true, true]",6,12
+heldout_other,1688-142285-0052,original,vosk,i say turned up into a small court opening out into a squad street bet he said,2,1,"[false, true]",8,12
+heldout_other,1688-142285-0052,alpha_5,whisper,"As they turned up into a small cord, opening out into a squalid straight, Betty said.",2,1,"[true, false]",7,12
+heldout_other,1688-142285-0052,alpha_5,vosk,i say turned up into a small court opening out into a squad street bet he said,2,1,"[false, true]",8,12
+heldout_other,1688-142285-0052,alpha_30,whisper,"It turned up into a small board, out into a squalid straight, but he said.",2,0,"[false, false]",6,12
+heldout_other,1688-142285-0052,alpha_30,vosk,i say turned up into a small court opening out into a squad street bet he said,2,1,"[false, true]",8,12
+heldout_other,1688-142285-0052,mute,whisper,"It turned up into a small knot into a squalid straight, but it said...",2,0,"[false, false]",6,12
+heldout_other,1688-142285-0052,mute,vosk,turned up into a small not into a squad street bet he said,2,0,"[false, false]",5,12
+heldout_other,1688-142285-0056,original,whisper,Bessie took a long and feverish draft and then fell back and shut her eyes.,2,1,"[false, true]",5,11
+heldout_other,1688-142285-0056,original,vosk,bessie took a long and feverish draft and then fell back and shut her eyes,2,1,"[false, true]",5,11
+heldout_other,1688-142285-0056,alpha_5,whisper,best it took a long and feverish draft and then fell back and shut her eyes.,2,1,"[false, true]",6,11
+heldout_other,1688-142285-0056,alpha_5,vosk,bessie took a long and feverish draft and then fell back and shut her eyes,2,1,"[false, true]",5,11
+heldout_other,1688-142285-0056,alpha_30,whisper,basically took a long and then fell back and shut,2,0,"[false, false]",2,11
+heldout_other,1688-142285-0056,alpha_30,vosk,bessie took a long and feverish draft and then fell back and shut her eyes,2,1,"[false, true]",5,11
+heldout_other,1688-142285-0056,mute,whisper,it took a long and then fill back and shut,2,0,"[false, false]",3,11
+heldout_other,1688-142285-0056,mute,vosk,bessie took a long and and then fell back and shut,2,0,"[false, false]",1,11
+heldout_other,5484-24317-0029,original,whisper,"A woman who yearns for the regard of all men and makes love a toy, easily lessens the demand she imposes upon individuals.",2,2,"[true, true]",5,19
+heldout_other,5484-24317-0029,original,vosk,a woman who yearns for the record of all men and makes lama toy easily lessons the demands she imposes upon individuals,2,1,"[true, false]",6,19
+heldout_other,5484-24317-0029,alpha_5,whisper,"A woman who yearns for the regard of all men and makes love a toy, easily lessens the demand she imposes upon individuals.",2,2,"[true, true]",5,19
+heldout_other,5484-24317-0029,alpha_5,vosk,a woman who yearns for the record of all men and makes slumber choi easily lesson such a demands she imposes upon individuals,2,1,"[true, false]",9,19
+heldout_other,5484-24317-0029,alpha_30,whisper,"A woman who errands for the regard of all men, and the toy, easily lessens the demand she imposes upon individuals.",2,1,"[true, false]",5,19
+heldout_other,5484-24317-0029,alpha_30,vosk,a woman who yearns for the record of all men and makes law but choi easily lessons the demands she imposes upon individuals,2,1,"[true, false]",8,19
+heldout_other,5484-24317-0029,mute,whisper,Who yearns for the regard of all men and a toy easily lessens the demands she imposes upon individuals?,2,0,"[false, false]",0,19
+heldout_other,5484-24317-0029,mute,vosk,who yearns for the record of all men and but choi easily lessons the demands she imposes upon individuals,2,0,"[false, false]",4,19
+heldout_other,5484-24317-0030,original,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and Althea did not wish to lose her mom's regard.",2,2,"[true, true]",6,16
+heldout_other,5484-24317-0030,original,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,2,2,"[true, true]",7,16
+heldout_other,5484-24317-0030,alpha_5,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and Althea did not wish to lose her mom's regard.",2,2,"[true, true]",6,16
+heldout_other,5484-24317-0030,alpha_5,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,2,2,"[true, true]",7,16
+heldout_other,5484-24317-0030,alpha_30,whisper,"Though love has wholly disappeared, she still claims consideration, and Althea did not wish to lose her mom's regard.",2,1,"[false, true]",4,16
+heldout_other,5484-24317-0030,alpha_30,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,2,2,"[true, true]",7,16
+heldout_other,5484-24317-0030,mute,whisper,No love has wholly disappeared. She still... And Althea did not wish to lose her mom's regard.,2,0,"[false, false]",3,16
+heldout_other,5484-24317-0030,mute,vosk,no love has holy disappeared she still and althea did not wish to lose her mom's regard,2,0,"[false, false]",4,16
+heldout_other,3005-163390-0018,original,whisper,"Well, Henry, he takes a notion he wants to get up some trouble with this country.",2,2,"[true, true]",4,12
+heldout_other,3005-163390-0018,original,vosk,well henry heat takes a notion he wants to get up some trouble with this country,2,2,"[true, true]",5,12
+heldout_other,3005-163390-0018,alpha_5,whisper,Well Henry he takes a notion he wants to get up some trouble with this country,2,2,"[true, true]",4,12
+heldout_other,3005-163390-0018,alpha_5,vosk,well henry he takes a notion he wants to get up some trouble with this country,2,2,"[true, true]",4,12
+heldout_other,3005-163390-0018,alpha_30,whisper,"Well, he takes a notion he wants to get up some trouble with this country",2,1,"[false, true]",3,12
+heldout_other,3005-163390-0018,alpha_30,vosk,well henry he takes a notion he wants to get up some trouble with this country,2,2,"[true, true]",4,12
+heldout_other,3005-163390-0018,mute,whisper,He takes a notion he wants to get up some trouble with,2,0,"[false, false]",0,12
+heldout_other,3005-163390-0018,mute,vosk,he takes a notion he wants to get up some trouble with,2,0,"[false, false]",0,12
+heldout_other,3005-163390-0020,original,whisper,"All I say is, kings is kings, and you got to make allowances.",2,2,"[true, true]",4,9
+heldout_other,3005-163390-0020,original,vosk,all last say is kings as kings and you got to make allowances,2,1,"[false, true]",5,9
+heldout_other,3005-163390-0020,alpha_5,whisper,All I say is Kings is Kings and you got to make allowances,2,2,"[true, true]",4,9
+heldout_other,3005-163390-0020,alpha_5,vosk,all last say is kings as games and you got to make allowances,2,1,"[false, true]",5,9
+heldout_other,3005-163390-0020,alpha_30,whisper,All I say is kings and you got to make,2,0,"[false, false]",1,9
+heldout_other,3005-163390-0020,alpha_30,vosk,all last say is games and you got to make allowances,2,1,"[false, true]",4,9
+heldout_other,3005-163390-0020,mute,whisper,All I say is case case and you got to,2,0,"[false, false]",2,9
+heldout_other,3005-163390-0020,mute,vosk,all last say is games and you got to,2,0,"[false, false]",2,9
+heldout_other,4198-12259-0001,original,whisper,"So my friend, so, whip me off this glass neatly. Bring me here there's some and clear it, a full weeping glass to let run over.",2,2,"[true, true]",11,19
+heldout_other,4198-12259-0001,original,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a full weeping glass till they run over,2,2,"[true, true]",11,19
+heldout_other,4198-12259-0001,alpha_5,whisper,"So, my friend, so, whip me off this glass neatly. Bring me here there's some clarity, a full weeping glass to lip run over.",2,2,"[true, true]",9,19
+heldout_other,4198-12259-0001,alpha_5,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a full weeping glass to live on over,2,1,"[true, false]",12,19
+heldout_other,4198-12259-0001,alpha_30,whisper,"So, my friend, so, with me off this glass, we may hear there's some clarity, a full weeping glass to lip over.",2,0,"[false, false]",9,19
+heldout_other,4198-12259-0001,alpha_30,vosk,so my friend so with me of this glass neatly me here there's some claire it a full weeping glass to live on over,2,0,"[false, false]",11,19
+heldout_other,4198-12259-0001,mute,whisper,"So, my friend, so, whip me off this glass, and we hear there's some clarity, a full weeping glass to deliver.",2,0,"[false, false]",7,19
+heldout_other,4198-12259-0001,mute,vosk,so my friend so with me of this glass me here there's some claire it a full weeping glass to it,2,0,"[false, false]",7,19
+heldout_other,4198-12259-0004,original,whisper,"By the belly of Saint-Buff, let us talk of our drink. I never drink but at my hours, like the pope's mule.",2,1,"[false, true]",4,19
+heldout_other,4198-12259-0004,original,vosk,by the belly of think buff let us talk of i drink i never drink without my hours like the pope's mule,2,1,"[false, true]",7,19
+heldout_other,4198-12259-0004,alpha_5,whisper,By the belly of think buff let us talk about drink. I never drink but at my hours like the Pope's mule,2,1,"[false, true]",6,19
+heldout_other,4198-12259-0004,alpha_5,vosk,by the valley of thing but let us talk of i drink i never drink without my hours like the pope's you,2,0,"[false, false]",8,19
+heldout_other,4198-12259-0004,alpha_30,whisper,By the belly of think let us talk about drink. I never drink but at my hours like the,2,0,"[false, false]",3,19
+heldout_other,4198-12259-0004,alpha_30,vosk,by the belly of thing but let us talk of i drink i never drink blood am i always liked the pope's you,2,0,"[false, false]",10,19
+heldout_other,4198-12259-0004,mute,whisper,By the belly of Let us talk of our drink. I never drink but at my hours like the,2,0,"[false, false]",0,19
+heldout_other,4198-12259-0004,mute,vosk,by the value let us talk of i drink i never drink without my hours like the,2,0,"[false, false]",5,19
+heldout_other,3997-180294-0000,original,whisper,"The joke comes every morning, they will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",2,1,"[true, false]",5,20
+heldout_other,3997-180294-0000,original,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,2,1,"[true, false]",8,20
+heldout_other,3997-180294-0000,alpha_5,whisper,"The joke comes every morning. They will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",2,1,"[true, false]",5,20
+heldout_other,3997-180294-0000,alpha_5,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,2,1,"[true, false]",8,20
+heldout_other,3997-180294-0000,alpha_30,whisper,"The joke comes every morning. They will tell him when he comes that I am asleep, and perhaps he will wait until I wait.",2,1,"[true, false]",5,20
+heldout_other,3997-180294-0000,alpha_30,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,2,1,"[true, false]",8,20
+heldout_other,3997-180294-0000,mute,whisper,"They will tell him when he comes, that I am asleep, and perhaps he will wait until",2,0,"[false, false]",3,20
+heldout_other,3997-180294-0000,mute,vosk,a cure comes they will tell him when he comes that i'm asleep and perhaps he will wait until,2,0,"[false, false]",4,20
+heldout_other,3997-180294-0001,original,whisper,"Yes, but if I should already ask for something, what?",2,2,"[true, true]",4,6
+heldout_other,3997-180294-0001,original,vosk,yes but if i should already ask for something watts,2,1,"[true, false]",4,6
+heldout_other,3997-180294-0001,alpha_5,whisper,"Yes, but if I should already ask for something, what?",2,2,"[true, true]",4,6
+heldout_other,3997-180294-0001,alpha_5,vosk,yes but if i should already ask for something what,2,2,"[true, true]",4,6
+heldout_other,3997-180294-0001,alpha_30,whisper,"Yes, but if I should already ask for something, what?",2,2,"[true, true]",4,6
+heldout_other,3997-180294-0001,alpha_30,vosk,yes but if i should already ask for something what,2,2,"[true, true]",4,6
+heldout_other,3997-180294-0001,mute,whisper,"Yes, but if I ask for that.",2,0,"[false, false]",1,6
+heldout_other,3997-180294-0001,mute,vosk,yes but if i ask for,2,0,"[false, false]",0,6
+heldout_other,3528-168669-0124,original,whisper,What is to be done with that coffin for the present?,2,1,"[true, false]",6,6
+heldout_other,3528-168669-0124,original,vosk,what has to be done with that coffin father prevent,2,1,"[false, true]",5,6
+heldout_other,3528-168669-0124,alpha_5,whisper,What is to be done with that coffin for the present?,2,1,"[true, false]",6,6
+heldout_other,3528-168669-0124,alpha_5,vosk,what has to be done with that coffin the prevent,2,0,"[false, false]",5,6
+heldout_other,3528-168669-0124,alpha_30,whisper,What is to be done with that? Prevent.,2,1,"[true, false]",3,6
+heldout_other,3528-168669-0124,alpha_30,vosk,what has to be done with that coffin for prevent,2,0,"[false, false]",5,6
+heldout_other,3528-168669-0124,mute,whisper,"Should be done with that, prevent.",2,0,"[false, false]",2,6
+heldout_other,3528-168669-0124,mute,vosk,to be done with that prevent,2,0,"[false, false]",1,6
+heldout_other,3528-168669-0129,original,whisper,"I will put earth in the coffin, every mother, that will produce the effect of a corpse.",2,1,"[false, true]",4,13
+heldout_other,3528-168669-0129,original,vosk,i will put earth in the coffin reverend mother that will produce the effect of a corpse,2,2,"[true, true]",4,13
+heldout_other,3528-168669-0129,alpha_5,whisper,"I will put earth in the coffin, that will produce the effect of a corpse.",2,1,"[false, true]",2,13
+heldout_other,3528-168669-0129,alpha_5,vosk,i will put earth in the coffin reverend mother that will produce the effect of a corpse,2,2,"[true, true]",4,13
+heldout_other,3528-168669-0129,alpha_30,whisper,"I will put earth in the coffin, that will produce the effect of the corpse.",2,0,"[false, false]",2,13
+heldout_other,3528-168669-0129,alpha_30,vosk,i will put earth in the coffin of another that will produce the effect of a corpse,2,1,"[false, true]",4,13
+heldout_other,3528-168669-0129,mute,whisper,I will put earth in the coffin. That will produce the effect of it.,2,0,"[false, false]",1,13
+heldout_other,3528-168669-0129,mute,vosk,i will put earth in the coffin that will produce the effect,2,0,"[false, false]",1,13
+heldout_other,8461-281231-0006,original,whisper,Remember a stout magazine of fuel that he stole beneath these apartments? Woman!,2,0,"[false, false]",6,9
+heldout_other,8461-281231-0006,original,vosk,remember as thousand magazine of fuel that he stole beneath these apartments who man,2,0,"[false, false]",8,9
+heldout_other,8461-281231-0006,alpha_5,whisper,"Remember, it's down to the magazine of few that they store beneath these apartments? Woman!",2,0,"[false, false]",8,9
+heldout_other,8461-281231-0006,alpha_5,vosk,remember is that the magazine of fuel that he stole beneath these apartments have man,2,0,"[false, false]",8,9
+heldout_other,8461-281231-0006,alpha_30,whisper,"The magazine of few that they still believe these apartments, Roman.",2,0,"[false, false]",5,9
+heldout_other,8461-281231-0006,alpha_30,vosk,remember is that the magazine of fuel that he stole beneath these apartments one man,2,0,"[false, false]",8,9
+heldout_other,8461-281231-0006,mute,whisper,The magazine of few that these apartments are women.,2,0,"[false, false]",4,9
+heldout_other,8461-281231-0006,mute,vosk,the magazine of fuel that is these apartments where a man,2,0,"[false, false]",3,9
+heldout_other,8461-281231-0007,original,whisper,"They are fast-rising, at least, said Eureka, and a signal shall soon wave to warn the be seen just to press hard upon those who would extinguish them.",2,2,"[true, true]",8,23
+heldout_other,8461-281231-0007,original,vosk,they are fast rising at least said rica and a signal shall soon wave toward the besieged us to press hard upon those with extinguish them,2,2,"[true, true]",9,23
+heldout_other,8461-281231-0007,alpha_5,whisper,"They are fast-rising at least, said Eureka, and a signal shall soon wave to warn the be seen just to press hard upon those who would extinguish them.",2,2,"[true, true]",8,23
+heldout_other,8461-281231-0007,alpha_5,vosk,they are fast rising at least said rica and a signal shall soon wave toward the besieged us to press hard upon those who would extinguish them,2,2,"[true, true]",8,23
+heldout_other,8461-281231-0007,alpha_30,whisper,"They are fast-rising at least, said Eureka, and a signal shall soon wave to warn the to be seen just to press hard upon those who would...",2,1,"[true, false]",7,23
+heldout_other,8461-281231-0007,alpha_30,vosk,they are fast rising at least said rica and a signal shows wave to warn the besieged us to press hard upon those who would extinguish them,2,1,"[false, true]",7,23
+heldout_other,8461-281231-0007,mute,whisper,"They are fast-rising, at least, said Eureka, and a signal shall be torn the procedures to press hard upon those who would",2,0,"[false, false]",4,23
+heldout_other,8461-281231-0007,mute,vosk,they are fast rising at least said rica and a signal show toward the besieged us to press hard upon those who would,2,0,"[false, false]",6,23

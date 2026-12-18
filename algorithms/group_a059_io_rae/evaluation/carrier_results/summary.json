@@ -1,0 +1,22 @@
+{
+  "cases": 19,
+  "stereo_with_metadata_exact": true,
+  "cohorts": {
+    "synthetic": {
+      "cases": 8,
+      "exact_recoveries": 8,
+      "separate_bytes": 4164692,
+      "carrier_bytes": 2718474,
+      "byte_savings_rate": 0.34725689198625015,
+      "mp3_rejections": 8
+    },
+    "natural": {
+      "cases": 11,
+      "exact_recoveries": 11,
+      "separate_bytes": 3206936,
+      "carrier_bytes": 1822632,
+      "byte_savings_rate": 0.4316593782975401,
+      "mp3_rejections": 11
+    }
+  }
+}

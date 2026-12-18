@@ -1,0 +1,42 @@
+{
+  "samples": 12,
+  "speakers": 4,
+  "locator": "Whisper tiny.en",
+  "evaluation_asr": "vosk-model-small-en-us-0.15",
+  "vosk_version": "0.3.45",
+  "margins": {
+    "0": {
+      "located": 11,
+      "unlocated": 1,
+      "original_hits_all": 10,
+      "original_hits_with_location": 10,
+      "protected_hits_in_eligible": 0,
+      "protected_hits_all_located": 0,
+      "public_edits": 21,
+      "public_reference_words": 124,
+      "byte_exact_recovery": 11
+    },
+    "100": {
+      "located": 11,
+      "unlocated": 1,
+      "original_hits_all": 10,
+      "original_hits_with_location": 10,
+      "protected_hits_in_eligible": 0,
+      "protected_hits_all_located": 0,
+      "public_edits": 23,
+      "public_reference_words": 124,
+      "byte_exact_recovery": 11
+    },
+    "200": {
+      "located": 11,
+      "unlocated": 1,
+      "original_hits_all": 10,
+      "original_hits_with_location": 10,
+      "protected_hits_in_eligible": 0,
+      "protected_hits_all_located": 0,
+      "public_edits": 34,
+      "public_reference_words": 124,
+      "byte_exact_recovery": 11
+    }
+  }
+}

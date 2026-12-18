@@ -1,0 +1,147 @@
+{
+  "scope": "audible SAPI replacement on synthetic labels, MFA reference alignment",
+  "recognition": {
+    "whisper/original": {
+      "samples": 8,
+      "original_hits": 7,
+      "alias_hits": 0,
+      "sentence_wer_to_alias_reference": 0.20253164556962025
+    },
+    "whisper/replaced": {
+      "samples": 8,
+      "original_hits": 0,
+      "alias_hits": 8,
+      "sentence_wer_to_alias_reference": 0.0
+    },
+    "whisper/restored": {
+      "samples": 8,
+      "original_hits": 7,
+      "alias_hits": 0,
+      "sentence_wer_to_alias_reference": 0.20253164556962025
+    },
+    "vosk/original": {
+      "samples": 8,
+      "original_hits": 7,
+      "alias_hits": 0,
+      "sentence_wer_to_alias_reference": 0.20253164556962025
+    },
+    "vosk/replaced": {
+      "samples": 8,
+      "original_hits": 0,
+      "alias_hits": 3,
+      "sentence_wer_to_alias_reference": 0.06329113924050633
+    },
+    "vosk/restored": {
+      "samples": 8,
+      "original_hits": 7,
+      "alias_hits": 0,
+      "sentence_wer_to_alias_reference": 0.20253164556962025
+    }
+  },
+  "files": [
+    {
+      "id": "case-01",
+      "spoken_sha256": "5e0555a9c263ef142827d583776113bc43023d21996609e54b21f2533495f03b",
+      "carrier_sha256": "d46dd7f02556d8f27048ba90e74a69c76aaeb65acf9082ba611c73c436e2e39f",
+      "restored_sha256": "a21753fe4d3cf98d2d74486768accdca0ddf77ed03475e6bed372962a9e0a31b",
+      "mode": "riff",
+      "capacity": 15939,
+      "payload": 31995,
+      "raw_patch": 35766,
+      "first": 58432,
+      "last": 76293,
+      "alias_frames": 16284
+    },
+    {
+      "id": "case-02",
+      "spoken_sha256": "e5261c33747f00c8d4b67183d6c685e28c4f8c9f4df6d0f1233e8aa7115b95a8",
+      "carrier_sha256": "9c34a2f640edba5be522ebb9394b04085726ef3b62029b3039555cc91e489742",
+      "restored_sha256": "087d7c3079c0577d1000937b09835be893be16e7a02525e79805900ca19ce1e1",
+      "mode": "riff",
+      "capacity": 15783,
+      "payload": 36887,
+      "raw_patch": 40176,
+      "first": 52479,
+      "last": 72545,
+      "alias_frames": 18105
+    },
+    {
+      "id": "case-03",
+      "spoken_sha256": "320f14dbef22404a62fd3e294568f8163ae4a051658758a0c7e7d0021b19dc60",
+      "carrier_sha256": "84fb1b4236000ab5e68e96a856e59c79b6fd6866d0f71f1ebaebf67dba3d2a9b",
+      "restored_sha256": "95f69d9d68214823af6a6a5d0df87c9cdc964371069fef2327fa2662d7179080",
+      "mode": "riff",
+      "capacity": 15939,
+      "payload": 36751,
+      "raw_patch": 40618,
+      "first": 53140,
+      "last": 73427,
+      "alias_frames": 18875
+    },
+    {
+      "id": "case-04",
+      "spoken_sha256": "0428da419c648006169f3adccec5283dcb368a700d97dee547352ffdf3dd1866",
+      "carrier_sha256": "77c8051bc518d4f715c1641c54fa179e81c01b67263c68cf20657da3508053fa",
+      "restored_sha256": "bce8a29b1f69a7e6331fa878cc5a398ea6299014fa6b0673108de5948f40377e",
+      "mode": "riff",
+      "capacity": 16288,
+      "payload": 32490,
+      "raw_patch": 36648,
+      "first": 47187,
+      "last": 65489,
+      "alias_frames": 21156
+    },
+    {
+      "id": "case-05",
+      "spoken_sha256": "33b1c4b6453161c5a98350ec8927e9fced2a615cad409ccba503678e2e44ebb5",
+      "carrier_sha256": "05b01f25c2a6fd1c670ba8f0bfd62a915d5f49f2f801a3bf6ca71f981c319f2e",
+      "restored_sha256": "a328ab4eab02a594a64ab50c5c6dfd3b333e543daf8b5d9e53efb8d25df2f775",
+      "mode": "riff",
+      "capacity": 15642,
+      "payload": 40924,
+      "raw_patch": 46350,
+      "first": 52920,
+      "last": 76073,
+      "alias_frames": 18580
+    },
+    {
+      "id": "case-06",
+      "spoken_sha256": "534f6077861f733893ff6aefdfe2a8f51ec1bc6e2170ec004a12e3b162f8532b",
+      "carrier_sha256": "a4ce3e77823ffdf0590e18e9519a952165937a3870d102ed6a50d7e7aa289330",
+      "restored_sha256": "d7b04130f9c6c28d60f4bf3e319f402cbfa38bf568be0112fb18323ab7daed26",
+      "mode": "riff",
+      "capacity": 15797,
+      "payload": 29285,
+      "raw_patch": 33122,
+      "first": 33956,
+      "last": 50495,
+      "alias_frames": 21244
+    },
+    {
+      "id": "case-07",
+      "spoken_sha256": "aff673b49bc8d2a3c41d77ed0d6208ef5848cc4f91bb56aad5340e84c38c0b93",
+      "carrier_sha256": "4b290e438849e51c11cb35a6a2a53ae4526683408862db333510bcd4ea690eeb",
+      "restored_sha256": "f64452cb46bebf42b0a711c9048137098705e856b2f48642fc01d9e32597223c",
+      "mode": "riff",
+      "capacity": 15849,
+      "payload": 30945,
+      "raw_patch": 36208,
+      "first": 52037,
+      "last": 70119,
+      "alias_frames": 19893
+    },
+    {
+      "id": "case-08",
+      "spoken_sha256": "1599fa564e50bd7f18abadfc74e299663f40a7aa5aeba65c7a872538870fd733",
+      "carrier_sha256": "f46ef76d6932b4132af65a80c12963cb9bbfab98c038359a53c05362da42a83f",
+      "restored_sha256": "d0235ddd2115845ed8f41fe79c098ac99dd94103098afd1e2c406a759bfe083b",
+      "mode": "riff",
+      "capacity": 15962,
+      "payload": 33466,
+      "raw_patch": 37972,
+      "first": 49832,
+      "last": 68796,
+      "alias_frames": 22192
+    }
+  ]
+}

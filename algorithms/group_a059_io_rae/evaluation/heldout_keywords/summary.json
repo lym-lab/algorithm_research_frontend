@@ -1,0 +1,23 @@
+{
+  "keyword_method": "KeyBERT-style cosine ranking, independent implementation",
+  "onnxruntime_version": "1.32.0",
+  "device": "CPU",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+  "input": "reference transcripts",
+  "candidate_ngrams": [
+    1,
+    2
+  ],
+  "stop_words": null,
+  "cohorts": {
+    "heldout": {
+      "samples": 24,
+      "exact_top_1": 6,
+      "exact_top_3": 11,
+      "exact_top_5": 14,
+      "top_suggestion_mfa_located": 22
+    }
+  }
+}

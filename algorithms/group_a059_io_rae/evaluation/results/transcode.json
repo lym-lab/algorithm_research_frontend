@@ -1,0 +1,54 @@
+{
+  "conversion": "PCM WAV -> MP3 (libmp3lame, 64 kb/s target) -> PCM WAV",
+  "pyav": "16.1.0",
+  "cases": [
+    {
+      "case": "case-01",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-02",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-03",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-04",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-05",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-06",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-07",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    },
+    {
+      "case": "case-08",
+      "original_protected_wav_recovers": true,
+      "transcoded_wav_authentication_rejected": true,
+      "reason": "恢复失败。请核对口令，以及保护音频和恢复包是否来自同一次处理。"
+    }
+  ]
+}

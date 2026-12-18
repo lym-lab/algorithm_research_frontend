@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="定位、遮蔽和恢复 WAV 中的敏感语音片段。">
+  <title>语音隐私工作台</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="label">语音识别与合成课程实验</p>
+        <h1>语音隐私工作台</h1>
+        <p class="intro">标出要遮蔽的语音，选择分开保存恢复包或生成可恢复 WAV。</p>
+      </div>
+      <button id="load-demo" class="secondary" type="button">载入示例</button>
+    </header>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="protect-title">
+        <h2 id="protect-title">保护音频</h2>
+        <form id="protect-form">
+          <span class="field-label" id="source-label">原始 WAV</span>
+          <div class="file-row">
+            <input id="source" aria-labelledby="source-label" aria-describedby="source-summary" type="file" accept=".wav,audio/wav">
+            <label class="file-picker" for="source">选择文件</label>
+            <span class="hint" id="source-summary">16 位 PCM，单声道或双声道，最大 8 MiB</span>
+          </div>
+          <div id="locator" class="locator" hidden>
+            <label for="phrase">英文目标短语</label>
+            <div class="row">
+              <input id="phrase" type="text" maxlength="120" placeholder="例如 three short words">
+              <button id="locate" class="secondary" type="button">定位短语</button>
+            </div>
+            <p class="hint">定位后请先试听核对区间。</p>
+          </div>
+          <div class="times">
+            <label>开始时间（秒）<input id="start" type="text" inputmode="decimal" required placeholder="0.00"></label>
+            <label>结束时间（秒）<input id="end" type="text" inputmode="decimal" required placeholder="0.00"></label>
+          </div>
+          <label for="protect-password">恢复口令</label>
+          <input id="protect-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required placeholder="输入至少 12 个字符">
+          <label class="check"><input id="include-carrier" type="checkbox">同时生成单文件载体</label>
+          <button class="primary" type="submit">生成保护文件</button>
+          <div id="protect-downloads" class="downloads" hidden>
+            <a id="download-protected" download="protected.wav">下载保护 WAV</a>
+            <a id="download-package" download="recovery.apw">下载恢复包</a>
+            <a id="download-carrier" download="protected-recoverable.wav" hidden>下载可恢复 WAV</a>
+          </div>
+        </form>
+        <p id="protect-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="recover-title">
+        <h2 id="recover-title">恢复音频</h2>
+        <form id="recover-form">
+          <label class="check"><input id="recover-single" type="checkbox">从单文件载体恢复</label>
+          <div class="input-group" id="recover-split">
+          <span class="field-label" id="protected-label">保护 WAV</span>
+          <div class="file-row">
+            <input id="protected-file" aria-labelledby="protected-label" aria-describedby="protected-summary" type="file" accept=".wav,audio/wav">
+            <label class="file-picker" for="protected-file">选择文件</label>
+            <span class="hint" id="protected-summary">使用生成时的保护 WAV，保留原始字节。</span>
+          </div>
+          <span class="field-label" id="package-label">恢复包</span>
+          <div class="file-row">
+            <input id="package-file" aria-labelledby="package-label" aria-describedby="package-summary" type="file" accept=".apw">
+            <label class="file-picker" for="package-file">选择文件</label>
+            <span class="hint" id="package-summary">选择与该 WAV 配对的 .apw 文件。</span>
+          </div>
+          </div>
+          <div class="input-group" id="recover-carrier" hidden>
+            <span class="field-label" id="carrier-label">可恢复 WAV</span>
+            <div class="file-row">
+              <input id="carrier-file" aria-labelledby="carrier-label" aria-describedby="carrier-summary" type="file" accept=".wav,audio/wav">
+              <label class="file-picker" for="carrier-file">选择文件</label>
+              <span class="hint" id="carrier-summary">选择原样保存的单文件载体。</span>
+            </div>
+          </div>
+          <label for="recover-password">恢复口令</label>
+          <input id="recover-password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required placeholder="输入生成时使用的口令">
+          <button class="primary" type="submit">恢复原始 WAV</button>
+          <div id="recover-downloads" class="downloads" hidden>
+            <a id="download-recovered" download="recovered.wav">下载恢复 WAV</a>
+          </div>
+        </form>
+        <p id="recover-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <div class="compare-heading">
+        <h2 id="compare-title">试听与波形</h2>
+        <p id="integrity" class="integrity" role="status"></p>
+      </div>
+      <div class="tracks">
+        <div class="track" data-track="original">
+          <h3><span></span>原始</h3>
+          <canvas aria-hidden="true"></canvas>
+          <audio controls aria-label="播放原始音频" preload="metadata"></audio>
+        </div>
+        <div class="track" data-track="protected">
+          <h3><span></span>保护后</h3>
+          <canvas aria-hidden="true"></canvas>
+          <audio controls aria-label="播放保护音频" preload="metadata"></audio>
+        </div>
+        <div class="track" data-track="recovered">
+          <h3><span></span>恢复后</h3>
+          <canvas aria-hidden="true"></canvas>
+          <audio controls aria-label="播放恢复音频" preload="metadata"></audio>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

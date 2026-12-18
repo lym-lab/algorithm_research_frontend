@@ -1,68 +1,70 @@
-# 算法研究平台
+# 第A059组-IO-RAE 音频隐私保护
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+- 负责人及唯一成员　吴京澎（[@Zhangsan956](https://github.com/Zhangsan956)）
+- 方法 ID　`group_a059_io_rae`
+- 选题　IO-RAE: Information-Obfuscation Reversible Adversarial Example for Audio Privacy Protection
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+研究目标是在替换录音局部短语后保留可试听语音，并允许授权者还原原始文件。统一平台支持在浏览器里试听原音、运行真实保护、下载可恢复 FLAC，以及复核恢复后的 WAV。
 
-## 文档导航
+## 论文与实现范围
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+[Jiajie Zhu 等，IO-RAE，AAAI 2026](https://arxiv.org/abs/2601.01239)。原论文为闭源选题，本组独立实现课程对照流程。对照采用静音、自适应衰减和可听替换。利用 MiniLM 文本排序、Qwen 候选生成、词典过滤、上下文重排和 MFA 进行离线真实语音实验。论文的定向 CSA 和基于识别损失的选词仍是复现缺口。本组新增的 FLAC 与二阶预测压缩属于可逆封装扩展。第三方音频和模型出处见[算法 README](algorithms/group_a059_io_rae/README.md)。
 
-## 本地运行
+## 助教运行
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+准备 **Node.js 22 LTS、Python 3.12**，然后获取 A059 提交分支。第一次运行会下载 UI 和 Python 依赖。
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
+git clone --branch group_a059_submission --single-branch https://github.com/Zhangsan956/algorithm_research_frontend.git
 cd algorithm_research_frontend
-npm install
-npm run dev
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+也可以在 [A059 提交分支](https://github.com/Zhangsan956/algorithm_research_frontend/tree/group_a059_submission)选择 **Code → Download ZIP**。解压后从项目根目录开始。
+
+**终端一**启动 A059 后端：
+
+```powershell
+cd algorithms/group_a059_io_rae
+py -3.12 run_course.py
+```
+
+Ubuntu 或 macOS 把 `py -3.12` 换成 `python3.12`。后端在 `http://127.0.0.1:8765`。英文短语定位可在后端命令加 `--with-asr`，首次下载 [固定版本 tiny.en 权重](https://huggingface.co/Systran/faster-whisper-tiny.en/tree/0d3d19a32d3338f10357c0889762bd8d64bbdeba)，也可使用 `--model-dir` 指定已有权重目录。课程平台的样例已标注时间区间，直接运行即可。
+
+**终端二**从仓库根目录启动课程平台：
 
 ```bash
-npm run build
-npm run preview
+npm install
+npm run dev -- --strictPort
 ```
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+打开 [A059 本地平台页面](http://127.0.0.1:5173/#/methods/group_a059_io_rae)。选择「真人语音替换」样例，点击「用样例试一试」，再点「开始处理」。试听保护后的 WAV，并下载 `recoverable.flac`。把该 FLAC 上传至同一方法，切换到「恢复原始 WAV」，点击运行，下载恢复音频及 SHA-256 校验记录。也可直接使用第二组「从 FLAC 中精确恢复」样例。
 
-## 使用流程
+| 字段 | 含义 |
+| --- | --- |
+| `audio` | 保护时上传 16 kHz 单声道 PCM16 WAV，最多 8 MiB。恢复时上传本方法生成的完整 FLAC，最多 16 MiB |
+| `mode` | `protect` 执行替换并生成恢复载体，`recover` 恢复原始 WAV |
+| `start`、`end` | 保护区间，单位为秒，样例为 3.13 至 4.53。恢复模式忽略区间 |
+| 保护输出 | 可试听的 `protected.wav` 和单文件 `recoverable.flac` |
+| 恢复输出 | `restored.wav` 与含 SHA-256 的 `recovery.json` |
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+平台适配使用内置公开演示口令和预置的英文替代短语 `being found`。请使用公开或获授权的演示素材。需要自选替换音频或实际恢复口令时使用[算法命令行入口](algorithms/group_a059_io_rae/README.md#真实语音与-flac-恢复)。运行结果保存在本地服务的内存里，链接十分钟后失效。清空界面即停止使用当前浏览器引用。取消请求会停止等待，已经启动的短任务可能在服务端执行完毕。
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+## 实际样例和验收
 
-## 接入方法
+| 输入 | 对应输出 | 观察 |
+| --- | --- | --- |
+| [原始录音](public/samples/group_a059_io_rae/original.wav) | [公开语音](public/samples/group_a059_io_rae/protected.wav)、[FLAC 载体](public/samples/group_a059_io_rae/recoverable.flac) | 3.13 至 4.53 秒的原短语 `notorious narwhale` 被可听替换 |
+| [同一 FLAC 载体](public/samples/group_a059_io_rae/recoverable.flac) | [恢复的原始 WAV](public/samples/group_a059_io_rae/restored.wav) | 与原始 WAV 逐字节一致 |
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+`npm test` 检查平台契约，`npm run build` 验证前端构建。在算法目录运行 `python run_course.py --check`，自动启动临时服务并核对上传、跨域、结果下载、恢复及无效输入。附加 `--experiments` 复核 48 条真人录音、720 条识别记录和 192 组容量条件。统计结论限于所用的公开朗读英语样本及评测配置。平台主流程不依赖云主机公网网页或 VPN。
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+## 附加材料
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
+- [课程平台原始 README](docs/平台原始README.md)
 
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
-
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+- [算法源码及独立运行](algorithms/group_a059_io_rae/README.md)
+- [统一前端配置](public/methods/group_a059_io_rae.json)
+- [演示与问答](docs/A059-验收演示.md)
+- [华为云验收日志](algorithms/group_a059_io_rae/evaluation/huawei-verification.txt)
+- [加分实验图](algorithms/group_a059_io_rae/evaluation/bonus/comparison.png)和[逐例数据](algorithms/group_a059_io_rae/evaluation/bonus/context_plus.csv)
+- [7 分钟验收 PPT 与逐页讲稿](docs/A059-IO-RAE-7min.pptx)

@@ -1,0 +1,289 @@
+﻿id,speaker,phrase,mfa_status,condition,recognizer,transcript,full_phrase_hit,any_target_word,public_edits,public_words
+5764-299665-0006,5764,innocent blood,located,clean,whisper,Is it responsible for all the walls that have been raised for all the innocent blood that has been shed?,True,True,5,18
+5764-299665-0006,5764,innocent blood,located,clean,vosk,is he responsible for all the wars that have been waged for old the innocent blood and that has been shed,True,True,4,18
+5764-299665-0006,5764,innocent blood,located,opus_clean,whisper,Is it responsible for all the walls that have been raised for all the innocent blood that has been shed?,True,True,5,18
+5764-299665-0006,5764,innocent blood,located,opus_clean,vosk,he's a responsible for all the walls that have been waged for old the innocent blood and that has been shed,True,True,7,18
+5764-299665-0006,5764,innocent blood,located,alpha_30,whisper,Is it responsible for all the walls that have been raised for all the That has been shed.,False,False,3,18
+5764-299665-0006,5764,innocent blood,located,alpha_30,vosk,is he responsible for all the wars that have been waged for old the innocent blood and that has been shed,True,True,4,18
+5764-299665-0006,5764,innocent blood,located,mute,whisper,Is it responsible for all the walls that have been raised for all the That has been shed.,False,False,3,18
+5764-299665-0006,5764,innocent blood,located,mute,vosk,is he responsible for all the wars that have been waged for old the the that has been shed,False,False,2,18
+5764-299665-0006,5764,innocent blood,located,mute_pad_100ms,whisper,Is it responsible for all the walls that have been raged for all the... that has been shed?,False,False,3,18
+5764-299665-0006,5764,innocent blood,located,mute_pad_100ms,vosk,is he responsible for all the wars that have been waged for old the that has been shed,False,False,1,18
+5764-299665-0006,5764,innocent blood,located,opus_mute,whisper,Is it responsible for all the walls that have been raised for all the That has been shed.,False,False,3,18
+5764-299665-0006,5764,innocent blood,located,opus_mute,vosk,he's a responsible for all the walls that have been waged for old the the that has been shed,False,False,5,18
+5764-299665-0008,5764,thumb screw,located,clean,whisper,"Is this got responsible for religious persecution, for the Inquisition, for the term screw and rack, and for all the instruments of torture?",False,True,3,21
+5764-299665-0008,5764,thumb screw,located,clean,vosk,these these got responsible for religious persecution for the inquisition for the thumb screw went to rack and for all the instruments of torture,True,True,7,21
+5764-299665-0008,5764,thumb screw,located,opus_clean,whisper,"Is this got responsible for religious persecution, for the Inquisition, for the thumbs crew and rack, and for all the instruments of torture?",True,True,3,21
+5764-299665-0008,5764,thumb screw,located,opus_clean,vosk,is this got responsible for religious persecution for the inquisition for the thumb screw went to rack and for all the instruments of torture,True,True,5,21
+5764-299665-0008,5764,thumb screw,located,alpha_30,whisper,"Is this got responsible for religious persecution, for the Inquisition, for the German to rank, and for all the instruments of torture?",False,False,4,21
+5764-299665-0008,5764,thumb screw,located,alpha_30,vosk,these these got responsible for religious persecution for the inquisition for that them screw went to rack and for all the instruments of torture,False,True,8,21
+5764-299665-0008,5764,thumb screw,located,mute,whisper,"Is this got responsible for religious persecution, for the Inquisition, for the bent rack and for all the instruments of torture.",False,False,2,21
+5764-299665-0008,5764,thumb screw,located,mute,vosk,these these got responsible for religious persecution for the inquisition for the bench rack and for all the instruments of torture,False,False,4,21
+5764-299665-0008,5764,thumb screw,located,mute_pad_100ms,whisper,"Is this got responsible for religious persecution, for the Inquisition, and for all the instruments of torture?",False,False,5,21
+5764-299665-0008,5764,thumb screw,located,mute_pad_100ms,vosk,these these got responsible for religious persecution for the inquisition for rack and for all the instruments of torture,False,False,5,21
+5764-299665-0008,5764,thumb screw,located,opus_mute,whisper,"Is this got responsible for religious persecution, for the Inquisition, and for all the instruments of torture?",False,False,5,21
+5764-299665-0008,5764,thumb screw,located,opus_mute,vosk,is this got responsible for religious persecution for the inquisition for the front rack and for all the instruments of torture,False,False,2,21
+6432-63723-0014,6432,charges against,located,clean,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,True,3,15
+6432-63723-0014,6432,charges against,located,clean,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,True,3,15
+6432-63723-0014,6432,charges against,located,opus_clean,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,True,3,15
+6432-63723-0014,6432,charges against,located,opus_clean,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,True,3,15
+6432-63723-0014,6432,charges against,located,alpha_30,whisper,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,True,3,15
+6432-63723-0014,6432,charges against,located,alpha_30,vosk,large by refusing to appear practically admitted the charges against him and did not oppose the separation,True,True,3,15
+6432-63723-0014,6432,charges against,located,mute,whisper,"large by refusing to appear, practically admitted the dim and did not oppose the separation.",False,False,2,15
+6432-63723-0014,6432,charges against,located,mute,vosk,large by refusing to appear practically admitted that them and did not oppose the separation,False,False,3,15
+6432-63723-0014,6432,charges against,located,mute_pad_100ms,whisper,large by refusing to appear practically admitted and did not oppose the separation.,False,False,3,15
+6432-63723-0014,6432,charges against,located,mute_pad_100ms,vosk,large by refusing to appear practically admitted and did not oppose the separation,False,False,3,15
+6432-63723-0014,6432,charges against,located,opus_mute,whisper,"large, by refusing to appear, practically admitted the dim and did not oppose the separation.",False,False,2,15
+6432-63723-0014,6432,charges against,located,opus_mute,vosk,large by refusing to appear practically admitted the them and did not oppose the separation,False,False,2,15
+6432-63723-0019,6432,front page,located,clean,whisper,"The murder of Mrs. Darcy had some time ago and shifted off the front page, though it would get back there when the young jeweler was tried.",True,True,4,25
+6432-63723-0019,6432,front page,located,clean,vosk,the murder of message darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,True,True,5,25
+6432-63723-0019,6432,front page,located,opus_clean,whisper,"The murder of Mrs. Darcy had some time ago been shifted off the front page, though it would get back there when the young jeweler was tried.",True,True,3,25
+6432-63723-0019,6432,front page,located,opus_clean,vosk,the murder of mr darcy had some time ago been shifted off the front page though it would get back there when the young dealer was tried,True,True,4,25
+6432-63723-0019,6432,front page,located,alpha_30,whisper,The murder of Mrs. Darcy had some time ago and shifted off the front page. Though it would get back there when the young jeweler was tried.,True,True,4,25
+6432-63723-0019,6432,front page,located,alpha_30,vosk,the murder of message darcy had some time ago been shifted off the front page though it would get back there when the angular was tried,True,True,5,25
+6432-63723-0019,6432,front page,located,mute,whisper,"The murder of Mrs. Darcy had some time ago, been shifted off the road. Though it would get back there when the young jeweler was tried.",False,False,2,25
+6432-63723-0019,6432,front page,located,mute,vosk,the murder of message darcy had some time ago been shifted off though it would get back there when the angular was tried,False,False,4,25
+6432-63723-0019,6432,front page,located,mute_pad_100ms,whisper,"The murder of Mrs. Darcy had some time ago, been shifted off. Though it would get back there when the young jeweler was tried.",False,False,2,25
+6432-63723-0019,6432,front page,located,mute_pad_100ms,vosk,the murder of message darcy had some time ago been shifted off though it would get back there when the angular was tried,False,False,4,25
+6432-63723-0019,6432,front page,located,opus_mute,whisper,"The murder of Mrs. Darcy had some time ago, been shifted off the Though it would get back there when the young jeweler was tried",False,False,1,25
+6432-63723-0019,6432,front page,located,opus_mute,vosk,the murder of mr darcy had some time ago been shifted off though it would get back there when the young killer was tried,False,False,3,25
+2609-156975-0033,2609,midian priest,located,clean,whisper,"houses in the home of the Mindy and Priests, which brought them to direct incantment contact with their Jehovah Worship.",False,False,10,17
+2609-156975-0033,2609,midian priest,located,clean,vosk,houses in the home as the many entries as brought to direct in constant contact with a jehovah worship,False,False,8,17
+2609-156975-0033,2609,midian priest,located,opus_clean,whisper,houses in the home of the Mindy and Priests which brought them to direct in constant contact with their Jehovah Worship.,False,False,9,17
+2609-156975-0033,2609,midian priest,located,opus_clean,vosk,houses in the home of the many interests as brighton to direct in constant contact with a jehovah worse worship,False,False,9,17
+2609-156975-0033,2609,midian priest,located,alpha_30,whisper,houses in the home of the It's brought into direct and constant contact with their Jehovah works,False,False,4,17
+2609-156975-0033,2609,midian priest,located,alpha_30,vosk,houses in the home of them in the increase was brought into direct in constant contact with their jehovah of worship,False,False,7,17
+2609-156975-0033,2609,midian priest,located,mute,whisper,houses in the home of the It's brought into direct and constant contact with their Jehovah works up,False,False,5,17
+2609-156975-0033,2609,midian priest,located,mute,vosk,houses in the home as the as brighton to direct in constant contact with their jehovah worship,False,False,7,17
+2609-156975-0033,2609,midian priest,located,mute_pad_100ms,whisper,houses in the home of It's brought into direct and constant contact with their Jehovah works up,False,False,6,17
+2609-156975-0033,2609,midian priest,located,mute_pad_100ms,vosk,houses in the home as as brighton to direct in constant contact with their jehovah worship,False,False,8,17
+2609-156975-0033,2609,midian priest,located,opus_mute,whisper,houses in the home of the It's brightened to direct and constant contact with their Jehovah's worship,False,False,6,17
+2609-156975-0033,2609,midian priest,located,opus_mute,vosk,houses in the home of the as brighton to direct in constant contact with their jehovah the worship,False,False,7,17
+2609-156975-0034,2609,painful experience,located,clean,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into the world and it's prepared his mind to receive this training,True,True,6,24
+2609-156975-0034,2609,painful experience,located,clean,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the wilderness repaired his mind to received this training,True,True,8,24
+2609-156975-0034,2609,painful experience,located,opus_clean,whisper,The cruel fate of this people and the painful experience in Egypt that had driven him into the world and it's prepared his mind to receive this training,True,True,6,24
+2609-156975-0034,2609,painful experience,located,opus_clean,vosk,the cruel fate of this people in the painful experience and made yep that had driven him into the moon it's the paired his mind to received this training,True,True,12,24
+2609-156975-0034,2609,painful experience,located,alpha_30,whisper,The cruel fate of this people and the pain for his experience in Egypt that had driven him into the world and it's prepared his mind to receive this training,False,True,8,24
+2609-156975-0034,2609,painful experience,located,alpha_30,vosk,the cruel fate of this people in the painful experience in a gyp that had driven him into the wilderness repaired his mind to received this training,True,True,8,24
+2609-156975-0034,2609,painful experience,located,mute,whisper,the cruel fate of this people in the Age of that had driven him into the wilderness prepared his mind to receive this training,False,False,4,24
+2609-156975-0034,2609,painful experience,located,mute,vosk,the cruel fate of this people in the in a gyp that had driven him into the wilderness repaired his mind to received this training,False,False,6,24
+2609-156975-0034,2609,painful experience,located,mute_pad_100ms,whisper,"the cruel fate of this people, and in Egypt, that had driven him into the wilderness, prepared his mind to receive this training.",False,False,2,24
+2609-156975-0034,2609,painful experience,located,mute_pad_100ms,vosk,the cruel fate of this people and in major that had driven him into the wilderness repaired his mind to received this training,False,False,5,24
+2609-156975-0034,2609,painful experience,located,opus_mute,whisper,The cruel fate of this people in the Major that had driven him into the wilderness prepared his mind to receive this training,False,False,4,24
+2609-156975-0034,2609,painful experience,located,opus_mute,vosk,the cruel fate of this people in the in a gyp that had driven him into the moon it's repaired is mine to received this training,False,False,10,24
+1998-29454-0045,1998,side christmas,located,clean,whisper,"Step out, honey, or we'll never get there this side of Christmas.",False,True,4,9
+1998-29454-0045,1998,side christmas,located,clean,vosk,step out sunny of you never get their this set of christmas,False,True,7,9
+1998-29454-0045,1998,side christmas,located,opus_clean,whisper,"Step out, Sunny. Or we never get there this side of Christmas.",False,True,5,9
+1998-29454-0045,1998,side christmas,located,opus_clean,vosk,step out sunny of you never get their this set of christmas,False,True,7,9
+1998-29454-0045,1998,side christmas,located,alpha_30,whisper,step out honey or we never get there this,False,False,2,9
+1998-29454-0045,1998,side christmas,located,alpha_30,vosk,step out sunny of you never get their this at christmas,False,True,6,9
+1998-29454-0045,1998,side christmas,located,mute,whisper,"Step out, honey. I'll be never get there this time.",False,False,4,9
+1998-29454-0045,1998,side christmas,located,mute,vosk,step out sunny of you never get their this,False,False,4,9
+1998-29454-0045,1998,side christmas,located,mute_pad_100ms,whisper,"Step out, honey. I'll be never get there.",False,False,4,9
+1998-29454-0045,1998,side christmas,located,mute_pad_100ms,vosk,step out sunny of you never get dead,False,False,5,9
+1998-29454-0045,1998,side christmas,located,opus_mute,whisper,"Step out, Sunny. I'll be never get there. This...",False,False,3,9
+1998-29454-0045,1998,side christmas,located,opus_mute,vosk,step out sunny of you never get their this,False,False,4,9
+1998-15444-0001,1998,make inquiries,located,clean,whisper,He should make inquiries as to symptoms and time at which fruit a medicine must last taken.,True,True,5,15
+1998-15444-0001,1998,make inquiries,located,clean,vosk,he should make inquiries as to symptoms and time at which food or medicine must last taken,True,True,3,15
+1998-15444-0001,1998,make inquiries,located,opus_clean,whisper,"He should make inquiries as to symptoms, and time at which food a medicine must last taken.",True,True,4,15
+1998-15444-0001,1998,make inquiries,located,opus_clean,vosk,he should make inquiries as to symptoms and time at which food or medicine was last taken,True,True,2,15
+1998-15444-0001,1998,make inquiries,located,alpha_30,whisper,"He should, as to symptoms, and time at which food a medicine must last taken.",False,False,2,15
+1998-15444-0001,1998,make inquiries,located,alpha_30,vosk,he should make inquiries to symptoms and time at which food or medicine must last taken,True,True,3,15
+1998-15444-0001,1998,make inquiries,located,mute,whisper,He should test his symptoms and time at which fruit a medicine must last taken.,False,False,5,15
+1998-15444-0001,1998,make inquiries,located,mute,vosk,he should esther symptoms and time at which food or medicine must last taken,False,False,3,15
+1998-15444-0001,1998,make inquiries,located,mute_pad_100ms,whisper,He showed us to symptoms and time at which food a medicine must last taken.,False,False,4,15
+1998-15444-0001,1998,make inquiries,located,mute_pad_100ms,vosk,he should mr symptoms and time at which food or medicine must last taken,False,False,3,15
+1998-15444-0001,1998,make inquiries,located,opus_mute,whisper,"He should, as to symptoms, and time at which food a medicine must last taken.",False,False,2,15
+1998-15444-0001,1998,make inquiries,located,opus_mute,vosk,he should best symptoms and time at which food or medicine must last taken,False,False,3,15
+7902-96591-0002,7902,anything came,located,clean,whisper,"And, and you have not found out anything, came in quick frightened tones.",True,True,2,11
+7902-96591-0002,7902,anything came,located,clean,vosk,and and you have not found out anything came in quick frightened tones,True,True,2,11
+7902-96591-0002,7902,anything came,located,opus_clean,whisper,"And, and you have not found out anything, came in quick frightened tones.",True,True,2,11
+7902-96591-0002,7902,anything came,located,opus_clean,vosk,and and you have not found out anything came in quick frightening tones,True,True,3,11
+7902-96591-0002,7902,anything came,located,alpha_30,whisper,and you have not found out anything. Keep in quick frightened tones.,False,True,3,11
+7902-96591-0002,7902,anything came,located,alpha_30,vosk,and and you have not found out anything given quick frightened tones,False,True,2,11
+7902-96591-0002,7902,anything came,located,mute,whisper,and you have not found out in quick frightened tones.,False,False,1,11
+7902-96591-0002,7902,anything came,located,mute,vosk,and and you have not found out and quick frightened tones,False,False,1,11
+7902-96591-0002,7902,anything came,located,mute_pad_100ms,whisper,and you have not found out quick frightened tones.,False,False,2,11
+7902-96591-0002,7902,anything came,located,mute_pad_100ms,vosk,and and you have not found quick frightened tones,False,False,2,11
+7902-96591-0002,7902,anything came,located,opus_mute,whisper,And you have not found out in quick frightened tones.,False,False,1,11
+7902-96591-0002,7902,anything came,located,opus_mute,vosk,and and you have not found out and quick frightening tones,False,False,2,11
+7902-96591-0003,7902,great trouble,located,clean,whisper,I wish you would believe me that I am in as great trouble about it as you are.,True,True,2,16
+7902-96591-0003,7902,great trouble,located,clean,vosk,i wish you would believe me that i am in as great trouble about it as you are,True,True,2,16
+7902-96591-0003,7902,great trouble,located,opus_clean,whisper,I wish you would believe me that I am in as great trouble about it as you are.,True,True,2,16
+7902-96591-0003,7902,great trouble,located,opus_clean,vosk,i wish you would believe me that i am and as great trouble about it as you are,True,True,3,16
+7902-96591-0003,7902,great trouble,located,alpha_30,whisper,I wish you would believe me that I am in as grateful about it as you are.,False,False,1,16
+7902-96591-0003,7902,great trouble,located,alpha_30,vosk,i wish you would believe me that i am in as great job about it as you are,False,True,2,16
+7902-96591-0003,7902,great trouble,located,mute,whisper,I wish you would believe me that I am in a circle about it as you are.,False,False,2,16
+7902-96591-0003,7902,great trouble,located,mute,vosk,i wish you would believe me that i am in as about it as you are,False,False,0,16
+7902-96591-0003,7902,great trouble,located,mute_pad_100ms,whisper,I wish you would believe me that I am in a thought of as you are.,False,False,3,16
+7902-96591-0003,7902,great trouble,located,mute_pad_100ms,vosk,i wish you would believe me that i am and but it is are,False,False,5,16
+7902-96591-0003,7902,great trouble,located,opus_mute,whisper,I wish you would believe me that I am in a circle about it as you are.,False,False,2,16
+7902-96591-0003,7902,great trouble,located,opus_mute,vosk,i wish you would believe me that i am and as about it as you are,False,False,1,16
+1688-142285-0052,1688,court opening,located,clean,whisper,"As they turned up into a small court, opening out into a squalid street, Betty said.",True,True,4,14
+1688-142285-0052,1688,court opening,located,clean,vosk,i say turned up into a small court opening out into a squad street bet he said,True,True,8,14
+1688-142285-0052,1688,court opening,located,opus_clean,whisper,"As they turned up into a small court, opening out into a scold straight, best he said.",True,True,7,14
+1688-142285-0052,1688,court opening,located,opus_clean,vosk,i say turned up into a small court opening out into a squad street bet he said,True,True,8,14
+1688-142285-0052,1688,court opening,located,alpha_30,whisper,"As they turned up into a small board, out into a squalid street, Betty said.",False,False,3,14
+1688-142285-0052,1688,court opening,located,alpha_30,vosk,i say turned up into a small court out into a squad street bet he said,False,True,7,14
+1688-142285-0052,1688,court opening,located,mute,whisper,"As they turned up into a small knot into a squalid straight, Betty said.",False,False,4,14
+1688-142285-0052,1688,court opening,located,mute,vosk,i say turned up into a small not into a squad street bet he said,False,False,7,14
+1688-142285-0052,1688,court opening,located,mute_pad_100ms,whisper,"As they turned up into a small cut into a squalid straight, Betty said.",False,False,4,14
+1688-142285-0052,1688,court opening,located,mute_pad_100ms,vosk,i say turned up into a so but into a squad street bet he said,False,False,8,14
+1688-142285-0052,1688,court opening,located,opus_mute,whisper,"As they turned up into a small knot into a scold straight, Betty said.",False,False,5,14
+1688-142285-0052,1688,court opening,located,opus_mute,vosk,i say turned up into a small out into a squad street bet he said,False,False,6,14
+1688-142285-0056,1688,feverish draught,located,clean,whisper,Bessie took a long and feverish draft and then fell back and shut her eyes.,False,True,3,13
+1688-142285-0056,1688,feverish draught,located,clean,vosk,bessie took a long and feverish draft and then fell back and shut her eyes,False,True,3,13
+1688-142285-0056,1688,feverish draught,located,opus_clean,whisper,Bessie took a long and feverish draft and then fell back and shut her eyes.,False,True,3,13
+1688-142285-0056,1688,feverish draught,located,opus_clean,vosk,but took a long and feverish draft and then fill back and shut her eyes,False,True,4,13
+1688-142285-0056,1688,feverish draught,located,alpha_30,whisper,best it took a long and then fell back and shut her eyes,False,False,3,13
+1688-142285-0056,1688,feverish draught,located,alpha_30,vosk,bessie took a long and feverish draft and then fell back and shut her eyes,False,True,3,13
+1688-142285-0056,1688,feverish draught,located,mute,whisper,best it took a long and then fell back and shut her eyes,False,False,3,13
+1688-142285-0056,1688,feverish draught,located,mute,vosk,bessie took a long and and then fell back and shut her eyes,False,False,1,13
+1688-142285-0056,1688,feverish draught,located,mute_pad_100ms,whisper,best it took a long and then fill back and shut her eyes,False,False,4,13
+1688-142285-0056,1688,feverish draught,located,mute_pad_100ms,vosk,bessie took a long and and then fell back and shut her eyes,False,False,1,13
+1688-142285-0056,1688,feverish draught,located,opus_mute,whisper,best it took a long and then fell back and shut her eyes,False,False,3,13
+1688-142285-0056,1688,feverish draught,located,opus_mute,vosk,but took a long and and then fell back and shut her eyes,False,False,1,13
+5484-24317-0029,5484,makes love,located,clean,whisper,"A woman who yearns for the regard of all men and makes love a toy, easily lessens the demand she imposes upon individuals.",True,True,3,21
+5484-24317-0029,5484,makes love,located,clean,vosk,a woman who yearns for the record of all men and makes lama toy easily lessons the demands she imposes upon individuals,False,True,4,21
+5484-24317-0029,5484,makes love,located,opus_clean,whisper,A woman who yearns for the regard of all men and makes love a toy easily lessens the demand she imposes upon individuals.,True,True,3,21
+5484-24317-0029,5484,makes love,located,opus_clean,vosk,a woman who yearns for the record of all men and makes lava toy easily lesson such a man's she imposes upon individuals,False,True,7,21
+5484-24317-0029,5484,makes love,located,alpha_30,whisper,"A woman who yearns for the regard of all men, and the toy, easily lessens the demands she imposes upon individuals.",False,False,1,21
+5484-24317-0029,5484,makes love,located,alpha_30,vosk,a woman who yearns for the record of all men and makes law but choi easily lesson the a demands she imposes upon individuals,False,True,7,21
+5484-24317-0029,5484,makes love,located,mute,whisper,"A woman who yearns for the regard of all men, and a toy, easily lessens the demands she imposes upon individuals.",False,False,0,21
+5484-24317-0029,5484,makes love,located,mute,vosk,a woman who yearns for the record of all men and but choi easily lessons the demands she imposes upon individuals,False,False,4,21
+5484-24317-0029,5484,makes love,located,mute_pad_100ms,whisper,"A woman who yearns for the regard of all men. Toy, easily lessens the demands she imposes upon individuals.",False,False,2,21
+5484-24317-0029,5484,makes love,located,mute_pad_100ms,vosk,a woman who yearns for the record of all men toy easily lessons the demands she imposes upon individuals,False,False,4,21
+5484-24317-0029,5484,makes love,located,opus_mute,whisper,"A woman who yearns for the regard of all men, and as a toy, easily lessens the demand she imposes upon individuals.",False,False,2,21
+5484-24317-0029,5484,makes love,located,opus_mute,vosk,a woman who yearns for the record of all men and but toy easily lessons such a man's she imposes upon individuals,False,False,6,21
+5484-24317-0030,5484,claims consideration,located,clean,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and Althea did not wish to lose her mom's regard.",True,True,4,18
+5484-24317-0030,5484,claims consideration,located,clean,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,True,True,5,18
+5484-24317-0030,5484,claims consideration,located,opus_clean,whisper,"Only, even though love has wholly disappeared, she still claims consideration, and out the A did not wish to lose hair mons regard.",True,True,7,18
+5484-24317-0030,5484,claims consideration,located,opus_clean,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,True,True,5,18
+5484-24317-0030,5484,claims consideration,located,alpha_30,whisper,"Only, even though love has wholly disappeared, she still claims consideration. And Althea did not wish to lose her mom's regard.",True,True,4,18
+5484-24317-0030,5484,claims consideration,located,alpha_30,vosk,only even though love has holy disappeared she still claims consideration and althea did not wish to lose her mom's regard,True,True,5,18
+5484-24317-0030,5484,claims consideration,located,mute,whisper,"Only, even though love has wholly disappeared, she still... And Althea did not wish to lose her mom's regard.",False,False,2,18
+5484-24317-0030,5484,claims consideration,located,mute,vosk,only even though love has holy disappeared she still and althea did not wish to lose her mom's regard,False,False,3,18
+5484-24317-0030,5484,claims consideration,located,mute_pad_100ms,whisper,"Only, even though love has wholly disappeared, she's still... And Althea did not wish to lose her mom's regard.",False,False,3,18
+5484-24317-0030,5484,claims consideration,located,mute_pad_100ms,vosk,only even though love has holy disappeared she said and althea did not wish to lose her mom's regard,False,False,4,18
+5484-24317-0030,5484,claims consideration,located,opus_mute,whisper,"Only, even though love has wholly disappeared, she's still... And Althea did not wish to lose her mom's regard.",False,False,3,18
+5484-24317-0030,5484,claims consideration,located,opus_mute,vosk,only even though love has holy disappeared she still and althea did not wish to lose her months' regard,False,False,3,18
+3005-163390-0018,3005,well henry,located,clean,whisper,"Well, Henry, he takes a notion he wants to get up some trouble with this country.",True,True,2,14
+3005-163390-0018,3005,well henry,located,clean,vosk,well henry heat takes a notion he wants to get up some trouble with this country,True,True,3,14
+3005-163390-0018,3005,well henry,located,opus_clean,whisper,"Well, Henry, he takes a notion he wants to get up some trouble with this country.",True,True,2,14
+3005-163390-0018,3005,well henry,located,opus_clean,vosk,well henry heat takes a notion he wants to get up some trouble with this country,True,True,3,14
+3005-163390-0018,3005,well henry,located,alpha_30,whisper,"Well, he takes a notion he wants to get up some trouble with this country",False,True,1,14
+3005-163390-0018,3005,well henry,located,alpha_30,vosk,well henry he takes a notion he wants to get up some trouble with this country,True,True,2,14
+3005-163390-0018,3005,well henry,located,mute,whisper,He takes a notion he wants to get up some trouble with this country.,False,False,0,14
+3005-163390-0018,3005,well henry,located,mute,vosk,he takes a notion he wants to get up some trouble with this country,False,False,0,14
+3005-163390-0018,3005,well henry,located,mute_pad_100ms,whisper,He takes a notion he wants to get up some trouble with this country.,False,False,0,14
+3005-163390-0018,3005,well henry,located,mute_pad_100ms,vosk,he takes a notion he wants to get up some trouble with this country,False,False,0,14
+3005-163390-0018,3005,well henry,located,opus_mute,whisper,He takes a notion he wants to get up some trouble with this country.,False,False,0,14
+3005-163390-0018,3005,well henry,located,opus_mute,vosk,he takes a notion he wants to get up some trouble with this country,False,False,0,14
+3005-163390-0020,3005,make allowances,located,clean,whisper,"All I say is, kings is kings, and you got to make allowances.",True,True,2,11
+3005-163390-0020,3005,make allowances,located,clean,vosk,all last say is kings as kings and you got to make allowances,True,True,4,11
+3005-163390-0020,3005,make allowances,located,opus_clean,whisper,"All I say is, kings is kings, and you got to make allowances.",True,True,2,11
+3005-163390-0020,3005,make allowances,located,opus_clean,vosk,all last say is kings kings and you got to make allowances,True,True,4,11
+3005-163390-0020,3005,make allowances,located,alpha_30,whisper,"All I say is, King's is King's, and you got to make it loud.",False,True,5,11
+3005-163390-0020,3005,make allowances,located,alpha_30,vosk,all last say is kings as kings and you got to make allowances,True,True,4,11
+3005-163390-0020,3005,make allowances,located,mute,whisper,All I say is Kings is Kings and you got to,False,False,0,11
+3005-163390-0020,3005,make allowances,located,mute,vosk,all last say is kings as kings and you got to,False,False,2,11
+3005-163390-0020,3005,make allowances,located,mute_pad_100ms,whisper,All I say is Kings is Kings and you got,False,False,1,11
+3005-163390-0020,3005,make allowances,located,mute_pad_100ms,vosk,all last say is kings as kings and you got,False,False,3,11
+3005-163390-0020,3005,make allowances,located,opus_mute,whisper,All I say is kings is kings and you got to,False,False,0,11
+3005-163390-0020,3005,make allowances,located,opus_mute,vosk,all last say is kings kings and you got to,False,False,2,11
+4198-12259-0001,4198,neatly bring,located,clean,whisper,"So my friend, so, whip me off this glass neatly. Bring me here there's some and clear it, a full weeping glass to let run over.",True,True,9,21
+4198-12259-0001,4198,neatly bring,located,clean,vosk,so my friend so with me of this glass neatly bring me here there's some claire it a full weeping glass till they run over,True,True,9,21
+4198-12259-0001,4198,neatly bring,located,opus_clean,whisper,"So, my friend, so, whip me off this glass neatly. Bring me here there's some clarity, a full weeping glass till it run over.",True,True,5,21
+4198-12259-0001,4198,neatly bring,located,opus_clean,vosk,so my friend so with me of these glass neatly bring me here there's some claire it a full weeping glass till they run over,True,True,10,21
+4198-12259-0001,4198,neatly bring,located,alpha_30,whisper,"So, my friend, so, with me off this glass, we may hear there's some clarity, a full weeping glass to let run over.",False,False,8,21
+4198-12259-0001,4198,neatly bring,located,alpha_30,vosk,so my friend so with me of this glass neatly me here there's some claire it a full weeping glass till they run over,False,True,8,21
+4198-12259-0001,4198,neatly bring,located,mute,whisper,"So, my friend, so, whip me off this glass, and here there's some clarity, a full weeping glass to let run over.",False,False,6,21
+4198-12259-0001,4198,neatly bring,located,mute,vosk,so my friend so with me of this glass me here there's some claire it a full weeping glass till they run over,False,False,7,21
+4198-12259-0001,4198,neatly bring,located,mute_pad_100ms,whisper,"So, my friend, so, whip me off this glass and hear there's some clarity, a full weeping glass till it run over.",False,False,4,21
+4198-12259-0001,4198,neatly bring,located,mute_pad_100ms,vosk,so my friend so with me of this glad be here there's some claire it a full weeping glass till they run over,False,False,9,21
+4198-12259-0001,4198,neatly bring,located,opus_mute,whisper,"So, my friend, so, whip me off this glass, and we hear there's some clarity, a full weeping glass till it run over.",False,False,5,21
+4198-12259-0001,4198,neatly bring,located,opus_mute,vosk,so my friend so with me of these glass me here there's some claire it a full weeping glass to live run over,False,False,9,21
+4198-12259-0004,4198,sanct buff,located,clean,whisper,"By the belly of Saint-Buff, let us talk of our drink. I never drink but at my hours, like the pope's mule.",False,True,2,21
+4198-12259-0004,4198,sanct buff,located,clean,vosk,by the belly of think buff let us talk of i drink i never drink without my hours like the pope's mule,False,True,5,21
+4198-12259-0004,4198,sanct buff,located,opus_clean,whisper,"by the belly of St. Buff. Let us talk of our drink. I never drink, but at my hours, like the pope's mule.",False,True,2,21
+4198-12259-0004,4198,sanct buff,located,opus_clean,vosk,by the belly of think buff let us talk of i drink i never drink blood at my hours like the pope's you,False,True,5,21
+4198-12259-0004,4198,sanct buff,located,alpha_30,whisper,By the belly of think what let us talk about drink. I never drink but at my hours like the pope's mule,False,False,4,21
+4198-12259-0004,4198,sanct buff,located,alpha_30,vosk,by the belly of thing but let us talk of i drink i never drink blood am i always like the pope's mule,False,False,7,21
+4198-12259-0004,4198,sanct buff,located,mute,whisper,"By the belly of strength, let us talk of our drink. I never drink but at my hours, like the pope's mule.",False,False,1,21
+4198-12259-0004,4198,sanct buff,located,mute,vosk,by the value let us talk of i drink i never drink without my hours like the pope's mule,False,False,5,21
+4198-12259-0004,4198,sanct buff,located,mute_pad_100ms,whisper,By the belly Let us talk about drink. I never drink but at my hours like the pope's mule,False,False,3,21
+4198-12259-0004,4198,sanct buff,located,mute_pad_100ms,vosk,by the valley let us talk of i drink i never drink without my hours like the pope's mule,False,False,5,21
+4198-12259-0004,4198,sanct buff,located,opus_mute,whisper,by the belly of Let us talk about drink. I never drink but at my hours like the pope's mule,False,False,2,21
+4198-12259-0004,4198,sanct buff,located,opus_mute,vosk,by the belly it let us talk of i drink i never drink blood at my hours like the pope's you,False,False,4,21
+3997-180294-0000,3997,every morning,located,clean,whisper,"The joke comes every morning, they will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",True,True,4,22
+3997-180294-0000,3997,every morning,located,clean,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,True,True,7,22
+3997-180294-0000,3997,every morning,located,opus_clean,whisper,"The joke comes every morning. They will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",True,True,4,22
+3997-180294-0000,3997,every morning,located,opus_clean,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,True,True,7,22
+3997-180294-0000,3997,every morning,located,alpha_30,whisper,"The joke comes every morning, they will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",True,True,4,22
+3997-180294-0000,3997,every morning,located,alpha_30,vosk,a cure comes every morning they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,True,True,7,22
+3997-180294-0000,3997,every morning,located,mute,whisper,"They will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",False,False,4,22
+3997-180294-0000,3997,every morning,located,mute,vosk,a cure comes they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,False,False,5,22
+3997-180294-0000,3997,every morning,located,mute_pad_100ms,whisper,"They will tell him when he comes that I am asleep, and perhaps he will wait until I awake.",False,False,4,22
+3997-180294-0000,3997,every morning,located,mute_pad_100ms,vosk,did you come they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,False,False,6,22
+3997-180294-0000,3997,every morning,located,opus_mute,whisper,"They will tell him when he comes, that I am asleep, and perhaps he will wait until I awake.",False,False,4,22
+3997-180294-0000,3997,every morning,located,opus_mute,vosk,the cure comes they will tell him when he comes that i am a sleek and perhaps he will wait until i awake,False,False,4,22
+3997-180294-0001,3997,should already,located,clean,whisper,"Yes, but if I should already ask for something, what?",True,True,2,8
+3997-180294-0001,3997,should already,located,clean,vosk,yes but if i should already ask for something what,True,True,2,8
+3997-180294-0001,3997,should already,located,opus_clean,whisper,"Yes, but if I should already ask for something, what?",True,True,2,8
+3997-180294-0001,3997,should already,located,opus_clean,vosk,yes but if i should already ask for something what,True,True,2,8
+3997-180294-0001,3997,should already,located,alpha_30,whisper,"Yes, but if I should already ask for something, what?",True,True,2,8
+3997-180294-0001,3997,should already,located,alpha_30,vosk,yes but if i should already ask for something what,True,True,2,8
+3997-180294-0001,3997,should already,located,mute,whisper,"Yes, but if I ask for something, what?",False,False,0,8
+3997-180294-0001,3997,should already,located,mute,vosk,yes but if i ask for something what,False,False,0,8
+3997-180294-0001,3997,should already,located,mute_pad_100ms,whisper,"Yes, but if I ask for something, what?",False,False,0,8
+3997-180294-0001,3997,should already,located,mute_pad_100ms,vosk,yes but if ask for something what,False,False,1,8
+3997-180294-0001,3997,should already,located,opus_mute,whisper,"Yes, but if I ask for something, what?",False,False,0,8
+3997-180294-0001,3997,should already,located,opus_mute,vosk,yes but if i ask for something what,False,False,0,8
+3528-168669-0124,3528,coffin father,located,clean,whisper,What is to be done with that coffin for the present?,False,True,4,8
+3528-168669-0124,3528,coffin father,located,clean,vosk,what has to be done with that coffin father prevent,True,True,4,8
+3528-168669-0124,3528,coffin father,located,opus_clean,whisper,What is to be done with that coffin for the present?,False,True,4,8
+3528-168669-0124,3528,coffin father,located,opus_clean,vosk,what has to be done with that coffin for the prevent,False,True,5,8
+3528-168669-0124,3528,coffin father,located,alpha_30,whisper,What is to be done with that?,False,False,1,8
+3528-168669-0124,3528,coffin father,located,alpha_30,vosk,what has to be done with that coffin prevent,False,True,3,8
+3528-168669-0124,3528,coffin father,located,mute,whisper,What is to be done with that event?,False,False,1,8
+3528-168669-0124,3528,coffin father,located,mute,vosk,what has to be done with that prevent,False,False,2,8
+3528-168669-0124,3528,coffin father,located,mute_pad_100ms,whisper,What is to be done with that? I'm fine.,False,False,2,8
+3528-168669-0124,3528,coffin father,located,mute_pad_100ms,vosk,what has to be done with van,False,False,3,8
+3528-168669-0124,3528,coffin father,located,opus_mute,whisper,What is to be done with that? Prevent.,False,False,1,8
+3528-168669-0124,3528,coffin father,located,opus_mute,vosk,what has to be done with that prevent,False,False,2,8
+3528-168669-0129,3528,reverend mother,located,clean,whisper,"I will put earth in the coffin, every mother, that will produce the effect of a corpse.",False,True,2,15
+3528-168669-0129,3528,reverend mother,located,clean,vosk,i will put earth in the coffin reverend mother that will produce the effect of a corpse,True,True,2,15
+3528-168669-0129,3528,reverend mother,located,opus_clean,whisper,"I will put Earth in the coffin, Reverend Mother, that will produce the effect of a corpse.",True,True,2,15
+3528-168669-0129,3528,reverend mother,located,opus_clean,vosk,i will put earth in the coffin reverend mother that will produce the effect of a corpse,True,True,2,15
+3528-168669-0129,3528,reverend mother,located,alpha_30,whisper,I will put earth in the coffin. That will produce the effect of a corpse.,False,False,0,15
+3528-168669-0129,3528,reverend mother,located,alpha_30,vosk,i will put earth in the coffin another that will produce the effect of a corpse,False,False,1,15
+3528-168669-0129,3528,reverend mother,located,mute,whisper,"I will put earth in the coffin, that will produce the effect of a corpse.",False,False,0,15
+3528-168669-0129,3528,reverend mother,located,mute,vosk,i will put earth in the coffin that will produce the effect of a corpse,False,False,0,15
+3528-168669-0129,3528,reverend mother,located,mute_pad_100ms,whisper,"I will put earth in the coffin, that will produce the effect of a corpse.",False,False,0,15
+3528-168669-0129,3528,reverend mother,located,mute_pad_100ms,vosk,i will put earth in the comfort that will produce the effect of a corpse,False,False,1,15
+3528-168669-0129,3528,reverend mother,located,opus_mute,whisper,"I will put earth in the coffin, that will produce the effect of a corpse.",False,False,0,15
+3528-168669-0129,3528,reverend mother,located,opus_mute,vosk,i will put earth in the coffin that will produce the effect of a corpse,False,False,0,15
+8461-281231-0006,8461,stored beneath,located,clean,whisper,Remember a stout magazine of fuel that he stole beneath these apartments? Woman!,False,True,6,11
+8461-281231-0006,8461,stored beneath,located,clean,vosk,remember as thousand magazine of fuel that he stole beneath these apartments who man,False,True,8,11
+8461-281231-0006,8461,stored beneath,located,opus_clean,whisper,Remember as though the magazine of fuel that he stole beneath these apartments? Woman!,False,True,6,11
+8461-281231-0006,8461,stored beneath,located,opus_clean,vosk,remember is that the magazine of fuel that he stole beneath these apartments where one,False,True,8,11
+8461-281231-0006,8461,stored beneath,located,alpha_30,whisper,Remember a stout magazine of fuel that is still beneath these apartments? Woman!,False,True,5,11
+8461-281231-0006,8461,stored beneath,located,alpha_30,vosk,remember as thousand magazine of fuel that is to be the these apartments who have been,False,False,9,11
+8461-281231-0006,8461,stored beneath,located,mute,whisper,Remember a stout magazine of fuel that is a part month? Woman!,False,False,6,11
+8461-281231-0006,8461,stored beneath,located,mute,vosk,remember as thousand magazine of fuel that is these apartments have one,False,False,5,11
+8461-281231-0006,8461,stored beneath,located,mute_pad_100ms,whisper,"Remember a stout magazine of fuel, the 10 years' apartments, woman.",False,False,6,11
+8461-281231-0006,8461,stored beneath,located,mute_pad_100ms,vosk,remember as thousand magazine of fuel that these apartments have man,False,False,6,11
+8461-281231-0006,8461,stored beneath,located,opus_mute,whisper,"Remember a stout magazine of fuel that is these apartments, women.",False,False,4,11
+8461-281231-0006,8461,stored beneath,located,opus_mute,vosk,remember is that the magazine of fuel that is these apartments who one,False,False,5,11
+8461-281231-0007,8461,soon wave,located,clean,whisper,"They are fast-rising, at least, said Eureka, and a signal shall soon wave to warn the be seen just to press hard upon those who would extinguish them.",True,True,6,25
+8461-281231-0007,8461,soon wave,located,clean,vosk,they are fast rising at least said rica and a signal shall soon wave toward the besieged to press hard upon those with extinguish them,True,True,7,25
+8461-281231-0007,8461,soon wave,located,opus_clean,whisper,"They are fast-rising, at least, said Eureka, and a signal shall soon wave to warn the the procedures to press hard upon those who would extinguish them.",True,True,5,25
+8461-281231-0007,8461,soon wave,located,opus_clean,vosk,they are fast rising at least said rica and a signal shall soon wave toward the besieged as to press hard upon those with extinguish them,True,True,8,25
+8461-281231-0007,8461,soon wave,located,alpha_30,whisper,"They are fast-rising, at least, said Eureka, and a signal shall soon wave to warn the be seen just to press hard upon those who would extinguish them.",True,True,6,25
+8461-281231-0007,8461,soon wave,located,alpha_30,vosk,they are fast rising at least said rica and a signal shows wave to warn the besieged us to press hard upon those with extinguish them,False,True,7,25
+8461-281231-0007,8461,soon wave,located,mute,whisper,"They are fast-rising, at least, said Eureka, and a signature to warn the procedures to press hard upon those who would extinguish them.",False,False,4,25
+8461-281231-0007,8461,soon wave,located,mute,vosk,they are fast rising at least said rica and a signal show toward the besieged us to press hard upon those with extinguish them,False,False,8,25
+8461-281231-0007,8461,soon wave,located,mute_pad_100ms,whisper,"They are fast-rising, at least, said Eureka, and a signature. They want the procedures to press hard upon those who would extinguish them.",False,False,6,25
+8461-281231-0007,8461,soon wave,located,mute_pad_100ms,vosk,they are fast rising at least said rica and a signal warn the besieged us to press hard upon those with extinguish them,False,False,7,25
+8461-281231-0007,8461,soon wave,located,opus_mute,whisper,"They are fast-rising, at least, said Eureka, and a signal shall be torn the procedures to press hard upon those who would extinguish them.",False,False,4,25
+8461-281231-0007,8461,soon wave,located,opus_mute,vosk,they are fast rising at least said rica and a signal show toward the besieged us to press hard upon those with extinguish them,False,False,8,25

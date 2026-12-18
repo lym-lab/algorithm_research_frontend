@@ -1,0 +1,86 @@
+{
+  "voice": "Microsoft Zira, en-US",
+  "design": "Three separately synthesized phrases with 100 ms gaps",
+  "cases": [
+    {
+      "id": "case-01",
+      "file": "case-01.wav",
+      "reference": "Please use the project label blue lantern for the next meeting.",
+      "public_reference": "Please use the project label for the next meeting.",
+      "phrase": "blue lantern",
+      "start": "2.503946",
+      "end": "4.248209",
+      "sha256": "a21753fe4d3cf98d2d74486768accdca0ddf77ed03475e6bed372962a9e0a31b"
+    },
+    {
+      "id": "case-02",
+      "file": "case-02.wav",
+      "reference": "The shipping note lists silver maple as the reference.",
+      "public_reference": "The shipping note lists as the reference.",
+      "phrase": "silver maple",
+      "start": "2.234240",
+      "end": "4.113515",
+      "sha256": "087d7c3079c0577d1000937b09835be893be16e7a02525e79805900ca19ce1e1"
+    },
+    {
+      "id": "case-03",
+      "file": "case-03.wav",
+      "reference": "The file is grouped under summer garden in the shared folder.",
+      "public_reference": "The file is grouped under in the shared folder.",
+      "phrase": "summer garden",
+      "start": "2.259229",
+      "end": "4.118503",
+      "sha256": "95f69d9d68214823af6a6a5d0df87c9cdc964371069fef2327fa2662d7179080"
+    },
+    {
+      "id": "case-04",
+      "file": "case-04.wav",
+      "reference": "Our contact picked river stone as the label for the document.",
+      "public_reference": "Our contact picked as the label for the document.",
+      "phrase": "river stone",
+      "start": "2.019184",
+      "end": "3.763492",
+      "sha256": "bce8a29b1f69a7e6331fa878cc5a398ea6299014fa6b0673108de5948f40377e"
+    },
+    {
+      "id": "case-05",
+      "file": "case-05.wav",
+      "reference": "Please enter the reference orange bicycle before saving the form.",
+      "public_reference": "Please enter the reference before saving the form.",
+      "phrase": "orange bicycle",
+      "start": "2.279093",
+      "end": "4.248299",
+      "sha256": "a328ab4eab02a594a64ab50c5c6dfd3b333e543daf8b5d9e53efb8d25df2f775"
+    },
+    {
+      "id": "case-06",
+      "file": "case-06.wav",
+      "reference": "I wrote copper bell on the second page.",
+      "public_reference": "I wrote on the second page.",
+      "phrase": "copper bell",
+      "start": "1.399365",
+      "end": "3.078639",
+      "sha256": "d7b04130f9c6c28d60f4bf3e319f402cbfa38bf568be0112fb18323ab7daed26"
+    },
+    {
+      "id": "case-07",
+      "file": "case-07.wav",
+      "reference": "Look for the folder marked green notebook in the archive.",
+      "public_reference": "Look for the folder marked in the archive.",
+      "phrase": "green notebook",
+      "start": "2.239048",
+      "end": "3.993333",
+      "sha256": "f64452cb46bebf42b0a711c9048137098705e856b2f48642fc01d9e32597223c"
+    },
+    {
+      "id": "case-08",
+      "file": "case-08.wav",
+      "reference": "The delivery is tagged winter market in our records.",
+      "public_reference": "The delivery is tagged in our records.",
+      "phrase": "winter market",
+      "start": "2.139048",
+      "end": "3.918322",
+      "sha256": "d0235ddd2115845ed8f41fe79c098ac99dd94103098afd1e2c406a759bfe083b"
+    }
+  ]
+}

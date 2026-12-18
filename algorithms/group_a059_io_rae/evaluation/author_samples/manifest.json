@@ -1,0 +1,77 @@
+{
+  "source": "https://sites.google.com/view/io-rae/io-rae/",
+  "cases": [
+    {
+      "id": 1,
+      "original": "they found the answer to be in the affirmative",
+      "expected": "they found the answer to be in the negative",
+      "old": "affirmative",
+      "new": "negative",
+      "files": {
+        "clean": {
+          "name": "clean.wav",
+          "url": "https://drive.google.com/uc?id=1X-n5jEaKIomgd6TXToXFXobBCC6KOfEA&export=download",
+          "sha256": "5870c1facd028527153a23d3b610934cd409367f8d029664485760355b488ef5"
+        },
+        "protected": {
+          "name": "IO-RAE.wav",
+          "url": "https://drive.google.com/uc?id=1DlnZ3mYd8Udn2A8QLU0M-QgoDNyMar-0&export=download",
+          "sha256": "31035abfb940f3fcace6d570b1530cbcc42391e5a5db0c83be523ce240f732fc"
+        },
+        "recovered": {
+          "name": "rec.wav",
+          "url": "https://drive.google.com/uc?id=1SwyO344PavWWmynrYt_mR1E5xoOQRxQd&export=download",
+          "sha256": "26720e7f0b458dbaae5959e5577b6d352da8f41bd23549fa62071b2bbcf32440"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "original": "it is in the bank",
+      "expected": "it is in the park",
+      "old": "bank",
+      "new": "park",
+      "files": {
+        "clean": {
+          "name": "clean2.wav",
+          "url": "https://drive.google.com/uc?id=12P3yWhGs2Yz0F8fFaNXZSizRQ6906Fpm&export=download",
+          "sha256": "fa9bbd9c014defc918a55c11c6e855244bc357eb6483d5cf37bdba07a72d1b49"
+        },
+        "protected": {
+          "name": "IO-RAE2.wav",
+          "url": "https://drive.google.com/uc?id=1x_RxDWdk94GDLP9rKo_hkuCliRTmjmDW&export=download",
+          "sha256": "746ffcae3edf9bf9494dfcbb8f6d14bcbf10739705118a9488de1689ffc30f2d"
+        },
+        "recovered": {
+          "name": "rec2.wav",
+          "url": "https://drive.google.com/uc?id=10CUpWpV9b33I8mQ_Un3FPqIHiQbR2ybT&export=download",
+          "sha256": "d3190223743a04abf575e7df0cf0ce2a5a26a1aa34e753daa4b981c72c8e2488"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "original": "stone never married",
+      "expected": "sand never married",
+      "old": "stone",
+      "new": "sand",
+      "files": {
+        "clean": {
+          "name": "clean3.wav",
+          "url": "https://drive.google.com/uc?id=1IXCFxV72u_ojppOwLO5KYyO9kqriXRlg&export=download",
+          "sha256": "11bc04d45045f9cc81689d720f935b03d3ed7dce43359255ff3952f66f9b1a8d"
+        },
+        "protected": {
+          "name": "IO-RAE3.wav",
+          "url": "https://drive.google.com/uc?id=1PafeCCY-PWyqPui6GPkDBihsn6FP8rRZ&export=download",
+          "sha256": "104c66d1dddbdb00e1f1a9fbf5e23d56ec1ef71087999182fb37b3b8e7243bec"
+        },
+        "recovered": {
+          "name": "rec3.wav",
+          "url": "https://drive.google.com/uc?id=1EoefgQa895Mj-7vw990OuCnrizrPk8vh&export=download",
+          "sha256": "1a01837139c625dd045398e89b5ee262f60060ddad672dee07f743a4490d29f7"
+        }
+      }
+    }
+  ]
+}

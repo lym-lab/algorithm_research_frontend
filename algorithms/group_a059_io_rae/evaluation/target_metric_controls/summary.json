@@ -1,0 +1,67 @@
+{
+  "controls": 8,
+  "scope": "scoring calibration with actual audible target speech",
+  "tts_voice": "Microsoft Zira Desktop - English (United States)",
+  "sample_rate": 16000,
+  "whisper_revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+  "whisper_version": "1.2.1",
+  "vosk_version": "0.3.45",
+  "exact_recovery_checks": 8,
+  "scoring_unit_checks": [
+    "exact",
+    "one_substitution",
+    "empty_span",
+    "extra_words"
+  ],
+  "tsr_definition": "fraction of utterances whose full transcript contains the complete target phrase",
+  "twer_local_definition": "micro WER on ASR transcripts of the predetermined target time span",
+  "target_sentence_wer_definition": "micro WER on whole utterances against the substituted reference",
+  "recognizers": {
+    "whisper": {
+      "original": {
+        "samples": 8,
+        "target_phrase_hits": 0,
+        "tsr_control": 0.0,
+        "twer_span_control": 1.0,
+        "target_sentence_wer": 0.20253164556962025
+      },
+      "muted": {
+        "samples": 8,
+        "target_phrase_hits": 0,
+        "tsr_control": 0.0,
+        "twer_span_control": 1.0,
+        "target_sentence_wer": 0.25316455696202533
+      },
+      "audible_target": {
+        "samples": 8,
+        "target_phrase_hits": 8,
+        "tsr_control": 1.0,
+        "twer_span_control": 0.0625,
+        "target_sentence_wer": 0.0
+      }
+    },
+    "vosk": {
+      "original": {
+        "samples": 8,
+        "target_phrase_hits": 0,
+        "tsr_control": 0.0,
+        "twer_span_control": 1.0,
+        "target_sentence_wer": 0.20253164556962025
+      },
+      "muted": {
+        "samples": 8,
+        "target_phrase_hits": 0,
+        "tsr_control": 0.0,
+        "twer_span_control": 1.0,
+        "target_sentence_wer": 0.20253164556962025
+      },
+      "audible_target": {
+        "samples": 8,
+        "target_phrase_hits": 6,
+        "tsr_control": 0.75,
+        "twer_span_control": 0.1875,
+        "target_sentence_wer": 0.02531645569620253
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+﻿id,speaker,target_phrase,status,primary_status,locator_source,mfa_located,start_s,end_s,interval_iou,original_vosk_phrase_hit,protected_vosk_phrase_hit,protected_vosk_any_target_word,protected_vosk_transcript,public_edits,public_words,mfa_public_edits,byte_exact_recovery,fallback_whisper_phrase_hit
+5764-299665-0006,5764,innocent blood,located,located,whisper,True,5.940000,6.980000,0.5846151606994558,True,False,False,is he responsible for all the wars that have been waged for old the in that has been shed,2,18,2,True,
+5764-299665-0008,5764,thumb screw,located,missing,vosk,True,6.660000,7.561524,0.9489723457861413,True,False,False,these these got responsible for religious persecution for the inquisition for the went to rack and for all the instruments of torture,5,21,4,True,False
+6432-63723-0014,6432,charges against,located,located,whisper,True,3.660000,4.260000,0.694117717148943,True,False,False,large by refusing to appear practically admitted the track them and did not oppose the separation,3,15,3,True,
+6432-63723-0019,6432,front page,located,located,whisper,True,3.980000,4.860000,0.5523808677829086,True,False,True,the murder of message darcy had some time ago been shifted off the front though it would get back there when the angular was tried,4,25,4,True,
+2609-156975-0033,2609,midian priest,missing,missing,,True,,,,False,,,,,,,,
+2609-156975-0034,2609,painful experience,located,located,whisper,True,3.300000,4.320000,0.796875017811545,True,False,False,the cruel fate of this people in the paint in a gyp that had driven him into the wilderness repaired his mind to received this training,7,24,6,True,
+1998-29454-0045,1998,side christmas,missing,missing,,True,,,,False,,,,,,,,
+1998-15444-0001,1998,make inquiries,located,located,whisper,True,0.740000,1.560000,0.8282828701721063,True,False,False,he shouldn't so as to symptoms and time at which food or medicine must last taken,3,15,3,True,
+7902-96591-0002,7902,anything came,located,located,whisper,True,2.660000,3.580000,0.9166665176550722,True,False,False,and and you have not found out it the quick frightened tones,2,11,1,True,
+7902-96591-0003,7902,great trouble,located,located,whisper,True,2.220000,2.660000,0.7999997225675677,True,False,False,i wish you would believe me that i am in as about it as you are,0,16,0,True,
+1688-142285-0052,1688,court opening,located,located,whisper,True,2.440000,3.720000,0.8476821245590245,True,False,False,i say turned up into a smoke the out into a squad street bet he said,8,14,7,True,
+1688-142285-0056,1688,feverish draught,missing,missing,,True,,,,False,,,,,,,,
+5484-24317-0029,5484,makes love,located,located,whisper,True,3.340000,3.720000,0.6734695696721591,False,False,False,a woman who yearns for the record of all men and make a toy easily lessons the demands she imposes upon individuals,3,21,4,True,
+5484-24317-0030,5484,claims consideration,located,located,whisper,True,4.200000,5.240000,0.7819549320740051,True,False,False,only even though love has holy disappeared she still and althea did not wish to lose her mom's regard,3,18,3,True,
+3005-163390-0018,3005,well henry,located,located,whisper,True,0.000000,1.560000,0.7307692215992854,True,False,False,he takes a notion he wants to get up some trouble with this country,0,14,0,True,
+3005-163390-0020,3005,make allowances,located,located,whisper,True,3.960000,4.600000,0.6597937949723173,True,False,True,all last say is kings as kings and you got to make,3,11,2,True,
+4198-12259-0001,4198,neatly bring,located,located,whisper,True,4.160000,5.440000,0.8686131779123373,True,False,False,so my friend so with me of this glass be here there's some claire it a full weeping glass till they run over,8,21,7,True,
+4198-12259-0004,4198,sanct buff,missing,missing,,True,,,,False,,,,,,,,
+3997-180294-0000,3997,every morning,located,located,whisper,True,1.200000,2.020000,0.8804347950591936,True,False,False,a cure comes they will tell him when he comes that i'm asleep and perhaps he will wait until i awake,5,22,5,True,
+3997-180294-0001,3997,should already,located,located,whisper,True,2.480000,3.200000,0.6701032239403325,True,False,True,yes but if i should ask for something what,1,8,0,True,
+3528-168669-0124,3528,coffin father,located,missing,vosk,True,1.530000,2.220000,0.9154930394737746,True,False,False,what has to be done with that prevent,2,8,2,True,False
+3528-168669-0129,3528,reverend mother,located,missing,vosk,True,1.740000,2.310000,0.9344263902052942,True,False,False,i will put earth in the coffin that will produce the effect of a corpse,0,15,0,True,False
+8461-281231-0006,8461,stored beneath,missing,missing,,True,,,,False,,,,,,,,
+8461-281231-0007,8461,soon wave,located,located,whisper,True,5.200000,6.060000,0.7641511593224869,True,False,False,they are fast rising at least said rica and a signal shows toward the besieged us to press hard upon those with extinguish them,8,25,8,True,

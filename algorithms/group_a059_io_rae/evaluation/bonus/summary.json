@@ -1,0 +1,143 @@
+{
+  "fits_raw_pred_flac_optimized": {
+    "500": [
+      6,
+      18,
+      32,
+      43
+    ],
+    "1000": [
+      25,
+      36,
+      43,
+      46
+    ],
+    "2000": [
+      41,
+      46,
+      46,
+      48
+    ],
+    "0": [
+      46,
+      48,
+      48,
+      48
+    ]
+  },
+  "words": 895,
+  "wav2vec2": {
+    "clean": {
+      "changed": 0,
+      "errors": 134,
+      "speakers": 0,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "changes_by_cohort": {}
+    },
+    "repeat": {
+      "changed": 0,
+      "errors": 134,
+      "speakers": 0,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "changes_by_cohort": {}
+    },
+    "bounded": {
+      "changed": 28,
+      "errors": 132,
+      "speakers": 17,
+      "speaker_bootstrap_95": [
+        0.4166666666666667,
+        0.75
+      ],
+      "changes_by_cohort": {
+        "heldout": 13,
+        "heldout_other": 15
+      }
+    },
+    "flac": {
+      "changed": 0,
+      "errors": 134,
+      "speakers": 0,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "changes_by_cohort": {}
+    },
+    "onebit": {
+      "changed": 28,
+      "errors": 128,
+      "speakers": 17,
+      "speaker_bootstrap_95": [
+        0.4166666666666667,
+        0.75
+      ],
+      "changes_by_cohort": {
+        "heldout": 12,
+        "heldout_other": 16
+      }
+    }
+  },
+  "vosk": {
+    "clean": {
+      "changed": 0,
+      "errors": 133,
+      "speakers": 0,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "changes_by_cohort": {}
+    },
+    "repeat": {
+      "changed": 0,
+      "errors": 133,
+      "speakers": 0,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "changes_by_cohort": {}
+    },
+    "bounded": {
+      "changed": 1,
+      "errors": 132,
+      "speakers": 1,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0625
+      ],
+      "changes_by_cohort": {
+        "heldout": 1
+      }
+    },
+    "flac": {
+      "changed": 0,
+      "errors": 133,
+      "speakers": 0,
+      "speaker_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "changes_by_cohort": {}
+    }
+  },
+  "riff_ratio_median_max": [
+    1.1058027426957526,
+    1.294019784172662
+  ],
+  "flac_ratio_median_max": [
+    0.6521693077406427,
+    0.9032523980815348
+  ],
+  "optimized_ratio_median_max": [
+    0.619519381151607,
+    0.8511840527577937
+  ]
+}

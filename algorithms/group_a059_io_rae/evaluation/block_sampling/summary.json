@@ -1,0 +1,23 @@
+{
+  "cases": 20,
+  "sample_rate_hz": 16000,
+  "frames": 24000,
+  "high_band_start_hz": 2000,
+  "grouping_interpretation": "half-open blocks with exactly s samples; synthetic signal only",
+  "checks": {
+    "block_constant_round_trip": true,
+    "s2_alternating_signal_cancels": true,
+    "orthogonal_error_energy_identity": true
+  },
+  "mixed_tone_s2": {
+    "fixed_signal": "mixed_tones",
+    "block_size": 2,
+    "count_before": 24000,
+    "count_after": 12000,
+    "relative_l2_after_block_repeat": 0.5733536702923709,
+    "fraction_energy_retained": 0.6712655687622672,
+    "input_high_band_energy_fraction": 0.49999999999999006,
+    "repeated_high_band_energy_fraction": 0.2840956274245712,
+    "accumulated_high_band_energy_fraction": 0.0031678892358461045
+  }
+}

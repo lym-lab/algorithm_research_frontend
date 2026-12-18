@@ -1,0 +1,25 @@
+{
+  "attempted": 48,
+  "fixed_size": 48,
+  "overflow": 0,
+  "max_bits": 4,
+  "widths": {
+    "3": 5,
+    "2": 27,
+    "1": 14,
+    "4": 2
+  },
+  "median_exact_overhead_on_fitting_subset": 21333.0,
+  "quality_medians": {
+    "peak_error": 2.0,
+    "recovery_snr": 66.46755191481233,
+    "recovery_si_sdr": 67.17718237680677,
+    "recovery_stoi": 0.9999993173686845,
+    "recovery_pesq": 4.642427206039429,
+    "embedding_snr": 64.97057591326195,
+    "embedding_si_sdr": 64.95885348752407,
+    "embedding_stoi": 0.9999987750214114,
+    "embedding_pesq": 4.6196770668029785
+  },
+  "reference": "embedding vs audible edit, recovery vs original recording"
+}

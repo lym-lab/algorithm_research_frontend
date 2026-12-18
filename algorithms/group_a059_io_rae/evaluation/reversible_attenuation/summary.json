@@ -1,0 +1,122 @@
+{
+  "asr_input": "audible single-WAV carrier",
+  "asr_models": {
+    "vosk": {
+      "model": "vosk-model-small-en-us-0.15",
+      "version": "0.3.45"
+    },
+    "whisper": {
+      "revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+      "version": "1.2.1"
+    }
+  },
+  "manifest_sha256": "0f4af569a3997eb7dfaabb73f2fdceed07c574ce148a8047015d38f5fdcfcb0e",
+  "recognizers": {
+    "vosk": {
+      "alpha_30": {
+        "hits_on_clean_recognized_targets": 46,
+        "phrase_hits": 49,
+        "public_edits": 283,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      },
+      "alpha_5": {
+        "hits_on_clean_recognized_targets": 57,
+        "phrase_hits": 61,
+        "public_edits": 287,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      },
+      "mute": {
+        "hits_on_clean_recognized_targets": 0,
+        "phrase_hits": 0,
+        "public_edits": 110,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      },
+      "original": {
+        "hits_on_clean_recognized_targets": 66,
+        "phrase_hits": 66,
+        "public_edits": 284,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      }
+    },
+    "whisper": {
+      "alpha_30": {
+        "hits_on_clean_recognized_targets": 37,
+        "phrase_hits": 37,
+        "public_edits": 196,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      },
+      "alpha_5": {
+        "hits_on_clean_recognized_targets": 67,
+        "phrase_hits": 67,
+        "public_edits": 252,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      },
+      "mute": {
+        "hits_on_clean_recognized_targets": 0,
+        "phrase_hits": 0,
+        "public_edits": 119,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      },
+      "original": {
+        "hits_on_clean_recognized_targets": 73,
+        "phrase_hits": 73,
+        "public_edits": 251,
+        "public_words": 703,
+        "targets": 96,
+        "utterances": 48
+      }
+    }
+  },
+  "recovery": {
+    "alpha_30": {
+      "byte_exact": 48,
+      "median_package_bytes": 16254.0,
+      "riff_fallback": 48,
+      "same_size_pcm": 0,
+      "samples": 48,
+      "sum_package_to_full_wav_ratio": 0.0731222183346034
+    },
+    "alpha_5": {
+      "byte_exact": 48,
+      "median_package_bytes": 9814.0,
+      "riff_fallback": 45,
+      "same_size_pcm": 3,
+      "samples": 48,
+      "sum_package_to_full_wav_ratio": 0.0441473092900582
+    },
+    "mute": {
+      "byte_exact": 48,
+      "median_package_bytes": 51674.0,
+      "riff_fallback": 48,
+      "same_size_pcm": 0,
+      "samples": 48,
+      "sum_package_to_full_wav_ratio": 0.23248421807960196
+    }
+  },
+  "recovery_checks": {
+    "adjacent_and_unsorted_intervals": true,
+    "all_int16_values_per_divisor": 65536,
+    "divisors_and_mute": 30,
+    "incorrect_password_rejected": true,
+    "modified_audio_and_package_rejected": true,
+    "overlap_and_bounds_rejected": true,
+    "stereo_and_noncanonical_metadata": true,
+    "truncated_carrier_rejected": true
+  },
+  "two_interval_utterances": 48,
+  "utterances": 48
+}
