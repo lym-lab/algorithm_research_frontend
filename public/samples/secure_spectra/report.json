@@ -1,0 +1,7 @@
+{
+  "mode": "sign",
+  "input_signature_score": 0.003133646911010146,
+  "note": "评分表示模型对签名的响应，未经校准，不能单独判定声音是否克隆。",
+  "signed_mel_score": 0.9371300339698792,
+  "reconstructed_wav_score": 0.1425798088312149
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "id": "secure_spectra",
+  "title": "SecureSpectra 音频签名",
+  "english": "SecureSpectra",
+  "summary": "对音频频谱生成签名，或计算输入音频的签名响应评分。",
+  "description": "复现 INTERSPEECH 2024 SecureSpectra 的 LibriSpeech 签名与验证网络。输入 WAV 的前 5.44 秒会被转换为 128 维梅尔频谱，由 SignatureNet 生成签名频谱，再经分块 mel_to_stft 与 Griffin-Lim 近似重建为 WAV；VerifierNet 输出签名响应评分。评分未经校准，不能解释为克隆概率，重建后评分可能下降。verify 模式只计算输入频谱的签名响应评分，不做有效性判定。结果文件保留至少一小时，并在后续请求时清理过期文件。完整实现见 algorithms/secure_spectra/。",
+  "team": "A006",
+  "version": "1.0.0",
+  "runtime": "Linux · CPU",
+  "category": "内容水印",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "输入 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 10
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "处理模式",
+      "type": "select",
+      "default": "sign",
+      "required": true,
+      "options": [
+        {
+          "value": "sign",
+          "label": "生成签名"
+        },
+        {
+          "value": "verify",
+          "label": "签名响应评分"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "语音签名示例",
+      "description": "LibriSpeech 示例。签名频谱经分块 mel_to_stft 与 Griffin-Lim 重建为 signed.wav；观察重建后签名响应评分由 0.937 降至 0.143。",
+      "input": {
+        "src": "samples/secure_spectra/original.wav",
+        "kind": "audio",
+        "label": "原始音频"
+      },
+      "output": {
+        "src": "samples/secure_spectra/signed.wav",
+        "kind": "audio",
+        "label": "重建签名音频"
+      },
+      "parameters": {
+        "mode": "sign"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://121.36.84.193/process"
+  }
+}
