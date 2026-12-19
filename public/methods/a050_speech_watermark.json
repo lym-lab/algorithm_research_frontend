@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "id": "a050_speech_watermark",
+  "title": "语音水印嵌入与提取",
+  "english": "A050 · PMSQE Speech Watermarking",
+  "category": "内容水印",
+  "summary": "将文字写入语音，试听嵌入前后的差异，再对比不同干扰下的提取文本和误码率。",
+  "description": "复现 Hernández-Manrique 等在 IberSPEECH 2024 发表的 Integrating the Perceptual PMSQE Loss into DNN-based Speech Watermarking。U-Net 在频谱中写入 512 位消息，CNN 从待测语音中读回消息。可选择加噪、低通或采样点置零，评估恢复效果。请先启动本机算法服务。支持 2.02–30 秒、8–48 kHz 的单声道或双声道整数 PCM WAV。每次处理都嵌入新消息并回读，无法鉴定未知语音的权属。",
+  "team": "刘佳益（个人）",
+  "version": "1.0.0",
+  "runtime": "本机服务 · CPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始语音（PCM WAV，2.02–30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "parameters": [
+    {
+      "name": "text",
+      "type": "text",
+      "label": "水印文本",
+      "default": "BIT-2026",
+      "max_length": 64,
+      "required": true,
+      "help": "最多 64 个 UTF-8 字节。首次体验建议使用默认编号。"
+    },
+    {
+      "name": "model",
+      "type": "select",
+      "label": "模型",
+      "default": "A20PQ",
+      "required": true,
+      "help": "数字为训练干扰概率（%）。PQ 表示训练时加入缩放后的 PMSQE 感知损失。",
+      "options": [
+        {
+          "value": "A0",
+          "label": "A0"
+        },
+        {
+          "value": "A0PQ",
+          "label": "A0PQ"
+        },
+        {
+          "value": "A10",
+          "label": "A10"
+        },
+        {
+          "value": "A10PQ",
+          "label": "A10PQ"
+        },
+        {
+          "value": "A20",
+          "label": "A20"
+        },
+        {
+          "value": "A20PQ",
+          "label": "A20PQ"
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "type": "select",
+      "label": "提取前的干扰",
+      "default": "none",
+      "required": true,
+      "help": "先无干扰运行，再改为低通滤波，观察 BER 的变化。",
+      "options": [
+        {
+          "value": "none",
+          "label": "无干扰"
+        },
+        {
+          "value": "noise",
+          "label": "添加高斯噪声（30 dB）"
+        },
+        {
+          "value": "lowpass",
+          "label": "低通滤波（4 kHz）"
+        },
+        {
+          "value": "drop",
+          "label": "随机置零（每约 2 秒 1,000 点）"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "从 10.44 秒语音中读回 BIT-2026",
+      "description": "依次试听原音和含水印语音。用 A20PQ 无干扰回读时，本次样例的 512 位消息全部正确，PESQ 为 3.88。",
+      "input": {
+        "src": "samples/a050_speech_watermark/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/a050_speech_watermark/watermarked.wav",
+        "kind": "audio",
+        "label": "含水印语音"
+      },
+      "parameters": {
+        "text": "BIT-2026",
+        "model": "A20PQ",
+        "attack": "none"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8016/process"
+  }
+}

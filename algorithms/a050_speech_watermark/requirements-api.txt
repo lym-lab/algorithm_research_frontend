@@ -1,0 +1,9 @@
+# Platform adapter. Training and the optional Gradio demo use requirements.txt.
+torch>=2.2,<3
+numpy>=1.26,<3
+scipy>=1.11,<2
+soundfile>=0.12,<1
+pesq==0.0.4
+fastapi>=0.116,<1
+uvicorn>=0.32,<1
+python-multipart>=0.0.20,<1
