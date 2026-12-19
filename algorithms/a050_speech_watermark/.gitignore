@@ -1,0 +1,7 @@
+data/
+runs/
+checkpoints/*.pt
+__pycache__/
+*.pyc
+.venv/
+*.pkl
