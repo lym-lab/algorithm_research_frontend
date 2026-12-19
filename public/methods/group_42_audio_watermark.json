@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "id": "group_42_audio_watermark",
+  "title": "双声道 LCBC 音频水印",
+  "category": "内容水印",
+  "summary": "基于声道间线性相关性 (LCBC) 的双声道 WAV 抗失同步水印嵌入与盲提取。",
+  "description": "复现 Zong 等人 (World Wide Web, 2022) 提出的双声道抗失同步音频水印方法。首版限定 44.1 kHz、16-bit PCM 双声道 WAV；支持嵌入与独立提取双模式，提取模式可选提供原始每声道采样点数或长度缩放比例以启用受控重分帧。单次处理结果文件在服务端默认保留 1 小时后自动清理。",
+  "team": "第42组",
+  "version": "1.0.0",
+  "runtime": "CPU",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "双声道 WAV 音频 (44.1kHz, 16-bit)",
+      "kind": "audio",
+      "accept": ["audio/wav"],
+      "required": true,
+      "max_mb": 30
+    }
+  ],
+  "parameters": [
+    {
+      "name": "operation",
+      "label": "处理操作",
+      "type": "select",
+      "default": "embed",
+      "required": true,
+      "options": [
+        {"value": "embed", "label": "嵌入水印"},
+        {"value": "extract", "label": "提取水印"}
+      ]
+    },
+    {
+      "name": "payload_hex",
+      "label": "版权ID (8位十六进制，仅嵌入时生效)",
+      "type": "text",
+      "default": "A1B2C3D4",
+      "max_length": 8,
+      "help": "8 位十六进制字符，对应 32-bit 版权标识。"
+    },
+    {
+      "name": "embed_rate_bps",
+      "label": "嵌入速率",
+      "type": "select",
+      "default": "10",
+      "required": true,
+      "options": [
+        {"value": "10", "label": "10 bps"},
+        {"value": "20", "label": "20 bps"}
+      ]
+    },
+    {
+      "name": "pn_seed",
+      "label": "PN 密钥种子",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "required": true
+    },
+    {
+      "name": "t1",
+      "label": "阈值 T1",
+      "type": "number",
+      "default": 0.8,
+      "min": 0,
+      "max": 0.98,
+      "step": 0.01,
+      "required": true,
+      "help": "比特 1 的 LCBC 上限阈值（T0 固定为 0.99）。"
+    },
+    {
+      "name": "boundary_smoothing",
+      "label": "边界平滑（仅嵌入）",
+      "type": "boolean",
+      "default": true,
+      "help": "约 1 ms 的工程后处理，关闭可使用未经平滑的论文复现路径。"
+    },
+    {
+      "name": "original_sample_count",
+      "label": "原始每声道采样点数 (可选，受控重分帧提取)",
+      "type": "integer",
+      "min": 1,
+      "max": 50000000,
+      "required": false,
+      "help": "仅在提取受整体缩放攻击的音频时填写，与长度缩放比例二选一。"
+    },
+    {
+      "name": "length_scale",
+      "label": "长度缩放比例 (可选，受控重分帧提取)",
+      "type": "number",
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.01,
+      "required": false,
+      "help": "接收长度/原始长度（如 0.9 或 1.1），与原始采样点数二选一。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "双声道 WAV 10 bps 水印嵌入样例",
+      "description": "本组用 Python 合成的 16 秒原创电子纯音乐。以 10 bps 嵌入 A1B2C3D4 后应用约 1 ms 边界平滑。PCM16 保存回读后，两组水印均通过同步校验并恢复该 ID。",
+      "input": {
+        "src": "https://159.138.20.89/samples/group_42_audio_watermark/input.wav",
+        "kind": "audio",
+        "label": "原始音频"
+      },
+      "output": {
+        "src": "https://159.138.20.89/samples/group_42_audio_watermark/marked.wav",
+        "kind": "audio",
+        "label": "嵌入后音频"
+      },
+      "parameters": {
+        "operation": "embed",
+        "payload_hex": "A1B2C3D4",
+        "embed_rate_bps": "10",
+        "pn_seed": 42,
+        "t1": 0.8,
+        "boundary_smoothing": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "https://159.138.20.89/process"
+  }
+}

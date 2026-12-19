@@ -1,0 +1,6 @@
+[Unit]
+Description=Renew Let's Encrypt certificates for the watermark site
+
+[Service]
+Type=oneshot
+ExecStart=/opt/watermark-certbot/bin/certbot renew --quiet

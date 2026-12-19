@@ -13,3 +13,14 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# Python virtual environment
+.venv/
+
+# Local experiment files
+backend/data/
+backend/output/
+
+# Python bytecode
+__pycache__/
+*.py[cod]

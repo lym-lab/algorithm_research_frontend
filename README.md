@@ -1,68 +1,55 @@
-# 算法研究平台
+# 第42组 · 双声道 LCBC 音频水印论文复现
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+[公网演示](https://159.138.20.89/#/methods/group_42_audio_watermark) · [方法 JSON](public/methods/group_42_audio_watermark.json) · [算法说明](backend/watermark/README.md) · [云端部署](backend/deploy/README.md) · [实验成果](results_group_42/)
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+| 成员 | v0.2 主责 | 实际贡献 |
+| --- | --- | --- |
+| A · Jiajia796 | 论文核心算法、水印嵌入与提取 | 核心引擎、受控重分帧、演示素材与平滑验证、成果整合，参与后期联调与部署实施 |
+| B · u_Y（提交署名） | 攻击实验、指标统计、可视化、系统平台与云端部署 | 音频 I/O、攻击与评价工具、FastAPI 和前端接入、批量实验与波形展示、初版部署模板，参与后期联调 |
 
-## 文档导航
+后期联调与云端部署由双方协作完成。B 提供初版部署模板，A 参与 ECS 上线、HTTPS 配置与最终交付。
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+## 论文与实现
+
+复现 Tianrui Zong 等发表于 *World Wide Web* 25 (2022), 357–379 的 [Desynchronization-attack-resilient audio watermarking mechanism for stereo signals using the linear correlation between channels](https://doi.org/10.1007/s11280-021-00897-0)。采用论文 DCT/IDCT、声道间 Pearson 相关、Algorithm 1/2、PN 异或加扰和双同步码，支持从 PCM16 WAV 回读独立提取。原音波形仅用于嵌入及可选平滑，受控提取使用已知原始每声道采样点数或整体长度比例。
+
+- [backend/watermark](backend/watermark/) 包含核心算法与配置。
+- [backend/service](backend/service/) 包含 WAV 处理、HTTP 接口和实验工具。
+- [src](src/)、[public/methods](public/methods/) 和 [public/samples](public/samples/group_42_audio_watermark/) 提供网页、方法注册和原创试听样例。
+- [results_group_42](results_group_42/) 包含原实验数据、修订汇总与正式图表。
+- [backend/deploy](backend/deploy/) 包含部署模板和复现步骤。
+
+## 网页与 API
+
+输入为 44.1 kHz、双声道 PCM16 WAV，单文件上限 30 MiB。样例是本组用 Python 程序合成的 16 秒电子音乐。点击“用样例试一试”，选择嵌入并输入 `A1B2C3D4`，可播放、查看波形和下载。重新上传下载的 WAV，切换提取并保持 10 bps、PN seed 42、T1=0.8，即可独立恢复 ID。也可选 20 bps。开启受控重分帧时，原始每声道采样点数和长度比例二选一。
+
+老师平台可导入[方法配置](https://159.138.20.89/methods/group_42_audio_watermark.json)。`POST https://159.138.20.89/process` 接收 multipart 字段 `input_audio`、`method_id=group_42_audio_watermark` 和 JSON 字符串 `parameters`。响应包含 `message` 与 `artifacts`，嵌入返回 WAV、波形 PNG 和 JSON，提取返回 JSON。示例参数：
+
+```json
+{"operation":"embed","payload_hex":"A1B2C3D4","embed_rate_bps":10,"pn_seed":42,"t1":0.8,"boundary_smoothing":true}
+```
+
+独立提取使用 `{"operation":"extract","embed_rate_bps":10,"pn_seed":42,"t1":0.8}`。公网 HTTP 入口跳转 HTTPS，接口和文件使用同一个 HTTPS 地址。
 
 ## 本地运行
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+使用 Python 3.10+ 和 Node.js 22，安装依赖后从仓库根目录启动：
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.service.api:app --host 127.0.0.1 --port 8000
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+在另一个终端执行 `npm ci`、`npm run dev`，打开 Vite 输出的本机地址。仓库内正式方法默认使用云端 API。若要完全本地验证，在本地开发副本把方法 JSON 的 endpoint 改成 `http://127.0.0.1:8000/process`，两份样例来源改回 `samples/group_42_audio_watermark/input.wav` 和 `samples/group_42_audio_watermark/marked.wav`。
 
-```bash
-npm run build
-npm run preview
-```
+## 实验与限制
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+- 16 秒正式样例的 PCM16 回读中，10 bps 恢复 2/2 块，20 bps 恢复 5/5 块，版权 ID 均为 `A1B2C3D4`。
+- 约 1 ms 边界平滑是独立、可关闭的嵌入后处理。样例的边界跳变 P95 从约 0.145 降至 0.033，128 个嵌入帧的判决一致。网页默认开启。
+- G5 的 156 条记录使用 6 段音频、10 bps、关闭平滑。90%/110% Fourier 重采样时，平均同步率从固定分帧 0% 提高到受控分帧 91.7%/100%。独立时间缩放和音调缩放在该批次均未恢复同步，BER 为 N/A。
+- 目前提取依赖已知分帧方式，未实现未知采样起点自动搜索。Coverage 按块序号统计，无法独立确认攻击后重复块的原始身份。SNR 是波形指标。ODG 和论文全部对照实验未复现。
 
-## 使用流程
-
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
-
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
-
-## 接入方法
-
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
-
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
-
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
-
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+[同步率与 BER](results_group_42/attack_sync_ber.png) · [PCM16 波形对比](results_group_42/waveform_compare.png) · [边界平滑](results_group_42/boundary_comparison_g3.png) · [修订汇总表](results_group_42/summary_table_g4.csv)
