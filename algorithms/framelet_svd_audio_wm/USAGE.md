@@ -116,7 +116,7 @@ NOIZEUS 8 kHz 语音的 16 ms 帧使用 `--frame-size 128`，`--payload 120` 对
 
 补测论文表 8 中未纳入默认攻击集的 G.711 时，可在语音命令中添加 `--include-g711`。评估表会分别列出 `g711_alaw` 和 `g711_mulaw`，不要将其中任一结果直接当作论文未注明压扩律的 G.711 结果。
 
-`python scripts\reoptimize_music_cached_quality.py` 校验音乐输入和实现后，对已测 ODG 合格候选重新计算论文规则 BER 并选取 alpha；它复用已记录的近似 ODG，**不重新运行 PEAQ**，也只适用于脚本指定的候选及来源记录。
+
 
 ## 输出文件
 
