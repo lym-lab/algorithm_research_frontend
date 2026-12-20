@@ -77,7 +77,7 @@ py -m venv .venv
 npm install --no-package-lock
 ```
 
-NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖；若运行对应实验，请先阅读[数据说明](algorithms/framelet_svd_audio_wm/DATASETS.md)及[实验记录](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)。
+NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖；实验相关命令、可选依赖和数据准备边界见[算法使用说明](algorithms/framelet_svd_audio_wm/USAGE.md)。
 
 ## 6. 启动与运行
 
@@ -108,7 +108,7 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
 
 此外，项目保留了早期本地实验的汇总 CSV：NOIZEUS 30 条干净语音平均 PESQ 为 3.739、平均 SNR 为 18.269 dB；五段 USAC 替代音乐平均 SNR 为 31.051 dB。它们来自当时保存的实验，不是当前 GitHub 仓库可独立重复生成的完整结果集，仓库未包含原始数据、运行日志、辅助矩阵和输出音频，也不能确认全部结果均由当前 Framelet2X 实现重新生成。
 
-这些结果不是严格论文复现：水印和实验条件存在差异，USAC 样本并非论文原始文件，真实音乐 ODG 未在仓库中保存为可审计结果；外部 PQevalAudio/Octave 结果也不等同于已通过 BS.1387 标准符合性验证。实验细节见[实验汇总](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)，数据来源与限制见[数据说明](algorithms/framelet_svd_audio_wm/DATASETS.md)。
+这些结果不是严格论文复现：水印和实验条件存在差异，USAC 样本并非论文原始文件，真实音乐 ODG 未在仓库中保存为可审计结果；外部 PQevalAudio/Octave 结果也不等同于已通过 BS.1387 标准符合性验证。实验命令与限制见[算法使用说明](algorithms/framelet_svd_audio_wm/USAGE.md)。
 
 ## 8. 验证与已知限制
 
@@ -133,7 +133,5 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
 - [算法接入规范](docs/算法接入规范.md)
 - [算法提交指南](docs/算法提交指南.md)
 - [接入自查清单](docs/接入自查清单.md)
-- [实验汇总](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)
-- [实验数据说明](algorithms/framelet_svd_audio_wm/DATASETS.md)
 - [算法使用说明](algorithms/framelet_svd_audio_wm/USAGE.md)
 - [小组 README 模板](docs/小组README模板.md)
