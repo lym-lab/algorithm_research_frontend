@@ -46,14 +46,14 @@
 | 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
 | --- | --- | --- | --- |
 | `protected_audio` | 音频（`audio/wav`、`audio/mpeg`、`audio/flac` 等） | 是 | 待保护说话人语音 $x$，最大 20 MB，建议 1–15 秒清晰人声 |
-| `target_audio` | 音频（`audio/wav`、`audio/mpeg`、`audio/flac` 等） | 否 | 攻击与恢复约定的目标参考说话人语音 $y$（可选，**留空时后端自动使用内置异性参考音 `VCTK p298`**） |
+| `target_audio` | 音频（`audio/wav`、`audio/mpeg`、`audio/flac` 等） | 否 | 攻击与恢复约定的目标参考说话人语音 $y$（可选，**留空时后端自动从内置男/女参考池中挑选声纹距离最远的说话人**） |
 | `content_audio` | 音频（`audio/wav`、`audio/mpeg`、`audio/flac` 等） | 否 | 用于演示 One-shot VC 克隆对比的内容语音 $u$（可选，**留空时后端自动使用内置内容音 `VCTK p225`**） |
 
 | 参数字段 | 类型 | 默认值与范围 | 作用 |
 | --- | --- | --- | --- |
 | `mode` | `select` | `full_pipeline`（可选 `protect_only`、`recover_only`） | 选择完整保护+恢复+VC对比，或仅保护/仅恢复 |
 | `approach` | `select` | `emb`（可选 `emb` / `e2e` / `fb`） | 选择论文 Section II-B/C/D 的三种攻击与恢复方法 |
-| `eps` | `number` | `0.35`（`0.05`–`0.6`，步长 `0.05`） | 梅尔谱空间 `tanh` 平滑限幅预算 |
+| `eps` | `number` | `0.4`（`0.05`–`0.7`，步长 `0.05`） | 梅尔谱空间 `tanh` 平滑限幅预算（VCTK 建议 `0.35–0.40`，域外/野生录音建议 `0.45–0.55`） |
 | `lam` | `number` | `0.5`（`0.1`–`2.0`，步长 `0.1`） | 论文损失函数平衡超参数 $\lambda$ |
 | `n_iters` | `integer` | `1500`（`100`–`1500`） | 攻击与恢复迭代步数（论文默认 1500 步） |
 | `robust_eot` | `boolean` | `false` | 开启改进版 EoT 可微压缩模拟优化 |
