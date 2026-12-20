@@ -113,21 +113,21 @@
   ],
   "examples": [
     {
-      "title": "① 一图看懂完整案例（保护阻断 + 授权恢复全流程）",
-      "description": "完整真实案例（VCTK p269 女声 → 目标 p298 男声，End-to-end 1500 步，与论文主观听测采用同一方法）：左方可试听原始待保护语音 x；右方仪表盘一眼展示全部效果——加入扰动后白盒克隆相似度从 0.868 骤降至 0.335（降幅 61%，彻底阻断克隆），经授权恢复后重新回升至 0.847，同时语音质量 PESQ 从 2.62 跃升至 3.41（+0.79）。",
+      "title": "① 一图看懂完整案例（白盒 + 真人级黑盒 FreeVC 全流程）",
+      "description": "完整真实案例（VCTK p253 女声 → 目标 p281 男声，1500 步）：左方可试听原始待保护女声 x；右方仪表盘同时展示白盒 AdaIN-VC（0.818 → 0.427 → 0.655）与录音棚级黑盒 FreeVC（0.748 → 0.495 → 0.692）的完整阻断与授权恢复效果，恢复后 PESQ 从 1.62 跃升至 3.12。",
       "input": {
         "src": "samples/group_a069_recoverable_vc/input_x.wav",
         "kind": "audio",
-        "label": "原始待保护语音 (VCTK p269 女声)"
+        "label": "原始待保护语音 (VCTK p253 女声)"
       },
       "output": {
         "src": "samples/group_a069_recoverable_vc/showcase_overview.png",
         "kind": "image",
-        "label": "保护阻断与授权恢复完整效果总览"
+        "label": "白盒与黑盒 FreeVC 防御恢复总览"
       },
       "parameters": {
         "mode": "full_pipeline",
-        "approach": "e2e",
+        "approach": "fb",
         "eps": 0.35,
         "lam": 0.5,
         "n_iters": 1500,
@@ -136,22 +136,22 @@
       }
     },
     {
-      "title": "② 听觉实测：保护前 vs 保护后的 VC 克隆音色对比",
-      "description": "对比 One-shot VC 克隆未保护语音与保护后语音的实际听感：左侧清晰克隆出原女声 p269 的明亮音色（Sim=0.868）；右侧保护后克隆音色明显变沉、向目标男声/异音偏离（Sim 暴跌至 0.335），肉耳可清晰分辨克隆失败。",
+      "title": "② 真人级听觉实测：保护前 vs 保护后的 FreeVC 克隆对比",
+      "description": "使用现代高保真黑盒模型 FreeVC（VITS + WavLM 神经声码器）克隆同一句英文 “He is delighted, and he has every right to be.”：左侧清晰逼真地克隆出原女声 p253（Sim=0.780）；右侧经对抗保护后，克隆音色立刻变沉沙哑、明显偏离原说话人（Sim 暴跌至 0.339），肉耳一听即知克隆失败。",
       "input": {
-        "src": "samples/group_a069_recoverable_vc/vc_chou_oi.wav",
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_oi.wav",
         "kind": "audio",
-        "label": "未保护时的 VC 克隆输出 (OI, Sim=0.868)"
+        "label": "未保护时的 FreeVC 克隆输出 (OI, Sim=0.780)"
       },
       "output": {
-        "src": "samples/group_a069_recoverable_vc/vc_chou_ai.wav",
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_ai_strong.wav",
         "kind": "audio",
-        "label": "保护后的 VC 克隆输出 (AI, Sim=0.335)"
+        "label": "保护后的 FreeVC 克隆输出 (AI, Sim=0.339)"
       },
       "parameters": {
         "mode": "full_pipeline",
-        "approach": "e2e",
-        "eps": 0.35,
+        "approach": "emb",
+        "eps": 0.5,
         "lam": 0.5,
         "n_iters": 1500,
         "robust_eot": false,
@@ -159,21 +159,21 @@
       }
     },
     {
-      "title": "③ 听觉实测：保护态 vs 授权恢复后的 VC 克隆对比",
-      "description": "授权方在不知原音 x 的前提下，仅凭约定参考音 y 优化恢复扰动 δ'，重新输入 VC 后声纹相似度从 0.335 大幅反弹至 0.847（+0.512），原女声 p269 的音色特征清晰复原。",
+      "title": "③ 真人级听觉实测：保护态 vs 授权恢复后的 FreeVC 克隆对比",
+      "description": "在黑盒 FreeVC 场景下（Feedback 1500 步，eps=0.35）：左侧保护态克隆输出明显偏离原音色（Sim=0.495，低于 0.657 阈值）；右侧经授权恢复优化后重新输入 FreeVC，声音重新变得清亮自然并准确还原原女声特征（Sim 回升至 0.692，跨回阈值之上）。",
       "input": {
-        "src": "samples/group_a069_recoverable_vc/vc_chou_ai.wav",
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_ai.wav",
         "kind": "audio",
-        "label": "保护后的 VC 克隆输出 (AI, Sim=0.335)"
+        "label": "保护后的 FreeVC 克隆输出 (AI, Sim=0.495)"
       },
       "output": {
-        "src": "samples/group_a069_recoverable_vc/vc_chou_ri.wav",
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_ri.wav",
         "kind": "audio",
-        "label": "授权恢复后的 VC 克隆输出 (RI, Sim=0.847)"
+        "label": "授权恢复后的 FreeVC 克隆输出 (RI, Sim=0.692)"
       },
       "parameters": {
         "mode": "full_pipeline",
-        "approach": "e2e",
+        "approach": "fb",
         "eps": 0.35,
         "lam": 0.5,
         "n_iters": 1500,
