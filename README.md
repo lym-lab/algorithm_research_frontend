@@ -25,13 +25,14 @@
 
 算法代码使用低频 Framelet 系数、4×4 矩阵和 SVD 嵌入重复二值水印，并支持依赖辅助数据的非盲提取。项目还包含攻击模拟、SNR/BER 计算、实验脚本和 alpha 搜索；平台服务负责 WAV 输入、参数校验、水印处理及结果下载。
 
-| 功能                                          | 完成状态         | 实现位置与验证方式                                                                                                                  |
-| --------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Framelet-SVD 水印嵌入与非盲提取               | 已实现           | `algorithms/framelet_svd_audio_wm/src/framelet_svd_audio_wm/`；Python 单元测试见 `algorithms/framelet_svd_audio_wm/tests/unit/` |
-| 本机 HTTP 演示服务                            | 已实现           | `algorithms/framelet_svd_audio_wm/service.py`；前端方法配置见 `public/methods/framelet_svd_audio.json`                          |
-| 攻击、SNR/BER 与实验脚本                      | 已实现           | `algorithms/framelet_svd_audio_wm/experiments/`、`scripts/`                                                                     |
-| 论文中的完整自适应流程及浊音帧方案            | 未由平台接口实现 | 平台使用固定 alpha 和全帧嵌入，不进行自适应搜索                                                                                     |
-| 与论文工具校准的 Framelet 实现和音乐 ODG 评估 | 尚未完成         | 详见[实验记录](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)                                                                      |
+| 功能                                           | 完成状态         | 实现位置与验证方式                                                                                                                        |
+| ---------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Framelet-SVD 水印嵌入与非盲提取                | 已实现           | `algorithms/framelet_svd_audio_wm/src/framelet_svd_audio_wm/`；Python 测试包含完美重构、Parseval 性质和嵌入/提取       |
+| 本机 HTTP 演示服务                             | 已实现           | `algorithms/framelet_svd_audio_wm/service.py`；前端方法配置见 `public/methods/framelet_svd_audio.json`                              |
+| 攻击、SNR/BER、实验及两级 alpha 搜索           | 已实现           | `algorithms/framelet_svd_audio_wm/experiments/`、`scripts/`；平台接口仍仅使用固定 alpha                                             |
+| Framelet2X `filters1` 实现                     | 已按公开公式实现 | 滤波器、半采样对称边界和带通端点归一化已有公式测试，但尚未与 MATLAB/Octave 官方输出交叉验证                                                |
+| PESQ 与外部 ODG/PEAQ 接入                      | 接口已实现       | 支持可选 PESQ 包及可注入 ODG evaluator；附带 PQevalAudio/Octave 适配器，但仓库不包含 PEAQ 引擎                                            |
+| 论文中的完整自适应流程、浊音帧方案和标准化评估 | 未完全复现       | 实验 CLI 支持自适应搜索和语音浊音帧；平台接口仍使用全帧固定 alpha，且现有历史结果未经过完整独立复现与标准符合性验证 |
 
 ## 4. 输入、输出与参数
 
@@ -105,11 +106,13 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
 | ------------------ | ---------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | 平台合成音水印示例 | [原始合成音](public/samples/audio_original.wav) | [水印音频](public/samples/framelet_svd_audio/watermarked.wav) | `alpha=0.05`，帧长 `512`，12 位，种子 `2026` | 此仓库提供的样例输出 SNR 约 24.28 dB，无攻击 BER 为 0；该合成样例不代表真实语音或音乐效果 |
 
-此外，项目曾对 NOIZEUS 干净语音和本地 USAC 替代音乐样本运行近似实验。NOIZEUS 30 条语音实验平均 PESQ 为 3.739、平均 SNR 为 18.269 dB；五段 USAC 替代音乐样本平均 SNR 为 31.051 dB。它们不是严格论文复现：Framelet 实现和实验条件存在差异，USAC 样本并非论文原始文件，真实音乐 ODG 未测量。实验细节见[实验汇总](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)，数据来源与限制见[数据说明](algorithms/framelet_svd_audio_wm/DATASETS.md)。
+此外，项目保留了早期本地实验的汇总 CSV：NOIZEUS 30 条干净语音平均 PESQ 为 3.739、平均 SNR 为 18.269 dB；五段 USAC 替代音乐平均 SNR 为 31.051 dB。它们来自当时保存的实验，不是当前 GitHub 仓库可独立重复生成的完整结果集，仓库未包含原始数据、运行日志、辅助矩阵和输出音频，也不能确认全部结果均由当前 Framelet2X 实现重新生成。
+
+这些结果不是严格论文复现：水印和实验条件存在差异，USAC 样本并非论文原始文件，真实音乐 ODG 未在仓库中保存为可审计结果；外部 PQevalAudio/Octave 结果也不等同于已通过 BS.1387 标准符合性验证。实验细节见[实验汇总](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)，数据来源与限制见[数据说明](algorithms/framelet_svd_audio_wm/DATASETS.md)。
 
 ## 8. 验证与已知限制
 
-- **本次文档修改的验证**：已执行 `git diff --check`；本次没有运行代码测试或前端构建。
+- **当前验证结果**：已执行 `git diff --check`；算法目录下 50 项 Python 测试全部通过，根目录 6 项前端契约测试全部通过，`npm run build` 成功。
 - **可执行的测试命令**（从仓库根目录运行）：
 
   ```powershell
@@ -120,7 +123,7 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
   npm run build
   ```
 - **接口可用性**：算法服务为本机演示服务；只有在本地启动服务和前端后才能使用，未提供公网接口。
-- **已知限制**：平台接口使用固定 alpha、随机二值水印和全帧嵌入，不包含论文自适应搜索或浊音帧方案。提取是非盲的，需要 JSON 报告中的辅助矩阵。项目 Framelet 滤波器及边界处理尚未与论文工具逐项校准，平台接口不测量 PESQ、ODG 等感知指标。
+- **已知限制**：平台接口使用固定 alpha、随机二值水印和全帧嵌入，不包含实验 CLI 中的自适应搜索或语音浊音帧方案。提取是非盲的，需要 JSON 报告中的辅助矩阵。当前默认 Framelet 按公开 Framelet2X `filters1` 公式、半采样对称边界和带通端点归一化实现，已有独立公式测试，但尚未与官方工具输出逐项校准；平台接口不测量 PESQ、ODG 等感知指标。
 - **结果解释**：实验结果和样例不能直接视为论文结果，不保证不可感知性、版权确权或安全性。原始数据库、论文全文和用户音频不随仓库发布；请按各自许可获取和使用数据。
 - **运行注意**：不要在不可信网站或共享机器上运行本机服务。外网部署前需另行设计认证、隔离和资源限制；浏览器取消请求不保证中止服务端计算。
 
