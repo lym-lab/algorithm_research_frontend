@@ -8,7 +8,7 @@
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | 组号               | A057                                                                                                                     |
 | 选题名称           | *An Adaptive Embedding Approach for High Imperceptible and Robust Audio Watermarking Using Framelet Transform and SVD* |
-| 成员               | 石江南，GitHub 用户名 [renaj-shi](https://github.com/renaj-shi)                                                           |
+| 成员及分工         | 石江南（GitHub：[renaj-shi](https://github.com/renaj-shi)）：论文调研、算法复现、实验、平台接入及文档                  |
 | 方法 ID            | `framelet_svd_audio`                                                                                                   |
 | 本组仓库与提交分支 | [renaj-shi/A057-framelet-svd-audio-wm](https://github.com/renaj-shi/A057-framelet-svd-audio-wm)，`main`                 |
 
@@ -17,8 +17,10 @@
 ## 2. 论文与代码来源
 
 - **论文**：Kasetty Praveen Kumar、Aniruddha Kanhe，*An Adaptive Embedding Approach for High Imperceptible and Robust Audio Watermarking Using Framelet Transform and SVD*，2023，[DOI: 10.1007/s00034-023-02382-7](https://doi.org/10.1007/s00034-023-02382-7)。
+- **对照 baseline**：Ali Al-Haj，*An imperceptible and robust audio watermarking algorithm*，*EURASIP Journal on Audio, Speech, and Music Processing*，2014，[DOI: 10.1186/s13636-014-0037-2](https://doi.org/10.1186/s13636-014-0037-2)。本仓库的 Haar DWT-SVD 对照实现仅使用其公开描述的变换思路和固定缩放方式，精确子带、块布局与判决过程未做逐式核验，不宣称为逐式复现。
 - **平台前端来源**：[algorithm_research_frontend](https://github.com/lym-lab/algorithm_research_frontend)。本仓库未记录固定的上游提交版本。
 - **本组算法代码**：[algorithms/framelet_svd_audio_wm](algorithms/framelet_svd_audio_wm)，平台方法配置：[framelet_svd_audio.json](public/methods/framelet_svd_audio.json)。
+- **本组修改**：以 Framelet2X `filters1` 替换 DWT 对照方案，保持 4×4 SVD 嵌入与非盲提取接口，并增加论文式逐帧门限、多数表决、浊音帧选择、两级 alpha 搜索、攻击评估和本机 HTTP 适配。
 - **许可证与引用**：仓库未提供单独的 LICENSE 文件。使用第三方依赖或平台代码时，请分别遵守其上游许可；学术引用请引用上述论文及所用数据集的发布方说明。
 
 ## 3. 本组实现内容
@@ -59,8 +61,9 @@
 ## 5. 环境与安装
 
 - **操作系统**：提供 Windows PowerShell 命令；其他系统可按相同依赖自行调整路径。
-- **运行环境**：Python 3.10+、Node.js 22+；仅需 CPU，不要求 GPU 或 CUDA。
+- **已验证环境**：Windows，Python 3.13.7、Node.js 24.13.1、npm 11.8.0；声明的兼容范围为 Python 3.10+、Node.js 22+。仅需 CPU，不要求 GPU 或 CUDA。
 - **Python 依赖**：见 [`requirements.txt`](algorithms/framelet_svd_audio_wm/requirements.txt)，包括 Flask、NumPy、SciPy、Pandas 和 pytest。
+- **实际验证版本**：Flask 3.1.3、NumPy 2.5.5、SciPy 1.18.1、Pandas 3.1.2、pytest 9.2.0；依赖约束以 `requirements.txt` 为准。
 - **前端依赖**：由根目录 `package.json` 管理。
 - **资源要求**：未测定或规定最低内存、CPU 型号要求。
 
@@ -104,7 +107,9 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
 
 | 样例               | 输入链接                                       | 输出链接                                                     | 参数                                               | 观察重点                                                                                  |
 | ------------------ | ---------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| 平台合成音水印示例 | [原始合成音](public/samples/audio_original.wav) | [水印音频](public/samples/framelet_svd_audio/watermarked.wav) | `alpha=0.05`，帧长 `512`，12 位，种子 `2026` | 此仓库提供的样例输出 SNR 约 24.28 dB，无攻击 BER 为 0；该合成样例不代表真实语音或音乐效果 |
+| 平台合成音水印示例 | [原始合成音](public/samples/audio_original.wav) | [水印音频](public/samples/framelet_svd_audio/watermarked.wav) | `alpha=0.05`，帧长 `512`，12 位，种子 `2026` | 此仓库提供的样例输出 SNR 约 24.28 dB，无攻击 BER 为 0；输入与输出均可公开展示，该合成样例不代表真实语音或音乐效果 |
+
+该方法对应的输入/输出样例约为 0.55 MB，低于提交指南建议的 20 MB 上限。仓库不包含算法权重、服务凭据、运行环境或用户任务文件。
 
 此外，项目保留了早期本地实验的汇总 CSV：NOIZEUS 30 条干净语音平均 PESQ 为 3.739、平均 SNR 为 18.269 dB；五段 USAC 替代音乐平均 SNR 为 31.051 dB。它们来自当时保存的实验，不是当前 GitHub 仓库可独立重复生成的完整结果集，仓库未包含原始数据、运行日志、辅助矩阵和输出音频，也不能确认全部结果均由当前 Framelet2X 实现重新生成。
 
@@ -123,6 +128,7 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
   npm run build
   ```
 - **接口可用性**：算法服务为本机演示服务；只有在本地启动服务和前端后才能使用，未提供公网接口。
+- **资源与耗时**：平台演示在 CPU 上运行；处理时长随音频帧数、水印长度和 SVD 计算量增长，未规定最低硬件配置，也未设置服务端取消接口。
 - **已知限制**：平台接口使用固定 alpha、随机二值水印和全帧嵌入，不包含实验 CLI 中的自适应搜索或语音浊音帧方案。提取是非盲的，需要 JSON 报告中的辅助矩阵。当前默认 Framelet 按公开 Framelet2X `filters1` 公式、半采样对称边界和带通端点归一化实现，已有独立公式测试，但尚未与官方工具输出逐项校准；平台接口不测量 PESQ、ODG 等感知指标。
 - **结果解释**：实验结果和样例不能直接视为论文结果，不保证不可感知性、版权确权或安全性。原始数据库、论文全文和用户音频不随仓库发布；请按各自许可获取和使用数据。
 - **运行注意**：不要在不可信网站或共享机器上运行本机服务。外网部署前需另行设计认证、隔离和资源限制；浏览器取消请求不保证中止服务端计算。
