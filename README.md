@@ -148,9 +148,9 @@ npm install
 
 | 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
 | --- | --- | --- | --- | --- |
-| ① 完整案例总览 | [`input_x.wav`](public/samples/group_a069_recoverable_vc/input_x.wav) | [`showcase_overview.png`](public/samples/group_a069_recoverable_vc/showcase_overview.png) | `fb, eps=0.35, 1500步` | 白盒 `0.818→0.427→0.655` + 黑盒 FreeVC `0.748→0.495→0.692`、PESQ `1.62→3.12` |
-| ② 真人级 FreeVC 防御对比 | [`vc_freevc_oi.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_oi.wav) | [`vc_freevc_ai_strong.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_ai_strong.wav) | `emb, eps=0.50, 1500步` | 录音棚级 FreeVC 克隆对比：清晰女声 (`0.780`) → 保护后明显沙哑变沉 (`0.339`) |
-| ③ 真人级 FreeVC 恢复对比 | [`vc_freevc_ai.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_ai.wav) | [`vc_freevc_ri.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_ri.wav) | `fb, eps=0.35, 1500步` | 保护态 (`0.495`) → 授权恢复后重新还原清亮原女声 (`0.692`) |
+| ① 案例总览 | [`input_x.wav`](public/samples/group_a069_recoverable_vc/input_x.wav) | [`showcase_overview.png`](public/samples/group_a069_recoverable_vc/showcase_overview.png) | `fb, eps=0.35, 1500步` | 白盒 `0.818→0.427→0.655`、黑盒 FreeVC `0.748→0.495→0.692`、PESQ `1.62→3.12` |
+| ② FreeVC 保护对比 | [`vc_freevc_oi.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_oi.wav) | [`vc_freevc_ai_strong.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_ai_strong.wav) | `emb, eps=0.50, 1500步` | 对比原始输入 (`0.780`) 与保护输入 (`0.339`) 的 FreeVC 转换输出 |
+| ③ FreeVC 恢复对比 | [`vc_freevc_ai.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_ai.wav) | [`vc_freevc_ri.wav`](public/samples/group_a069_recoverable_vc/vc_freevc_ri.wav) | `fb, eps=0.35, 1500步` | 对比保护态 (`0.495`) 与授权恢复后 (`0.692`) 的 FreeVC 转换输出 |
 | ④ 全量复现与抗压缩对比 | [`benchmark_bars_paper.png`](public/samples/group_a069_recoverable_vc/benchmark_bars_paper.png) | [`compression_comparison.png`](public/samples/group_a069_recoverable_vc/compression_comparison.png) | 20 组 VCTK / 7 信道 | 完整 Table I/II 复现柱状图与真实压缩退化/改进对比 |
 
 ### 7.2 论文主实验定量复现结果（20 组 VCTK 异性配对，1500 步）
