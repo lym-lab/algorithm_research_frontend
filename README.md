@@ -12,7 +12,7 @@
 | 方法 ID            | `framelet_svd_audio`                                                                                                   |
 | 本组仓库与提交分支 | [renaj-shi/A057-framelet-svd-audio-wm](https://github.com/renaj-shi/A057-framelet-svd-audio-wm)，`main`                 |
 
-项目提供基于 Framelet 和 SVD 的 WAV 水印嵌入与非盲提取示例。当前平台接口采用固定嵌入强度、随机二值水印并处理全部帧，主要用于本机演示和算法实验，不等同于论文完整自适应方案。
+项目提供基于 Framelet 和 SVD 的 WAV 水印嵌入与非盲提取示例。当前平台接口采用固定嵌入强度、随机二值水印并处理全部帧，主要用于本机演示和算法实验。
 
 ## 2. 论文与代码来源
 
