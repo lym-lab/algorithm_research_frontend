@@ -155,7 +155,7 @@ npm run dev
 
 - 标准前端（仓库根目录）：`npm test` 6 项测试全部通过；`npm run build` 构建成功；三份本组方法配置均通过 `validateManifest` 校验、默认参数通过 `validateParameters` 校验、样例路径均可访问。
 - 算法服务（`cd algorithms/app && python -m pytest tests`）：12 项测试全部通过，其中新增 3 项覆盖 `/api/process/{method}` 契约（成功响应字段与 artifact 类型、参数与文件名传递、结果音频与报告可下载、CORS 响应与预检、缺文件/坏 JSON/未知方法/method_id 不一致/非法后缀/超大文件/适配器 400 与 503 错误映射），适配器打桩，不占 GPU。
-- 真实推理验证：使用真实适配器经 `POST /api/process/{method}` 处理同一段样例音频，三个方法均返回 200 与 `audio` + `json` 两个 artifact，音频与报告均可下载，指标与第 7 节样例一致（记录于[三方法对接与验收清单](algorithms/docs/三方法对接与验收清单.md)）。
+- 真实推理验证：使用真实适配器经 `POST /api/process/{method}` 处理同一段样例音频，三个方法均返回 200 与 `audio` + `json` 两个 artifact，音频与报告均可下载；MelShield 比特错误 0/32、AWARE 比特错误 0/20，指标与第 7 节样例一致（POP 与 AWARE 含随机采样，重建损失、PESQ 在小数位内略有波动，记录于[三方法对接与验收清单](algorithms/docs/三方法对接与验收清单.md)）。
 - 未执行整页浏览器截图的视觉回归；页面正确性依据契约测试、构建与接口联调判断。
 
 **接口可用性与运行条件**
