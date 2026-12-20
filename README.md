@@ -148,9 +148,9 @@ npm install
 
 | 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
 | --- | --- | --- | --- | --- |
-| ① 完整案例总览 | [`input_x.wav`](public/samples/group_a069_recoverable_vc/input_x.wav) | [`showcase_overview.png`](public/samples/group_a069_recoverable_vc/showcase_overview.png) | `emb, eps=0.35, 1500步` | 一图看清相似度 `0.829→0.483→0.793` 与 PESQ `2.71→2.93` |
-| ② 主动防御克隆对比 | [`vc_chou_oi.wav`](public/samples/group_a069_recoverable_vc/vc_chou_oi.wav) | [`vc_chou_ai.wav`](public/samples/group_a069_recoverable_vc/vc_chou_ai.wav) | `emb, eps=0.35, 1500步` | 对比试听保护前（像原说话人）vs 保护后（音色偏离、阻断克隆） |
-| ③ 授权恢复克隆对比 | [`vc_chou_ai.wav`](public/samples/group_a069_recoverable_vc/vc_chou_ai.wav) | [`vc_chou_ri.wav`](public/samples/group_a069_recoverable_vc/vc_chou_ri.wav) | `emb, eps=0.35, 1500步` | 对比试听授权恢复后原说话人音色显著回归 |
+| ① 完整案例总览 | [`input_x.wav`](public/samples/group_a069_recoverable_vc/input_x.wav) | [`showcase_overview.png`](public/samples/group_a069_recoverable_vc/showcase_overview.png) | `e2e, eps=0.35, 1500步` | 一图看清相似度 `0.868→0.335→0.847`（降幅 61%）与 PESQ `2.62→3.41` |
+| ② 主动防御克隆对比 | [`vc_chou_oi.wav`](public/samples/group_a069_recoverable_vc/vc_chou_oi.wav) | [`vc_chou_ai.wav`](public/samples/group_a069_recoverable_vc/vc_chou_ai.wav) | `e2e, eps=0.35, 1500步` | 对比试听保护前（明亮女声 p269）vs 保护后（音色明显偏沉失真、克隆失败） |
+| ③ 授权恢复克隆对比 | [`vc_chou_ai.wav`](public/samples/group_a069_recoverable_vc/vc_chou_ai.wav) | [`vc_chou_ri.wav`](public/samples/group_a069_recoverable_vc/vc_chou_ri.wav) | `e2e, eps=0.35, 1500步` | 对比试听授权恢复后原女声 p269 音色清晰回归（Sim 回升至 0.847） |
 | ④ 全量复现与抗压缩对比 | [`benchmark_bars_paper.png`](public/samples/group_a069_recoverable_vc/benchmark_bars_paper.png) | [`compression_comparison.png`](public/samples/group_a069_recoverable_vc/compression_comparison.png) | 20 组 VCTK / 7 信道 | 完整 Table I/II 复现柱状图与真实压缩退化/改进对比 |
 
 ### 7.2 论文主实验定量复现结果（20 组 VCTK 异性配对，1500 步）
