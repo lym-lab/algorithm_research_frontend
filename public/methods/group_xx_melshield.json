@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "id": "group_xx_melshield",
+  "title": "MelShield：Mel 域扩频语音水印",
+  "english": "MelShield: Robust Mel-Domain Audio Watermarking",
+  "category": "内容水印",
+  "summary": "在生成语音的 Mel 频谱上叠加密钥驱动的扩频水印，再由 DiffWave 声码器合成含水印语音；支持 32 位载荷，验证为非盲。",
+  "description": "复现 MelShield: Robust Mel-Domain Audio Watermarking for Provenance Attribution of AI Generated Synthesized Speech（ACISP 2026，作者仓库 RaynorYutongJin/Mel_Shield）。流程：原始语音转为 80 维 Mel，在 freq_start–freq_end（默认 20–55）号 Mel 频点按强度 alpha 叠加密钥 key 驱动的扩频水印，再送入冻结的 DiffWave LJSpeech 22.05 kHz 声码器合成波形，声码器权重不修改。输入 0.3–30 秒语音（wav / mp3 / m4a / flac / ogg，≤20 MB）；输出 22.05 kHz WAV 与 JSON 处理报告，报告含期望/解码比特、比特错误、PESQ/STOI 与耗时。限制：验证为非盲水印，解码需要保护时保存的干净 Mel 与同一密钥，不能仅凭音频盲检；PESQ 相对原始输入约 3.6，主要来自 DiffWave 重合成（水印自身约 4.25），强噪声下需提高 alpha（≥0.05）才能保持低比特错误。",
+  "team": "第XX组",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CUDA GPU",
+  "inputs": [
+    { "name": "audio", "label": "原始语音", "kind": "audio", "accept": ["audio/*"], "required": true, "max_mb": 20 }
+  ],
+  "parameters": [
+    { "name": "alpha", "label": "水印强度 alpha", "type": "number", "default": 0.02, "min": 0.005, "max": 0.1, "step": 0.005, "required": true, "help": "越大越抗噪，音质损失越大；默认 0.02。" },
+    { "name": "key", "label": "密钥 key", "type": "integer", "default": 1234, "min": 0, "required": true, "help": "非负整数；解码需要同一密钥。" },
+    { "name": "freq_start", "label": "频段起点（Mel bin）", "type": "integer", "default": 20, "min": 0, "max": 79, "required": true, "help": "嵌入频段起始 Mel 频点，需小于频段终点。" },
+    { "name": "freq_end", "label": "频段终点（Mel bin）", "type": "integer", "default": 55, "min": 1, "max": 80, "required": true, "help": "嵌入频段结束 Mel 频点，需大于频段起点。" },
+    { "name": "bits", "label": "载荷（0/1 字符串，可选）", "type": "text", "default": "", "max_length": 256, "required": false, "help": "留空时按 seed 生成 32 位载荷；填写时仅接受 0/1，长度 4–256 位。" },
+    { "name": "seed", "label": "随机种子 seed", "type": "integer", "default": 1234, "min": 0, "required": true, "help": "控制 bits 留空时的载荷生成与 DiffWave 采样，不影响水印密钥。" }
+  ],
+  "examples": [
+    {
+      "title": "9.66 秒英文语音的 MelShield 保护",
+      "description": "输入为 LJSpeech LJ001-0001（9.66 秒，22,050 Hz）。左：原始语音；右：MelShield 保护后音频（alpha=0.02、key=1234、频段 20–55，经 DiffWave 声码器重合成）。实测 32 位载荷 11100100001010101110100111111111 非盲解码 0 比特错误，PESQ 3.604、STOI 0.9636（相对原始输入，含 DiffWave 声码器失真）。",
+      "input": { "src": "samples/group_xx_melshield/input.wav", "kind": "audio", "label": "原始语音" },
+      "output": { "src": "samples/group_xx_melshield/output.wav", "kind": "audio", "label": "MelShield 保护后语音" },
+      "parameters": { "alpha": 0.02, "key": 1234, "freq_start": 20, "freq_end": 55, "seed": 1234 }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/api/process/melshield" }
+}

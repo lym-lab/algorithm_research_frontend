@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "group_xx_pop",
+  "title": "POP：语音克隆主动防御扰动",
+  "english": "POP: Pivotal Objective Perturbation",
+  "category": "主动防御",
+  "summary": "发布前对语音叠加 L∞ 受限对抗扰动，降低 VITS 代理模型的 Mel 重构损失，干扰基于该语音的微调克隆；不携带载荷。",
+  "description": "复现 Mitigating Unauthorized Speech Synthesis for Voice Protection（Zhang et al., LAMPS@CCS 2024, arXiv:2410.20742，作者仓库 wxzyd123/Pivotal_Objective_Perturbation）。目标与官方 protect.py 一致：对波形做符号梯度更新，最小化单说话人 VITS 代理模型（官方 LJSpeech 权重 pretrained_ljs.pth 的 posterior encoder + waveform decoder）对受保护音频的 Mel 重构损失。mode=POP 仅扰动固定首段补丁（8192 采样点，论文默认）；mode=ESP 扰动整段音频（约慢 5–7 倍、PESQ 约 1.25，仅作对照）。输入 0.5–20 秒语音（wav / mp3 / m4a / flac / ogg，≤20 MB）；输出 22.05 kHz WAV 与 JSON 处理报告，报告含代理重构损失、扰动 L∞、SNR、PESQ/STOI 与耗时。限制：无载荷，验证比较受保护音频与干净样本的代理 Mel 重构损失，损失更低即判定保护仍在；强压缩、重录或重采样可能洗掉扰动；文本、时长、对齐与 flow 不在梯度路径上。",
+  "team": "第XX组",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CUDA GPU",
+  "inputs": [
+    { "name": "audio", "label": "原始语音", "kind": "audio", "accept": ["audio/*"], "required": true, "max_mb": 20 }
+  ],
+  "parameters": [
+    { "name": "epsilon", "label": "扰动预算 ε（L∞）", "type": "number", "default": 0.031, "min": 0.001, "max": 0.1, "step": 0.001, "required": true, "help": "论文默认 8/255≈0.0314；越大保护越强、音质越差。" },
+    { "name": "mode", "label": "扰动模式", "type": "select", "default": "POP", "required": true, "options": [{ "value": "POP", "label": "POP（固定首段补丁，论文默认）" }, { "value": "ESP", "label": "ESP（整段扰动，慢，仅作对照）" }], "help": "POP 只改首段 8192 采样点；ESP 对整段做逐帧扰动。" },
+    { "name": "steps", "label": "优化步数", "type": "integer", "default": 200, "min": 10, "max": 1000, "step": 1, "required": true, "help": "符号梯度更新步数；200 步通常约 8–21 秒（随 GPU 功耗状态波动）。" }
+  ],
+  "examples": [
+    {
+      "title": "POP 模式保护 9.66 秒英文语音",
+      "description": "输入为 LJSpeech LJ001-0001（9.66 秒，22,050 Hz）。左：原始语音；右：POP 模式保护后音频（ε=0.031、200 步，仅扰动首段 8192 采样点）。实测 PESQ 3.857、STOI 0.993，代理 VITS 的 Mel 重构损失 0.4885 → 0.3058（↓37.4%），扰动 L∞ 0.031、SNR 24.9 dB；回传同一音频验证仍判定检测到保护扰动。",
+      "input": { "src": "samples/group_xx_pop/input.wav", "kind": "audio", "label": "原始语音" },
+      "output": { "src": "samples/group_xx_pop/output.wav", "kind": "audio", "label": "POP 保护后语音" },
+      "parameters": { "epsilon": 0.031, "mode": "POP", "steps": 200 }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/api/process/pop" }
+}
