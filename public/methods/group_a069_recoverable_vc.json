@@ -16,15 +16,17 @@
       "kind": "audio",
       "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
       "required": true,
-      "max_mb": 20
+      "max_mb": 20,
+      "sample_src": "samples/group_a069_recoverable_vc/sample_x_p227.wav"
     },
     {
       "name": "target_audio",
-      "label": "目标参考语音 (y，可选；留空自动用内置默认)",
+      "label": "目标参考语音 (y，可选；留空自动选最远异性参考人)",
       "kind": "audio",
       "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
       "required": false,
-      "max_mb": 20
+      "max_mb": 20,
+      "sample_src": "samples/group_a069_recoverable_vc/sample_y_p253.wav"
     },
     {
       "name": "content_audio",
@@ -32,9 +34,19 @@
       "kind": "audio",
       "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
       "required": false,
-      "max_mb": 20
+      "max_mb": 20,
+      "sample_src": "samples/group_a069_recoverable_vc/sample_u_p225.wav"
     }
   ],
+  "sample_parameters": {
+    "mode": "full_pipeline",
+    "approach": "e2e",
+    "eps": 0.4,
+    "lam": 0.5,
+    "n_iters": 1000,
+    "robust_eot": false,
+    "band_aware": false
+  },
   "parameters": [
     {
       "name": "mode",
@@ -53,14 +65,14 @@
       "name": "approach",
       "label": "论文优化方法",
       "type": "select",
-      "default": "emb",
+      "default": "e2e",
       "required": true,
       "options": [
-        { "value": "emb", "label": "Embedding（嵌入空间法，速度快且黑盒迁移强）" },
-        { "value": "e2e", "label": "End-to-end（端到端法，白盒恢复效果最好）" },
-        { "value": "fb", "label": "Feedback（反馈法，综合音质 PESQ 最优）" }
+        { "value": "e2e", "label": "End-to-end（端到端法，白盒恢复最稳、不易过冲）" },
+        { "value": "emb", "label": "Embedding（嵌入空间法，速度快；建议 500–800 步避免过恢复）" },
+        { "value": "fb", "label": "Feedback（反馈法，保护态音质 PESQ 最优）" }
       ],
-      "help": "对应论文 Section II-B/C/D 的三种攻击与恢复方法。"
+      "help": "对应论文 Section II-B/C/D 的三种攻击与恢复方法，实时演示默认推荐 End-to-end。"
     },
     {
       "name": "eps",
