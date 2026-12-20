@@ -93,9 +93,9 @@ def cleanup_old_jobs() -> None:
 def _save_upload(upload: UploadFile, dst: Path, max_mb: float = 25.0) -> Path:
     data = upload.file.read()
     if len(data) == 0:
-        raise HTTPException(status_code=400, detail=f"上传文件 {upload.filename} 为空")
+        raise HTTPException(status_code=400, detail=f"涓婁紶鏂囦欢 {upload.filename} 涓虹┖")
     if len(data) > max_mb * 1024 * 1024:
-        raise HTTPException(status_code=413, detail=f"文件超过 {max_mb} MB 限制")
+        raise HTTPException(status_code=413, detail=f"鏂囦欢瓒呰繃 {max_mb} MB 闄愬埗")
     dst.write_bytes(data)
     return dst
 
@@ -103,8 +103,36 @@ def _save_upload(upload: UploadFile, dst: Path, max_mb: float = 25.0) -> Path:
 def _resolve_default_sample(name: str) -> str:
     candidate = DEFAULT_SAMPLES_DIR / name
     if not candidate.exists():
-        raise HTTPException(status_code=500, detail=f"缺少服务端默认参考音频: {name}，请上传对应音频文件")
+        raise HTTPException(status_code=500, detail=f"缂哄皯鏈嶅姟绔粯璁ゅ弬鑰冮煶棰? {name}锛岃涓婁紶瀵瑰簲闊抽鏂囦欢")
     return str(candidate)
+
+
+def _select_farthest_target(vc: AdaInVCWrapper, x_mel) -> tuple[str, str, float]:
+    """Automatically pick the reference speaker y in default_samples/targets/
+    that is farthest from x in AdaIN-VC speaker embedding space (avoiding same-gender collapse)."""
+    import torch
+    import torch.nn.functional as F
+
+    targets_dir = DEFAULT_SAMPLES_DIR / "targets"
+    candidates = sorted(targets_dir.glob("*.wav")) if targets_dir.exists() else []
+    if not candidates:
+        fallback = _resolve_default_sample("default_target_y.wav")
+        return fallback, os.path.basename(fallback), 0.0
+
+    with torch.no_grad():
+        emb_x = vc.model.speaker_encoder(x_mel)
+        best_path = str(candidates[0])
+        best_name = candidates[0].name
+        best_sim = 2.0
+        for p in candidates:
+            y_m = vc.file_to_mel_tensor(str(p))
+            emb_y = vc.model.speaker_encoder(y_m)
+            sim = float(F.cosine_similarity(emb_x, emb_y, dim=1).mean().item())
+            if sim < best_sim:
+                best_sim = sim
+                best_path = str(p)
+                best_name = p.name
+    return best_path, best_name, round(best_sim, 4)
 
 
 @app.get("/health")
@@ -131,12 +159,12 @@ async def process_audio(
     try:
         params: Dict[str, Any] = json.loads(parameters) if parameters else {}
     except json.JSONDecodeError as e:
-        return JSONResponse(status_code=400, content={"error": f"parameters 不是合法 JSON: {e}"})
+        return JSONResponse(status_code=400, content={"error": f"parameters 涓嶆槸鍚堟硶 JSON: {e}"})
 
     mode = str(params.get("mode", "full_pipeline"))
     approach = str(params.get("approach", "emb"))
     if approach not in ("emb", "e2e", "fb"):
-        return JSONResponse(status_code=400, content={"error": f"不支持的优化方式 approach={approach}"})
+        return JSONResponse(status_code=400, content={"error": f"涓嶆敮鎸佺殑浼樺寲鏂瑰紡 approach={approach}"})
 
     try:
         eps = float(params.get("eps", 0.35))
@@ -146,12 +174,12 @@ async def process_audio(
         robust_eot = bool(params.get("robust_eot", False))
         band_aware = bool(params.get("band_aware", False))
     except (ValueError, TypeError) as e:
-        return JSONResponse(status_code=400, content={"error": f"参数数值解析失败: {e}"})
+        return JSONResponse(status_code=400, content={"error": f"鍙傛暟鏁板€艰В鏋愬け璐? {e}"})
 
     if not (0.01 <= eps <= 0.8):
-        return JSONResponse(status_code=400, content={"error": "eps 应在 [0.01, 0.8] 范围内"})
+        return JSONResponse(status_code=400, content={"error": "eps 搴斿湪 [0.01, 0.8] 鑼冨洿鍐?})
     if not (20 <= n_iters <= 2000):
-        return JSONResponse(status_code=400, content={"error": "n_iters 应在 [20, 2000] 范围内"})
+        return JSONResponse(status_code=400, content={"error": "n_iters 搴斿湪 [20, 2000] 鑼冨洿鍐?})
 
     job_id = uuid.uuid4().hex[:12]
     job_dir = JOBS_DIR / job_id
@@ -163,11 +191,23 @@ async def process_audio(
         x_ext = Path(protected_audio.filename or "x.wav").suffix or ".wav"
         x_path = str(_save_upload(protected_audio, job_dir / f"input_x{x_ext}"))
 
+        x_raw, _ = librosa.load(x_path, sr=vc.sample_rate, mono=True)
+        if len(x_raw) < int(0.3 * vc.sample_rate):
+            return JSONResponse(status_code=400, content={"error": "杈撳叆闊抽杩囩煭锛堥渶鑷冲皯 0.3 绉掞級"})
+        if len(x_raw) > int(20.0 * vc.sample_rate):
+            x_raw = x_raw[: int(20.0 * vc.sample_rate)]
+            sf.write(x_path, x_raw, vc.sample_rate)
+
+        x_mel = vc.file_to_mel_tensor(x_path)
+
+        auto_target_info: Dict[str, Any] = {}
         if target_audio is not None and target_audio.filename:
             y_ext = Path(target_audio.filename).suffix or ".wav"
             y_path = str(_save_upload(target_audio, job_dir / f"input_y{y_ext}"))
+            auto_target_info = {"source": "uploaded", "name": target_audio.filename}
         else:
-            y_path = _resolve_default_sample("default_target_y.wav")
+            y_path, y_name, sim_xy = _select_farthest_target(vc, x_mel)
+            auto_target_info = {"source": "auto_farthest", "name": y_name, "es_cos_sim_to_x": sim_xy}
 
         if content_audio is not None and content_audio.filename:
             u_ext = Path(content_audio.filename).suffix or ".wav"
@@ -175,15 +215,6 @@ async def process_audio(
         else:
             u_path = _resolve_default_sample("default_content_u.wav")
 
-        # Validate audio decoding
-        x_raw, _ = librosa.load(x_path, sr=vc.sample_rate, mono=True)
-        if len(x_raw) < int(0.3 * vc.sample_rate):
-            return JSONResponse(status_code=400, content={"error": "输入音频过短（需至少 0.3 秒）"})
-        if len(x_raw) > int(20.0 * vc.sample_rate):
-            x_raw = x_raw[: int(20.0 * vc.sample_rate)]
-            sf.write(x_path, x_raw, vc.sample_rate)
-
-        x_mel = vc.file_to_mel_tensor(x_path)
         y_mel = vc.file_to_mel_tensor(y_path)
         u_mel = vc.file_to_mel_tensor(u_path)
         x_raw_trim, _ = librosa.effects.trim(x_raw, top_db=vc.preprocess_cfg["top_db"])
@@ -193,6 +224,7 @@ async def process_audio(
             "method_id": method_id,
             "mode": mode,
             "approach": approach,
+            "target_speaker": auto_target_info,
             "parameters": {
                 "eps": eps,
                 "lam": lam,
@@ -225,12 +257,12 @@ async def process_audio(
             report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
             artifacts = [
-                {"kind": "audio", "label": "恢复后音频 (x+δ-δ')", "filename": "recovered.wav", "url": f"/files/{job_id}/recovered.wav"},
-                {"kind": "audio", "label": "VC克隆-恢复前输入", "filename": "vc_input.wav", "url": f"/files/{job_id}/vc_input.wav"},
-                {"kind": "audio", "label": "VC克隆-恢复后输入", "filename": "vc_recovered.wav", "url": f"/files/{job_id}/vc_recovered.wav"},
-                {"kind": "json", "label": "处理报告", "filename": "report.json", "url": f"/files/{job_id}/report.json"},
+                {"kind": "audio", "label": "鎭㈠鍚庨煶棰?(x+未-未')", "filename": "recovered.wav", "url": f"/files/{job_id}/recovered.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕-鎭㈠鍓嶈緭鍏?, "filename": "vc_input.wav", "url": f"/files/{job_id}/vc_input.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕-鎭㈠鍚庤緭鍏?, "filename": "vc_recovered.wav", "url": f"/files/{job_id}/vc_recovered.wav"},
+                {"kind": "json", "label": "澶勭悊鎶ュ憡", "filename": "report.json", "url": f"/files/{job_id}/report.json"},
             ]
-            return {"message": f"音频恢复完成（耗时 {report['elapsed_sec']}s）", "artifacts": artifacts}
+            return {"message": f"闊抽鎭㈠瀹屾垚锛堣€楁椂 {report['elapsed_sec']}s锛?, "artifacts": artifacts}
 
         # Attack step
         atk_res = run_attack(
@@ -272,7 +304,7 @@ async def process_audio(
         }
         report["audio_quality"] = {"protected": q_adv}
 
-        artifacts.append({"kind": "audio", "label": "保护后音频 (x+δ)", "filename": "protected.wav", "url": f"/files/{job_id}/protected.wav"})
+        artifacts.append({"kind": "audio", "label": "淇濇姢鍚庨煶棰?(x+未)", "filename": "protected.wav", "url": f"/files/{job_id}/protected.wav"})
 
         if rec_res is not None and rec_wav is not None:
             vc_ri_path = str(job_dir / "vc_recovered.wav")
@@ -297,35 +329,35 @@ async def process_audio(
             )
 
             artifacts.extend([
-                {"kind": "audio", "label": "恢复后音频 (x+δ-δ')", "filename": "recovered.wav", "url": f"/files/{job_id}/recovered.wav"},
-                {"kind": "audio", "label": "VC克隆对比-原始输入(OI)", "filename": "vc_orig.wav", "url": f"/files/{job_id}/vc_orig.wav"},
-                {"kind": "audio", "label": "VC克隆对比-保护输入(AI)", "filename": "vc_protected.wav", "url": f"/files/{job_id}/vc_protected.wav"},
-                {"kind": "audio", "label": "VC克隆对比-恢复输入(RI)", "filename": "vc_recovered.wav", "url": f"/files/{job_id}/vc_recovered.wav"},
-                {"kind": "image", "label": "梅尔频谱与扰动热力图", "filename": "mel_perturbation.png", "url": f"/files/{job_id}/mel_perturbation.png"},
-                {"kind": "image", "label": "攻击与恢复优化收敛曲线", "filename": "optimization_curves.png", "url": f"/files/{job_id}/optimization_curves.png"},
+                {"kind": "audio", "label": "鎭㈠鍚庨煶棰?(x+未-未')", "filename": "recovered.wav", "url": f"/files/{job_id}/recovered.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕瀵规瘮-鍘熷杈撳叆(OI)", "filename": "vc_orig.wav", "url": f"/files/{job_id}/vc_orig.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕瀵规瘮-淇濇姢杈撳叆(AI)", "filename": "vc_protected.wav", "url": f"/files/{job_id}/vc_protected.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕瀵规瘮-鎭㈠杈撳叆(RI)", "filename": "vc_recovered.wav", "url": f"/files/{job_id}/vc_recovered.wav"},
+                {"kind": "image", "label": "姊呭皵棰戣氨涓庢壈鍔ㄧ儹鍔涘浘", "filename": "mel_perturbation.png", "url": f"/files/{job_id}/mel_perturbation.png"},
+                {"kind": "image", "label": "鏀诲嚮涓庢仮澶嶄紭鍖栨敹鏁涙洸绾?, "filename": "optimization_curves.png", "url": f"/files/{job_id}/optimization_curves.png"},
             ])
             msg = (
-                f"保护与恢复完成（{approach}, {n_iters}步, 耗时 {time.time() - t0:.1f}s）｜"
-                f"d-vector 相似度：原始 {sim_oi:.3f} → 保护 {sim_ai:.3f} → 恢复 {sim_ri:.3f}"
+                f"淇濇姢涓庢仮澶嶅畬鎴愶紙{approach}, {n_iters}姝? 鑰楁椂 {time.time() - t0:.1f}s锛夛綔"
+                f"d-vector 鐩镐技搴︼細鍘熷 {sim_oi:.3f} 鈫?淇濇姢 {sim_ai:.3f} 鈫?鎭㈠ {sim_ri:.3f}"
             )
         else:
             artifacts.extend([
-                {"kind": "audio", "label": "VC克隆对比-原始输入(OI)", "filename": "vc_orig.wav", "url": f"/files/{job_id}/vc_orig.wav"},
-                {"kind": "audio", "label": "VC克隆对比-保护输入(AI)", "filename": "vc_protected.wav", "url": f"/files/{job_id}/vc_protected.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕瀵规瘮-鍘熷杈撳叆(OI)", "filename": "vc_orig.wav", "url": f"/files/{job_id}/vc_orig.wav"},
+                {"kind": "audio", "label": "VC鍏嬮殕瀵规瘮-淇濇姢杈撳叆(AI)", "filename": "vc_protected.wav", "url": f"/files/{job_id}/vc_protected.wav"},
             ])
             msg = (
-                f"语音保护完成（{approach}, {n_iters}步, 耗时 {time.time() - t0:.1f}s）｜"
-                f"d-vector 相似度：原始 {sim_oi:.3f} → 保护 {sim_ai:.3f}"
+                f"璇煶淇濇姢瀹屾垚锛坽approach}, {n_iters}姝? 鑰楁椂 {time.time() - t0:.1f}s锛夛綔"
+                f"d-vector 鐩镐技搴︼細鍘熷 {sim_oi:.3f} 鈫?淇濇姢 {sim_ai:.3f}"
             )
 
         report["elapsed_sec"] = round(time.time() - t0, 2)
         report_path = job_dir / "report.json"
         report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-        artifacts.append({"kind": "json", "label": "声纹相似度与音质评测报告", "filename": "report.json", "url": f"/files/{job_id}/report.json"})
+        artifacts.append({"kind": "json", "label": "澹扮汗鐩镐技搴︿笌闊宠川璇勬祴鎶ュ憡", "filename": "report.json", "url": f"/files/{job_id}/report.json"})
 
         return {"message": msg, "artifacts": artifacts}
 
     except HTTPException as he:
         return JSONResponse(status_code=he.status_code, content={"error": str(he.detail)})
     except Exception as e:
-        return JSONResponse(status_code=500, content={"error": f"算法处理失败: {type(e).__name__}: {e}"})
+        return JSONResponse(status_code=500, content={"error": f"绠楁硶澶勭悊澶辫触: {type(e).__name__}: {e}"})

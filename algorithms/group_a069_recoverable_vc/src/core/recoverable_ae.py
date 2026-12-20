@@ -39,13 +39,18 @@ def _build_band_mask(
     low_frac: float = 0.04,
     high_frac: float = 0.62,
     outside_weight: float = 0.1,
+    energy_compensate: bool = True,
 ) -> Tensor:
     """Proportional frequency-band weighting mask focusing perturbations on speech formant bands
-    (~200-3500 Hz for 24 kHz audio), which survive MP3/Opus psychoacoustic quantization and 8 kHz resampling."""
+    (~200-3500 Hz for 24 kHz audio), which survive MP3/Opus psychoacoustic quantization and 8 kHz resampling.
+    When energy_compensate=True, scales the mask to preserve total L2 perturbation budget."""
     mask = torch.full((1, n_mels, 1), outside_weight, device=device)
     low = max(0, int(round(n_mels * low_frac)))
     high = max(low + 1, min(n_mels, int(round(n_mels * high_frac))))
     mask[:, low:high, :] = 1.0
+    if energy_compensate:
+        rms = torch.sqrt(mask.pow(2).mean().clamp_min(1e-6))
+        mask = mask / rms
     return mask
 
 
