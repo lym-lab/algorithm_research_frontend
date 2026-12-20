@@ -23,7 +23,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.framelet_svd_audio_wm.embed import BITS_PER_FRAME, embed_audio
-from src.framelet_svd_audio_wm.extract import extract_watermark
+from src.framelet_svd_audio_wm.extract import ExtractionMode, extract_watermark
 
 FloatArray = NDArray[np.float64]
 BitArray = NDArray[np.uint8]
@@ -287,7 +287,8 @@ def optimize_alpha(
     alpha2: float,
     delta: float,
     attacks: dict[str, Attack],
-    epsilon: float,
+    epsilon: float | None,
+    extraction_mode: ExtractionMode = "fixed",
     frame_length: int = 1024,
     level: int | None = None,
     quality_evaluator: Callable[[FloatArray], float] | None = None,
@@ -353,6 +354,7 @@ def optimize_alpha(
                     attacked,
                     metadata_path=metadata_path,
                     epsilon=epsilon,
+                    extraction_mode=extraction_mode,
                 )
                 attack_bers[attack_name] = bit_error_rate(bits, recovered)
             mean_ber = float(np.mean(list(attack_bers.values())))
@@ -417,11 +419,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metric", choices=("odg", "pesq"), default="odg")
     parser.add_argument("--frame-length", type=int, choices=(256, 512, 1024), default=256)
-    parser.add_argument("--epsilon", type=float, required=True, help="Eq. (17) extraction decision threshold.")
+    parser.add_argument("--extraction-mode", choices=("fixed", "paper"), default="fixed")
+    parser.add_argument("--epsilon", type=float, help="Required fixed-mode threshold; omit for paper mode.")
     parser.add_argument("--snr-step-db", type=float, default=5.0)
     parser.add_argument("--delta", type=float, default=0.03)
     parser.add_argument("--max-snr-db", type=float, default=100.0)
     args = parser.parse_args()
+    if args.extraction_mode == "fixed" and (args.epsilon is None or not np.isfinite(args.epsilon)):
+        parser.error("fixed extraction requires a finite --epsilon.")
+    if args.extraction_mode == "paper" and args.epsilon is not None:
+        parser.error("paper extraction does not accept --epsilon.")
 
     signal, bits, sample_rate = _synthetic_example(args.metric)
     evaluator = MockQualityEvaluator(args.metric)
@@ -446,6 +453,7 @@ def main() -> None:
             "awgn_20db": make_awgn_attack(20.0),
         },
         epsilon=args.epsilon,
+        extraction_mode=args.extraction_mode,
         frame_length=args.frame_length,
     )
     print(
@@ -453,6 +461,7 @@ def main() -> None:
             {
                 "metric": args.metric,
                 "evaluator": "mock (workflow validation only)",
+                "extraction_mode": args.extraction_mode,
                 "quality_search": asdict(interval),
                 "ber_search": asdict(optimized),
             },

@@ -2,6 +2,7 @@ import numpy as np
 from scipy.io import wavfile
 
 import experiments.run_experiment as experiment
+import scripts.compare_extraction_rules as comparison
 from experiments.baseline_dwt_svd import (
     dwt_analysis,
     dwt_level_for_frame,
@@ -101,6 +102,103 @@ def test_adaptive_alpha_experiment_runs_with_mock_evaluator(tmp_path) -> None:
 
     assert csv_path.is_file()
     assert log_path.is_file()
+
+
+def test_adaptive_music_optimizer_enforces_odg_quality_range(tmp_path, monkeypatch) -> None:
+    sample_rate = 48000
+    frame_size = 256
+    audio = np.sin(np.arange(frame_size * 12) * 0.03).astype(np.float32)
+    dataset_path = tmp_path / "music.wav"
+    wavfile.write(dataset_path, sample_rate, audio)
+    args = build_parser().parse_args(
+        [
+            "--dataset", str(dataset_path), "--frame-size", str(frame_size), "--payload", "12",
+            "--signal-type", "music", "--alpha-mode", "adaptive", "--epsilon", "0.025",
+            "--quality-evaluator", "odg-plugin", "--odg-evaluator", "fake:measure",
+            "--results-dir", str(tmp_path / "music-results"), "--skip-mp3",
+        ]
+    )
+    captured: dict[str, object] = {}
+
+    monkeypatch.setattr(experiment, "_load_odg_plugin", lambda _: lambda *args: -0.5)
+    monkeypatch.setattr(
+        experiment,
+        "find_alpha_range",
+        lambda *args, **kwargs: AlphaRangeResult(0.01, 0.02, ()),
+    )
+    monkeypatch.setattr(experiment, "paper_attack_set", lambda *args, **kwargs: {"identity": lambda x: x})
+
+    def fake_optimize(*args, quality_evaluator, quality_bounds, **kwargs):
+        captured["quality_bounds"] = quality_bounds
+        captured["quality_score"] = quality_evaluator(np.full_like(audio, 0.1))
+        return AlphaOptimizationResult(0.01, 0.02, 0.02, 0.0, ())
+
+    monkeypatch.setattr(experiment, "optimize_alpha", fake_optimize)
+
+    csv_path, _ = run_experiment(args)
+
+    assert csv_path.is_file()
+    assert captured == {"quality_bounds": (-1.0, 0.0), "quality_score": -0.5}
+
+
+def test_paper_extraction_mode_is_used_in_adaptive_search_and_evaluation(tmp_path, monkeypatch) -> None:
+    audio = np.sin(np.arange(128 * 20) * 0.05).astype(np.float32)
+    dataset_path = tmp_path / "music.wav"
+    wavfile.write(dataset_path, 48000, audio)
+    args = build_parser().parse_args([
+        "--dataset", str(dataset_path), "--frame-size", "128", "--payload", "12",
+        "--signal-type", "music", "--alpha-mode", "adaptive",
+        "--extraction-mode", "paper", "--results-dir", str(tmp_path / "results"), "--skip-mp3",
+    ])
+    monkeypatch.setattr(
+        experiment, "find_alpha_range", lambda *args, **kwargs: AlphaRangeResult(0.05, 0.05, ())
+    )
+    monkeypatch.setattr(experiment, "paper_attack_set", lambda *args, **kwargs: {"identity": lambda x: x})
+
+    def fake_optimize(*args, epsilon, extraction_mode, **kwargs):
+        assert epsilon is None
+        assert extraction_mode == "paper"
+        return AlphaOptimizationResult(0.05, 0.05, 0.05, 0.0, ())
+
+    monkeypatch.setattr(experiment, "optimize_alpha", fake_optimize)
+    csv_path, _ = run_experiment(args)
+    table = np.genfromtxt(csv_path, delimiter=",", names=True, dtype=None, encoding="utf-8-sig")
+    assert str(table["Extraction_mode"]) == "paper"
+    assert float(table["BER"]) == 0.0
+
+
+def test_saved_audio_comparison_evaluates_both_modes_on_same_attack(tmp_path, monkeypatch) -> None:
+    audio = np.sin(np.arange(128 * 20) * 0.05).astype(np.float32)
+    dataset_path = tmp_path / "music.wav"
+    wavfile.write(dataset_path, 48000, audio)
+    source = tmp_path / "source"
+    output = tmp_path / "comparison"
+    args = build_parser().parse_args([
+        "--dataset", str(dataset_path), "--frame-size", "128", "--payload", "12",
+        "--signal-type", "music", "--alpha-mode", "fixed", "--alpha", "0.05",
+        "--epsilon", "0.025", "--skip-mp3", "--save-watermarked",
+        "--results-dir", str(source),
+    ])
+    monkeypatch.setattr(experiment, "paper_attack_set", lambda *args, **kwargs: {"identity": lambda x: x})
+    run_experiment(args)
+    calls = []
+
+    def attack(audio):
+        calls.append(1)
+        return audio
+
+    monkeypatch.setattr(comparison, "paper_attack_set", lambda *args, **kwargs: {"identity": attack})
+    monkeypatch.setattr("sys.argv", [
+        "compare_extraction_rules.py", "--source-results", str(source),
+        "--output-dir", str(output), "--signal-type", "music", "--payload", "12",
+        "--epsilon", "0.025",
+    ])
+    comparison.main()
+    table = np.genfromtxt(output / "per_file_attacks.csv", delimiter=",", names=True, dtype=None, encoding="utf-8-sig")
+    assert calls == [1]
+    assert len(table) == 4
+    assert set(table["extraction_mode"]) == {"fixed", "paper"}
+    assert np.all(table["bit_errors"] == 0)
 
 
 def test_speech_experiment_embeds_only_voiced_frames(tmp_path) -> None:

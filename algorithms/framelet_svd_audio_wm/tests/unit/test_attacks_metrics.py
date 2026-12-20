@@ -8,6 +8,8 @@ from src.framelet_svd_audio_wm.attacks import (
     add_awgn,
     amplitude_scaling,
     crop_and_replace_with_noise,
+    g711_alaw_compress,
+    g711_mulaw_compress,
     lowpass_filter,
     median_filter_attack,
     mp3_compress,
@@ -50,11 +52,46 @@ def test_attack_functions_preserve_length_and_are_deterministic() -> None:
 def test_paper_attack_set_has_signal_type_specific_lowpass_attacks() -> None:
     music = paper_attack_set(48000, "music", include_mp3=False)
     speech = paper_attack_set(16000, "speech", include_mp3=False)
+    speech_with_g711 = paper_attack_set(
+        8000,
+        "speech",
+        include_mp3=False,
+        include_g711=True,
+    )
     assert "lowpass_12000hz" in music
     assert "lowpass_20000hz" in music
     assert "lowpass_2000hz" in speech
     assert "awgn_20db" in music
     assert "requantize_16_8_16" in speech
+    assert "g711_alaw" not in speech
+    assert "g711_mulaw" not in speech
+    assert "g711_alaw" in speech_with_g711
+    assert "g711_mulaw" in speech_with_g711
+    with pytest.raises(ValueError, match="only for speech"):
+        paper_attack_set(48000, "music", include_g711=True)
+
+
+def test_g711_law_variants_round_trip_with_ffmpeg_and_preserve_alignment() -> None:
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        pytest.skip("FFmpeg is not installed.")
+    sample_rate = 8000
+    time = np.arange(22529) / sample_rate
+    audio = (
+        0.35 * np.sin(2.0 * np.pi * 220.0 * time)
+        + 0.1 * np.sin(2.0 * np.pi * 1100.0 * time)
+    )
+
+    alaw = g711_alaw_compress(audio, sample_rate, ffmpeg_path=ffmpeg)
+    mulaw = g711_mulaw_compress(audio, sample_rate, ffmpeg_path=ffmpeg)
+
+    assert alaw.shape == audio.shape
+    assert mulaw.shape == audio.shape
+    assert np.all(np.isfinite(alaw))
+    assert np.all(np.isfinite(mulaw))
+    assert not np.array_equal(alaw, audio)
+    assert not np.array_equal(mulaw, audio)
+    assert not np.array_equal(alaw, mulaw)
 
 
 def test_mp3_attack_uses_ffmpeg_and_preserves_sample_alignment() -> None:

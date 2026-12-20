@@ -106,7 +106,7 @@ def embed_audio(
     framelet_analysis:
         Optional callable ``analysis(frame, level)`` returning either the 16
         level-j lowpass coefficients or ``(coefficients, state)``. Defaults to
-        this package's periodic-boundary Framelet implementation.
+        this package's Framelet2X-style symmetric-boundary implementation.
     framelet_synthesis:
         Optional callable ``synthesis(modified_lowpass, state, frame_length)``.
         Required only when a custom analysis callable is supplied.
@@ -129,11 +129,11 @@ def embed_audio(
 
     Notes
     -----
-    Extraction applies Eq. (17) with an explicit epsilon supplied to
-    :func:`extract.extract_watermark`. The built-in implementation uses the
-    project's three-channel tight-frame filter bank and periodic boundary
-    handling. Custom callbacks can be used when matching another verified
-    Framelet implementation.
+    Extraction supports a fixed threshold or the paper's per-frame threshold
+    and majority vote. The built-in implementation uses the
+    project's Framelet2X filters and symmetric boundary handling. Existing
+    metadata created with the former periodic transform requires that same
+    transform for extraction; re-embed when it is unavailable.
     """
     if frame_length not in FRAME_LENGTHS:
         raise ValueError(f"frame_length must be one of {FRAME_LENGTHS}; got {frame_length}.")
@@ -144,6 +144,7 @@ def embed_audio(
         raise ValueError("alpha must be a finite positive number.")
     if (framelet_analysis is None) != (framelet_synthesis is None):
         raise ValueError("Provide both Framelet callbacks or neither.")
+    transform_name = "framelet2x-filters1" if framelet_analysis is None else "custom"
     if framelet_analysis is None:
         framelet_analysis = _default_framelet_analysis
         framelet_synthesis = _default_framelet_synthesis
@@ -205,6 +206,7 @@ def embed_audio(
     np.savez_compressed(
         archive_path,
         format_version=np.asarray(1, dtype=np.int64),
+        framelet_transform=np.asarray(transform_name),
         u1=saved_u,
         v1=saved_v,
         watermark_indices=watermark_indices,

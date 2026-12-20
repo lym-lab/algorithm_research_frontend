@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import warnings
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 from numpy.typing import NDArray
@@ -20,13 +21,15 @@ from .embed import (
 )
 
 FrameletAnalysis = Callable[[NDArray[np.float64], int], Any]
+ExtractionMode = Literal["fixed", "paper"]
 
 
 def extract_watermark(
     watermarked_audio: NDArray[np.floating[Any]],
     *,
     metadata_path: str | Path,
-    epsilon: float,
+    epsilon: float | None = None,
+    extraction_mode: ExtractionMode = "fixed",
     framelet_analysis: FrameletAnalysis | None = None,
 ) -> NDArray[np.uint8]:
     """Extract a binary watermark using the saved embedding-side matrices.
@@ -42,11 +45,14 @@ def extract_watermark(
     framelet_analysis:
         Optional callable ``analysis(frame, level)`` returning the 16 level-j
         lowpass coefficients, optionally paired with implementation-specific
-        state. Defaults to this package's periodic-boundary Framelet transform.
+        state. Defaults to this package's Framelet2X-style symmetric transform.
     epsilon:
-        Decision threshold from Eq. (17). Repeated non-diagonal observations
-        for a watermark bit are averaged, then decoded as 1 when the average is
-        greater than or equal to epsilon, and 0 otherwise.
+        Fixed threshold required in ``fixed`` mode; must be omitted in ``paper``
+        mode. The fixed mode averages repeated observations before deciding.
+    extraction_mode:
+        ``paper`` thresholds each frame at the mean of its 12 non-diagonal
+        observations, then applies majority voting per watermark bit. For an
+        incomplete final repetition, each bit uses its actual observation count.
 
     Returns
     -------
@@ -64,6 +70,7 @@ def extract_watermark(
         raise ValueError("watermarked_audio must be a non-empty one-dimensional mono signal.")
     if not np.all(np.isfinite(signal)):
         raise ValueError("watermarked_audio samples must all be finite.")
+    using_default_analysis = framelet_analysis is None
     if framelet_analysis is None:
         framelet_analysis = lambda frame, level: framelet_decompose(frame, level)[0]
 
@@ -85,6 +92,7 @@ def extract_watermark(
             raise ValueError(f"Metadata archive is missing fields: {sorted(missing)}.")
         if int(metadata["format_version"]) != 1:
             raise ValueError("Unsupported embedding metadata format version.")
+        transform = str(metadata["framelet_transform"]) if "framelet_transform" in metadata else None
         u1 = np.asarray(metadata["u1"], dtype=np.float64)
         v1 = np.asarray(metadata["v1"], dtype=np.float64)
         watermark_indices = np.asarray(metadata["watermark_indices"], dtype=np.int64)
@@ -96,8 +104,20 @@ def extract_watermark(
         original_length = int(metadata["original_length"])
 
     _validate_frame_parameters(frame_length, level)
-    if not np.isfinite(epsilon):
-        raise ValueError("epsilon must be finite.")
+    if extraction_mode not in ("fixed", "paper"):
+        raise ValueError("extraction_mode must be 'fixed' or 'paper'.")
+    if extraction_mode == "fixed" and (epsilon is None or not np.isfinite(epsilon)):
+        raise ValueError("fixed extraction requires a finite epsilon.")
+    if extraction_mode == "paper" and epsilon is not None:
+        raise ValueError("paper extraction uses a per-frame threshold, not epsilon.")
+    if using_default_analysis and transform != "framelet2x-filters1":
+        warnings.warn(
+            "Metadata uses a custom or unidentified Framelet transform; "
+            "the default Framelet2X analysis may not recover the watermark. "
+            "Use the original analysis callback or re-embed.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     if watermark_length < 1 or alpha <= 0 or not np.isfinite(alpha):
         raise ValueError("Metadata contains invalid watermark length or alpha.")
     if u1.shape != (frame_count, MATRIX_SIZE, MATRIX_SIZE) or v1.shape != u1.shape:
@@ -131,10 +151,15 @@ def extract_watermark(
         dw = u1[frame_index] @ singular_matrix @ v1[frame_index].T
         observed_values = dw[_NON_DIAGONAL[:, 0], _NON_DIAGONAL[:, 1]]
         indices = watermark_indices[frame_index]
-        np.add.at(score_sums, indices, observed_values)
+        if extraction_mode == "paper":
+            np.add.at(score_sums, indices, observed_values >= np.mean(observed_values))
+        else:
+            np.add.at(score_sums, indices, observed_values)
         np.add.at(vote_counts, indices, 1)
 
     if np.any(vote_counts == 0):
         raise ValueError("At least one watermark bit was not represented in the audio frames.")
-    averaged_scores = score_sums / vote_counts
-    return (averaged_scores >= epsilon).astype(np.uint8)
+    if extraction_mode == "paper":
+        return (2 * score_sums >= vote_counts).astype(np.uint8)
+    assert epsilon is not None
+    return (score_sums / vote_counts >= epsilon).astype(np.uint8)

@@ -123,7 +123,7 @@ def evaluate_robustness(
     attacks: Mapping[str, Attack],
     *,
     metadata_path: str | Path,
-    epsilon: float,
+    epsilon: float | None,
     extractor: Extractor = extract_watermark,
 ) -> pd.DataFrame:
     """Run named attacks, non-blindly extract each watermark, and tabulate BER.
@@ -142,7 +142,7 @@ def evaluate_robustness(
         NPZ metadata created at embedding time; non-blind extraction requires
         the saved per-frame ``U1`` and ``V1`` matrices.
     epsilon:
-        Eq. (17) extraction decision threshold forwarded to the extractor.
+        Fixed extraction threshold, or None for a per-frame threshold extractor.
     extractor:
         Injectable extractor, primarily for controlled testing. Defaults to
         :func:`extract_watermark`.

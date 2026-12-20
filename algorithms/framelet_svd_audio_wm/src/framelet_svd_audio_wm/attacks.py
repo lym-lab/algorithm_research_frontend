@@ -17,6 +17,7 @@ from scipy import signal as scipy_signal
 FloatArray = NDArray[np.float64]
 Attack = Callable[[FloatArray], FloatArray]
 SignalType = Literal["music", "speech"]
+G711Law = Literal["alaw", "mulaw"]
 
 
 def _audio_1d(audio: NDArray[np.floating], name: str = "audio") -> FloatArray:
@@ -166,6 +167,127 @@ def mp3_compress(
     return decoded_samples[: samples.size]
 
 
+def g711_compand(
+    audio: NDArray[np.floating],
+    sample_rate: int,
+    *,
+    law: G711Law,
+    ffmpeg_path: str | None = None,
+) -> FloatArray:
+    """Encode and decode mono PCM using one of the G.711 companding laws.
+
+    The decoded signal is returned at the original rate and sample count so it
+    remains frame-aligned for non-blind watermark extraction. FFmpeg provides
+    the PCM A-law and mu-law codecs; the paper does not identify which law it
+    used, so callers should report the selected variant explicitly.
+    """
+    samples = _audio_1d(audio)
+    if sample_rate < 1:
+        raise ValueError("sample_rate must be positive.")
+    codecs: dict[G711Law, str] = {"alaw": "pcm_alaw", "mulaw": "pcm_mulaw"}
+    if law not in codecs:
+        raise ValueError(f"law must be one of {tuple(codecs)}.")
+    executable = ffmpeg_path or shutil.which("ffmpeg")
+    if executable is None:
+        raise RuntimeError("G.711 attack requires FFmpeg; install it or pass ffmpeg_path.")
+
+    pcm16 = np.rint(np.clip(samples, -1.0, 1.0) * 32767.0).astype("<i2")
+    with tempfile.TemporaryDirectory(prefix="framelet-g711-") as temp_dir:
+        input_path = Path(temp_dir) / "input.wav"
+        encoded_path = Path(temp_dir) / "encoded.wav"
+        decoded_path = Path(temp_dir) / "decoded.wav"
+        with wave.open(str(input_path), "wb") as wav_file:
+            wav_file.setnchannels(1)
+            wav_file.setsampwidth(2)
+            wav_file.setframerate(sample_rate)
+            wav_file.writeframes(pcm16.tobytes())
+
+        encode = subprocess.run(
+            [
+                executable,
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-y",
+                "-i",
+                str(input_path),
+                "-c:a",
+                codecs[law],
+                "-ar",
+                str(sample_rate),
+                "-ac",
+                "1",
+                str(encoded_path),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if encode.returncode != 0:
+            message = encode.stderr.decode(errors="replace").strip()
+            raise RuntimeError(f"FFmpeg G.711 {law} encoding failed: {message}")
+
+        decode = subprocess.run(
+            [
+                executable,
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-y",
+                "-i",
+                str(encoded_path),
+                "-c:a",
+                "pcm_s16le",
+                "-ar",
+                str(sample_rate),
+                "-ac",
+                "1",
+                str(decoded_path),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if decode.returncode != 0:
+            message = decode.stderr.decode(errors="replace").strip()
+            raise RuntimeError(f"FFmpeg G.711 {law} decoding failed: {message}")
+
+        with wave.open(str(decoded_path), "rb") as wav_file:
+            if wav_file.getframerate() != sample_rate or wav_file.getnchannels() != 1:
+                raise RuntimeError("FFmpeg G.711 decoding changed sample rate or channel count.")
+            if wav_file.getsampwidth() != 2:
+                raise RuntimeError("FFmpeg G.711 decoding did not produce 16-bit PCM.")
+            decoded_samples = np.frombuffer(
+                wav_file.readframes(wav_file.getnframes()),
+                dtype="<i2",
+            )
+
+    decoded_samples = decoded_samples.astype(np.float64) / 32768.0
+    if decoded_samples.size < samples.size:
+        decoded_samples = np.pad(decoded_samples, (0, samples.size - decoded_samples.size))
+    return decoded_samples[: samples.size]
+
+
+def g711_alaw_compress(
+    audio: NDArray[np.floating],
+    sample_rate: int,
+    *,
+    ffmpeg_path: str | None = None,
+) -> FloatArray:
+    """Apply a G.711 A-law encode/decode pass."""
+    return g711_compand(audio, sample_rate, law="alaw", ffmpeg_path=ffmpeg_path)
+
+
+def g711_mulaw_compress(
+    audio: NDArray[np.floating],
+    sample_rate: int,
+    *,
+    ffmpeg_path: str | None = None,
+) -> FloatArray:
+    """Apply a G.711 mu-law encode/decode pass."""
+    return g711_compand(audio, sample_rate, law="mulaw", ffmpeg_path=ffmpeg_path)
+
+
 def resampling_attack(
     audio: NDArray[np.floating],
     *,
@@ -246,18 +368,22 @@ def paper_attack_set(
     *,
     seed: int = 2026,
     include_mp3: bool = True,
+    include_g711: bool = False,
 ) -> dict[str, Attack]:
     """Create the Section 4.3 attack mapping for music or speech.
 
     Music gets 12 kHz and 20 kHz low-pass attacks; speech gets a 2 kHz
-    low-pass attack. MP3 is included by default and requires pydub/FFmpeg when
-    actually called. The resampling ratio is configurable in the direct API;
-    the paper does not identify one ratio.
+    low-pass attack. MP3 is included by default and requires FFmpeg when
+    actually called. G.711 A-law and mu-law variants are opt-in because the
+    paper does not specify which companding law was used. The resampling ratio
+    is configurable in the direct API; the paper does not identify one ratio.
     """
     if sample_rate < 1:
         raise ValueError("sample_rate must be positive.")
     if signal_type not in ("music", "speech"):
         raise ValueError("signal_type must be 'music' or 'speech'.")
+    if include_g711 and signal_type != "speech":
+        raise ValueError("G.711 codec attacks are available only for speech signals.")
 
     attacks: dict[str, Attack] = {
         "awgn_20db": lambda audio: add_awgn(audio, snr_db=20.0, seed=seed),
@@ -284,4 +410,7 @@ def paper_attack_set(
         )
     if include_mp3:
         attacks["mp3_64kbps"] = lambda audio: mp3_compress(audio, sample_rate, bitrate="64k")
+    if include_g711:
+        attacks["g711_alaw"] = lambda audio: g711_alaw_compress(audio, sample_rate)
+        attacks["g711_mulaw"] = lambda audio: g711_mulaw_compress(audio, sample_rate)
     return attacks

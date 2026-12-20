@@ -24,21 +24,29 @@ class FrameletLevelDetail:
 
 
 def get_selesnick_abdelnour_filters() -> tuple[FloatArray, FloatArray, FloatArray]:
-    """Return a symmetric compactly supported tight-frame filter bank.
+    """Return the published Framelet2X ``filters1`` analysis coefficients.
 
-    The returned filters are a standard 1D tight framelet bank with one scaling
-    filter and two wavelet generators:
-
-    - ``h0 = [1, 2, 1] / 4``
-    - ``h1 = [-1, 2, -1] / 4``
-    - ``h2 = [1, 0, -1] / (2*sqrt(2))``
-
-    They are commonly used in the literature around symmetric compact tight
-    framelets with two generators.
+    Source: Selesnick, *A Symmetric Framelet ToolBox*, filters1 listing,
+    https://eeweb.engineering.nyu.edu/iselesni/Framelet2X/ToolBoxDoc.pdf.
     """
-    h0 = np.array([0.25, 0.5, 0.25], dtype=np.float64)
-    h1 = np.array([-0.25, 0.5, -0.25], dtype=np.float64)
-    h2 = np.array([1.0, 0.0, -1.0], dtype=np.float64) / (2.0 * np.sqrt(2.0))
+    h0 = np.array([
+        0.00069616789827, -0.02692519074183, -0.04145457368920,
+        0.19056483888763, 0.58422553883167, 0.58422553883167,
+        0.19056483888763, -0.04145457368920, -0.02692519074183,
+        0.00069616789827,
+    ], dtype=np.float64)
+    h1 = np.array([
+        -0.00014203017443, 0.00549320005590, 0.01098019299363,
+        -0.13644909765612, -0.21696226276259, 0.33707999754362,
+        0.33707999754362, -0.21696226276259, -0.13644909765612,
+        0.01098019299363, 0.00549320005590, -0.00014203017443,
+    ], dtype=np.float64)
+    h2 = np.array([
+        0.00014203017443, -0.00549320005590, -0.00927404236573,
+        0.07046152309968, 0.13542356651691, -0.64578354990472,
+        0.64578354990472, -0.13542356651691, -0.07046152309968,
+        0.00927404236573, 0.00549320005590, -0.00014203017443,
+    ], dtype=np.float64)
     return h0, h1, h2
 
 
@@ -51,28 +59,52 @@ def _check_signal_1d(signal: FloatArray) -> FloatArray:
     return x
 
 
-def _analysis_downsample_periodic(signal: FloatArray, filt: FloatArray) -> FloatArray:
-    """Periodic-analysis convolution followed by dyadic downsampling."""
-    n = signal.size
-    if n % 2 != 0:
-        raise ValueError("Signal length must be even for one analysis stage.")
-    out = np.zeros(n // 2, dtype=np.float64)
-    for out_index in range(out.size):
-        acc = 0.0
-        for tap_index, tap in enumerate(filt):
-            acc += tap * signal[(2 * out_index - tap_index) % n]
-        out[out_index] = acc
-    return out
+def _validate_filters(
+    filters: tuple[FloatArray, FloatArray, FloatArray],
+) -> tuple[FloatArray, FloatArray, FloatArray]:
+    h0, h1, h2 = (np.asarray(filt, dtype=np.float64) for filt in filters)
+    for filt in (h0, h1, h2):
+        if filt.ndim != 1 or filt.size == 0 or filt.size % 2 or not np.all(np.isfinite(filt)):
+            raise ValueError("Each filter must be a non-empty, finite, even-length 1D array.")
+    if h1.size != h2.size:
+        raise ValueError("The bandpass and highpass filters must have the same length.")
+    return h0, h1, h2
 
 
-def _synthesis_upsample_periodic(coeffs: FloatArray, filt: FloatArray, out_length: int) -> FloatArray:
-    """Periodic dyadic upsampling followed by synthesis convolution."""
-    out = np.zeros(out_length, dtype=np.float64)
-    for in_index in range(coeffs.size):
-        value = coeffs[in_index]
-        for tap_index, tap in enumerate(filt):
-            out[(2 * in_index - tap_index) % out_length] += tap * value
-    return out
+def _reflected_indices(indices: NDArray[np.intp], length: int) -> NDArray[np.intp]:
+    """Half-sample symmetric extension, including each boundary sample."""
+    folded = indices % (2 * length)
+    return np.where(folded < length, folded, 2 * length - 1 - folded)
+
+
+def _channel_indices(length: int, filt: FloatArray, channel: int) -> NDArray[np.intp]:
+    half = filt.size // 2
+    counts = (length // 2, length // 2 + 1, length // 2 - 1)
+    starts = (half, half - 1, half + 1)
+    positions = starts[channel] + 2 * np.arange(counts[channel], dtype=np.intp)
+    return _reflected_indices(positions[:, None] - np.arange(filt.size, dtype=np.intp), length)
+
+
+def _analysis_stage(signal: FloatArray, filters: tuple[FloatArray, FloatArray, FloatArray]) -> tuple[FloatArray, FloatArray, FloatArray]:
+    outputs = [np.sum(signal[_channel_indices(signal.size, filt, i)] * filt, axis=1)
+               for i, filt in enumerate(filters)]
+    outputs[1][[0, -1]] /= np.sqrt(2.0)
+    return outputs[0], outputs[1], outputs[2]
+
+
+def _synthesis_stage(
+    bands: tuple[FloatArray, FloatArray, FloatArray],
+    filters: tuple[FloatArray, FloatArray, FloatArray],
+) -> FloatArray:
+    length = 2 * bands[0].size
+    output = np.zeros(length, dtype=np.float64)
+    for channel, (band, filt) in enumerate(zip(bands, filters)):
+        weights = band.copy()
+        if channel == 1:
+            weights[[0, -1]] /= np.sqrt(2.0)
+        indices = _channel_indices(length, filt, channel)
+        np.add.at(output, indices.ravel(), (weights[:, None] * filt).ravel())
+    return output
 
 
 def framelet_decompose(
@@ -90,7 +122,8 @@ def framelet_decompose(
     level:
         Decomposition depth. ``len(signal)`` must be divisible by ``2**level``.
     filters:
-        Optional custom (h0, h1, h2) analysis/synthesis filters.
+        Optional custom even-length (h0, h1, h2) analysis filters. The two
+        detail filters must have equal length. Tightness is not checked.
 
     Returns
     -------
@@ -102,9 +135,11 @@ def framelet_decompose(
 
     Notes
     -----
-    Coefficients are scaled by ``sqrt(2)`` at every level so the transform is
-    numerically Parseval-like: sum of all coefficient energies is close to the
-    input signal energy.
+    Uses the Framelet2X half-sample symmetric boundary and bandpass endpoint
+    normalization. For zero-based index i, extension maps i modulo 2N to i
+    when i < N and otherwise to 2N-1-i. This is MATLAB's endpoint-repeating
+    extension [x(A:-1:1), x, x(N:-1:N-A+1)]. The smallest stage must
+    accommodate half of each filter.
     """
     x = _check_signal_1d(signal)
     if not isinstance(level, int) or isinstance(level, bool) or level < 1:
@@ -112,15 +147,14 @@ def framelet_decompose(
     if x.size % (2**level) != 0:
         raise ValueError("signal length must be divisible by 2**level.")
 
-    h0, h1, h2 = get_selesnick_abdelnour_filters() if filters is None else filters
-    sqrt2 = np.sqrt(2.0)
+    bank = _validate_filters(get_selesnick_abdelnour_filters() if filters is None else filters)
+    if x.size // (2 ** (level - 1)) < max(filt.size // 2 for filt in bank):
+        raise ValueError("The final analysis stage is shorter than half the filter length.")
 
     current = x
     details: list[FrameletLevelDetail] = []
     for _ in range(level):
-        low = sqrt2 * _analysis_downsample_periodic(current, h0)
-        high_1 = sqrt2 * _analysis_downsample_periodic(current, h1)
-        high_2 = sqrt2 * _analysis_downsample_periodic(current, h2)
+        low, high_1, high_2 = _analysis_stage(current, bank)
         details.append(FrameletLevelDetail(highpass_1=high_1, highpass_2=high_2))
         current = low
     return current, details
@@ -137,20 +171,16 @@ def framelet_reconstruct(
         raise ValueError("details must be a non-empty list of framelet levels.")
     current = _check_signal_1d(lowpass)
 
-    h0, h1, h2 = get_selesnick_abdelnour_filters() if filters is None else filters
-    sqrt2 = np.sqrt(2.0)
+    bank = _validate_filters(get_selesnick_abdelnour_filters() if filters is None else filters)
 
     for detail in reversed(details):
         high_1 = _check_signal_1d(detail.highpass_1)
         high_2 = _check_signal_1d(detail.highpass_2)
-        if high_1.shape != current.shape or high_2.shape != current.shape:
-            raise ValueError("All three subbands at one level must share the same length.")
-
-        out_length = current.size * 2
-        reconstructed = _synthesis_upsample_periodic(current, h0, out_length)
-        reconstructed += _synthesis_upsample_periodic(high_1, h1, out_length)
-        reconstructed += _synthesis_upsample_periodic(high_2, h2, out_length)
-        current = sqrt2 * reconstructed
+        if high_1.size != current.size + 1 or high_2.size != current.size - 1:
+            raise ValueError("Expected bandpass and highpass lengths of lowpass length +1 and -1.")
+        if 2 * current.size < max(filt.size // 2 for filt in bank):
+            raise ValueError("A synthesis stage is shorter than half the filter length.")
+        current = _synthesis_stage((current, high_1, high_2), bank)
 
     return current
 

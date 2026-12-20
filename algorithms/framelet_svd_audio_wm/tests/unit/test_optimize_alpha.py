@@ -145,3 +145,20 @@ def test_second_stage_excludes_candidates_outside_quality_bounds(monkeypatch) ->
             attacks={"identity": lambda audio: audio}, epsilon=0.025,
             quality_evaluator=lambda marked: 3.0, quality_bounds=(3.5, 4.5),
         )
+
+
+def test_second_stage_uses_paper_extraction_for_each_attack(monkeypatch) -> None:
+    signal, bits = _signal_and_bits()
+    calls = []
+
+    def fake_extract(*args, epsilon, extraction_mode, **kwargs):
+        calls.append((epsilon, extraction_mode))
+        return bits
+
+    monkeypatch.setattr("scripts.optimize_alpha.extract_watermark", fake_extract)
+    optimize_alpha(
+        signal, bits, alpha1=0.1, alpha2=0.15, delta=0.05,
+        attacks={"identity": lambda audio: audio, "second": lambda audio: audio},
+        epsilon=None, extraction_mode="paper", frame_length=256,
+    )
+    assert calls == [(None, "paper")] * 4

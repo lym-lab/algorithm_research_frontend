@@ -132,4 +132,5 @@ NOIZEUS、USAC 样本、FFmpeg 和 PESQ 均非平台演示服务的必需依赖�
 - [接入自查清单](docs/接入自查清单.md)
 - [实验汇总](algorithms/framelet_svd_audio_wm/EXPERIMENTS.md)
 - [实验数据说明](algorithms/framelet_svd_audio_wm/DATASETS.md)
+- [算法使用说明](algorithms/framelet_svd_audio_wm/USAGE.md)
 - [小组 README 模板](docs/小组README模板.md)

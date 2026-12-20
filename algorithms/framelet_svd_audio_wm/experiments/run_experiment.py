@@ -16,6 +16,7 @@ import json
 import logging
 import sys
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -157,6 +158,10 @@ def _atomic_write_csv(table: pd.DataFrame, destination: Path) -> None:
 
 
 def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
+    if args.extraction_mode == "fixed" and (args.epsilon is None or not np.isfinite(args.epsilon)):
+        raise ValueError("fixed extraction requires a finite --epsilon.")
+    if args.extraction_mode == "paper" and args.epsilon is not None:
+        raise ValueError("paper extraction does not accept --epsilon.")
     original, sample_rate = load_audio(args.dataset)
     attack_seed = args.seed if args.attack_seed is None else args.attack_seed
     frames, _ = frame_signal(original, args.frame_size)
@@ -220,6 +225,7 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
             args.signal_type,
             seed=args.seed,
             include_mp3=not args.skip_mp3,
+            include_g711=args.include_g711,
         )
         if voiced_mask is not None:
             attack_set_for_optimization = {
@@ -240,12 +246,13 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
             delta=args.alpha_delta,
             attacks=attack_set_for_optimization,
             epsilon=args.epsilon,
+            extraction_mode=args.extraction_mode,
             frame_length=args.frame_size,
             quality_evaluator=(
                 (lambda candidate: quality_adapter(host_for_embedding, candidate, sample_rate))
-                if metric == "pesq" else None
+                if metric in ("odg", "pesq") else None
             ),
-            quality_bounds=(3.5, 4.5) if metric == "pesq" else None,
+            quality_bounds=(-1.0, 0.0) if metric == "odg" else (3.5, 4.5),
         )
         alpha = optimization.alpha_opt
         logging.info(
@@ -285,8 +292,8 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
         )
         logging.info("Quality metric=%s evaluator=%s", metric, args.quality_evaluator)
         logging.info(
-            "Seed=%d attack_seed=%d epsilon=%.8g skip_mp3=%s",
-            args.seed, attack_seed, args.epsilon, args.skip_mp3,
+            "Seed=%d attack_seed=%d extraction_mode=%s epsilon=%s skip_mp3=%s include_g711=%s",
+            args.seed, attack_seed, args.extraction_mode, args.epsilon, args.skip_mp3, args.include_g711,
         )
 
         metadata_path = log_dir / f"{stem}_{args.signal_type}_{run_id}_metadata.npz"
@@ -300,7 +307,7 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
         if voiced_mask is None:
             watermarked = watermarked_compact
             extraction_metadata_path = metadata_path
-            extractor = extract_watermark
+            extractor = partial(extract_watermark, extraction_mode=args.extraction_mode)
         else:
             watermarked = _expand_voiced_frames(
                 original,
@@ -314,13 +321,14 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
                 attacked_audio: FloatArray,
                 *,
                 metadata_path: str | Path,
-                epsilon: float,
+                epsilon: float | None,
             ) -> BitArray:
                 compact_attacked = _compact_voiced_frames(attacked_audio, voiced_mask, args.frame_size)
                 return extract_watermark(
                     compact_attacked,
                     metadata_path=metadata_path,
                     epsilon=epsilon,
+                    extraction_mode=args.extraction_mode,
                 )
 
             extractor = speech_extractor
@@ -360,6 +368,7 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
             args.signal_type,
             seed=attack_seed,
             include_mp3=not args.skip_mp3,
+            include_g711=args.include_g711,
         )
         robustness = evaluate_robustness(
             watermarked,
@@ -379,6 +388,7 @@ def run_experiment(args: argparse.Namespace) -> tuple[Path, Path]:
         robustness.insert(7, "SNR (dB)", measured_snr)
         robustness.insert(8, f"{metric.upper()} (mock={args.quality_evaluator == 'mock'})", quality_score)
         robustness.insert(9, "Evaluator", args.quality_evaluator)
+        robustness.insert(10, "Extraction mode", args.extraction_mode)
 
         csv_path = table_dir / f"{stem}_{args.signal_type}_{run_id}.csv"
         _atomic_write_csv(robustness, csv_path)
@@ -429,7 +439,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--alpha-mode", required=True, choices=("fixed", "adaptive"))
     parser.add_argument("--alpha", type=float, default=0.05, help="Fixed mode alpha; default 0.05.")
     parser.add_argument("--alpha-delta", type=float, default=0.03, help="Algorithm 3 alpha search step.")
-    parser.add_argument("--epsilon", type=float, required=True, help="Eq. (17) extraction decision threshold.")
+    parser.add_argument(
+        "--extraction-mode", choices=("fixed", "paper"), default="fixed",
+        help="fixed averages observations; paper uses per-frame thresholds and majority voting.",
+    )
+    parser.add_argument("--epsilon", type=float, help="Required fixed-mode threshold; omit for paper mode.")
     parser.add_argument(
         "--quality-evaluator",
         choices=("mock", "pesq", "odg-plugin"),
@@ -445,6 +459,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--save-watermarked", action="store_true", help="Save float32 watermarked WAV.")
     parser.add_argument("--results-dir", type=Path, default=PROJECT_ROOT / "results")
     parser.add_argument("--skip-mp3", action="store_true", help="Omit the FFmpeg-based MP3 attack.")
+    parser.add_argument(
+        "--include-g711",
+        action="store_true",
+        help="Add G.711 A-law and mu-law attacks (requires FFmpeg).",
+    )
     return parser
 
 
@@ -457,6 +476,8 @@ def main() -> None:
         parser.error("--quality-evaluator pesq requires --signal-type speech.")
     if args.quality_evaluator == "odg-plugin" and args.signal_type != "music":
         parser.error("--quality-evaluator odg-plugin requires --signal-type music.")
+    if args.include_g711 and args.signal_type != "speech":
+        parser.error("--include-g711 requires --signal-type speech.")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
         csv_path, log_path = run_experiment(args)
