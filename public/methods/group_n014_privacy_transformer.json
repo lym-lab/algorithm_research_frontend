@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n014_privacy_transformer",
+  "title": "语音隐私表征学习与身份泄露分析",
+  "english": "Privacy Transformer",
+  "category": "主动防御",
+  "summary": "比较转换前后英文数字与原说话人的分类结果。",
+  "description": "复现 Tran 与 Soleymani（INTERSPEECH 2023）的跨说话人表征学习。输入单声道 8 kHz PCM16 WAV，时长 0.1 至 5 秒。仅评估 FSDD 六类身份，输出 JSON，不产生变声音频。",
+  "team": "N014 李响",
+  "version": "1.0.0",
+  "runtime": "本地 CPU 服务",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "英文数字录音",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 1
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "处理方式",
+      "type": "select",
+      "required": true,
+      "default": "single",
+      "options": [
+        {
+          "label": "原始特征",
+          "value": "raw"
+        },
+        {
+          "label": "逐层随机",
+          "value": "private"
+        },
+        {
+          "label": "统一目标",
+          "value": "single"
+        },
+        {
+          "label": "固定编号",
+          "value": "no_id"
+        }
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "label": "推理随机种子",
+      "default": 42,
+      "required": true,
+      "min": 0,
+      "max": 65535,
+      "help": "用于推理时选择目标身份，仅逐层随机与统一目标使用。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "英文数字 7",
+      "description": "两组均识别为 7。图中比较六类身份的预测概率，真实类别为 1。",
+      "input": {
+        "src": "samples/group_n014_privacy_transformer/input.wav",
+        "kind": "audio",
+        "label": "原录音"
+      },
+      "output": {
+        "src": "samples/group_n014_privacy_transformer/output.png",
+        "kind": "image",
+        "label": "分类报告"
+      },
+      "parameters": {
+        "mode": "single",
+        "seed": 42
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8014/process"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "single",
+  "raw": {
+    "digit": 7,
+    "digit_probabilities": [
+      0.0,
+      1.1e-05,
+      2e-06,
+      1e-06,
+      2e-06,
+      7e-06,
+      7e-06,
+      0.999954,
+      1e-06,
+      1.5e-05
+    ],
+    "speaker_index": 1,
+    "speaker_index_probabilities": [
+      0.001025,
+      0.99489,
+      0.001226,
+      0.000851,
+      0.001992,
+      1.6e-05
+    ]
+  },
+  "scope": "FSDD closed set only. Scores are not privacy guarantees.",
+  "seed": 42,
+  "single": {
+    "digit": 7,
+    "digit_probabilities": [
+      4e-06,
+      0.000316,
+      4.1e-05,
+      6e-06,
+      4e-06,
+      4e-06,
+      1.8e-05,
+      0.999599,
+      2e-06,
+      5e-06
+    ],
+    "speaker_index": 4,
+    "speaker_index_probabilities": [
+      0.046818,
+      0.064249,
+      0.071143,
+      0.076909,
+      0.613385,
+      0.127495
+    ]
+  }
+}
