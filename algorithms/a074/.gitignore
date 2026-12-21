@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pt
+runs/retrained/
+runs/new_pilot/
+data/esc/
+data/**/*.mp3
+!data/fma2200/validation/001893.mp3
+*.wav
+!chords.wav

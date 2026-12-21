@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A074 · 音频水印对比实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142c40;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1110px,94%);margin:22px auto 50px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:18px}h1{margin:0;font-size:26px;letter-spacing:.04em}small,p{font-size:13px;color:#52687b;margin:3px 0}b{font-size:16px}a{color:#036c69;text-decoration:none}a:hover{text-decoration:underline}
+section,article{padding:20px;background:white;border:1px solid #dce4e9;border-radius:16px;margin-bottom:14px}
+button,select,.file{font:inherit;font-weight:550;cursor:pointer;border:1px solid #d7e1e7;padding:8px 14px;background:white;color:#203950;border-radius:8px}
+button:hover,.file:hover{background:#eaf6f5;border-color:#54afa6}button:disabled{opacity:.55;cursor:wait}#go,#go:hover{background:#007971;color:white;border:none;padding:12px 30px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.controls{display:grid;gap:18px;grid-template-columns:1.3fr 1fr 1fr;align-items:center;margin:18px 0}
+select,input[type=range],audio,textarea{width:100%;display:block;accent-color:#007971;margin-top:6px}audio{height:36px}
+textarea,output{font:15px/1.6 Consolas,monospace;overflow-wrap:anywhere;word-break:break-all;border:1px solid #d6e1e8;border-radius:8px;padding:8px;resize:vertical}
+#scope{background:#102e42;border-radius:10px;overflow:hidden;margin:12px 0 6px}canvas{width:100%;display:block;height:94px}
+#fileName{max-width:100%;overflow-wrap:anywhere}#state{color:#056861;flex:1;min-width:185px}.warn{color:#b23822!important}
+article{border-top:4px solid #4867af;min-width:0}article:last-child{border-color:#00867c}strong{font:700 36px/1.2 system-ui;color:#385998}article:last-child strong{color:#007971}
+.bits{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin:14px 0;font:14px/1.65 Consolas,monospace;text-align:center}
+.bits span{color:#164d53;background:#def2ee;border-radius:3px}.bits .bad{color:white;background:#c33f2d}#summary{background:#e1f0ed;padding:14px 18px;border-radius:10px;margin-bottom:14px}
+#model{font:13px monospace;color:#23655e}.tag{color:#047a71;font:bold 13px monospace;letter-spacing:2px}details{border-top:1px solid #dce4e9;margin-top:14px;padding-top:12px}summary{cursor:pointer}output{display:block;margin-top:10px}input[type=file]{max-width:100%}[hidden]{display:none!important}
+@media(max-width:760px){.grid,.controls{grid-template-columns:1fr;gap:10px}section,article{padding:14px}.bits{grid-template-columns:repeat(20,1fr)}h1{font-size:22px}#go{width:100%}}
+</style>
+<main>
+<header><div><span class="tag">A074　/　AUDIO WATERMARK</span><h1>音频水印对比实验台</h1></div>
+<nav><span id="model">正在连接模型…</span><a href="/classic">原版嵌入与提取 ↗</a></nav></header>
+<section>
+<div class="row"><b id="fileName">选择音乐</b><nav><button id="defense" style="background:#007971;color:white">答辩演示</button><button id="sample">加载示例音乐</button><label class="file" for="src">上传音频</label><input id="src" type="file" accept=".wav,.mp3,.flac" hidden></nav></div>
+<p>本机处理 · WAV / FLAC / MP3 · 11.34 至 30 秒 · 最大 16 MiB · 只使用前 500,000 个采样点</p>
+<div id="scope"><canvas id="wave" aria-label="原始波形和设定的音量包络"></canvas></div>
+<div class="row"><small>青色为原始波形，黄色为设定的音量包络（含移位补零）</small><small>0 — 11.34 秒　/　44.1 kHz</small></div>
+<audio controls id="player" hidden></audio>
+<div class="controls"><label>时间偏移　<b id="lagText"></b><input type="range" id="lag" min="-70000" max="70000" step="1" value="32000"></label>
+<label>淡入淡出<select id="fade"><option value="clean">关闭</option><option value="linear" selected>线性</option><option value="quarter">四分之一正弦</option><option value="log">对数</option><option value="half">半余弦</option><option value="exp">指数型</option></select></label>
+<label>处理顺序<select id="order"><option value="last">先偏移，再淡入淡出</option><option value="first">先淡入淡出，再偏移</option></select></label></div>
+<nav><div><button data-set="0 clean">无处理</button> <button data-set="32000 clean">仅偏移</button> <button data-set="0 linear">仅淡入淡出</button> <button data-set="32000 linear">组合处理</button></div><button id="random">重新生成水印</button></nav>
+<details><summary id="bitLabel">查看或编辑 100 位水印</summary><textarea rows="2" spellcheck="false" id="bits" maxlength="100" aria-label="水印"></textarea></details>
+</section>
+<div class="row" style="margin:16px 0"><span role="status" id="state">请选择音乐后开始对比。</span><button id="go">运行实时对比　→</button></div>
+<div id="results" hidden>
+<div class="row" id="summary"></div>
+<div class="grid" id="cards"></div>
+<p>绿色位与输入一致，红色位为误码。嵌入 SNR 在处理前计算。播放器和下载文件均为实际用于提取的处理后 PCM 16 位 WAV。</p>
+</div>
+<section style="margin-top:16px">
+<div class="row"><b>改进版独立提取</b><button id="blind">读取当前音频</button></div>
+<p>上传上方下载的改进版 WAV 后点击读取，无需输入原水印或偏移量。模型对无水印音频也会输出预测，不能据此判定水印存在。</p><output hidden id="out"></output>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), names=Object.fromEntries([...$('fade').options].map(o=>[o.value,o.text]));
+let file,peaks=[],urls=[],ctx;
+function state(t,b=false){$('state').textContent=t;$('state').className=b?'warn':''}
+function lock(on){document.querySelectorAll('button,input,textarea,select').forEach(e=>e.disabled=on)}
+function reset(){for(let el of document.querySelectorAll('#cards audio'))el.pause();$('results').hidden=$('out').hidden=true;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];state(file?'参数就绪，点击运行重新计算。':'请选择音乐后开始对比。')}
+function draw(){
+ const k=+$('lag').value, f=$('fade').value;
+ $('lagText').textContent=(k>0?'+':'')+k+' 点 · '+(k/44100).toFixed(3)+' s';
+ const c=$('wave'),g=c.getContext('2d'),w=c.width=Math.max(200,c.clientWidth*2),h=c.height=188;
+ g.fillStyle='#47c6b7';for(let i=0;i<w;i+=4){let a=(peaks[Math.floor(i/w*peaks.length)]||0)*79+1;g.fillRect(i,h/2-a,2,2*a)}
+ g.strokeStyle='#ffcc72';g.lineWidth=3;g.beginPath();
+ for(let i=0;i<=w;i++){let x=i/w,y=x-k/500000,u=$('order').value==='first'?y:x,t=Math.max(0,1-Math.abs(2*u-1)),v=y<0||y>1?0:({clean:1,linear:t,quarter:Math.sin(Math.PI*t/2),log:Math.log10(1+9*t),half:.5-.5*Math.cos(Math.PI*t),exp:t*2**(t-1)})[f];g.lineTo(i,h-8-v*(h-16))}g.stroke()
+}
+async function selectFile(f){
+ if(!f)return;reset();file=null;peaks=[];draw();$('player').pause();URL.revokeObjectURL($('player').src);$('player').hidden=true;$('fileName').textContent='选择音乐';
+ if(f.size>16777216)return state('文件超过 16 MiB。',true);
+ lock(true);try{
+ ctx??=new AudioContext({sampleRate:44100});const data=await ctx.decodeAudioData(await f.arrayBuffer());
+ if(data.duration>(/\.mp3$/i.test(f.name)||f.type==="audio/mpeg"?30.05:30.001)||data.duration<500000/44100)throw Error('请选择时长为 11.34 至 30 秒的音频。');
+ let a=data.getChannelData(0),n=Math.round(500000*data.sampleRate/44100);
+ for(let i=0;i<1000;i++){let peak=0;for(let j=Math.floor(n*i/1000);j<n*(i+1)/1000;j++)peak=Math.max(peak,Math.abs(a[j]));peaks.push(peak)}
+ let max=Math.max(...peaks,.001);peaks=peaks.map(p=>p/max);file=f;$('fileName').textContent=f.name;$('player').src=URL.createObjectURL(f);$('player').hidden=false;draw();state('已载入音乐，两种方法将使用相同的 100 位水印。')
+ }catch(e){state('读取失败。'+e.message,true)}finally{lock(false)}
+}
+$('sample').onclick=async()=>{try{lock(true);const r=await fetch('/sample.wav');if(!r.ok)throw Error('没有本地示例，请上传音乐。');await selectFile(new File([await r.blob()],'FMA 001893 · 验证集示例.wav',{type:'audio/wav'}))}catch(e){state(e.message,true)}finally{lock(false)}};
+$('src').onchange=e=>{selectFile(e.target.files[0]);e.target.value=''};
+$('random').onclick=()=>{$('bits').value=Array.from(crypto.getRandomValues(new Uint8Array(100)),x=>x%2).join('');reset()};$('random').click();
+for(let id of ['bits','lag','fade','order'])$(id).oninput=()=>{reset();draw()};
+for(let b of document.querySelectorAll('[data-set]'))b.onclick=()=>{[$('lag').value,$('fade').value]=b.dataset.set.split(' ');$('order').value='last';reset();draw()};
+function count(s){return [...s].filter((v,i)=>v===$('bits').value[i]).length}
+function card(key,title,d){
+ let a=document.createElement('article'),score=count(d.bits);
+ a.innerHTML='<div class="row"><b>'+title+'</b><strong>'+score+'%</strong></div><p>'+(100-score)+' 位错误　·　嵌入 SNR '+d.snr+' dB</p><div class="bits"></div><div class="row"><small>处理后音频</small><a download="A074-'+key+'.wav">下载 WAV ↓</a></div><audio controls></audio>';
+ [...d.bits].forEach((v,i)=>{let s=document.createElement('span');s.textContent=v;s.title='第 '+(i+1)+' 位 · 输入 '+$('bits').value[i];if(v!==$('bits').value[i])s.className='bad';a.querySelector('.bits').append(s)});
+ let url=URL.createObjectURL(new Blob([Uint8Array.from(atob(d.audio),c=>c.charCodeAt(0))],{type:'audio/wav'}));urls.push(url);a.querySelector('a').href=a.querySelector('audio').src=url;$('cards').append(a)
+}
+async function run(blind){
+ reset();if(!file)return state('请先选择音乐。',true);
+ if(!blind&&!/^[01]{100}$/.test($('bits').value))return state('水印必须为 100 位二进制数字。',true);
+ lock(true);state('正在本机推理，请稍候…');
+ try{
+ const headers={'X-A074':'1'};if(!blind)Object.assign(headers,{'X-Bits':$('bits').value,'X-Lag':$('lag').value,'X-Fade':$('fade').value,'X-Order':$('order').value});
+ const r=await fetch(blind?'/blind':'/compare',{method:'POST',headers,body:file}),j=await r.json();if(!r.ok)throw Error(j.error);
+ let diag='估计偏移 '+j.lag+' 点 · 估计曲线 '+names[j.profile];
+ if(blind){$('out').hidden=false;$('out').textContent=j.bits;$('out').scrollIntoView({block:'nearest'});state(diag);return}
+ $('cards').replaceChildren();card('base','原始复现',j.base);card('combined','时间同步 + 音量补偿',j.combined);
+ let diff=count(j.combined.bits)-count(j.base.bits);
+ $('summary').textContent='仅时间同步 '+count(j.syncOnly)+'%　·　两项合用较原始复现 '+(diff>0?'+':'')+diff+' 个百分点　｜　'+diag;
+ $('results').hidden=false;state('对比完成 · 推理及音频处理 '+j.ms+' ms');$('results').scrollIntoView({block:'nearest',behavior:'smooth'})
+ }catch(e){state('处理失败。'+e.message,true)}finally{lock(false)}
+}
+$('go').onclick=()=>run(false);$('blind').onclick=()=>run(true);window.onresize=draw;draw();
+document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
+fetch('/info').then(r=>r.json()).then(m=>{$('model').textContent=(m.synthetic?'合成测试':'本机')+' · '+m.device.toUpperCase()+' · '+m.step+' 步';$('defense').hidden=$('sample').hidden=!m.sample}).catch(()=>state('模型连接失败，请重启本地服务。',true));
+
+$('defense').onclick=async()=>{
+  $('bits').value='0101000001111011100110111001111000011100010001001100010010010100000011011010110010011101010000011000';
+  $('lag').value='32000';$('fade').value='linear';$('order').value='last';
+  reset();draw();file=null;
+  await $('sample').onclick();
+  if(file)await run(false);
+};
+</script></html>

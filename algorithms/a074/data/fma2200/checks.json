@@ -1,0 +1,47 @@
+{
+  "splits": {
+    "validation": 100,
+    "test": 100,
+    "training": 2000
+  },
+  "artists": 1811,
+  "shared_artists": 0,
+  "unique_decoded": 2200,
+  "pilot_preserved": 128,
+  "previous_preserved": 1200,
+  "bytes": 2181014489,
+  "min_seconds": 29.964580498866212,
+  "quiet_openings": [],
+  "genres": {
+    "validation": {
+      "Electronic": 12,
+      "Experimental": 12,
+      "Folk": 12,
+      "Hip-Hop": 12,
+      "Instrumental": 13,
+      "International": 13,
+      "Pop": 13,
+      "Rock": 13
+    },
+    "test": {
+      "Electronic": 13,
+      "Experimental": 13,
+      "Folk": 13,
+      "Hip-Hop": 13,
+      "Instrumental": 12,
+      "International": 12,
+      "Pop": 12,
+      "Rock": 12
+    },
+    "training": {
+      "Electronic": 250,
+      "Experimental": 250,
+      "Folk": 250,
+      "Hip-Hop": 250,
+      "Instrumental": 250,
+      "International": 250,
+      "Pop": 250,
+      "Rock": 250
+    }
+  }
+}

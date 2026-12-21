@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "a074",
+  "title": "A074 鲁棒音频水印",
+  "english": "Robust Audio Watermarking Against Manipulation Attacks Based on Deep Learning",
+  "category": "内容水印",
+  "team": "A074 · 张辰旭、栾钥强",
+  "version": "1.0.0",
+  "runtime": "本机 PyTorch CPU · 8078",
+  "summary": "比较音频偏移和淡入淡出对 100 位水印的影响，试听并下载两种带水印音频。",
+  "description": "依据 Wen 等（IEEE SPL 2025，DOI 10.1109/LSP.2024.3501285）独立复现。先启动 course_api.py。上传 11.34–30 秒的音乐，处理开头约 11.34 秒。比较原始复现、时间同步和音量补偿。单独读取仅用于改进版，预测不能证明水印存在。CPU 串行运行，取消等待后本次计算可能继续。内存仅保留最近 4 次结果，停止服务即清空。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "音乐片段",
+      "kind": "audio",
+      "required": true,
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/mpeg",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "max_mb": 16
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "运行模式",
+      "type": "select",
+      "required": true,
+      "default": "compare",
+      "options": [
+        {
+          "value": "compare",
+          "label": "嵌入与对比"
+        },
+        {
+          "value": "read",
+          "label": "仅读取改进版 WAV"
+        }
+      ],
+      "help": "对比模式返回两个 WAV 和报告。读取模式只返回预测报告。"
+    },
+    {
+      "name": "bits",
+      "label": "100 位水印",
+      "type": "textarea",
+      "required": true,
+      "max_length": 100,
+      "default": "0101000001111011100110111001111000011100010001001100010010010100000011011010110010011101010000011000",
+      "help": "对比时填写 100 个 0 或 1。读取时保留默认值，实际解码不使用原水印。"
+    },
+    {
+      "name": "lag",
+      "label": "偏移采样点数",
+      "type": "integer",
+      "required": true,
+      "min": -70000,
+      "max": 70000,
+      "step": 1,
+      "default": 32000,
+      "help": "范围为 −70000 到 70000，正值右移，负值左移。44100 点为 1 秒。"
+    },
+    {
+      "name": "fade",
+      "label": "淡入淡出",
+      "type": "select",
+      "required": true,
+      "default": "linear",
+      "options": [
+        {
+          "value": "linear",
+          "label": "线性"
+        },
+        {
+          "value": "clean",
+          "label": "关闭"
+        },
+        {
+          "value": "quarter",
+          "label": "四分之一正弦"
+        },
+        {
+          "value": "log",
+          "label": "对数"
+        },
+        {
+          "value": "half",
+          "label": "半余弦"
+        },
+        {
+          "value": "exp",
+          "label": "指数型"
+        }
+      ],
+      "help": "只想嵌入水印时选“关闭”并将偏移设为 0。"
+    },
+    {
+      "name": "order",
+      "label": "处理顺序",
+      "type": "select",
+      "required": true,
+      "default": "last",
+      "options": [
+        {
+          "value": "last",
+          "label": "先偏移再淡入淡出"
+        },
+        {
+          "value": "first",
+          "label": "先淡入淡出再偏移"
+        }
+      ],
+      "help": "组合剪辑时可对调两步，观察先后顺序的影响。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "偏移与线性淡入淡出",
+      "description": "Tommy Jay《Memories》FMA 001893，CC BY-NC-SA 3.0。右移 32000 点后做线性淡入淡出，试听改进版并查看报告中的正确位数。",
+      "input": {
+        "src": "samples/a074/input.wav",
+        "kind": "audio",
+        "label": "原音乐片段"
+      },
+      "output": {
+        "src": "samples/a074/combined.wav",
+        "kind": "audio",
+        "label": "改进版处理结果"
+      },
+      "parameters": {
+        "mode": "compare",
+        "bits": "0101000001111011100110111001111000011100010001001100010010010100000011011010110010011101010000011000",
+        "lag": 32000,
+        "fade": "linear",
+        "order": "last"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8078/process"
+  }
+}

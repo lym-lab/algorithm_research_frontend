@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A074 · 音频水印实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f2;color:#15312e;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:5vh auto;padding:0 22px}header{display:flex;align-items:center;justify-content:space-between;color:#256f66;font:bold 14px monospace}
+h1{letter-spacing:.02em;font-size:clamp(26px,5vw,42px);margin:16px 0 6px}p{margin:0;color:#4d6862;font-size:14px}
+section{background:white;border:1px solid #d6e2df;border-radius:18px;padding:clamp(16px,4vw,32px);margin:18px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+button,a,::file-selector-button{font:inherit;font-weight:600;cursor:pointer;border:none;border-radius:9px;background:#086858;color:white;padding:11px 20px;text-decoration:none}
+.alt,::file-selector-button{background:#e5f2ef;color:#075748}button:disabled{opacity:.5}input{max-width:100%;margin:10px 0}audio{width:100%;height:42px;margin-top:12px}
+textarea,output{width:100%;display:block;background:#f5f8f7;border:1px solid #d9e6e1;border-radius:9px;padding:12px;font:16px/1.6 monospace;letter-spacing:.08em;word-break:break-all;overflow-wrap:anywhere;margin:12px 0 18px}
+#status{color:#8e491e;margin-top:16px}b{font-size:18px}#diff{color:#086858}mark{background:#ffded6;color:#982d18}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><span>A074 / 100 BIT</span><span>本机处理 · 44.1 kHz</span></header>
+<h1>音频水印实验台</h1><p id="model">正在读取模型信息…</p>
+<section>
+<div class="row"><b>选择音频</b><p>WAV、FLAC 或 MP3，最长 30 秒，最大 16 MB</p></div>
+<input id="src" type="file" accept=".wav,.mp3,.flac"><button class="alt" id="sample">使用示例和弦</button><audio id="original" controls hidden></audio>
+<div class="row" style="margin-top:20px"><b>水印内容</b><button class="alt" id="random">随机生成</button></div>
+<textarea id="bits" aria-label="100 位水印" rows="3" maxlength="100" spellcheck="false"></textarea>
+<div class="row"><button id="embed">嵌入并验证</button><button class="alt" id="extract">仅从所选文件提取</button></div>
+<p id="status" role="status">仅提取时无需填写原始水印。模型会对任何音频输出 100 位，不能据此判断水印是否存在。</p>
+</section>
+<section id="results" hidden>
+<div class="row"><b id="title"></b><span id="score"></span></div>
+<output id="diff"></output>
+<div id="download"><a id="save" download="A074-marked.wav">下载含水印 WAV</a><audio id="marked" controls></audio></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+fetch('/info').then(r=>r.json()).then(m=>$('model').textContent=(m.synthetic?'合成音频测试权重，未经 FMA 训练':'自训练权重')+' · '+m.step+' 步 · 每段 '+m.samples+' 点 · '+m.device);
+function reset(){$('results').hidden=true}
+$('random').onclick=()=>{$('bits').value=Array.from(crypto.getRandomValues(new Uint8Array(100)),v=>v%2).join('');reset()};
+$('random').click();$('bits').oninput=reset;
+$('src').onchange=()=>{reset();let f=$('src').files[0];if(f){URL.revokeObjectURL($('original').src);$('original').src=URL.createObjectURL(f);$('original').hidden=false}};
+$('sample').onclick=async()=>{
+ let df=new DataTransfer();
+ df.items.add(new File([await (await fetch('/chords.wav')).blob()],'chords.wav',{type:'audio/wav'}));
+ $('src').files=df.files;$('src').onchange()
+};
+async function run(mode){
+ reset();const f=$('src').files[0],bits=$('bits').value,emb=mode==='embed',s=$('status');
+ if(!f||f.size>16777216){s.textContent='请选择 16 MB 以内的音频。';return}
+ if(emb&&!/^[01]{100}$/.test(bits)){s.textContent='请填入恰好 100 位的二进制水印。';return}
+ const fields=document.querySelectorAll('button,input,textarea');fields.forEach(b=>b.disabled=true);s.textContent='处理中…';
+ try{
+ const r=await fetch('/'+mode,{method:'POST',headers:{'X-A074':'1','X-Bits':emb?bits:''},body:f});
+ if(!r.ok)throw Error((await r.json()).error);
+ let got,short;
+ if(emb){
+ got=r.headers.get('X-Recovered');short=r.headers.get('X-Short')==='1';
+ URL.revokeObjectURL($('marked').src);$('save').href=$('marked').src=URL.createObjectURL(await r.blob());
+ const count=[...got].filter((v,i)=>bits[i]===v).length;
+ $('score').textContent='正确 '+count+' / 100 位 · SNR '+r.headers.get('X-SNR')+' dB';
+ }else{let j=await r.json();got=j.bits;short=j.short;$('score').textContent=''}
+ $('title').textContent=emb?'保存后重新提取的水印':'提取结果';
+ $('diff').replaceChildren(...[...got].map((v,i)=>{let el=document.createElement(emb&&v!==bits[i]?'mark':'span');el.textContent=v;return el}));
+ $('download').hidden=!emb;$('results').hidden=false;
+ s.textContent=(short?'音频短于一个分段，补零可能降低准确率。':'')+(emb?'红色标记表示与输入不符的位。':'提取结果需要和已知水印比对。');
+ }catch(e){s.textContent='处理失败，请检查音频格式与时长。'+e.message}
+ finally{fields.forEach(b=>b.disabled=false)}
+}
+$('embed').onclick=()=>run('embed');$('extract').onclick=()=>run('extract');
+</script></html>

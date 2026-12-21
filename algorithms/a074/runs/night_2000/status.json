@@ -1,0 +1,12 @@
+{
+  "state": "completed",
+  "pid": 45556,
+  "updated": "2026-12-15T03:55:23",
+  "step": 20000,
+  "total": 20000,
+  "completed_epochs": 10,
+  "seconds": 10583.4,
+  "best_validation_pct": 99.9899999499321,
+  "best_step": 20000,
+  "eta": "2026-12-15T03:55"
+}
