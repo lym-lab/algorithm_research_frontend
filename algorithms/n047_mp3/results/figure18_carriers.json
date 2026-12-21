@@ -1,0 +1,519 @@
+[
+  {
+    "sample": "1272-128104-0000",
+    "minimum": 1,
+    "candidate_bits": 6230,
+    "bits": 1418,
+    "snr_db": 51.4124158679627,
+    "transcoded": {
+      "physical": {
+        "available": 1418,
+        "missing": 0,
+        "wrong": 706,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc": 0.5031808684458245,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1380,
+        "missing": 38,
+        "wrong": 4,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc_on_available_only": 0.9972144792688389,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": false,
+      "overlap_snr_db": 124.86351806035158,
+      "parts": 904,
+      "block_type_0": 742,
+      "block_type_1": 44,
+      "block_type_2": 74,
+      "block_type_3": 44,
+      "count1_truncated_parts": 1,
+      "changed_bytes": 135,
+      "physical": {
+        "available": 1418,
+        "missing": 0,
+        "wrong": 707,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc": 0.5028129116372405,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1380,
+        "missing": 38,
+        "wrong": 4,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc_on_available_only": 0.9972144792688389,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  },
+  {
+    "sample": "1272-128104-0000",
+    "minimum": 3,
+    "candidate_bits": 5310,
+    "bits": 1418,
+    "snr_db": 39.80071012113478,
+    "transcoded": {
+      "physical": {
+        "available": 1418,
+        "missing": 0,
+        "wrong": 672,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc": 0.517492564405388,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1417,
+        "missing": 1,
+        "wrong": 0,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc_on_available_only": 1.0,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": false,
+      "overlap_snr_db": 170.28733324711013,
+      "parts": 904,
+      "block_type_0": 742,
+      "block_type_1": 44,
+      "block_type_2": 74,
+      "block_type_3": 44,
+      "changed_bytes": 3,
+      "physical": {
+        "available": 1418,
+        "missing": 0,
+        "wrong": 672,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc": 0.517492564405388,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1417,
+        "missing": 1,
+        "wrong": 0,
+        "payload_bits": 1418,
+        "exact": false,
+        "nc_on_available_only": 1.0,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  },
+  {
+    "sample": "1272-128104-0001",
+    "minimum": 1,
+    "candidate_bits": 5321,
+    "bits": 1088,
+    "snr_db": 55.37232227388132,
+    "transcoded": {
+      "physical": {
+        "available": 1088,
+        "missing": 0,
+        "wrong": 535,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc": 0.4938879643448524,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1073,
+        "missing": 15,
+        "wrong": 3,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc_on_available_only": 0.9972805549197645,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": true,
+      "overlap_snr_db": null,
+      "parts": 744,
+      "block_type_0": 650,
+      "block_type_1": 28,
+      "block_type_2": 38,
+      "block_type_3": 28,
+      "changed_bytes": 0,
+      "physical": {
+        "available": 1088,
+        "missing": 0,
+        "wrong": 535,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc": 0.4938879643448524,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1073,
+        "missing": 15,
+        "wrong": 3,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc_on_available_only": 0.9972805549197645,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  },
+  {
+    "sample": "1272-128104-0001",
+    "minimum": 3,
+    "candidate_bits": 4736,
+    "bits": 1088,
+    "snr_db": 43.5217567138225,
+    "transcoded": {
+      "physical": {
+        "available": 1088,
+        "missing": 0,
+        "wrong": 545,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc": 0.4907812976154149,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1086,
+        "missing": 2,
+        "wrong": 0,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc_on_available_only": 1.0,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": true,
+      "overlap_snr_db": null,
+      "parts": 744,
+      "block_type_0": 650,
+      "block_type_1": 28,
+      "block_type_2": 38,
+      "block_type_3": 28,
+      "changed_bytes": 0,
+      "physical": {
+        "available": 1088,
+        "missing": 0,
+        "wrong": 545,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc": 0.4907812976154149,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 1086,
+        "missing": 2,
+        "wrong": 0,
+        "payload_bits": 1088,
+        "exact": false,
+        "nc_on_available_only": 1.0,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  },
+  {
+    "sample": "1272-128104-0002",
+    "minimum": 1,
+    "candidate_bits": 13926,
+    "bits": 3005,
+    "snr_db": 54.20952025671512,
+    "transcoded": {
+      "physical": {
+        "available": 3005,
+        "missing": 0,
+        "wrong": 1542,
+        "payload_bits": 3005,
+        "exact": false,
+        "nc": 0.47205402898338833,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 2965,
+        "missing": 40,
+        "wrong": 0,
+        "payload_bits": 3005,
+        "exact": false,
+        "nc_on_available_only": 1.0,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": false,
+      "overlap_snr_db": 122.35947571556048,
+      "parts": 1916,
+      "block_type_0": 1694,
+      "block_type_1": 62,
+      "block_type_2": 98,
+      "block_type_3": 62,
+      "count1_truncated_parts": 1,
+      "over_budget_parts": 1,
+      "zeroed_pairs": 10,
+      "changed_bytes": 113,
+      "physical": {
+        "available": 3005,
+        "missing": 0,
+        "wrong": 1542,
+        "payload_bits": 3005,
+        "exact": false,
+        "nc": 0.47205402898338833,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 2965,
+        "missing": 40,
+        "wrong": 0,
+        "payload_bits": 3005,
+        "exact": false,
+        "nc_on_available_only": 1.0,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  },
+  {
+    "sample": "1272-128104-0002",
+    "minimum": 3,
+    "candidate_bits": 12475,
+    "bits": 3005,
+    "snr_db": 40.59144349660822,
+    "transcoded": {
+      "physical": {
+        "available": 3005,
+        "missing": 0,
+        "wrong": 1480,
+        "payload_bits": 3005,
+        "exact": false,
+        "nc": 0.5059491303725225,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 3005,
+        "missing": 0,
+        "wrong": 0,
+        "payload_bits": 3005,
+        "exact": true,
+        "nc": 1.0,
+        "feature_ber": 0.31013685919740197,
+        "status": "changed",
+        "algorithm2": {
+          "compared_frames": 479,
+          "unclassified_candidate_frames": 0,
+          "doubly_compressed_frames": 227,
+          "suspect_frames": 252
+        }
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": false,
+      "overlap_snr_db": 121.69437563818892,
+      "parts": 1916,
+      "block_type_0": 1694,
+      "block_type_1": 62,
+      "block_type_2": 98,
+      "block_type_3": 62,
+      "count1_truncated_parts": 2,
+      "changed_bytes": 131,
+      "physical": {
+        "available": 3005,
+        "missing": 0,
+        "wrong": 1480,
+        "payload_bits": 3005,
+        "exact": false,
+        "nc": 0.5059491303725225,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 3005,
+        "missing": 0,
+        "wrong": 0,
+        "payload_bits": 3005,
+        "exact": true,
+        "nc": 1.0,
+        "feature_ber": 0.31013685919740197,
+        "status": "changed",
+        "algorithm2": {
+          "compared_frames": 479,
+          "unclassified_candidate_frames": 0,
+          "doubly_compressed_frames": 227,
+          "suspect_frames": 252
+        }
+      }
+    }
+  },
+  {
+    "sample": "classic15",
+    "minimum": 1,
+    "candidate_bits": 17888,
+    "bits": 4666,
+    "snr_db": 54.9290834093616,
+    "transcoded": {
+      "physical": {
+        "available": 4666,
+        "missing": 0,
+        "wrong": 2299,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc": 0.4988010659124778,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 4632,
+        "missing": 34,
+        "wrong": 8,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc_on_available_only": 0.9982456140350877,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": false,
+      "overlap_snr_db": 111.77623461245817,
+      "parts": 2336,
+      "block_type_0": 2202,
+      "block_type_1": 40,
+      "block_type_2": 54,
+      "block_type_3": 40,
+      "clipped_pairs": 4,
+      "count1_truncated_parts": 1,
+      "changed_bytes": 146,
+      "physical": {
+        "available": 4666,
+        "missing": 0,
+        "wrong": 2299,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc": 0.4988010659124778,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 4632,
+        "missing": 34,
+        "wrong": 8,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc_on_available_only": 0.9982456140350877,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  },
+  {
+    "sample": "classic15",
+    "minimum": 3,
+    "candidate_bits": 10909,
+    "bits": 4666,
+    "snr_db": 41.307950108120664,
+    "transcoded": {
+      "physical": {
+        "available": 4666,
+        "missing": 0,
+        "wrong": 2360,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc": 0.47195855058781316,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 4656,
+        "missing": 10,
+        "wrong": 2,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc_on_available_only": 0.9995627459554001,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    },
+    "reconstructed": {
+      "cut_samples": 0,
+      "ffmpeg_decoded": true,
+      "side_preserved": true,
+      "pcm_identical_on_overlap": false,
+      "overlap_snr_db": 111.2614503308761,
+      "parts": 2336,
+      "block_type_0": 2202,
+      "block_type_1": 40,
+      "block_type_2": 54,
+      "block_type_3": 40,
+      "clipped_pairs": 3,
+      "count1_truncated_parts": 1,
+      "changed_bytes": 148,
+      "physical": {
+        "available": 4666,
+        "missing": 0,
+        "wrong": 2358,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc": 0.47217559293112665,
+        "status": "unverified",
+        "reason": "low_correlation"
+      },
+      "spectral": {
+        "available": 4656,
+        "missing": 10,
+        "wrong": 2,
+        "payload_bits": 4666,
+        "exact": false,
+        "nc_on_available_only": 0.9995627459554001,
+        "status": "unverified",
+        "reason": "missing_bits"
+      }
+    }
+  }
+]

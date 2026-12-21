@@ -1,0 +1,1038 @@
+{
+  "environment": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.7",
+    "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "utc": "2026-12-21T12:11:47.577738+00:00"
+  },
+  "sources": {
+    "1272-128104-0000": {
+      "url": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+      "sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41"
+    },
+    "1272-128104-0001": {
+      "url": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+      "sha256": "46a9d58622b4675b29564da2d9ba73e702241c5fa969f12c387cad4aa984276a"
+    },
+    "1272-128104-0002": {
+      "url": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+      "sha256": "59bf7bb1129c11734a8dd362ad52b4e10ae31c03f0879fc92f7107ecd513513f"
+    },
+    "classic15": {
+      "url": "https://github.com/SalmaMasmoudi/MP3tamperdetection",
+      "sha256": "91f5876c5529321771fc85d29b7a4aaf94435be80ccee4a6de69878eafc684bb"
+    }
+  },
+  "cases": [
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "plain",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 226,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.30778,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "intact",
+      "expected_changed": false,
+      "status": "intact",
+      "frames": 226,
+      "registered_frames": 226,
+      "watermark_ber": 0.0,
+      "compared_frames": 226,
+      "suspect_frames": 0,
+      "detection_s": 0.31696,
+      "embedding_s": 0.32968,
+      "embedding_snr_db": 55.48,
+      "embedded_frames": 226,
+      "changed_sign_bits": 1816,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "local_replace",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 226,
+      "registered_frames": 226,
+      "watermark_ber": 0.06775442477876106,
+      "compared_frames": 226,
+      "suspect_frames": 32,
+      "detection_s": 0.3148,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": 1.0
+    },
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "cut_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 194,
+      "registered_frames": 226,
+      "watermark_ber": 0.3021907216494845,
+      "compared_frames": 194,
+      "suspect_frames": 119,
+      "detection_s": 0.26918,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "copy_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 258,
+      "registered_frames": 226,
+      "watermark_ber": 0.2649336283185841,
+      "compared_frames": 226,
+      "suspect_frames": 151,
+      "detection_s": 0.36368,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "reencode_96k_without_tag",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 227,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.26468,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0000",
+      "scenario": "reencode_96k_with_tag",
+      "expected_changed": null,
+      "status": "changed",
+      "frames": 227,
+      "registered_frames": 226,
+      "watermark_ber": 0.497787610619469,
+      "compared_frames": 226,
+      "suspect_frames": 227,
+      "detection_s": 0.27664,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "plain",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 186,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.25969,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "intact",
+      "expected_changed": false,
+      "status": "intact",
+      "frames": 186,
+      "registered_frames": 186,
+      "watermark_ber": 0.0,
+      "compared_frames": 186,
+      "suspect_frames": 0,
+      "detection_s": 0.2582,
+      "embedding_s": 0.2652,
+      "embedding_snr_db": 56.748,
+      "embedded_frames": 186,
+      "changed_sign_bits": 1470,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "local_replace",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 186,
+      "registered_frames": 186,
+      "watermark_ber": 0.08568548387096774,
+      "compared_frames": 186,
+      "suspect_frames": 32,
+      "detection_s": 0.26972,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": 1.0
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "cut_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 154,
+      "registered_frames": 186,
+      "watermark_ber": 0.30113636363636365,
+      "compared_frames": 154,
+      "suspect_frames": 92,
+      "detection_s": 0.21342,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "copy_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 218,
+      "registered_frames": 186,
+      "watermark_ber": 0.2540322580645161,
+      "compared_frames": 186,
+      "suspect_frames": 124,
+      "detection_s": 0.30548,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "reencode_96k_without_tag",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 187,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.22556,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0001",
+      "scenario": "reencode_96k_with_tag",
+      "expected_changed": null,
+      "status": "changed",
+      "frames": 187,
+      "registered_frames": 186,
+      "watermark_ber": 0.5043682795698925,
+      "compared_frames": 186,
+      "suspect_frames": 187,
+      "detection_s": 0.22617,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "plain",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 479,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.64805,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "intact",
+      "expected_changed": false,
+      "status": "intact",
+      "frames": 479,
+      "registered_frames": 479,
+      "watermark_ber": 0.0,
+      "compared_frames": 479,
+      "suspect_frames": 0,
+      "detection_s": 0.68078,
+      "embedding_s": 0.67187,
+      "embedding_snr_db": 56.124,
+      "embedded_frames": 479,
+      "changed_sign_bits": 3779,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "local_replace",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 479,
+      "registered_frames": 479,
+      "watermark_ber": 0.033533402922755744,
+      "compared_frames": 479,
+      "suspect_frames": 32,
+      "detection_s": 0.65945,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": 1.0
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "cut_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 447,
+      "registered_frames": 479,
+      "watermark_ber": 0.33165548098434006,
+      "compared_frames": 447,
+      "suspect_frames": 288,
+      "detection_s": 0.6324,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "copy_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 511,
+      "registered_frames": 479,
+      "watermark_ber": 0.30245302713987476,
+      "compared_frames": 479,
+      "suspect_frames": 320,
+      "detection_s": 0.71002,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "reencode_96k_without_tag",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 480,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.57852,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "1272-128104-0002",
+      "scenario": "reencode_96k_with_tag",
+      "expected_changed": null,
+      "status": "changed",
+      "frames": 480,
+      "registered_frames": 479,
+      "watermark_ber": 0.4933455114822547,
+      "compared_frames": 479,
+      "suspect_frames": 480,
+      "detection_s": 0.59499,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "classic15",
+      "scenario": "plain",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 584,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.92813,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "classic15",
+      "scenario": "intact",
+      "expected_changed": false,
+      "status": "intact",
+      "frames": 584,
+      "registered_frames": 584,
+      "watermark_ber": 0.0,
+      "compared_frames": 584,
+      "suspect_frames": 0,
+      "detection_s": 0.94341,
+      "embedding_s": 0.94647,
+      "embedding_snr_db": 36.218,
+      "embedded_frames": 584,
+      "changed_sign_bits": 4697,
+      "localization_iou": null
+    },
+    {
+      "sample": "classic15",
+      "scenario": "local_replace",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 584,
+      "registered_frames": 584,
+      "watermark_ber": 0.028039383561643837,
+      "compared_frames": 584,
+      "suspect_frames": 32,
+      "detection_s": 0.9194,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": 1.0
+    },
+    {
+      "sample": "classic15",
+      "scenario": "cut_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 552,
+      "registered_frames": 584,
+      "watermark_ber": 0.32801177536231885,
+      "compared_frames": 552,
+      "suspect_frames": 358,
+      "detection_s": 0.88245,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "classic15",
+      "scenario": "copy_frames",
+      "expected_changed": true,
+      "status": "changed",
+      "frames": 616,
+      "registered_frames": 584,
+      "watermark_ber": 0.3045804794520548,
+      "compared_frames": 584,
+      "suspect_frames": 390,
+      "detection_s": 1.00042,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "classic15",
+      "scenario": "reencode_96k_without_tag",
+      "expected_changed": null,
+      "status": "unverified",
+      "frames": 585,
+      "registered_frames": null,
+      "watermark_ber": null,
+      "compared_frames": null,
+      "suspect_frames": null,
+      "detection_s": 0.63867,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    },
+    {
+      "sample": "classic15",
+      "scenario": "reencode_96k_with_tag",
+      "expected_changed": null,
+      "status": "changed",
+      "frames": 585,
+      "registered_frames": 584,
+      "watermark_ber": 0.4946489726027397,
+      "compared_frames": 584,
+      "suspect_frames": 585,
+      "detection_s": 0.67156,
+      "embedding_s": null,
+      "embedding_snr_db": null,
+      "embedded_frames": null,
+      "changed_sign_bits": null,
+      "localization_iou": null
+    }
+  ],
+  "details": {
+    "1272-128104-0000": {
+      "plain": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 226,
+        "duration_s": 5.903673,
+        "expected_frame_interval": null
+      },
+      "intact": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "frames": 226,
+        "duration_s": 5.903673,
+        "status": "intact",
+        "registered_frames": 226,
+        "unmatched_frame_count": 0,
+        "frames_verified": 226,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 3616,
+        "watermark_ber": 0.0,
+        "mpeg_stream_changed": false,
+        "suspect_frames": 0,
+        "expected_frame_interval": null
+      },
+      "local_replace": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 75,
+            "frame_end_exclusive": 107,
+            "start_s": 1.959184,
+            "end_s": 2.795102
+          }
+        ],
+        "frames": 226,
+        "duration_s": 5.903673,
+        "status": "changed",
+        "registered_frames": 226,
+        "unmatched_frame_count": 0,
+        "frames_verified": 226,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 3616,
+        "watermark_ber": 0.06775442477876106,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 32,
+        "expected_frame_interval": [
+          75,
+          107
+        ]
+      },
+      "cut_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 75,
+            "frame_end_exclusive": 194,
+            "start_s": 1.959184,
+            "end_s": 5.067755
+          }
+        ],
+        "frames": 194,
+        "duration_s": 5.067755,
+        "status": "changed",
+        "registered_frames": 226,
+        "unmatched_frame_count": 32,
+        "frames_verified": 194,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 3104,
+        "watermark_ber": 0.3021907216494845,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 119,
+        "expected_frame_interval": null
+      },
+      "copy_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 107,
+            "frame_end_exclusive": 258,
+            "start_s": 2.795102,
+            "end_s": 6.739592
+          }
+        ],
+        "frames": 258,
+        "duration_s": 6.739592,
+        "status": "changed",
+        "registered_frames": 226,
+        "unmatched_frame_count": 32,
+        "frames_verified": 226,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 3616,
+        "watermark_ber": 0.2649336283185841,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 151,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_without_tag": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 227,
+        "duration_s": 5.929796,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_with_tag": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 0,
+            "frame_end_exclusive": 227,
+            "start_s": 0.0,
+            "end_s": 5.929796
+          }
+        ],
+        "frames": 227,
+        "duration_s": 5.929796,
+        "status": "changed",
+        "registered_frames": 226,
+        "unmatched_frame_count": 1,
+        "frames_verified": 226,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 3616,
+        "watermark_ber": 0.497787610619469,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 227,
+        "expected_frame_interval": null
+      }
+    },
+    "1272-128104-0001": {
+      "plain": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 186,
+        "duration_s": 4.858776,
+        "expected_frame_interval": null
+      },
+      "intact": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "frames": 186,
+        "duration_s": 4.858776,
+        "status": "intact",
+        "registered_frames": 186,
+        "unmatched_frame_count": 0,
+        "frames_verified": 186,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 2976,
+        "watermark_ber": 0.0,
+        "mpeg_stream_changed": false,
+        "suspect_frames": 0,
+        "expected_frame_interval": null
+      },
+      "local_replace": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 62,
+            "frame_end_exclusive": 94,
+            "start_s": 1.619592,
+            "end_s": 2.45551
+          }
+        ],
+        "frames": 186,
+        "duration_s": 4.858776,
+        "status": "changed",
+        "registered_frames": 186,
+        "unmatched_frame_count": 0,
+        "frames_verified": 186,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 2976,
+        "watermark_ber": 0.08568548387096774,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 32,
+        "expected_frame_interval": [
+          62,
+          94
+        ]
+      },
+      "cut_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 62,
+            "frame_end_exclusive": 154,
+            "start_s": 1.619592,
+            "end_s": 4.022857
+          }
+        ],
+        "frames": 154,
+        "duration_s": 4.022857,
+        "status": "changed",
+        "registered_frames": 186,
+        "unmatched_frame_count": 32,
+        "frames_verified": 154,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 2464,
+        "watermark_ber": 0.30113636363636365,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 92,
+        "expected_frame_interval": null
+      },
+      "copy_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 94,
+            "frame_end_exclusive": 218,
+            "start_s": 2.45551,
+            "end_s": 5.694694
+          }
+        ],
+        "frames": 218,
+        "duration_s": 5.694694,
+        "status": "changed",
+        "registered_frames": 186,
+        "unmatched_frame_count": 32,
+        "frames_verified": 186,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 2976,
+        "watermark_ber": 0.2540322580645161,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 124,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_without_tag": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 187,
+        "duration_s": 4.884898,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_with_tag": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 0,
+            "frame_end_exclusive": 187,
+            "start_s": 0.0,
+            "end_s": 4.884898
+          }
+        ],
+        "frames": 187,
+        "duration_s": 4.884898,
+        "status": "changed",
+        "registered_frames": 186,
+        "unmatched_frame_count": 1,
+        "frames_verified": 186,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 2976,
+        "watermark_ber": 0.5043682795698925,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 187,
+        "expected_frame_interval": null
+      }
+    },
+    "1272-128104-0002": {
+      "plain": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 479,
+        "duration_s": 12.512653,
+        "expected_frame_interval": null
+      },
+      "intact": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "frames": 479,
+        "duration_s": 12.512653,
+        "status": "intact",
+        "registered_frames": 479,
+        "unmatched_frame_count": 0,
+        "frames_verified": 479,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 7664,
+        "watermark_ber": 0.0,
+        "mpeg_stream_changed": false,
+        "suspect_frames": 0,
+        "expected_frame_interval": null
+      },
+      "local_replace": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 159,
+            "frame_end_exclusive": 191,
+            "start_s": 4.153469,
+            "end_s": 4.989388
+          }
+        ],
+        "frames": 479,
+        "duration_s": 12.512653,
+        "status": "changed",
+        "registered_frames": 479,
+        "unmatched_frame_count": 0,
+        "frames_verified": 479,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 7664,
+        "watermark_ber": 0.033533402922755744,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 32,
+        "expected_frame_interval": [
+          159,
+          191
+        ]
+      },
+      "cut_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 159,
+            "frame_end_exclusive": 447,
+            "start_s": 4.153469,
+            "end_s": 11.676735
+          }
+        ],
+        "frames": 447,
+        "duration_s": 11.676735,
+        "status": "changed",
+        "registered_frames": 479,
+        "unmatched_frame_count": 32,
+        "frames_verified": 447,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 7152,
+        "watermark_ber": 0.33165548098434006,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 288,
+        "expected_frame_interval": null
+      },
+      "copy_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 191,
+            "frame_end_exclusive": 511,
+            "start_s": 4.989388,
+            "end_s": 13.348571
+          }
+        ],
+        "frames": 511,
+        "duration_s": 13.348571,
+        "status": "changed",
+        "registered_frames": 479,
+        "unmatched_frame_count": 32,
+        "frames_verified": 479,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 7664,
+        "watermark_ber": 0.30245302713987476,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 320,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_without_tag": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 480,
+        "duration_s": 12.538776,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_with_tag": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 0,
+            "frame_end_exclusive": 480,
+            "start_s": 0.0,
+            "end_s": 12.538776
+          }
+        ],
+        "frames": 480,
+        "duration_s": 12.538776,
+        "status": "changed",
+        "registered_frames": 479,
+        "unmatched_frame_count": 1,
+        "frames_verified": 479,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 7664,
+        "watermark_ber": 0.4933455114822547,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 480,
+        "expected_frame_interval": null
+      }
+    },
+    "classic15": {
+      "plain": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 584,
+        "duration_s": 15.25551,
+        "expected_frame_interval": null
+      },
+      "intact": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "frames": 584,
+        "duration_s": 15.25551,
+        "status": "intact",
+        "registered_frames": 584,
+        "unmatched_frame_count": 0,
+        "frames_verified": 584,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 9344,
+        "watermark_ber": 0.0,
+        "mpeg_stream_changed": false,
+        "suspect_frames": 0,
+        "expected_frame_interval": null
+      },
+      "local_replace": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 194,
+            "frame_end_exclusive": 226,
+            "start_s": 5.067755,
+            "end_s": 5.903673
+          }
+        ],
+        "frames": 584,
+        "duration_s": 15.25551,
+        "status": "changed",
+        "registered_frames": 584,
+        "unmatched_frame_count": 0,
+        "frames_verified": 584,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 9344,
+        "watermark_ber": 0.028039383561643837,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 32,
+        "expected_frame_interval": [
+          194,
+          226
+        ]
+      },
+      "cut_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 194,
+            "frame_end_exclusive": 552,
+            "start_s": 5.067755,
+            "end_s": 14.419592
+          }
+        ],
+        "frames": 552,
+        "duration_s": 14.419592,
+        "status": "changed",
+        "registered_frames": 584,
+        "unmatched_frame_count": 32,
+        "frames_verified": 552,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 8832,
+        "watermark_ber": 0.32801177536231885,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 358,
+        "expected_frame_interval": null
+      },
+      "copy_frames": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 226,
+            "frame_end_exclusive": 616,
+            "start_s": 5.903673,
+            "end_s": 16.091429
+          }
+        ],
+        "frames": 616,
+        "duration_s": 16.091429,
+        "status": "changed",
+        "registered_frames": 584,
+        "unmatched_frame_count": 32,
+        "frames_verified": 584,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 9344,
+        "watermark_ber": 0.3045804794520548,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 390,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_without_tag": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "status": "unverified",
+        "reason": "missing_registration",
+        "frames": 585,
+        "duration_s": 15.281633,
+        "expected_frame_interval": null
+      },
+      "reencode_96k_with_tag": {
+        "sample_rate": 44100,
+        "intervals": [
+          {
+            "frame_start": 0,
+            "frame_end_exclusive": 585,
+            "start_s": 0.0,
+            "end_s": 15.281633
+          }
+        ],
+        "frames": 585,
+        "duration_s": 15.281633,
+        "status": "changed",
+        "registered_frames": 584,
+        "unmatched_frame_count": 1,
+        "frames_verified": 584,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 9344,
+        "watermark_ber": 0.4946489726027397,
+        "mpeg_stream_changed": true,
+        "suspect_frames": 585,
+        "expected_frame_interval": null
+      }
+    }
+  },
+  "metrics": {
+    "positives": 12,
+    "negatives": 4,
+    "accuracy": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "mean_localization_iou": 1.0
+  }
+}

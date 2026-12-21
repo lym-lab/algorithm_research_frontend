@@ -1,0 +1,40 @@
+[
+  {
+    "sample": "1272-128104-0000",
+    "case": "deletion",
+    "cut_s": 0.7804081632653062,
+    "trim": 0,
+    "blocks": [
+      {
+        "erasures": 131,
+        "errors": 11,
+        "cost": 153,
+        "budget": 128
+      },
+      {
+        "erasures": 79,
+        "errors": 9,
+        "cost": 97,
+        "budget": 128
+      }
+    ]
+  },
+  {
+    "sample": "1272-128104-0001",
+    "case": "mute",
+    "blocks": [
+      {
+        "erasures": 133,
+        "errors": 1,
+        "cost": 135,
+        "budget": 128
+      },
+      {
+        "erasures": 61,
+        "errors": 1,
+        "cost": 63,
+        "budget": 128
+      }
+    ]
+  }
+]

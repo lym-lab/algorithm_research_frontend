@@ -1,0 +1,30 @@
+Sync experiment: 1272-128104-0003
+plain unverified None None
+unchanged intact physical_bits None
+benign_reencoded intact spectral_coordinates None
+pcm_roundtrip intact spectral_coordinates None
+other_bitrate unverified None None
+mute_reencoded changed spectral_coordinates 0.9442708333333333
+substitution_reencoded changed spectral_coordinates 0.9442708333333333
+deletion_reencoded changed spectral_coordinates 0.9868493150684932
+insertion_reencoded changed spectral_coordinates 0.9868493150684932
+Sync experiment: 1272-135031-0000
+plain unverified None None
+unchanged intact physical_bits None
+benign_reencoded intact spectral_coordinates None
+pcm_roundtrip intact spectral_coordinates None
+other_bitrate unverified spectral_coordinates None
+mute_reencoded changed spectral_coordinates 0.9442708333333333
+substitution_reencoded changed spectral_coordinates 0.9442708333333333
+deletion_reencoded changed spectral_coordinates 0.9955971381397909
+insertion_reencoded changed spectral_coordinates 0.9955971381397909
+Sync experiment: 1272-141231-0000
+plain unverified None None
+unchanged intact physical_bits None
+benign_reencoded intact spectral_coordinates None
+pcm_roundtrip intact spectral_coordinates None
+other_bitrate unverified None None
+mute_reencoded changed spectral_coordinates 0.9442708333333333
+substitution_reencoded changed spectral_coordinates 0.9442708333333333
+deletion_reencoded changed spectral_coordinates 0.9955971381397909
+insertion_reencoded changed spectral_coordinates 0.9955971381397909

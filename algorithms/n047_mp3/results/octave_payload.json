@@ -1,0 +1,28 @@
+{
+  "returned_features": 585,
+  "distinct_offsets": 585,
+  "huffman_bits": 5411,
+  "audio_frames": 584,
+  "byte_identical_to_python": true,
+  "decoded_by_ffmpeg": true,
+  "recovered_offsets_equal_octave": true,
+  "changed_bits": 2712,
+  "matches_by_sorted_dictionary": true,
+  "cases": {
+    "unchanged": {
+      "nc": 1.0,
+      "wrong": 0,
+      "exact": true
+    },
+    "benign": {
+      "nc": 0.5164227876599365,
+      "wrong": 2640,
+      "exact": false
+    },
+    "mute": {
+      "nc": 0.5180085949844732,
+      "wrong": 2636,
+      "exact": false
+    }
+  }
+}

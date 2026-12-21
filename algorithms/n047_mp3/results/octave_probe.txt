@@ -1,0 +1,26 @@
+GNU Octave 8.4.0
+
+Orig command: octave-cli -qf --eval detect_region on classic15.mp3
+8.4.0
+     4   576
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+error: fread: invalid PRECISION specified
+error: called from
+    detect_region at line 9 column 7
+
+MSB-first uint8 shim on a 0.25 s excerpt:
+Decoding Frame No. 11 With Bitrate 128 & Sampling Frequency 44.1 kHz
+Destructive Decoding Required For Frame # 11
+No. Of Bytes In Previous Frame: 26
+Time Taken To Decode Frame: 0.066572 Seconds
+-----------------------------------------------------------------
+Time Taken To Decode Frame: 1.210640 Seconds
+Time Taken To Decode Frame: 0.109832 Seconds
+   5418     12
+{
+  [1,1] = index_bg_region
+  [2,1] = bg_region
+  [3,1] = indice1
+  [4,1] = x
+}

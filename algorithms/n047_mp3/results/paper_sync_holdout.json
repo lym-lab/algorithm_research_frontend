@@ -1,0 +1,740 @@
+{
+  "profile": "n047-region2-sync-rs-v3",
+  "environment": "Windows-11-10.0.26300-SP0",
+  "edit_pcm_ranges_s": [
+    [
+      1.08,
+      1.45
+    ]
+  ],
+  "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "python": "3.14.7",
+  "results": [
+    {
+      "sample": "1272-128104-0003",
+      "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+      "donor": "1272-135031-0000",
+      "normalization": "FFmpeg libmp3lame, 44100 Hz stereo 128 kbps",
+      "calibration_and_protection_s": 3.2108,
+      "test_encoder_skip_samples": 1105,
+      "snr_db": 44.966472252603666,
+      "payload_bits": 2418,
+      "encoded_carrier_bits": 5496,
+      "rows": [
+        {
+          "scenario": "plain",
+          "file": "prepared.mp3",
+          "detection_s": 0.7894,
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 380
+        },
+        {
+          "scenario": "unchanged",
+          "file": "protected.mp3",
+          "detection_s": 0.6461,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 5496,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 380,
+          "reference_frames": 380,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 380,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": []
+        },
+        {
+          "scenario": "benign_reencoded",
+          "file": "reencoded.mp3",
+          "detection_s": 0.8023,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5450,
+          "erasure_bytes": 11,
+          "corrected_bytes": 12,
+          "frames": 380,
+          "reference_frames": 380,
+          "feature_ber": 0.3134502923976608,
+          "ber_compared_frames": 380,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 380,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 0,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 163,
+          "algorithm2_compared_frames": 380,
+          "suspect_pcm_blocks": 0,
+          "intervals": []
+        },
+        {
+          "scenario": "pcm_roundtrip",
+          "file": "pcm_roundtrip.mp3",
+          "detection_s": 0.8199,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5093,
+          "erasure_bytes": 119,
+          "corrected_bytes": 122,
+          "frames": 380,
+          "reference_frames": 380,
+          "feature_ber": 0.2909356725146199,
+          "ber_compared_frames": 380,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 380,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 104,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 315,
+          "algorithm2_compared_frames": 380,
+          "suspect_pcm_blocks": 0,
+          "intervals": []
+        },
+        {
+          "scenario": "other_bitrate",
+          "file": "other_bitrate.mp3",
+          "detection_s": 0.6023,
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 380
+        },
+        {
+          "scenario": "mute_reencoded",
+          "file": "0_mute_reencoded.mp3",
+          "detection_s": 0.8051,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 4896,
+          "erasure_bytes": 145,
+          "corrected_bytes": 148,
+          "frames": 380,
+          "reference_frames": 380,
+          "feature_ber": 0.3073099415204678,
+          "ber_compared_frames": 380,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 380,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 123,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 326,
+          "algorithm2_compared_frames": 380,
+          "suspect_pcm_blocks": 15,
+          "intervals": [
+            {
+              "frame_start": 41,
+              "frame_end_exclusive": 56,
+              "start_s": 1.07102,
+              "end_s": 1.462857
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9442708333333333
+        },
+        {
+          "scenario": "substitution_reencoded",
+          "file": "0_substitution_reencoded.mp3",
+          "detection_s": 0.8267,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 4976,
+          "erasure_bytes": 145,
+          "corrected_bytes": 156,
+          "frames": 380,
+          "reference_frames": 380,
+          "feature_ber": 0.3017543859649123,
+          "ber_compared_frames": 380,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 380,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 117,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 326,
+          "algorithm2_compared_frames": 380,
+          "suspect_pcm_blocks": 15,
+          "intervals": [
+            {
+              "frame_start": 41,
+              "frame_end_exclusive": 56,
+              "start_s": 1.07102,
+              "end_s": 1.462857
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9442708333333333
+        },
+        {
+          "scenario": "deletion_reencoded",
+          "file": "0_deletion_reencoded.mp3",
+          "detection_s": 1.6369,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 4730,
+          "erasure_bytes": 241,
+          "corrected_bytes": 259,
+          "frames": 366,
+          "reference_frames": 380,
+          "feature_ber": 0.3594414086217365,
+          "ber_compared_frames": 366,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "deletion",
+          "time_axis": "reference",
+          "sample_delta": -16317,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.077551,
+              "end_s": 1.447551
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9868493150684932
+        },
+        {
+          "scenario": "insertion_reencoded",
+          "file": "0_insertion_reencoded.mp3",
+          "detection_s": 1.7036,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 4920,
+          "erasure_bytes": 213,
+          "corrected_bytes": 231,
+          "frames": 395,
+          "reference_frames": 380,
+          "feature_ber": 0.35,
+          "ber_compared_frames": 380,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 16317,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.077551,
+              "end_s": 1.447551
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9868493150684932
+        }
+      ]
+    },
+    {
+      "sample": "1272-135031-0000",
+      "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+      "donor": "1272-141231-0000",
+      "normalization": "FFmpeg libmp3lame, 44100 Hz stereo 128 kbps",
+      "calibration_and_protection_s": 3.3893,
+      "test_encoder_skip_samples": 1105,
+      "snr_db": 45.88110371579358,
+      "payload_bits": 2603,
+      "encoded_carrier_bits": 5680,
+      "rows": [
+        {
+          "scenario": "plain",
+          "file": "prepared.mp3",
+          "detection_s": 0.8806,
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 418
+        },
+        {
+          "scenario": "unchanged",
+          "file": "protected.mp3",
+          "detection_s": 0.6684,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 5680,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 418,
+          "reference_frames": 418,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 418,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": []
+        },
+        {
+          "scenario": "benign_reencoded",
+          "file": "reencoded.mp3",
+          "detection_s": 0.853,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5645,
+          "erasure_bytes": 14,
+          "corrected_bytes": 15,
+          "frames": 418,
+          "reference_frames": 418,
+          "feature_ber": 0.3343965975544923,
+          "ber_compared_frames": 418,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 418,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 0,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 184,
+          "algorithm2_compared_frames": 418,
+          "suspect_pcm_blocks": 0,
+          "intervals": []
+        },
+        {
+          "scenario": "pcm_roundtrip",
+          "file": "pcm_roundtrip.mp3",
+          "detection_s": 0.873,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5138,
+          "erasure_bytes": 112,
+          "corrected_bytes": 114,
+          "frames": 418,
+          "reference_frames": 418,
+          "feature_ber": 0.3048910154173312,
+          "ber_compared_frames": 418,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 418,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 157,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 375,
+          "algorithm2_compared_frames": 418,
+          "suspect_pcm_blocks": 0,
+          "intervals": []
+        },
+        {
+          "scenario": "other_bitrate",
+          "file": "other_bitrate.mp3",
+          "detection_s": 0.7199,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 3973,
+          "erasure_bytes": 308,
+          "corrected_bytes": 308,
+          "frames": 418,
+          "reference_frames": 418,
+          "feature_ber": 0.3452950558213716,
+          "ber_compared_frames": 418,
+          "status": "unverified",
+          "reason": "reencode_profile_required"
+        },
+        {
+          "scenario": "mute_reencoded",
+          "file": "0_mute_reencoded.mp3",
+          "detection_s": 0.849,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 4899,
+          "erasure_bytes": 138,
+          "corrected_bytes": 140,
+          "frames": 418,
+          "reference_frames": 418,
+          "feature_ber": 0.31525784157363107,
+          "ber_compared_frames": 418,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 418,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 172,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 377,
+          "algorithm2_compared_frames": 418,
+          "suspect_pcm_blocks": 15,
+          "intervals": [
+            {
+              "frame_start": 41,
+              "frame_end_exclusive": 56,
+              "start_s": 1.07102,
+              "end_s": 1.462857
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9442708333333333
+        },
+        {
+          "scenario": "substitution_reencoded",
+          "file": "0_substitution_reencoded.mp3",
+          "detection_s": 0.8759,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5039,
+          "erasure_bytes": 131,
+          "corrected_bytes": 138,
+          "frames": 418,
+          "reference_frames": 418,
+          "feature_ber": 0.3083466241360978,
+          "ber_compared_frames": 418,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 418,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 167,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 376,
+          "algorithm2_compared_frames": 418,
+          "suspect_pcm_blocks": 15,
+          "intervals": [
+            {
+              "frame_start": 41,
+              "frame_end_exclusive": 56,
+              "start_s": 1.07102,
+              "end_s": 1.462857
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9442708333333333
+        },
+        {
+          "scenario": "deletion_reencoded",
+          "file": "0_deletion_reencoded.mp3",
+          "detection_s": 1.7599,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 4753,
+          "erasure_bytes": 285,
+          "corrected_bytes": 310,
+          "frames": 404,
+          "reference_frames": 418,
+          "feature_ber": 0.35533553355335534,
+          "ber_compared_frames": 404,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "deletion",
+          "time_axis": "reference",
+          "sample_delta": -16317,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.080816,
+              "end_s": 1.450816
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9955971381397909
+        },
+        {
+          "scenario": "insertion_reencoded",
+          "file": "0_insertion_reencoded.mp3",
+          "detection_s": 1.8201,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5050,
+          "erasure_bytes": 252,
+          "corrected_bytes": 265,
+          "frames": 432,
+          "reference_frames": 418,
+          "feature_ber": 0.3503455608718767,
+          "ber_compared_frames": 418,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 16317,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.080816,
+              "end_s": 1.450816
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9955971381397909
+        }
+      ]
+    },
+    {
+      "sample": "1272-141231-0000",
+      "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy",
+      "donor": "1272-128104-0003",
+      "normalization": "FFmpeg libmp3lame, 44100 Hz stereo 128 kbps",
+      "calibration_and_protection_s": 1.6973,
+      "test_encoder_skip_samples": 1105,
+      "snr_db": 40.99455273225618,
+      "payload_bits": 1071,
+      "encoded_carrier_bits": 3120,
+      "rows": [
+        {
+          "scenario": "plain",
+          "file": "prepared.mp3",
+          "detection_s": 0.3722,
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 180
+        },
+        {
+          "scenario": "unchanged",
+          "file": "protected.mp3",
+          "detection_s": 0.31,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 3120,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 180,
+          "reference_frames": 180,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 180,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": []
+        },
+        {
+          "scenario": "benign_reencoded",
+          "file": "reencoded.mp3",
+          "detection_s": 0.4622,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 3007,
+          "erasure_bytes": 20,
+          "corrected_bytes": 20,
+          "frames": 180,
+          "reference_frames": 180,
+          "feature_ber": 0.2993827160493827,
+          "ber_compared_frames": 180,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 180,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 0,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 88,
+          "algorithm2_compared_frames": 180,
+          "suspect_pcm_blocks": 0,
+          "intervals": []
+        },
+        {
+          "scenario": "pcm_roundtrip",
+          "file": "pcm_roundtrip.mp3",
+          "detection_s": 0.4752,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2912,
+          "erasure_bytes": 72,
+          "corrected_bytes": 74,
+          "frames": 180,
+          "reference_frames": 180,
+          "feature_ber": 0.28641975308641976,
+          "ber_compared_frames": 180,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 180,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 45,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 152,
+          "algorithm2_compared_frames": 180,
+          "suspect_pcm_blocks": 0,
+          "intervals": []
+        },
+        {
+          "scenario": "other_bitrate",
+          "file": "other_bitrate.mp3",
+          "detection_s": 0.2984,
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 180
+        },
+        {
+          "scenario": "mute_reencoded",
+          "file": "0_mute_reencoded.mp3",
+          "detection_s": 0.472,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2576,
+          "erasure_bytes": 113,
+          "corrected_bytes": 115,
+          "frames": 180,
+          "reference_frames": 180,
+          "feature_ber": 0.32037037037037036,
+          "ber_compared_frames": 180,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 180,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 58,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 156,
+          "algorithm2_compared_frames": 180,
+          "suspect_pcm_blocks": 15,
+          "intervals": [
+            {
+              "frame_start": 41,
+              "frame_end_exclusive": 56,
+              "start_s": 1.07102,
+              "end_s": 1.462857
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9442708333333333
+        },
+        {
+          "scenario": "substitution_reencoded",
+          "file": "0_substitution_reencoded.mp3",
+          "detection_s": 0.4824,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2761,
+          "erasure_bytes": 104,
+          "corrected_bytes": 121,
+          "frames": 180,
+          "reference_frames": 180,
+          "feature_ber": 0.304320987654321,
+          "ber_compared_frames": 180,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 180,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 55,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 157,
+          "algorithm2_compared_frames": 180,
+          "suspect_pcm_blocks": 15,
+          "intervals": [
+            {
+              "frame_start": 41,
+              "frame_end_exclusive": 56,
+              "start_s": 1.07102,
+              "end_s": 1.462857
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9442708333333333
+        },
+        {
+          "scenario": "deletion_reencoded",
+          "file": "0_deletion_reencoded.mp3",
+          "detection_s": 0.904,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2507,
+          "erasure_bytes": 150,
+          "corrected_bytes": 157,
+          "frames": 165,
+          "reference_frames": 180,
+          "feature_ber": 0.3393939393939394,
+          "ber_compared_frames": 165,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "deletion",
+          "time_axis": "reference",
+          "sample_delta": -16317,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.080816,
+              "end_s": 1.450816
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9955971381397909
+        },
+        {
+          "scenario": "insertion_reencoded",
+          "file": "0_insertion_reencoded.mp3",
+          "detection_s": 0.9633,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2850,
+          "erasure_bytes": 121,
+          "corrected_bytes": 130,
+          "frames": 194,
+          "reference_frames": 180,
+          "feature_ber": 0.34382716049382717,
+          "ber_compared_frames": 180,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 16317,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.080816,
+              "end_s": 1.450816
+            }
+          ],
+          "truth_sample_range": [
+            47628,
+            63945
+          ],
+          "time_iou": 0.9955971381397909
+        }
+      ]
+    }
+  ]
+}

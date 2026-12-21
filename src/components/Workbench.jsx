@@ -103,6 +103,10 @@ export default function Workbench({ method, example }) {
     try {
       const next = await runAlgorithm(method, files, values, active.signal);
       active.signal.throwIfAborted();
+      const code = next.artifacts[0]?.experiment_id;
+      if (method.id === 'n047_mp3' && typeof code === 'string' && /^[A-Za-z0-9_-]{32}$/.test(code)) {
+        setValues(previous => ({ ...previous, experiment_id: code }));
+      }
       setElapsed((performance.now() - started.current) / 1000); setResult(next); setStatus('completed');
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     } catch (problem) {

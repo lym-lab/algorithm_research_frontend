@@ -1,0 +1,62 @@
+{
+  "transport": "verified SSH local port forward to 127.0.0.1:8000",
+  "web_http": 200,
+  "protected_and_edited_decode_exit_codes": [
+    0,
+    0
+  ],
+  "health": {
+    "status": "ok",
+    "method": "n047-frame-watermark-v1"
+  },
+  "detections": {
+    "edited": {
+      "sample_rate": 44100,
+      "intervals": [
+        {
+          "frame_start": 75,
+          "frame_end_exclusive": 107,
+          "start_s": 1.959184,
+          "end_s": 2.795102
+        }
+      ],
+      "frames": 226,
+      "duration_s": 5.903673,
+      "status": "changed",
+      "registered_frames": 226,
+      "unmatched_frame_count": 0,
+      "frames_verified": 226,
+      "frames_without_expected_capacity": 0,
+      "watermark_bits_compared": 3616,
+      "watermark_ber": 0.06803097345132743,
+      "mpeg_stream_changed": true,
+      "suspect_frames": 32
+    },
+    "plain": {
+      "sample_rate": 44100,
+      "intervals": [],
+      "status": "unverified",
+      "reason": "missing_registration",
+      "frames": 226,
+      "duration_s": 5.903673
+    },
+    "intact": {
+      "sample_rate": 44100,
+      "intervals": [],
+      "frames": 226,
+      "duration_s": 5.903673,
+      "status": "intact",
+      "registered_frames": 226,
+      "unmatched_frame_count": 0,
+      "frames_verified": 226,
+      "frames_without_expected_capacity": 0,
+      "watermark_bits_compared": 3616,
+      "watermark_ber": 0.0,
+      "mpeg_stream_changed": false,
+      "suspect_frames": 0
+    }
+  },
+  "release": "20261221121910",
+  "sample": "LibriSpeech 1272-128104-0000",
+  "system": "Huawei Cloud ECS Ubuntu 24.04.4 LTS x86_64"
+}

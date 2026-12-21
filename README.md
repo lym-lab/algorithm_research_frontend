@@ -1,68 +1,78 @@
-# 算法研究平台
+# 第N047组 · 基于校准侧信息的 MP3 音频水印篡改检测与定位复现
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+[作者程序交叉验证与表 4 实验](algorithms/n047_mp3/docs/author_validation.md)已在真实音频上完成。Octave 与 Python 写入相同位址得到相同字节，作者特征原样读回 585/585。正常转码后无法完整读回。附独立一位校验实验、音质测量和增强版幅值对照。
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+本项目接入 [lym-lab 课程统一前端](https://github.com/lym-lab/algorithm_research_frontend)。在「方法集合」打开 N047，可上传 MPEG-1 Layer III 音频、嵌入并试听水印、下载处理结果、验证登记音频、查看检测结论与疑似区间。
 
-## 文档导航
-
-| 你要做什么 | 阅读文档 |
+| 项目 | 信息 |
 | --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+| 组号 | N047 |
+| 选题 | 基于校准侧信息的 MP3 音频水印篡改检测与定位 |
+| 组员及分工 | 零兆媛（[Anyakwi](https://github.com/Anyakwi)）独立完成论文核查、算法复现、实验、前后端、华为云部署及汇报材料。 |
+| 方法 ID | `n047_mp3` |
+| 本组 Fork | [Anyakwi/algorithm_research_frontend](https://github.com/Anyakwi/algorithm_research_frontend) |
+| 提交分支 | `n047-integration` |
+
+## 方法与来源
+
+选题论文为 Masmoudi 等人的 *MP3 Audio watermarking using calibrated side information features for tamper detection and localization*（2024）。项目使用作者仓库 commit `2a9cbea112dc0a1915bd1831d9b35612bcfdf4f5` 的 MPEG Huffman 码表，补写 Python 帧解析、符号位写入、侧信息标签、ID3 登记验证和定位。另有论文校准实验和同步增强版。本地 [图 18 实验](algorithms/n047_mp3/docs/figure18.md) 已实现重建，原位水印同步仍未成功。常规实验使用多位选位，另有严格每帧一位的容量核查。 [论文](https://doi.org/10.1007/s11042-024-18202-2) · [作者仓库](https://github.com/SalmaMasmoudi/MP3tamperdetection)
+
+算法代码在 [algorithms/n047_mp3](algorithms/n047_mp3)，方法配置在 [n047_mp3.json](public/methods/n047_mp3.json)。上游作者仓库未见整体再分发许可证，因此运行时独立取得固定版本；引用版权遵照上游各文件说明。LibriSpeech 演示素材遵照 CC BY 4.0。 [数据来源](https://www.openslr.org/12)
+
+## 输入与输出
+
+- 输入字段 `audio` 接收一份不超过 12 MiB、至多 15 分钟的 MPEG-1 Layer III MP3。
+- 参数 `operation` 可选 `protect` 和 `detect`，分别执行登记嵌入或验证。短音频另可选 `paper_protect` 或 `sync_protect`，下载后重新上传，使用 `experiment_detect` 和自动填入的 `experiment_id` 回验。推荐 20 秒内的片段。增强版假定同配置 128 kbps LAME 转码。
+- 保护输出可试听的 MP3 和帧统计 JSON。检测输出 JSON，包含状态、水印 BER 和可获取的疑似帧区间。
+- 接口返回的结果链接有效期约 10 分钟，空间不足时较早的结果可提前清理。浏览器取消等待后，后端可能继续完成当前处理。
 
 ## 本地运行
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+准备 Node.js 22 或更新的 LTS 版本、Git、Python 3.12 或 3.14。独立算法服务使用 CPU，无训练、权重或 GPU 依赖。从 Fork 根目录运行以下 PowerShell 命令：
 
-```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
+```powershell
 npm install
-npm run dev
-```
-
-在浏览器打开终端打印的地址。构建与预览命令：
-
-```bash
 npm run build
-npm run preview
+$env:N047_COURSE_DIST = (Resolve-Path dist).Path
+Set-Location algorithms/n047_mp3
+git clone https://github.com/SalmaMasmoudi/MP3tamperdetection.git upstream/MP3tamperdetection
+git -C upstream/MP3tamperdetection checkout --detach 2a9cbea112dc0a1915bd1831d9b35612bcfdf4f5
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:N047_KEY = (.venv/Scripts/python.exe -c "import secrets; print(secrets.token_hex(32))")
+.venv/Scripts/python.exe -m uvicorn n047.web:app --host 127.0.0.1 --port 8000 --limit-concurrency 24
 ```
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+打开 [N047 方法页](http://127.0.0.1:8000/#/methods/n047_mp3)，选择「用样例试一试」后运行。用该服务生成的文件再执行检测，预期状态为完整。重启后如需验证旧文件，务必复用此前安全保存的项目密钥。统一前端和接口由同一服务提供，通过运行时方法清单确定接口地址。
 
-## 使用流程
+**推荐验收流程**　选择第三个样例，点击「用样例试一试」，运行「同步增强」。试听并下载生成的 MP3，保留自动填入的实验编号，重新上传下载的文件，选择「实验回验」。原样回验预期为完整。对照论文路径时改选「论文实验」，重新保护并用新编号回验。
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+**服务访问**　后端提供 `GET /healthz` 和 `POST /api/course/n047`。华为云 Ubuntu 24.04 ECS 已部署并经 SSH 隧道验证，服务仅监听回环地址。助教可按上方步骤独立本地运行，无需云主机账号。已授权的演示者可参考 [SSH 接入说明](algorithms/n047_mp3/docs/cloud_ssh.md)。
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+## 样例与实际结果
 
-## 接入方法
+| 样例 | 输入 | 输出与结果 |
+| --- | --- | --- |
+| LibriSpeech 1272-128104-0000 | [输入 MP3](public/samples/n047_mp3/input.mp3) | [保护 MP3](public/samples/n047_mp3/protected.mp3)，226 帧，BER 为 0 |
+| 局部替换 32 帧 | [待检测 MP3](public/samples/n047_mp3/local_edit.mp3) | [检测记录](public/samples/n047_mp3/verified_run.json)，疑似区间 1.959–2.795 秒。[定位图](public/samples/n047_mp3/localization.png) |
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+上述音频来自 LibriSpeech dev-clean，已编码为 MP3，并对相应样例嵌入或局部替换。检测展示样例使用本组 ECS 的登记密钥。换用另一服务实例时，请先重新保护一份输入，再验证该实例生成的输出。4 段音频批量执行 28 次检测，已登记文件级对照 16/16。普通转码可能改变流或丢弃登记，无法仅凭此结果归因于恶意篡改。 [实验记录](algorithms/n047_mp3/docs/experiment.md)
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+## 验证与文档
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
+在 Fork 根目录运行 `npm test` 和 `npm run build`。后端测试在已按上文准备环境的 `algorithms/n047_mp3` 目录下运行。重做批量实验时请安装带 libmp3lame 的 FFmpeg 和 FFprobe。
 
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
+```powershell
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m unittest discover -s tests -v
 ```
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+本次前端测试通过 6 项，生产构建成功，后端测试通过 19 项。论文实验原样回验通过，正常转码仍可能造成水印失步。独立增强版在表 4 时间窗的替代音频上使用默认幅值时检出 24/28 次编辑，另 4 次无法验证。CLI 选用幅值偏好 4 时检出 27/28 次，另 1 次无法验证，两种设置各 14 次阴性对照均通过。幅值偏好 4 会降低信噪比，网页保留默认值 2。详见[实验设计与拒判分析](algorithms/n047_mp3/docs/author_validation.md)。
+
+- 前端契约测试与生产构建通过。ECS 上使用 Edge 实测上传、保护、下载、回验和定位。 [浏览器实测记录](algorithms/n047_mp3/results/course_validation.json) · [工作台截图](algorithms/n047_mp3/results/course_workbench.png)
+- [增强版实测及复现](algorithms/n047_mp3/docs/paper_sync_experiment.md) · [ECS 三条路径实测](algorithms/n047_mp3/results/ecs_sync_validation.json)
+- [方法与实现依据](algorithms/n047_mp3/docs/method.md)
+- [论文全文核对与本地 CLI 实验](algorithms/n047_mp3/docs/paper_fulltext_review.md)
+- [源码与 Octave 核查](algorithms/n047_mp3/docs/reproduction_audit.md)
+- [实验结果 CSV](algorithms/n047_mp3/results/cases.csv)
+- [平台原使用说明](docs/使用说明.md) · [算法接入规范](docs/算法接入规范.md)
