@@ -1,0 +1,8 @@
+numpy
+scipy
+librosa
+pywavelets
+scikit-image
+soundfile
+gradio==4.26.0
+pydantic>=2.0,<2.11
