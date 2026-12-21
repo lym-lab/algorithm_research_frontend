@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "id": "a039_keybound",
+  "title": "KeyBound 语音水印",
+  "team": "第A039组 · 张祎桥、宋博远",
+  "version": "1.0",
+  "category": "内容水印",
+  "runtime": "本机 CPU",
+  "summary": "为语音嵌入 16 位消息并验证来源。",
+  "description": "复现 Zhu 等人的 KeyBound（arXiv 2609.26235）。上传 1 至 120 秒、16 kHz 单声道 PCM16 WAV。验证允许两位误差，近邻密钥也可能通过。只用演示密钥。",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "语音 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 4
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "操作",
+      "type": "select",
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入并验证"
+        },
+        {
+          "value": "verify",
+          "label": "仅验证"
+        }
+      ],
+      "default": "embed",
+      "required": true
+    },
+    {
+      "name": "message",
+      "label": "16 位登记消息",
+      "type": "text",
+      "required": true,
+      "max_length": 16,
+      "default": "1011001010010110"
+    },
+    {
+      "name": "secret",
+      "label": "16 位演示密钥",
+      "type": "text",
+      "required": true,
+      "max_length": 16,
+      "default": "0011100101011010"
+    }
+  ],
+  "examples": [
+    {
+      "title": "一秒语音嵌入",
+      "description": "比较嵌入前后的声音，重新上传输出并选择仅验证。",
+      "input": {
+        "src": "samples/a039_keybound/input.wav",
+        "kind": "audio",
+        "label": "原音"
+      },
+      "output": {
+        "src": "samples/a039_keybound/marked.wav",
+        "kind": "audio",
+        "label": "水印音"
+      },
+      "parameters": {
+        "mode": "embed",
+        "message": "1011001010010110",
+        "secret": "0011100101011010"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:18765/process"
+  }
+}

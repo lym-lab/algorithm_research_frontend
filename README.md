@@ -1,68 +1,82 @@
-# 算法研究平台
+# A039 KeyBound 语音水印复现与工程验证
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+## 1 小组与项目
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+组号为 A039，选题为 KeyBound 语音水印复现与工程验证。宋博远任组长，张祎桥负责 GitHub 提交。[小组提交分支](https://github.com/zhan-oss/algorithm_research_frontend/tree/a039_submission)的方法 ID 为 `a039_keybound`。
 
-## 文档导航
+|成员与 GitHub 用户名|分工|
+|---|---|
+|张祎桥（[zhan-oss](https://github.com/zhan-oss)）|负责前端与接口开发、华为云部署调试、窗口聚合及局部水印加分研究、实验报告撰写与提交材料整理。
+|宋博远（[Ganymede213](https://github.com/Ganymede213)）|负责论文核心算法复现、模型训练、两组消融实验和三组外部基线测试。|
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+本组给单声道语音嵌入 16 位消息，分开判断是否存在水印和是否符合登记来源。用户可以下载水印 WAV 再上传，比较不同密钥下的验证结果。
 
-## 本地运行
+## 2 论文与代码来源
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+依据 Zhu 等人（2026）的 [KeyBound: Keyed and Host-Bound Learned Audio Watermarking for Speech Provenance](https://arxiv.org/abs/2609.26235) 独立实现。[推理模型](algorithms/a039_keybound/deployment/model/)和[服务代码](algorithms/a039_keybound/)随本分支提供。[组内项目快照](https://github.com/Ganymede213/a039-keybound-smoke/tree/0e6ad5d0bd58f905d0fd0e1735c149b1c279e472)含训练评测资料，访问可能需要授权。本地推理无需克隆该仓库。
 
-```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
+前端基于[课程平台](https://github.com/lym-lab/algorithm_research_frontend/tree/bc0f3995608f42b1b225e087f8062287e32376b7)。语音取自 [LibriSpeech](https://www.openslr.org/12/) test-clean 1089-134686，Panayotov 等，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 截取、嵌入水印。离线对照使用 [AudioSeal 0.2.1](https://github.com/facebookresearch/audioseal)、[WavMark](https://github.com/wavmark/wavmark/tree/6ab3bf7ce0679e5b5cfeff3a62e8df9cd2024b37)、[Timbre](https://github.com/TimbreWatermarking/TimbreWatermarking/tree/c41e7d75637f162d462ef2159acc5149b6c8071a) 的发布权重。上述代码与权重遵循各项目许可，不随本方法分发。
+
+## 3 实现范围
+
+实现 XOR 掩码、宿主特征调制及双头检测，使用 128×100 潜在表示。完整模型和两组消融各训练 30,000 步。新增[平台适配器](algorithms/a039_keybound/platform_api.py)，由[方法配置](public/methods/a039_keybound.json)与[索引](public/methods/index.json)注册。统一前端可嵌入、验证和下载结果，逐窗时间轴位于[独立网页](algorithms/a039_keybound/local_app/)，两种入口分别运行。
+
+## 4 输入与输出
+
+|字段|格式和默认值|约束与用途|
+|---|---|---|
+|input_file|单个 WAV，必填|16 kHz、单声道、PCM16，1–120 秒，最多 4 MB|
+|mode|枚举，默认 embed|embed 嵌入并验证，verify 仅验证|
+|message|文本 1011001010010110|16 位二进制登记消息|
+|secret|文本 0011100101011010|16 位演示密钥，平台参数记录含该字段，仅用演示值|
+
+POST /process 接收 multipart 文件、method_id 和 parameters JSON 字符串。embed 返回 marked.wav 和 verification.json，verify 只返回 JSON，含存在性分数、逐窗匹配、通过数和来源结论。
+
+## 5 环境与权重
+
+Windows x64、Python 3.12.10、PyTorch 与 torchaudio 2.7.1 CPU、Node.js 24.22.3，单进程两线程，无需 CUDA。[依赖表](algorithms/a039_keybound/requirements.txt)。在仓库根目录用 PowerShell 执行：
+
+~~~powershell
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchaudio==2.7.1
+.venv/Scripts/python.exe -m pip install -r algorithms/a039_keybound/requirements.txt
+~~~
+
+[百度网盘下载 A039-KeyBound 模型权重](https://pan.baidu.com/s/1FXdBb0McpJMDgzyo8R72Dg?pwd=1234)，提取码 `1234`。下载文件夹内的完整模型 `keybound.pt`（3,446,147 字节）。下载后放到 `algorithms/a039_keybound/deployment/model/keybound.pt`，也可将环境变量 KEYBOUND_MODEL_DIR 指向模型脚本和权重所在目录。启动时核对 SHA-256 `3202b06bd8306dc3d9edeb3c904ad78f724f9421a036cd0784878a3bf0d94d96`。
+
+## 6 启动方法
+
+终端一先运行[接口回归](algorithms/a039_keybound/course_http_smoke.py)，看到 PASS 后启动服务并保持运行。
+
+~~~powershell
+.venv/Scripts/python.exe algorithms/a039_keybound/course_http_smoke.py
+.venv/Scripts/python.exe algorithms/a039_keybound/platform_api.py
+~~~
+
+终端二执行：
+
+~~~powershell
 npm install
-npm run dev
-```
-
-在浏览器打开终端打印的地址。构建与预览命令：
-
-```bash
+npm test
 npm run build
-npm run preview
-```
+npm run dev -- --strictPort
+~~~
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+打开[本机方法页面](http://127.0.0.1:5173/#/methods/a039_keybound)，或搜索 KeyBound。默认连接 http://127.0.0.1:18765/process ，两进程须与浏览器同机。只允许本机 5173 端口来源。换地址需同步调整配置和 KEYBOUND_ALLOWED_ORIGINS。可另用 `.venv/Scripts/python.exe algorithms/a039_keybound/local_app/server.py` 启动独立网页，访问 http://127.0.0.1:8765/ 。
 
-## 使用流程
+## 7 复现样例
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+选择[原音](public/samples/a039_keybound/input.wav)和默认参数，点“开始处理”。试听并下载[参考水印音](public/samples/a039_keybound/marked.wav)对应的实际输出，再选 verify 上传下载的文件。默认密钥匹配 16/16，换 1101001101010001 匹配 8/16，来源未通过。结果区可分别下载音频与报告。网页清空移除页面引用，服务将结果保存在内存，链接 10 分钟有效，最多缓存 32 项，重启清空。取消等待不保证停止服务端推理。
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+## 8 验证与限制
 
-## 接入方法
+2026-12-19 本地验证，平台测试 6/6、生产构建、方法配置校验、接口回归均通过。固定样例重新嵌入与参考 WAV 字节一致。Chrome 另传 10 秒语音，实际下载 WAV 和 JSON，回传正确密钥通过 19/19 窗，演示错钥 0/19。单次本机嵌入并验证约 1.1 秒，耗时随设备和时长变化。服务按需本地启动。华为云已验收独立网页，统一平台的 /process 在本地验证。
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+单窗存在性阈值约 0.196266，消息至少匹配 14/16 位，任一窗满足两项即确认来源。近邻密钥可能通过，不能用于强身份认证。40 条十秒原音中，至少两窗规则将存在性误报从 9 条降至 3 条。另一次来源投票实验中，全部有效窗通过使平均误通过错钥数下降 30.81%。两项都是候选规则，未替换默认判定。
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+## 9 证据与附加材料
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
-
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+- [平台实测](algorithms/a039_keybound/platform.png)、[时间轴截图](algorithms/a039_keybound/coverage/timeline.png)
+- [窗口投票汇总](algorithms/a039_keybound/window_study/results/summary.csv)、[逐条数据](algorithms/a039_keybound/window_study/results/trials.csv)、[抽样索引](algorithms/a039_keybound/window_study/results/sources.csv)
+- [局部水印汇总](algorithms/a039_keybound/coverage/results/summary.csv)、[逐条数据](algorithms/a039_keybound/coverage/results/trials.csv)、[逐窗数据](algorithms/a039_keybound/coverage/results/windows.csv)、[抽样索引](algorithms/a039_keybound/coverage/results/sources.csv)
+- [课程接入规范](docs/算法接入规范.md)、[提交指南](docs/算法提交指南.md)、[平台使用说明](docs/使用说明.md)、[小组模板](docs/小组README模板.md)、[自查清单](docs/接入自查清单.md)
