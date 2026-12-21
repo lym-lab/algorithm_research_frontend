@@ -1,0 +1,39 @@
+{
+  "cover_snr_db": 46.09653383282861,
+  "recovered_ncc": 0.9998127385858616,
+  "recovered_pesq": null,
+  "compression": {
+    "frames": 234,
+    "frame_size": 96,
+    "retained": 72
+  },
+  "NoAttack": {
+    "recovered_ncc": 0.9998127385858616,
+    "recovered_pesq": null
+  },
+  "AS": {
+    "recovered_ncc": 0.9998127385858617,
+    "recovered_pesq": null
+  },
+  "AWGN": {
+    "recovered_ncc": 0.985040671415534,
+    "recovered_pesq": null
+  },
+  "LPF": {
+    "recovered_ncc": 0.9998127385858615,
+    "recovered_pesq": null
+  },
+  "RQ": {
+    "recovered_ncc": 0.999703113801754,
+    "recovered_pesq": null
+  },
+  "RS": {
+    "recovered_ncc": 0.9997690822311106,
+    "recovered_pesq": null
+  },
+  "MP3": {
+    "available": true,
+    "recovered_ncc": 0.9992248983786222,
+    "recovered_pesq": null
+  }
+}

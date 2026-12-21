@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+scipy>=1.11,<2
+PyWavelets>=1.5,<2
+imageio-ffmpeg>=0.5,<1
+
+# 可选：用于计算 PESQ。Windows 上可能需要 C/C++ 编译环境。
+# 安装命令：uv sync --extra metrics
+pesq>=0.0.4

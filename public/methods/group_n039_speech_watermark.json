@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n039_speech_watermark",
+  "title": "DCT-DWT-SVD 鲁棒语音数字水印",
+  "english": "Robust Speech Watermarking with DCT-DWT-SVD",
+  "category": "内容水印",
+  "summary": "将秘密语音嵌入载体语音，并测试常见信号处理攻击后的恢复效果。",
+  "description": "本方法复现 Secured Speech Watermarking with DCT Compression and Chaotic Embedding Using DWT and SVD。秘密语音先按 96 个采样点分帧并保留 72 个 DCT 系数；载体语音按 512 个采样点分帧，通过 Logistic、Tent、Sine 或固定种子随机方法选择载体帧，再在二级 Haar DWT 的近似系数中使用 SVD 嵌入。输出包括水印载体、攻击后的载体、恢复秘密语音和 NCC、PESQ、ODG 等指标。样例和在线接口用于展示本组工程复现结果，不能保证与论文未公开的原始源码逐项一致。",
+  "team": "第 N039 组",
+  "version": "1.0.0",
+  "runtime": "Python 3.12 · CPU",
+  "inputs": [
+    {
+      "name": "secret_audio",
+      "label": "秘密语音",
+      "kind": "audio",
+      "accept": ["audio/*"],
+      "required": true,
+      "max_mb": 50
+    },
+    {
+      "name": "cover_audio",
+      "label": "载体语音",
+      "kind": "audio",
+      "accept": ["audio/*"],
+      "required": true,
+      "max_mb": 100
+    }
+  ],
+  "parameters": [
+    {
+      "name": "attack",
+      "label": "攻击方式",
+      "type": "select",
+      "default": "NoAttack",
+      "required": true,
+      "options": [
+        { "value": "NoAttack", "label": "无攻击" },
+        { "value": "AS", "label": "幅度缩放" },
+        { "value": "AWGN", "label": "加性高斯白噪声" },
+        { "value": "LPF", "label": "低通滤波" },
+        { "value": "RQ", "label": "重新量化" },
+        { "value": "RS", "label": "重采样" },
+        { "value": "MP3", "label": "MP3 压缩" }
+      ],
+      "help": "选择嵌入后的载体音频要经历的攻击。"
+    },
+    {
+      "name": "strength",
+      "label": "攻击强度",
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "required": true,
+      "help": "强度范围为 0 到 1；MP3 攻击使用固定 128 kbps。"
+    },
+    {
+      "name": "map_name",
+      "label": "选帧映射",
+      "type": "select",
+      "default": "logistic",
+      "required": true,
+      "options": [
+        { "value": "logistic", "label": "Logistic 映射" },
+        { "value": "tent", "label": "Tent 映射" },
+        { "value": "sine", "label": "Sine 映射" },
+        { "value": "random", "label": "固定种子随机" }
+      ],
+      "help": "决定载体帧的选择方式。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Sp01 与 Chorus 的无攻击恢复",
+      "description": "使用样例秘密语音和载体语音运行无攻击实验，观察水印载体与恢复秘密语音，并查看 metrics.json 中的 NCC、PESQ、ODG 和 SNR。多素材样例需要在页面中分别选择秘密语音和载体语音。",
+      "input": {
+        "src": "samples/group_n039_speech_watermark/secret.wav",
+        "kind": "audio",
+        "label": "秘密语音 Sp01"
+      },
+      "output": {
+        "src": "samples/group_n039_speech_watermark/recovered_secret.wav",
+        "kind": "audio",
+        "label": "恢复后的秘密语音"
+      },
+      "parameters": {
+        "attack": "NoAttack",
+        "strength": 0.5,
+        "map_name": "logistic"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://122.9.46.158:8000/api/platform/process"
+  }
+}
