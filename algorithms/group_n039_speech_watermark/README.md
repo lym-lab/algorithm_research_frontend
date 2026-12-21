@@ -6,7 +6,7 @@
 | --- | --- |
 | 组号 | 第 N039 组 |
 | 选题名称 | 基于 DCT-DWT-SVD 与混沌选帧的鲁棒语音数字水印 |
-| 成员 | 李乐易（学号：120242264，单人完成） |
+| 成员 | 李乐易（学号：1120242264，单人完成） |
 | 方法 ID | `group_n039_speech_watermark` |
 | 算法源码仓库 | [LiLeyi/SpeechWatermarking](https://github.com/LiLeyi/SpeechWatermarking) |
 | 在线演示 | [http://122.9.46.158/](http://122.9.46.158/) |
