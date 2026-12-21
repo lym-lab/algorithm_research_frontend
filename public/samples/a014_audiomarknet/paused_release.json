@@ -1,0 +1,25 @@
+{
+  "sample_rate": 16000,
+  "results": [
+    {
+      "model": "release",
+      "source_codes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "snr_db": 38.95,
+      "decoded": [
+        "p238",
+        "p238",
+        "p238",
+        "p238"
+      ],
+      "target_hits": 4,
+      "other": 0,
+      "missing": 0
+    }
+  ],
+  "target": "p238"
+}

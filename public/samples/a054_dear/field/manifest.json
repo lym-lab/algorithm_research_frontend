@@ -1,0 +1,28 @@
+{
+  "checkpoint_sha256": "647b1924a704b3856e6cb7d0b7523d326fc73e5653375ffad41c941770b51cc5",
+  "strength": 1.033,
+  "sr": 44100,
+  "samples": 500000,
+  "items": [
+    {
+      "key": "speech",
+      "title": "中文语音《旅途》",
+      "payload": "Trip17-S",
+      "filename": "A054-speech-v17.wav",
+      "acc": 100,
+      "sha256": "dc8319c02698d083f26702bbe12be9fd056e702f42f0a0cb7286f2381b387269",
+      "snr_db": 21.55,
+      "peak_dbfs": -0.93
+    },
+    {
+      "key": "music",
+      "title": "器乐音乐《雨后》",
+      "payload": "Rain17-M",
+      "filename": "A054-music-v17.wav",
+      "acc": 100,
+      "sha256": "5bde804855954740e35438167b636ee7564cbac6bf5814db09e7b9c007f501d8",
+      "snr_db": 27.39,
+      "peak_dbfs": -0.77
+    }
+  ]
+}

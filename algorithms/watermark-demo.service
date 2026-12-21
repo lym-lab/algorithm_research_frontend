@@ -1,0 +1,19 @@
+[Unit]
+Description=Course audio watermark demo
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/course-audio
+DynamicUser=yes
+Environment=OMP_NUM_THREADS=3
+Environment=MKL_NUM_THREADS=3
+ExecStart=/opt/course-audio/.venv/bin/python -B -u algorithms/server.py --only both
+Restart=on-failure
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

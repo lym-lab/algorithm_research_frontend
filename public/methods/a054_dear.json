@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "category": "内容水印",
+  "team": "A054 组",
+  "version": "1.1.0",
+  "runtime": "CPU 单任务推理",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "音频（WAV 或 FLAC，1 至 30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process"
+  },
+  "id": "a054_dear",
+  "title": "A054 DeAR 抗翻录音频水印",
+  "english": "DeAR (Audio Re-recording Resilient Watermarking)",
+  "summary": "将文本写入音频，查看加噪、回声或手机翻录后能恢复多少位水印。",
+  "description": "DeAR（AAAI 2023）在小波域嵌入 100 位水印。分析录音时，系统先用播放文件校正时间偏移，再比较原频带和带通滤波后的解码结果。",
+  "parameters": [
+    {
+      "name": "operation",
+      "label": "操作",
+      "type": "select",
+      "required": true,
+      "default": "embed",
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入并验证"
+        },
+        {
+          "value": "extract",
+          "label": "直接提取"
+        },
+        {
+          "value": "field_speech",
+          "label": "分析《旅途》录音"
+        },
+        {
+          "value": "field_music",
+          "label": "分析《雨后》录音"
+        }
+      ]
+    },
+    {
+      "name": "payload",
+      "label": "水印文本（嵌入与直接提取）",
+      "type": "text",
+      "default": "A054-DeAR",
+      "max_length": 11
+    },
+    {
+      "name": "channel",
+      "label": "附加信道（嵌入）",
+      "type": "select",
+      "required": true,
+      "default": "clean",
+      "options": [
+        {
+          "value": "clean",
+          "label": "原样"
+        },
+        {
+          "value": "noise",
+          "label": "20 dB 白噪声"
+        },
+        {
+          "value": "echo",
+          "label": "50 ms 回声"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "合成旋律",
+      "description": "试听旋律在嵌入水印前后的变化，再看逐位匹配图。",
+      "input": {
+        "src": "samples/a054_dear/source.wav",
+        "kind": "audio",
+        "label": "原始旋律"
+      },
+      "output": {
+        "src": "samples/a054_dear/marked.wav",
+        "kind": "audio",
+        "label": "带水印的旋律"
+      },
+      "parameters": {
+        "operation": "embed",
+        "payload": "A054-DeAR",
+        "channel": "clean"
+      }
+    }
+  ]
+}

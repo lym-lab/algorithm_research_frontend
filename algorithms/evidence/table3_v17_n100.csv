@@ -1,0 +1,18 @@
+attack,ACC(%)
+None (clean),99.87
+Gaussian 10 dB,96.94
+Gaussian 15 dB,99.36
+Gaussian 20 dB,99.76
+Gaussian 25 dB,99.83
+MP3 64 kbps,99.57
+MP3 128 kbps,99.75
+Band-pass 1 kHz (HP),99.67
+Band-pass 4 kHz (LP),99.36
+Re-sampling 90%,99.85
+Speed change x1.1,50.14
+Dropout 1/100,99.73
+Amplitude 90%,99.84
+Re-quantization 8 bit,99.85
+Median Filtering k=3,99.81
+Simulated AR (reverb+BP+noise),98.73
+SNR(dB),25.86
