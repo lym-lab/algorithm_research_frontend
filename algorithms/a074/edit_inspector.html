@@ -1,0 +1,23 @@
+<div class="inspect">
+<h2>逐首查看误码</h2>
+<label>曲目 <select id="track"></select></label>　<label>场景 <select id="scene"></select></label>
+<p id="diag"></p><div id="bits"></div><small>左起为第 1 位。红色表示与原始消息不一致。鼠标悬停可查看位序。</small>
+</div>
+<style>.inspect{padding:14px 18px;border:1px solid #cfdee6;border-radius:12px;margin-top:22px}select{padding:6px;font:inherit;max-width:100%}.digits{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin:5px 0 12px;text-align:center;font:14px/1.5 monospace}.digits span{background:#e6f2ef}.digits .err{background:#b43118;color:white}@media(max-width:750px){.digits{grid-template-columns:repeat(20,1fr)}}@media print{.inspect{display:none}}</style>
+<script>
+const tracks=__DATA__,names=__NAMES__,get=id=>document.getElementById(id);
+tracks.forEach((r,i)=>get('track').add(new Option(r.track,i)));
+Object.entries(names).forEach(([k,name])=>get('scene').add(new Option(name,k)));
+get('scene').value='edit_mp3';
+function render(){
+ const r=tracks[get('track').value],c=r.cases[get('scene').value];
+ get('diag').textContent='真实偏移 '+c.truth+' 点　·　估计偏移 '+c.lag+' 点　·　估计包络 '+c.profile;
+ const dst=get('bits');dst.replaceChildren();
+ for(const [label,s] of [['原始消息',r.msg],['原复现',c.base],['仅时间同步',c.sync],['同步 + 音量补偿',c.combined]]){
+  let line=document.createElement('div'),err=0;line.className='digits';
+  [...s].forEach((v,i)=>{const el=document.createElement('span');el.textContent=v;el.title='第 '+(i+1)+' 位';if(v!==r.msg[i]){el.className='err';err++}line.append(el)});
+  dst.append(label+(label==='原始消息'?'':'　'+(100-err)+' / 100 位正确'),line)
+ }
+}
+get('track').onchange=get('scene').onchange=render;render();
+</script>

@@ -1,0 +1,14 @@
+{
+  "data": "data/pilot/training",
+  "synthetic": false,
+  "validation": "data/pilot/validation",
+  "interval": 96,
+  "samples": 500000,
+  "batch": 1,
+  "steps": 480,
+  "recompute": true,
+  "warmup": 96,
+  "seed": 74,
+  "device": "cuda",
+  "out": "runs/pilot_20261215_002745"
+}

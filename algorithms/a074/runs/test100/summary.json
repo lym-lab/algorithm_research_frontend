@@ -1,0 +1,319 @@
+{
+  "snr": 28.613545083999632,
+  "stats": {
+    "clean": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": null,
+      "delta": null
+    },
+    "AWGN15": {
+      "acc": 99.13,
+      "exact": 79,
+      "paper": 95.2,
+      "delta": 3.93
+    },
+    "AWGN20": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 97.79,
+      "delta": 2.18
+    },
+    "car_horn": {
+      "acc": 99.62,
+      "exact": 87,
+      "paper": 99.97,
+      "delta": -0.35
+    },
+    "keyboard_typing": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "laughing": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "siren": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.31,
+      "delta": 0.66
+    },
+    "water_drops": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "rain": {
+      "acc": 99.9,
+      "exact": 97,
+      "paper": 99.98,
+      "delta": -0.08
+    },
+    "linear": {
+      "acc": 91.43,
+      "exact": 0,
+      "paper": 99.44,
+      "delta": -8.01
+    },
+    "quarter": {
+      "acc": 92.79,
+      "exact": 0,
+      "paper": 99.86,
+      "delta": -7.07
+    },
+    "log": {
+      "acc": 95.65,
+      "exact": 1,
+      "paper": 99.99,
+      "delta": -4.34
+    },
+    "echo1": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "shift16": {
+      "acc": 50.04,
+      "exact": 0,
+      "paper": 99.76,
+      "delta": -49.72
+    },
+    "shift32": {
+      "acc": 49.58,
+      "exact": 0,
+      "paper": 42.63,
+      "delta": 6.95
+    },
+    "vol01": {
+      "acc": 99.49,
+      "exact": 78,
+      "paper": 99.89,
+      "delta": -0.4
+    },
+    "vol05": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "lowpass": {
+      "acc": 62.2,
+      "exact": 1,
+      "paper": 68.72,
+      "delta": -6.52
+    },
+    "resample": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "median": {
+      "acc": 99.97,
+      "exact": 99,
+      "paper": 99.99,
+      "delta": -0.02
+    },
+    "half": {
+      "acc": 87.07,
+      "exact": 0,
+      "paper": null,
+      "delta": null
+    },
+    "exp": {
+      "acc": 88.77,
+      "exact": 0,
+      "paper": null,
+      "delta": null
+    },
+    "AWGN20+AWGN20": {
+      "acc": 99.81,
+      "exact": 95,
+      "paper": 97.77,
+      "delta": 2.04
+    },
+    "AWGN20+linear": {
+      "acc": 86.76,
+      "exact": 0,
+      "paper": 97.2,
+      "delta": -10.44
+    },
+    "AWGN20+echo2": {
+      "acc": 99.92,
+      "exact": 95,
+      "paper": 98.36,
+      "delta": 1.56
+    },
+    "AWGN20+shift32": {
+      "acc": 49.6,
+      "exact": 0,
+      "paper": 74.8,
+      "delta": -25.2
+    },
+    "AWGN20+vol01": {
+      "acc": 99.34,
+      "exact": 69,
+      "paper": 95.46,
+      "delta": 3.88
+    },
+    "linear+AWGN20": {
+      "acc": 87.9,
+      "exact": 0,
+      "paper": 96.68,
+      "delta": -8.78
+    },
+    "linear+linear": {
+      "acc": 84.11,
+      "exact": 0,
+      "paper": 99.97,
+      "delta": -15.86
+    },
+    "linear+echo2": {
+      "acc": 89.89,
+      "exact": 0,
+      "paper": 99.91,
+      "delta": -10.02
+    },
+    "linear+shift32": {
+      "acc": 49.2,
+      "exact": 0,
+      "paper": 76.44,
+      "delta": -27.24
+    },
+    "linear+vol01": {
+      "acc": 87.53,
+      "exact": 0,
+      "paper": 99.96,
+      "delta": -12.43
+    },
+    "echo2+AWGN20": {
+      "acc": 99.91,
+      "exact": 94,
+      "paper": 98.14,
+      "delta": 1.77
+    },
+    "echo2+linear": {
+      "acc": 89.85,
+      "exact": 0,
+      "paper": 99.97,
+      "delta": -10.12
+    },
+    "echo2+echo2": {
+      "acc": 98.76,
+      "exact": 51,
+      "paper": 99.99,
+      "delta": -1.23
+    },
+    "echo2+shift32": {
+      "acc": 49.68,
+      "exact": 0,
+      "paper": 76.25,
+      "delta": -26.57
+    },
+    "echo2+vol01": {
+      "acc": 97.43,
+      "exact": 36,
+      "paper": 99.82,
+      "delta": -2.39
+    },
+    "shift32+AWGN20": {
+      "acc": 49.44,
+      "exact": 0,
+      "paper": 68.75,
+      "delta": -19.31
+    },
+    "shift32+linear": {
+      "acc": 49.27,
+      "exact": 0,
+      "paper": 70.81,
+      "delta": -21.54
+    },
+    "shift32+echo2": {
+      "acc": 49.68,
+      "exact": 0,
+      "paper": 70.36,
+      "delta": -20.68
+    },
+    "shift32+shift32": {
+      "acc": 50.19,
+      "exact": 0,
+      "paper": 46.6,
+      "delta": 3.59
+    },
+    "shift32+vol01": {
+      "acc": 49.44,
+      "exact": 0,
+      "paper": 72.72,
+      "delta": -23.28
+    },
+    "vol01+AWGN20": {
+      "acc": 99.35,
+      "exact": 68,
+      "paper": 95.27,
+      "delta": 4.08
+    },
+    "vol01+linear": {
+      "acc": 87.53,
+      "exact": 0,
+      "paper": 99.94,
+      "delta": -12.41
+    },
+    "vol01+echo2": {
+      "acc": 97.43,
+      "exact": 36,
+      "paper": 99.77,
+      "delta": -2.34
+    },
+    "vol01+shift32": {
+      "acc": 49.44,
+      "exact": 0,
+      "paper": 77.39,
+      "delta": -27.95
+    },
+    "vol01+vol01": {
+      "acc": 88.52,
+      "exact": 13,
+      "paper": 99.89,
+      "delta": -11.37
+    }
+  },
+  "means": {
+    "表 I 全部 19 项": {
+      "acc": 91.55578947368421,
+      "paper": 94.86684210526316,
+      "delta": -3.3110526315789475
+    },
+    "表 I 其中 6 种环境声": {
+      "acc": 99.9,
+      "paper": 99.87166666666667,
+      "delta": 0.028333333333333342
+    },
+    "表 I 其中 3 种淡入淡出": {
+      "acc": 93.29,
+      "paper": 99.76333333333334,
+      "delta": -6.473333333333334
+    },
+    "表 II 全部 25 项": {
+      "acc": 77.5992,
+      "paper": 88.4888,
+      "delta": -10.8896
+    },
+    "表 II 含时移": {
+      "acc": 49.54888888888889,
+      "paper": 70.45777777777778,
+      "delta": -20.90888888888889
+    },
+    "表 II 不含时移": {
+      "acc": 93.3775,
+      "paper": 98.63125,
+      "delta": -5.25375
+    }
+  }
+}

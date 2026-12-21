@@ -1,0 +1,28 @@
+2026-12-15T20:23:34+08:00
+A074_cloud.zip: OK
+enabled
+active
+Python 3.10.12
+cffi==2.1.1
+filelock==4.1.0
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.4.2
+numpy==2.2.6
+pycparser==3.11
+scipy==1.15.3
+soundfile==0.14.0
+sympy==1.14.0
+torch==2.8.0+cpu
+typing_extensions==4.16.0
+{'samples': 500000, 'device': 'cpu', 'synthetic': False, 'step': 20000, 'sample': True}
+seconds 3.24 lag 32000 correct bits [49, 99, 100]
+Edge via SSH tunnel, sample 001893. Click to results 25.03 s. Downloaded combined WAV and uploaded for blind extraction. Matched 100/100 bits.
+
+2026-12-21 Huawei Cloud dual deployment
+a074-course (127.0.0.1 port 8078) and a074 (port 8076) enabled and active. SSH forwards to 15173 and 18076. Health checks passed with an additional idle connection.
+Course HTTP test on server, sample 001893, 20000-step checkpoint, default parameters. Correct bits 49/99/100. Downloaded 1000044-byte combined WAV and submitted for read mode. Matched 100/100 bits.
+Cloud UI now references identical sample audio by SHA-256 to avoid redundant uploads over unreliable SSH. Other uploads use multipart audio. Local development uses full audio for all requests.
+Edge over SSH after disabling audio preload on the course page. A074 default 49/99/100. Combined WAV downloaded and selected for blind read. All 100 bits matched. Independent defense demo returned 49/99/100 on retry. Network interruptions and a timeout occurred during earlier tests.
