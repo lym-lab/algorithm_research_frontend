@@ -120,8 +120,6 @@ pnpm install --frozen-lockfile --ignore-scripts
    .\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
    ```
 
-   [方法配置](public/methods/group_53_a053_audio_watermark.json)中的 `adapter.endpoint` 默认为 `http://127.0.0.1:8000/process`。公开部署时需填写可访问的 HTTPS 接口，并通过 `A053_ALLOWED_ORIGINS` 设置实际前端来源。多个来源用逗号分隔，默认允许本机的 5173 和 4173 端口。
-
 2. **启动前端。** 保留后端窗口，另开终端，从仓库根目录运行 `npm run dev -- --port 5173 --strictPort`。Windows 可运行 `npm.cmd run dev -- --port 5173 --strictPort`。也可直接运行 `npm.cmd run dev`，端口 5173 空闲时 Vite 会使用该端口。打开 `http://127.0.0.1:5173/#/methods/group_53_a053_audio_watermark` 进入本组方法页面。
 
 3. **完成第一次处理。** 选择「用样例试一试」，保持「嵌入水印」和默认文字 `A053`，点击「开始处理」。下载生成的 WAV 后，切换到「盲提取水印」，上传该 WAV，并将位数设为 `32`。下载 JSON 报告可看到恢复文字和 32 位水印。如需试验经过压缩的水印，请用命令行运行盲补偿。如果 WAV 曾转成 MP3，先将其解码为 44.1 kHz 单声道 PCM16 WAV。
