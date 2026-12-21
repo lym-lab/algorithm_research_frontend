@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n054_audio_watermark",
+  "title": "面向语音的音乐盲水印",
+  "summary": "基于版权人语音多频带功率分布生成63位盲水印，嵌入音乐低频DWT范数，维权时由版权人重录语音即可盲重建并比对。",
+  "description": "复现论文 Qian Q. et al., 'A music watermarking method based on the multi-band power distribution of copyright owner's speech', Multimedia Tools and Applications 83:67627-67642, 2024。本方法以版权人语音作为保密密钥，将63位盲水印嵌入音乐的低频DWT范数中，提取时无需保存原始水印，由版权人重新录制同内容语音即可盲重建。提供两种模式：improved（db4小波+全帧冗余嵌入+多数表决，抗14类攻击BER接近0）和paper（db1小波+逐帧判决，忠实论文结构）。已知限制：对MP3有损压缩（尤其低码率）抗性弱，BER接近随机水平；同人重录语音存在14-28位差异，跨版本逐位判决下不达标。",
+  "team": "第n054组",
+  "version": "1.0.0",
+  "category": "内容水印",
+  "inputs": [
+    {
+      "name": "music_file",
+      "label": "音乐文件",
+      "kind": "audio",
+      "accept": ["audio/mpeg", "audio/wav", "audio/flac", "audio/mp4", "audio/*"],
+      "required": true,
+      "max_mb": 100
+    },
+    {
+      "name": "speech_file",
+      "label": "版权人语音",
+      "kind": "audio",
+      "accept": ["audio/mp4", "audio/wav", "audio/mpeg", "audio/*"],
+      "required": true,
+      "max_mb": 10
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "算法模式",
+      "type": "select",
+      "options": [
+        { "value": "improved", "label": "改进版（推荐）" },
+        { "value": "paper", "label": "论文原版" }
+      ],
+      "default": "improved",
+      "required": true,
+      "help": "improved：db4小波+全帧冗余嵌入+多数表决提取，抗噪强；paper：db1小波+每位一帧+逐帧判决，忠实论文结构。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "嵌入与同版本验证",
+      "description": "使用原创测试音乐和版权人语音（version1）以improved模式嵌入水印。运行后生成加水印FLAC，SNR约57.8dB，同版本BER=0，NC=1。多素材方法需手动选择音乐文件和语音文件。",
+      "input": {
+        "src": "samples/group_n054_audio_watermark/music_test.mp3",
+        "kind": "audio",
+        "label": "测试音乐（约3分34秒）"
+      },
+      "output": {
+        "src": "samples/group_n054_audio_watermark/watermarked_music.flac",
+        "kind": "audio",
+        "label": "加水印音乐（improved模式输出）"
+      },
+      "parameters": { "mode": "improved" }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://120.46.93.63:7860/api/process"
+  }
+}
