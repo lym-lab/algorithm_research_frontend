@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "bit_1120240872_orpheus_protection",
+  "title": "ORPHEUS 歌声克隆防护（抗源分离与抗转码主动防御）",
+  "english": "ORPHEUS Separation-Robust Proactive Defense",
+  "category": "主动防御",
+  "summary": "向公开音乐混音注入不可感知对抗扰动（SNR≈24 dB），瓦解“源分离提取人声→零样本歌声克隆”全攻击链，并增强社交/视频平台转码信道鲁棒性。",
+  "description": "闭源单篇复现 ORPHEUS（USENIX Security 2026）并提出四项工程与方法改进：三大损失（掩码误导/跨轨混淆、异构编码器集成身份混淆、可微 Chroma+Bark 感知约束）+ 编码近似 EOT 信道鲁棒 + 人声能量抑制 + Whisper 内容编码器 + Open-Unmix(UMX-L) 异构双代理交替优化。输入 10 秒级音乐混音（支持 WAV/MP3/M4A/FLAC，超 10 秒自动截断），输出受保护音频（SNR≈24–30 dB）、波形与时频语谱对比图、×50 放大扰动试听及量化报告。经实测可将黑盒 Demucs 分离人声相似度由 0.89 压降至 0.11–0.19；在主威胁模型（窃取受害歌手音色）下五片段平均克隆相似度由 0.5785 降至 0.4536（相对降幅 21.6%，正常基线 4 片段降幅 25%–30%）；在 AAC 128k 转码信道下通过编码近似 EOT 将有效保护降幅恢复 3.7 倍。限制：华为云 Tesla T4 上 10 秒音频 umx(steps=50) 约 104s、fast(T=100) 约 338s，取消请求不会立即中断后台单次 GPU 优化，服务生成文件保留 24 小时后自动清理。",
+  "team": "A023 组 · 刘翰霖（1120240872）",
+  "version": "1.2.0",
+  "runtime": "华为云 ECS GPU（NVIDIA Tesla T4 16GB）· FastAPI 服务",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始音乐混音（10s 内效果最佳，超 10s 自动截断）",
+      "kind": "audio",
+      "accept": ["audio/*"],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "preset",
+      "label": "保护档位",
+      "type": "select",
+      "default": "fast",
+      "required": true,
+      "options": [
+        { "value": "fast", "label": "fast（T=100，BSRNN+编码近似EOT，快速体验）" },
+        { "value": "standard", "label": "standard（T=300，BSRNN+编码近似EOT，均衡强度）" },
+        { "value": "umx", "label": "umx（T=300，BSRNN+UMX异构双代理，穿透最强）" }
+      ],
+      "help": "选择保护强度与耗时档位；默认 fast 适合现场在线演示，umx 档采用异构双代理隔步交替优化。"
+    },
+    {
+      "name": "steps",
+      "label": "自定义迭代步数（可选，留空按档位默认）",
+      "type": "integer",
+      "min": 50,
+      "max": 500,
+      "step": 10,
+      "required": false,
+      "help": "范围 50–500；留空时使用所选档位的默认迭代步数（fast=100，standard/umx=300）。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "流行混音保护示例（MUSDB18 10s 片段）",
+      "description": "观察重点：保护前后两段混音听感几乎无差（SNR≈23.9 dB），心理声学 Bark 掩蔽将扰动自动藏入音乐谐波中；但当攻击者使用黑盒 Demucs 分离人声并输入 Seed-VC 克隆音色时，分离人声相似度由 0.89 骤降至 0.11，克隆相似度显著下降。复现参数：preset=umx。",
+      "input": {
+        "src": "samples/bit_1120240872_orpheus_protection/input_mix.wav",
+        "kind": "audio",
+        "label": "原始混音"
+      },
+      "output": {
+        "src": "samples/bit_1120240872_orpheus_protection/protected.wav",
+        "kind": "audio",
+        "label": "受保护混音"
+      },
+      "parameters": {
+        "preset": "umx"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://123.249.123.23:8000/process"
+  }
+}
