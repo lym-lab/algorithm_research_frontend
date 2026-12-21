@@ -5,10 +5,6 @@
 - 成员与 GitHub 用户名：李乐易（LiLeyi，学号：1120242264）
 - 方法 ID：`group_n039_speech_watermark`
 
-PR 标题格式：`第N039组-基于DCT-DWT-SVD与混沌选帧的鲁棒语音数字水印`
-
-本 PR 用于集中查看与反馈，请保持打开，默认不合并。
-
 ## 成果入口
 
 - 本组 Fork 仓库链接：
@@ -21,8 +17,7 @@ PR 标题格式：`第N039组-基于DCT-DWT-SVD与混沌选帧的鲁棒语音数
 - 算法代码目录：`algorithms/group_n039_speech_watermark/`
 - 独立源码仓库：
   https://github.com/LiLeyi/SpeechWatermarking
-- 源码版本：
-  https://github.com/LiLeyi/SpeechWatermarking/commit/154f0fd
+- 部署网页：`http://122.9.46.158:80`
 - 样例文件：`public/samples/group_n039_speech_watermark/`
 
 ## 本组完成了什么
@@ -54,7 +49,6 @@ PR 标题格式：`第N039组-基于DCT-DWT-SVD与混沌选帧的鲁棒语音数
 1. 论文没有公开完整源代码，SVD 系数排布、DWT 边界模式和归一化参数存在工程复现假设。
 2. 当前结果与论文在 ODG、攻击后 NCC 和 PESQ 上不能保证逐项一致。
 3. 在线接口当前使用 IP 地址和 HTTP，正式部署建议使用 HTTPS 域名。
-4. 服务端运行过程中会产生临时文件，需要定期清理。
 
 ## 运行与验证
 
