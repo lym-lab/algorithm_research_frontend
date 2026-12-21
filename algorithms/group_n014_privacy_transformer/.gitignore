@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+fsdd.zip
+five_seeds/
+test_results/

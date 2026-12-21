@@ -1,0 +1,5 @@
+﻿mode,n,digit_pct_mean,digit_pct_sd,source_speaker_pct_mean,source_speaker_pct_sd,seconds_mean,seconds_sd
+raw,5,99.3998,0.1494,99.9334,0.1489,4.446,0.1677
+private,5,99.4668,0.2983,71.0664,3.1657,7.328,0.1806
+single,5,99.3998,0.1494,60.3334,2.8185,2.286,0.0631
+no_id,5,99.6002,0.1494,93.5332,1.2606,7.082,0.0618
