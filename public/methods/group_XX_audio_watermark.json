@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "id": "chenchurong_n050_audio_watermark",
+  "title": "基于小波融合、Arnold置乱与SVD的医疗物联网双图像音频水印算法",
+  "english": "Dual Medical Image Audio Watermarking via Wavelet Fusion, Arnold & SVD (N050)",
+  "category": "内容水印",
+  "summary": "将手部X光片与医疗诊断报告通过2D小波融合及Arnold猫脸变换加密后，利用双层SVD高保真嵌入宿主音频中，支持抗噪、抗压缩、抗裁剪恢复。",
+  "description": "复现并改进自论文《An efficient audio watermarking scheme with scrambled medical images for secure medical internet of things systems》(Alshathri & Hemdan, 2023)。本方法通过小波融合提升双医学图像嵌入容量，利用Arnold变换提供像素置乱加密，基于SVD奇异值微扰实现高不可感知性（SNR=22.41 dB），并提供轻量双锚点帧同步与奇异值范数自适应增益补偿改进模式。",
+  "team": "陈楚容",
+  "version": "1.1.0",
+  "runtime": "华为云 ECS · Python CPU",
+  "inputs": [
+    {
+      "name": "host_audio",
+      "label": "宿主音频信号 (WAV)",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/*"],
+      "max_mb": 25,
+      "required": true
+    },
+    {
+      "name": "watermark_img1",
+      "label": "医学影像水印 1 (手部X光片)",
+      "kind": "image",
+      "accept": ["image/png", "image/jpeg"],
+      "max_mb": 10,
+      "required": true
+    },
+    {
+      "name": "watermark_img2",
+      "label": "医疗报告水印 2 (诊断报告单)",
+      "kind": "image",
+      "accept": ["image/png", "image/jpeg"],
+      "max_mb": 10,
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "alpha",
+      "label": "嵌入强度因子 (alpha)",
+      "type": "number",
+      "default": 0.01,
+      "min": 0.001,
+      "max": 0.2,
+      "step": 0.005,
+      "required": true,
+      "help": "奇异值叠加嵌入强度，论文标准值为 0.01。"
+    },
+    {
+      "name": "arnold_iter",
+      "label": "Arnold 置乱迭代次数 (K)",
+      "type": "integer",
+      "default": 49,
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "required": true,
+      "help": "二维猫脸置乱迭代次数密钥，K=49 时置乱相关系数 Cr=0.0010。"
+    },
+    {
+      "name": "wavelet_type",
+      "label": "小波基函数",
+      "type": "select",
+      "default": "haar",
+      "options": [
+        { "label": "Haar (db1) 正交小波", "value": "haar" },
+        { "label": "Daubechies 2 (db2)", "value": "db2" },
+        { "label": "Symlets 2 (sym2)", "value": "sym2" }
+      ],
+      "required": true,
+      "help": "用于双医学图像二维小波融合与反融合的正交小波滤波器组。"
+    },
+    {
+      "name": "attack_type",
+      "label": "攻击测试类型",
+      "type": "select",
+      "default": "none",
+      "options": [
+        { "label": "无攻击 (No Attack)", "value": "none" },
+        { "label": "高斯白噪声攻击 (AWGN)", "value": "awgn" },
+        { "label": "时域裁剪/丢包攻击 (50%)", "value": "cropping" },
+        { "label": "小波阈值压缩攻击", "value": "compression" },
+        { "label": "真实 FFmpeg MP3 有损压缩", "value": "mp3_real" }
+      ],
+      "required": true,
+      "help": "在嵌入与提取之间模拟信道攻击，验证水印提取鲁棒性。"
+    },
+    {
+      "name": "attack_param",
+      "label": "攻击强度参数",
+      "type": "number",
+      "default": 15.0,
+      "min": -25.0,
+      "max": 128.0,
+      "step": 0.1,
+      "required": false,
+      "help": "AWGN 下为信噪比 dB（默认 15）；小波压缩为阈值 T（0~0.9）；MP3 压缩为码率 kbps（16~128）。"
+    },
+    {
+      "name": "mode",
+      "label": "算法运行模式",
+      "type": "select",
+      "default": "paper_original",
+      "options": [
+        { "label": "论文原版算法 (Paper Original SVD)", "value": "paper_original" },
+        { "label": "改进算法 (双锚点同步 + SV自适应增益补偿)", "value": "improved_robust" }
+      ],
+      "required": true,
+      "help": "一键切换对比论文原版算法与本组改进算法。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "样例 1：无攻击标准复现 (alpha=0.01, K=49)",
+      "description": "将手部 X 光片与医疗诊断报告经小波融合与 Arnold 置乱后嵌入 Handel 宿主音频，无攻击下 SNR=22.41 dB，提取相关系数 Cr_d=Cr_1=Cr_2=1.0000。",
+      "input": {
+        "src": "samples/group_XX_audio_watermark/handel.wav",
+        "kind": "audio",
+        "label": "原始宿主音频 (Handel)"
+      },
+      "output": {
+        "src": "samples/group_XX_audio_watermark/watermarked_handel.wav",
+        "kind": "audio",
+        "label": "加密含水印音频 (SNR=22.41 dB)"
+      },
+      "parameters": {
+        "alpha": 0.01,
+        "arnold_iter": 49,
+        "wavelet_type": "haar",
+        "attack_type": "none",
+        "attack_param": 15.0,
+        "mode": "paper_original"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://120.46.79.155:8000/process"
+  }
+}

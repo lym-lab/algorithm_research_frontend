@@ -1,0 +1,16 @@
+Experiment,Condition,Paper_Crd,Paper_Cr1,Paper_Cr2,Improved_Crd,Improved_Cr1,Improved_Cr2
+ExpA_PacketLoss,Loss=0%,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+ExpA_PacketLoss,Loss=5%,0.9422,0.9953,0.9763,0.9934,0.9995,0.9973
+ExpA_PacketLoss,Loss=10%,0.8049,0.9815,0.9137,0.9894,0.9992,0.9957
+ExpA_PacketLoss,Loss=20%,0.5214,0.9274,0.7374,0.9759,0.9982,0.9903
+ExpA_PacketLoss,Loss=30%,0.3213,0.8389,0.5604,0.9446,0.9959,0.9778
+ExpA_PacketLoss,Loss=40%,0.2096,0.7367,0.4335,0.9247,0.9945,0.9701
+ExpA_PacketLoss,Loss=50%,0.1279,0.6220,0.3325,0.8713,0.9911,0.9498
+ExpA_PacketLoss,Loss=60%,0.0588,0.4910,0.2459,0.7054,0.9817,0.8913
+ExpB_CodecBitrate,128kbps+4shift,0.8144,0.9826,0.9182,0.9985,0.9999,0.9994
+ExpB_CodecBitrate,64kbps+4shift,0.8148,0.9826,0.9184,0.9985,0.9999,0.9994
+ExpB_CodecBitrate,48kbps+4shift,0.8162,0.9827,0.9190,0.9985,0.9999,0.9994
+ExpB_CodecBitrate,32kbps+4shift,0.8297,0.9841,0.9250,0.9980,0.9998,0.9992
+ExpB_CodecBitrate,24kbps+4shift,0.8471,0.9855,0.9318,0.9905,0.9992,0.9959
+ExpB_CodecBitrate,16kbps+4shift,0.8914,0.9894,0.9496,0.9810,0.9983,0.9910
+ExpC_Cropping50%,Muted>3.3s,0.1125,0.5971,0.3139,0.8460,0.9895,0.9403
