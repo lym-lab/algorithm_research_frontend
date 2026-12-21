@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "category": "内容水印",
+  "team": "A054 组",
+  "version": "1.0.0",
+  "runtime": "CPU 单任务推理",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "音频（WAV 或 FLAC，1 至 30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process"
+  },
+  "id": "a014_audiomarknet",
+  "title": "A014 AudioMarkNet 语音水印",
+  "english": "AudioMarkNet (Speech Watermarking)",
+  "summary": "给同一段语音写入注册码，比较两种模型每秒读回的结果。",
+  "description": "AudioMarkNet（USENIX Security 2025）逐位核对 16 位注册码。融合扩频版从 11 个已注册模板中识别目标。",
+  "parameters": [
+    {
+      "name": "operation",
+      "label": "操作",
+      "type": "select",
+      "required": true,
+      "default": "embed",
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入并验证"
+        },
+        {
+          "value": "detect",
+          "label": "仅检测"
+        }
+      ]
+    },
+    {
+      "name": "model",
+      "label": "模型",
+      "type": "select",
+      "required": true,
+      "default": "compare",
+      "options": [
+        {
+          "value": "compare",
+          "label": "作者与融合版对照"
+        },
+        {
+          "value": "release",
+          "label": "作者模型（第 169 轮）"
+        },
+        {
+          "value": "quiet",
+          "label": "音质优先的融合模型"
+        },
+        {
+          "value": "strong",
+          "label": "抗噪优先的融合模型"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "label": "目标注册码",
+      "type": "select",
+      "required": true,
+      "default": "p238",
+      "options": [
+        {
+          "value": "p238",
+          "label": "p238"
+        },
+        {
+          "value": "p261",
+          "label": "p261"
+        },
+        {
+          "value": "p225",
+          "label": "p225"
+        },
+        {
+          "value": "p294",
+          "label": "p294"
+        },
+        {
+          "value": "p347",
+          "label": "p347"
+        },
+        {
+          "value": "p234",
+          "label": "p234"
+        },
+        {
+          "value": "p248",
+          "label": "p248"
+        },
+        {
+          "value": "p335",
+          "label": "p335"
+        },
+        {
+          "value": "p245",
+          "label": "p245"
+        },
+        {
+          "value": "p326",
+          "label": "p326"
+        },
+        {
+          "value": "p302",
+          "label": "p302"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "有停顿的元音",
+      "description": "用作者模型检测每秒后半段静音的元音。",
+      "input": {
+        "src": "samples/a014_audiomarknet/pauses.wav",
+        "kind": "audio",
+        "label": "合成元音"
+      },
+      "output": {
+        "src": "samples/a014_audiomarknet/paused_release.wav",
+        "kind": "audio",
+        "label": "带水印的元音"
+      },
+      "parameters": {
+        "operation": "embed",
+        "model": "release",
+        "code": "p238"
+      }
+    },
+    {
+      "title": "连续元音",
+      "description": "用作者模型检测四秒连续元音，观察每秒的识别结果。",
+      "input": {
+        "src": "samples/a014_audiomarknet/source.wav",
+        "kind": "audio",
+        "label": "合成元音"
+      },
+      "output": {
+        "src": "samples/a014_audiomarknet/release.wav",
+        "kind": "audio",
+        "label": "带水印的元音"
+      },
+      "parameters": {
+        "operation": "embed",
+        "model": "release",
+        "code": "p238"
+      }
+    },
+    {
+      "title": "融合扩频对照",
+      "description": "用融合模型在同一段连续元音中嵌入 p238，比较两种模型的命中次数和音质。",
+      "input": {
+        "src": "samples/a014_audiomarknet/source.wav",
+        "kind": "audio",
+        "label": "合成元音"
+      },
+      "output": {
+        "src": "samples/a014_audiomarknet/quiet.wav",
+        "kind": "audio",
+        "label": "带水印的元音"
+      },
+      "parameters": {
+        "operation": "embed",
+        "model": "quiet",
+        "code": "p238"
+      }
+    }
+  ]
+}

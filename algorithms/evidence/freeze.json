@@ -1,0 +1,46 @@
+{
+  "version": "v17-ar1",
+  "checkpoint": "647b1924a704b3856e6cb7d0b7523d326fc73e5653375ffad41c941770b51cc5",
+  "phase": {
+    "radius": 32,
+    "neighbor_samples": 6,
+    "min_ppm": -10000,
+    "max_ppm": 3000,
+    "step_ppm": 400,
+    "min_peak": 8.0,
+    "min_fraction": 0.75,
+    "pilot": true,
+    "band_hz": [
+      1000,
+      3000
+    ],
+    "compare_unfiltered": true
+  },
+  "hashes": {
+    "algorithms/a054_dear/__init__.py": "94439ab4ae525be0f073ba7b5f3e13b6d7310f5c80215c73c7a2fe77c9efbfc5",
+    "algorithms/a054_dear/audio.py": "5c191af2a7e4be54022373353bffe4e368f6cfe75abbec765064bcaed5b130ed",
+    "algorithms/a054_dear/decoder.py": "cda430f1159c1f505203a93e56c001fd6323081ad8f0b1fb257f3fb62dd999e1",
+    "algorithms/a054_dear/discriminator.py": "404f31fa67842a8eb3ef45f534abed53b678b2db5dc9ad8fd4454171c133db28",
+    "algorithms/a054_dear/distortion.py": "9b7965c230b1273fc09a670b7fa6015d36dd50c7becf17b2b43d340f61ed097a",
+    "algorithms/a054_dear/dwt.py": "0b1f26de149cca51b09c2deee6b2eb60e0c21cdee4f12134b64bb6e39159eefa",
+    "algorithms/a054_dear/embed.py": "13466b4e2710985a83bac6a0efceff3f426bd2966797a964faa1f668f5f46416",
+    "algorithms/a054_dear/encoder.py": "42c00538e684d36166e154541b37d6303e38dfcb426aa6ed03b277562e8e7322",
+    "algorithms/a054_dear/extract.py": "7e7ff7496e038c60966eb1d5626576e06a69c4adb32b9a6f6dc9b48bc6058fde",
+    "algorithms/a054_dear/field.py": "028df7bcc68766fd326989cbe6b2edcc0c8a89d14d29f34c05b76f61031ed70b",
+    "algorithms/a054_dear/model.py": "e72c8986fc050e88a70c3dba0d5fc9325cc2fd8b21d52c4b6fe3585a78973de1",
+    "algorithms/a054_dear/phase_sync.py": "67d905e33d2fb33914f1b3ceaeda101f508ab373ee812fa043cea489d4dd2cb7",
+    "algorithms/a054_dear/recording_sync.py": "07bf695280a1cba7d43abb41a5fe685296454e61d0f28d23390b29c67e0197b3",
+    "algorithms/a054_dear/wm.py": "b3377402a0a1e4fffa534488976b67863baedb49dcc7a3e9641ac164f2f95799",
+    "algorithms/a014_audiomarknet/__init__.py": "de1fe5d376226ffca458672d5334ac74d2d03cb53da30108856ff1ec6b7e9792",
+    "algorithms/a014_audiomarknet/fusion.py": "57b35ec0cd067d4a028f7eb907bbd082d4dfcd045b3032c2f84598f548ebfc07",
+    "algorithms/server.py": "c02c51be74fba0da10437d63ed327a3cda752a1e5fef69a6dc14a53ed1a711aa",
+    "algorithms/audio_io.py": "cb5358436cb37a61159f565052a7f3ebcfbfbadab45e9f9b018c89b813fc8a9c",
+    "algorithms/checksums.json": "3386d2658483b4e7a2bf0056b82ecb1a2459f881bdc85e752201291dc1f4c4f8",
+    "public/samples/a054_dear/field/A054-music-v17.wav": "5bde804855954740e35438167b636ee7564cbac6bf5814db09e7b9c007f501d8",
+    "public/samples/a054_dear/field/A054-speech-v17.wav": "dc8319c02698d083f26702bbe12be9fd056e702f42f0a0cb7286f2381b387269",
+    "public/samples/a054_dear/field/manifest.json": "6afa33cb80597c2f4b68ff8aaf58d9aca4555105096c2e6e529041aa283f480c",
+    "algorithms/evidence/field_v17.json": "481e56f9b87b0d56604deef2aabb0494a79c9a1f5c576816ca35b8c52fda26c6",
+    "algorithms/evidence/table3_v17_n100.csv": "5dd3ef8cdcc1f08492e8aaebc752fb4d992c647b64bde00d93b56269885eedd1",
+    "algorithms/evidence/a014.json": "f232f71deabcab7dab67c5aa7d8b3e4bcb2a18f1365ebe33f48a1431c030c49a"
+  }
+}

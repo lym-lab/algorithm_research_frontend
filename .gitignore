@@ -13,3 +13,18 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.zip
+.venv/
+*.tar
+*.tar.gz
+
+# Private captures never belong to this submission
+recordings/
+recording.wav
+recording_meta.json
+local-field/

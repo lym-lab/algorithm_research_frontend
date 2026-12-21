@@ -1,0 +1,8 @@
+# Install torch and torchaudio from the CPU wheel index as shown in README.
+numpy>=2.1,<3
+scipy>=1.15,<2
+soundfile>=0.13,<1
+pillow>=11,<13
+starlette>=0.49.1,<2
+uvicorn>=0.35,<1
+python-multipart>=0.0.22,<1

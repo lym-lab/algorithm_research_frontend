@@ -1,0 +1,8 @@
+{
+  "v17.pt": "647b1924a704b3856e6cb7d0b7523d326fc73e5653375ffad41c941770b51cc5",
+  "fusion.pt": "53a7d600ef59c7c2cf139bc1cc462f184ed31bca4cea8ce781c25f70e15860ed",
+  "release-169.pt": "d45e70824f57bb3863fd3e6feb2ebe63d0cd127baeab8143699bdfb77cb46afc",
+  "exp_setup.py": "7f79b90255b13009ee803441bf38c5fa694b2b36351878bed91fe37fd76acb6b",
+  "models/WatermarkNet.py": "0abd7c268d606d9a8fb73b7fb9b48c6d7aa1665425c5050985701137df272e82",
+  "my_utils/utils.py": "54326fc6b35137272553af4ef4afaea13a78dbc2ca1010501755b93e08a678e9"
+}
