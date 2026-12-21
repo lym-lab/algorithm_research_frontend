@@ -1,0 +1,183 @@
+{
+  "profile": "n047-main-data-begin-region2-v1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "interpretation": "Threshold self-check uses the known vector and its calibration encode. Re-encoded detection uses only the saved experimental key and candidate file.",
+  "rows": [
+    {
+      "sample": "1272-128104-0000",
+      "embedding": {
+        "frames": 226,
+        "calibration_frames": 226,
+        "frames_with_region2_candidates": 196,
+        "candidate_bits": 6230,
+        "payload_bits": 1418,
+        "raw_feature_bits": 2034
+      },
+      "decode_exit_code": 0,
+      "embedding_and_calibration_s": 1.0308,
+      "intact_detection_s": 0.3323,
+      "snr_db": 51.4124158679627,
+      "unchanged": {
+        "status": "intact",
+        "nc": 1.0,
+        "ber": 0.0,
+        "ber_baseline": 0.0,
+        "frames": 226,
+        "reference_frames": 226,
+        "ber_compared_frames": 226
+      },
+      "untampered_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.5031808684458245,
+        "frames": 226
+      },
+      "local_mute_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.5016124444865284,
+        "frames": 226
+      },
+      "calibration_threshold_self_check_known_vector": {
+        "compared_frames": 226,
+        "unclassified_candidate_frames": 0,
+        "doubly_compressed_frames": 226,
+        "suspect_frames": 0,
+        "intervals": []
+      },
+      "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy"
+    },
+    {
+      "sample": "1272-128104-0001",
+      "embedding": {
+        "frames": 186,
+        "calibration_frames": 186,
+        "frames_with_region2_candidates": 168,
+        "candidate_bits": 5321,
+        "payload_bits": 1088,
+        "raw_feature_bits": 1674
+      },
+      "decode_exit_code": 0,
+      "embedding_and_calibration_s": 0.7859,
+      "intact_detection_s": 0.2667,
+      "snr_db": 55.37232227388132,
+      "unchanged": {
+        "status": "intact",
+        "nc": 1.0,
+        "ber": 0.0,
+        "ber_baseline": 0.0,
+        "frames": 186,
+        "reference_frames": 186,
+        "ber_compared_frames": 186
+      },
+      "untampered_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.4938879643448524,
+        "frames": 186
+      },
+      "local_mute_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.4945277197346165,
+        "frames": 186
+      },
+      "calibration_threshold_self_check_known_vector": {
+        "compared_frames": 186,
+        "unclassified_candidate_frames": 0,
+        "doubly_compressed_frames": 186,
+        "suspect_frames": 0,
+        "intervals": []
+      },
+      "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy"
+    },
+    {
+      "sample": "1272-128104-0002",
+      "embedding": {
+        "frames": 479,
+        "calibration_frames": 479,
+        "frames_with_region2_candidates": 438,
+        "candidate_bits": 13926,
+        "payload_bits": 3005,
+        "raw_feature_bits": 4311
+      },
+      "decode_exit_code": 0,
+      "embedding_and_calibration_s": 1.9201,
+      "intact_detection_s": 0.7002,
+      "snr_db": 54.20952025671512,
+      "unchanged": {
+        "status": "intact",
+        "nc": 1.0,
+        "ber": 0.0,
+        "ber_baseline": 0.0,
+        "frames": 479,
+        "reference_frames": 479,
+        "ber_compared_frames": 479
+      },
+      "untampered_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.47205402898338833,
+        "frames": 479
+      },
+      "local_mute_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.4706797814463188,
+        "frames": 479
+      },
+      "calibration_threshold_self_check_known_vector": {
+        "compared_frames": 479,
+        "unclassified_candidate_frames": 0,
+        "doubly_compressed_frames": 479,
+        "suspect_frames": 0,
+        "intervals": []
+      },
+      "source": "https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy"
+    },
+    {
+      "sample": "classic15",
+      "embedding": {
+        "frames": 583,
+        "calibration_frames": 584,
+        "frames_with_region2_candidates": 537,
+        "candidate_bits": 16836,
+        "payload_bits": 4327,
+        "raw_feature_bits": 5247
+      },
+      "decode_exit_code": 0,
+      "embedding_and_calibration_s": 2.7415,
+      "intact_detection_s": 1.1099,
+      "snr_db": 49.51280900731625,
+      "unchanged": {
+        "status": "intact",
+        "nc": 1.0,
+        "ber": 0.0,
+        "ber_baseline": 0.0,
+        "frames": 583,
+        "reference_frames": 583,
+        "ber_compared_frames": 583
+      },
+      "untampered_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.4837906337374603,
+        "frames": 584
+      },
+      "local_mute_reencoded": {
+        "status": "unverified",
+        "reason": "synchronization_required",
+        "nc": 0.4821037391905627,
+        "frames": 584
+      },
+      "calibration_threshold_self_check_known_vector": {
+        "compared_frames": 583,
+        "unclassified_candidate_frames": 1,
+        "doubly_compressed_frames": 583,
+        "suspect_frames": 0,
+        "intervals": []
+      },
+      "source": "https://github.com/SalmaMasmoudi/MP3tamperdetection"
+    }
+  ]
+}

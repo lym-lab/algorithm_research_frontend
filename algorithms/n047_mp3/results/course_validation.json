@@ -1,0 +1,31 @@
+{
+  "release": "20261221124603-course",
+  "platform": "lym-lab/algorithm_research_frontend",
+  "browser": "Microsoft Edge",
+  "frontend_http": 200,
+  "audio_range_http": 206,
+  "protection": "226 / 226 frames marked",
+  "protected_detection": "intact, BER 0",
+  "edited": {
+    "sample_rate": 44100,
+    "intervals": [
+      {
+        "frame_start": 75,
+        "frame_end_exclusive": 107,
+        "start_s": 1.959184,
+        "end_s": 2.795102
+      }
+    ],
+    "frames": 226,
+    "duration_s": 5.903673,
+    "status": "changed",
+    "registered_frames": 226,
+    "unmatched_frame_count": 0,
+    "frames_verified": 226,
+    "frames_without_expected_capacity": 0,
+    "watermark_bits_compared": 3616,
+    "watermark_ber": 0.06803097345132743,
+    "mpeg_stream_changed": true,
+    "suspect_frames": 32
+  }
+}

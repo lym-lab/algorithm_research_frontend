@@ -1,0 +1,194 @@
+{
+  "browser": "Microsoft Edge",
+  "release": "20261221150842-sync",
+  "steps": [
+    {
+      "label": "paper_embed",
+      "mode": "paper_protect",
+      "http": 200,
+      "report": {
+        "profile": "n047-main-data-begin-region2-v1",
+        "frames": 226,
+        "calibration_frames": 226,
+        "frames_with_region2_candidates": 196,
+        "candidate_bits": 6230,
+        "payload_bits": 1418,
+        "raw_feature_bits": 2034
+      }
+    },
+    {
+      "label": "paper_original",
+      "mode": "experiment_detect",
+      "http": 200,
+      "report": {
+        "profile": "n047-main-data-begin-region2-v1",
+        "status": "intact",
+        "nc": 1,
+        "ber": 0,
+        "ber_baseline": 0,
+        "frames": 226,
+        "reference_frames": 226,
+        "ber_compared_frames": 226
+      }
+    },
+    {
+      "label": "sync_embed",
+      "mode": "sync_protect",
+      "http": 200,
+      "report": {
+        "profile": "n047-region2-sync-rs-v3",
+        "frames": 227,
+        "payload_bits": 1369,
+        "carrier_bits": 3424,
+        "normalized_input": true
+      }
+    },
+    {
+      "label": "sync_original",
+      "mode": "experiment_detect",
+      "http": 200,
+      "report": {
+        "profile": "n047-region2-sync-rs-v3",
+        "watermark_recovered": true,
+        "recovery": "physical_bits",
+        "granule_shift": null,
+        "observed_bits": 3424,
+        "erasure_bytes": 0,
+        "corrected_bytes": 0,
+        "frames": 227,
+        "reference_frames": 227,
+        "feature_ber": 0,
+        "ber_compared_frames": 227,
+        "status": "intact",
+        "basis": "original_feature_vector",
+        "intervals": []
+      }
+    },
+    {
+      "label": "benign",
+      "mode": "experiment_detect",
+      "http": 200,
+      "report": {
+        "profile": "n047-region2-sync-rs-v3",
+        "watermark_recovered": true,
+        "recovery": "spectral_coordinates",
+        "granule_shift": 0,
+        "observed_bits": 3359,
+        "erasure_bytes": 12,
+        "corrected_bytes": 14,
+        "frames": 227,
+        "reference_frames": 227,
+        "feature_ber": 0.2990699951052374,
+        "ber_compared_frames": 227,
+        "status": "intact",
+        "basis": "recovered_watermark_and_rms",
+        "residual_tolerance_bytes": 24,
+        "compared_reencode_frames": 227,
+        "unclassified_frames": 0,
+        "reservoir_outliers": 0,
+        "time_axis": "decoded_pcm",
+        "algorithm2_suspect_frames": 83,
+        "algorithm2_compared_frames": 227,
+        "suspect_pcm_blocks": 0,
+        "intervals": []
+      }
+    },
+    {
+      "label": "mute",
+      "mode": "experiment_detect",
+      "http": 200,
+      "report": {
+        "profile": "n047-region2-sync-rs-v3",
+        "watermark_recovered": true,
+        "recovery": "spectral_coordinates",
+        "granule_shift": 0,
+        "observed_bits": 2922,
+        "erasure_bytes": 68,
+        "corrected_bytes": 70,
+        "frames": 227,
+        "reference_frames": 227,
+        "feature_ber": 0.342143906020558,
+        "ber_compared_frames": 227,
+        "status": "changed",
+        "basis": "recovered_watermark_and_rms",
+        "residual_tolerance_bytes": 24,
+        "compared_reencode_frames": 227,
+        "unclassified_frames": 0,
+        "reservoir_outliers": 33,
+        "time_axis": "decoded_pcm",
+        "algorithm2_suspect_frames": 105,
+        "algorithm2_compared_frames": 227,
+        "suspect_pcm_blocks": 20,
+        "intervals": [
+          {
+            "frame_start": 30,
+            "frame_end_exclusive": 50,
+            "start_s": 0.783673,
+            "end_s": 1.306122
+          }
+        ]
+      }
+    },
+    {
+      "label": "delete",
+      "mode": "experiment_detect",
+      "http": 200,
+      "report": {
+        "profile": "n047-region2-sync-rs-v3",
+        "watermark_recovered": true,
+        "recovery": "spectral_coordinates",
+        "granule_shift": 0,
+        "observed_bits": 2817,
+        "erasure_bytes": 136,
+        "corrected_bytes": 141,
+        "frames": 208,
+        "reference_frames": 227,
+        "feature_ber": 0.38354700854700857,
+        "ber_compared_frames": 208,
+        "status": "changed",
+        "basis": "pcm_length_resynchronized",
+        "edit": "deletion",
+        "time_axis": "reference",
+        "sample_delta": -22932,
+        "trailing_samples_trimmed": 0,
+        "intervals": [
+          {
+            "start_s": 0.777143,
+            "end_s": 1.297143
+          }
+        ]
+      }
+    },
+    {
+      "label": "legacy_protect",
+      "mode": "protect",
+      "http": 200,
+      "report": {
+        "frames": 226,
+        "watermarked_frames": 226,
+        "payload_bits": 3616,
+        "changed_sign_bits": 1848
+      }
+    },
+    {
+      "label": "legacy_detect",
+      "mode": "detect",
+      "http": 200,
+      "report": {
+        "sample_rate": 44100,
+        "intervals": [],
+        "frames": 226,
+        "duration_s": 5.903673,
+        "status": "intact",
+        "registered_frames": 226,
+        "unmatched_frame_count": 0,
+        "frames_verified": 226,
+        "frames_without_expected_capacity": 0,
+        "watermark_bits_compared": 3616,
+        "watermark_ber": 0,
+        "mpeg_stream_changed": false,
+        "suspect_frames": 0
+      }
+    }
+  ]
+}

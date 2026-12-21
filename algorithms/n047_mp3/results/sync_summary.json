@@ -1,0 +1,62 @@
+{
+  "profile": "n047-region2-sync-rs-v3",
+  "checks": 52,
+  "status_by_scenario": {
+    "plain": {
+      "unverified": 4
+    },
+    "unchanged": {
+      "intact": 4
+    },
+    "benign_reencoded": {
+      "intact": 4
+    },
+    "pcm_roundtrip": {
+      "intact": 4
+    },
+    "other_bitrate": {
+      "unverified": 4
+    },
+    "mute_reencoded": {
+      "changed": 8
+    },
+    "substitution_reencoded": {
+      "changed": 8
+    },
+    "deletion_reencoded": {
+      "changed": 8
+    },
+    "insertion_reencoded": {
+      "changed": 8
+    }
+  },
+  "in_profile_checks": 44,
+  "correct": 44,
+  "false_alarms": 0,
+  "missed_or_unverified_edits": 0,
+  "mean_time_iou": 0.9663418780006607,
+  "mean_iou_by_edit": {
+    "mute_reencoded": 0.9851566035524955,
+    "substitution_reencoded": 0.8949225518930444,
+    "deletion_reencoded": 0.991311274442255,
+    "insertion_reencoded": 0.9939770821148479
+  },
+  "mean_detection_s": 1.086626923076923,
+  "mean_protection_s": 3.2476249999999998,
+  "snr_db": [
+    41.63452154380556,
+    44.63736825823997,
+    43.725896194471815,
+    44.64839228041341
+  ],
+  "benign_algorithm2_flags": {
+    "benign_reencoded": [
+      1046,
+      1475
+    ],
+    "pcm_roundtrip": [
+      1328,
+      1475
+    ]
+  }
+}

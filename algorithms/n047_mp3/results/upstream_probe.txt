@@ -1,0 +1,46 @@
+OS: Microsoft Windows NT 10.0.26300.0
+Python 3.14.7
+ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2
+Upstream commit:
+2a9cbea112dc0a1915bd1831d9b35612bcfdf4f5
+ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bit_rate,duration -of json upstream\MP3tamperdetection\classic15.mp3
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2,
+            "duration": "15.229375",
+            "bit_rate": "128000"
+        }
+    ]
+}
+ffmpeg -v error -xerror -i upstream\MP3tamperdetection\classic15.mp3 -f null -
+Decode exit code: 0
+ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bit_rate,duration -of json upstream\MP3tamperdetection\classic15_dec.mp3
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2,
+            "duration": "15.255500",
+            "bit_rate": "128000"
+        }
+    ]
+}
+ffmpeg -v error -xerror -i upstream\MP3tamperdetection\classic15_dec.mp3 -f null -
+Decode exit code: 0

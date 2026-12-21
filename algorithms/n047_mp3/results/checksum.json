@@ -1,0 +1,677 @@
+{
+  "profile": "n047-parity-hypothesis-v1",
+  "edit_seconds": [
+    0.78,
+    1.3
+  ],
+  "python": "3.14.7",
+  "environment": "Windows-11-10.0.26300-SP0",
+  "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "rows": [
+    {
+      "sample": "1272-128104-0000",
+      "capacity": {
+        "frames": 226,
+        "eligible": 196,
+        "pointer_bits": 1418,
+        "offset_bits": 1778,
+        "pointer_symbols": 100,
+        "offset_symbols": 226,
+        "conditional_bits": 515,
+        "threshold_groups": 62,
+        "ideal_ambiguous": 91
+      },
+      "snr_db": 61.029527050729925,
+      "embed_s": 1.3190746000000217,
+      "key_bytes": 3566,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 196,
+          "skipped": 30,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 91,
+          "bit_errors": 91,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 196,
+          "skipped": 30,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 194,
+          "skipped": 30,
+          "missing": 2,
+          "ambiguous": 65,
+          "incompatible": 12,
+          "bit_errors": 0,
+          "exact": false
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 166,
+          "skipped": 30,
+          "missing": 30,
+          "ambiguous": 37,
+          "incompatible": 34,
+          "bit_errors": 1,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 147,
+          "skipped": 30,
+          "missing": 49,
+          "ambiguous": 34,
+          "incompatible": 30,
+          "bit_errors": 1,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 161,
+          "skipped": 30,
+          "missing": 35,
+          "ambiguous": 35,
+          "incompatible": 38,
+          "bit_errors": 9,
+          "exact": false,
+          "intersection": 7,
+          "truth_frames": 21,
+          "frame_iou": 0.1346153846153846
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 206
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 246
+        }
+      }
+    },
+    {
+      "sample": "1272-128104-0001",
+      "capacity": {
+        "frames": 186,
+        "eligible": 168,
+        "pointer_bits": 1088,
+        "offset_bits": 1418,
+        "pointer_symbols": 75,
+        "offset_symbols": 186,
+        "conditional_bits": 390,
+        "threshold_groups": 53,
+        "ideal_ambiguous": 67
+      },
+      "snr_db": 64.38633507182593,
+      "embed_s": 1.134958300001017,
+      "key_bytes": 3048,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 168,
+          "skipped": 18,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 84,
+          "bit_errors": 84,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 168,
+          "skipped": 18,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 166,
+          "skipped": 18,
+          "missing": 2,
+          "ambiguous": 47,
+          "incompatible": 16,
+          "bit_errors": 2,
+          "exact": false
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 146,
+          "skipped": 18,
+          "missing": 22,
+          "ambiguous": 24,
+          "incompatible": 50,
+          "bit_errors": 2,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 126,
+          "skipped": 18,
+          "missing": 42,
+          "ambiguous": 22,
+          "incompatible": 43,
+          "bit_errors": 2,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 143,
+          "skipped": 18,
+          "missing": 25,
+          "ambiguous": 26,
+          "incompatible": 51,
+          "bit_errors": 10,
+          "exact": false,
+          "intersection": 6,
+          "truth_frames": 21,
+          "frame_iou": 0.09090909090909091
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 166
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 206
+        }
+      }
+    },
+    {
+      "sample": "1272-128104-0002",
+      "capacity": {
+        "frames": 479,
+        "eligible": 438,
+        "pointer_bits": 3005,
+        "offset_bits": 4278,
+        "pointer_symbols": 115,
+        "offset_symbols": 479,
+        "conditional_bits": 1522,
+        "threshold_groups": 76,
+        "ideal_ambiguous": 194
+      },
+      "snr_db": 62.524211358351195,
+      "embed_s": 2.7305130999993708,
+      "key_bytes": 7934,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 438,
+          "skipped": 41,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 203,
+          "bit_errors": 203,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 438,
+          "skipped": 41,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 438,
+          "skipped": 41,
+          "missing": 0,
+          "ambiguous": 155,
+          "incompatible": 34,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 388,
+          "skipped": 41,
+          "missing": 50,
+          "ambiguous": 71,
+          "incompatible": 103,
+          "bit_errors": 2,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 370,
+          "skipped": 41,
+          "missing": 68,
+          "ambiguous": 64,
+          "incompatible": 103,
+          "bit_errors": 2,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 369,
+          "skipped": 41,
+          "missing": 69,
+          "ambiguous": 62,
+          "incompatible": 103,
+          "bit_errors": 4,
+          "exact": false,
+          "intersection": 3,
+          "truth_frames": 21,
+          "frame_iou": 0.024793388429752067
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 460
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 499
+        }
+      }
+    },
+    {
+      "sample": "classic15",
+      "capacity": {
+        "frames": 584,
+        "eligible": 559,
+        "pointer_bits": 4666,
+        "offset_bits": 5400,
+        "pointer_symbols": 295,
+        "offset_symbols": 584,
+        "conditional_bits": 1558,
+        "threshold_groups": 132,
+        "ideal_ambiguous": 247
+      },
+      "snr_db": 64.2004517428042,
+      "embed_s": 3.602943600002618,
+      "key_bytes": 10442,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 559,
+          "skipped": 25,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 260,
+          "bit_errors": 260,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 559,
+          "skipped": 25,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 556,
+          "skipped": 25,
+          "missing": 3,
+          "ambiguous": 131,
+          "incompatible": 136,
+          "bit_errors": 2,
+          "exact": false
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 549,
+          "skipped": 25,
+          "missing": 10,
+          "ambiguous": 130,
+          "incompatible": 149,
+          "bit_errors": 1,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 531,
+          "skipped": 25,
+          "missing": 28,
+          "ambiguous": 124,
+          "incompatible": 148,
+          "bit_errors": 2,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 544,
+          "skipped": 25,
+          "missing": 15,
+          "ambiguous": 141,
+          "incompatible": 134,
+          "bit_errors": 7,
+          "exact": false,
+          "intersection": 7,
+          "truth_frames": 21,
+          "frame_iou": 0.0472972972972973
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 565
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 604
+        }
+      }
+    },
+    {
+      "sample": "1272-128104-0003",
+      "capacity": {
+        "frames": 380,
+        "eligible": 339,
+        "pointer_bits": 2418,
+        "offset_bits": 3288,
+        "pointer_symbols": 120,
+        "offset_symbols": 380,
+        "conditional_bits": 1054,
+        "threshold_groups": 79,
+        "ideal_ambiguous": 139
+      },
+      "snr_db": 63.81428218598266,
+      "embed_s": 2.165382999999565,
+      "key_bytes": 6132,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 339,
+          "skipped": 41,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 165,
+          "bit_errors": 165,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 339,
+          "skipped": 41,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 336,
+          "skipped": 41,
+          "missing": 3,
+          "ambiguous": 105,
+          "incompatible": 28,
+          "bit_errors": 0,
+          "exact": false
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 301,
+          "skipped": 41,
+          "missing": 38,
+          "ambiguous": 59,
+          "incompatible": 76,
+          "bit_errors": 1,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 285,
+          "skipped": 41,
+          "missing": 54,
+          "ambiguous": 51,
+          "incompatible": 75,
+          "bit_errors": 1,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 296,
+          "skipped": 41,
+          "missing": 43,
+          "ambiguous": 55,
+          "incompatible": 78,
+          "bit_errors": 7,
+          "exact": false,
+          "intersection": 4,
+          "truth_frames": 21,
+          "frame_iou": 0.042105263157894736
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 361
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 400
+        }
+      }
+    },
+    {
+      "sample": "1272-135031-0000",
+      "capacity": {
+        "frames": 418,
+        "eligible": 388,
+        "pointer_bits": 2603,
+        "offset_bits": 3668,
+        "pointer_symbols": 108,
+        "offset_symbols": 418,
+        "conditional_bits": 1161,
+        "threshold_groups": 73,
+        "ideal_ambiguous": 161
+      },
+      "snr_db": 64.5222995184036,
+      "embed_s": 2.3870953999976336,
+      "key_bytes": 7000,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 388,
+          "skipped": 30,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 204,
+          "bit_errors": 204,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 388,
+          "skipped": 30,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 388,
+          "skipped": 30,
+          "missing": 0,
+          "ambiguous": 136,
+          "incompatible": 31,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 329,
+          "skipped": 30,
+          "missing": 59,
+          "ambiguous": 56,
+          "incompatible": 89,
+          "bit_errors": 0,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 310,
+          "skipped": 30,
+          "missing": 78,
+          "ambiguous": 54,
+          "incompatible": 83,
+          "bit_errors": 0,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 329,
+          "skipped": 30,
+          "missing": 59,
+          "ambiguous": 51,
+          "incompatible": 91,
+          "bit_errors": 9,
+          "exact": false,
+          "intersection": 6,
+          "truth_frames": 21,
+          "frame_iou": 0.05660377358490566
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 398
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 438
+        }
+      }
+    },
+    {
+      "sample": "1272-141231-0000",
+      "capacity": {
+        "frames": 180,
+        "eligible": 161,
+        "pointer_bits": 1071,
+        "offset_bits": 1364,
+        "pointer_symbols": 81,
+        "offset_symbols": 180,
+        "conditional_bits": 394,
+        "threshold_groups": 49,
+        "ideal_ambiguous": 71
+      },
+      "snr_db": 66.90001971994842,
+      "embed_s": 1.0744427999998152,
+      "key_bytes": 2952,
+      "cases": {
+        "plain": {
+          "status": "inconsistent",
+          "evaluated": 161,
+          "skipped": 19,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 65,
+          "bit_errors": 65,
+          "exact": false
+        },
+        "unchanged": {
+          "status": "unverified",
+          "evaluated": 161,
+          "skipped": 19,
+          "missing": 0,
+          "ambiguous": 0,
+          "incompatible": 0,
+          "bit_errors": 0,
+          "exact": true
+        },
+        "benign": {
+          "status": "inconsistent",
+          "evaluated": 160,
+          "skipped": 19,
+          "missing": 1,
+          "ambiguous": 47,
+          "incompatible": 17,
+          "bit_errors": 0,
+          "exact": false
+        },
+        "pcm16": {
+          "status": "inconsistent",
+          "evaluated": 134,
+          "skipped": 19,
+          "missing": 27,
+          "ambiguous": 21,
+          "incompatible": 43,
+          "bit_errors": 2,
+          "exact": false
+        },
+        "mute_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 116,
+          "skipped": 19,
+          "missing": 45,
+          "ambiguous": 23,
+          "incompatible": 36,
+          "bit_errors": 2,
+          "exact": false,
+          "intersection": 0,
+          "truth_frames": 21,
+          "frame_iou": 0.0
+        },
+        "substitution_reencoded": {
+          "status": "inconsistent",
+          "evaluated": 135,
+          "skipped": 19,
+          "missing": 26,
+          "ambiguous": 21,
+          "incompatible": 44,
+          "bit_errors": 11,
+          "exact": false,
+          "intersection": 4,
+          "truth_frames": 21,
+          "frame_iou": 0.06557377049180328
+        },
+        "deletion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 160
+        },
+        "insertion_reencoded": {
+          "status": "unverified",
+          "reason": "frame_count_changed",
+          "received_frames": 199
+        }
+      }
+    }
+  ]
+}

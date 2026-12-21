@@ -1,0 +1,39 @@
+{
+  "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "source": {
+    "changed_headers": 0,
+    "parsed_frames": 585,
+    "matches_octave": true,
+    "ffmpeg_returncode": 0,
+    "stereo_samples": 671616
+  },
+  "raw": {
+    "changed_headers": 2,
+    "first_changed_header": 879,
+    "before": "fffb9264",
+    "after": "fff3b245",
+    "parse_error": "\u504f\u79fb 879 \u5904\u672a\u627e\u5230 MPEG-1 Layer III \u5e27",
+    "ffmpeg_returncode": 0,
+    "stereo_samples": 668207
+  },
+  "marked": {
+    "changed_headers": 0,
+    "parsed_frames": 585,
+    "matches_octave": true,
+    "ffmpeg_returncode": 0,
+    "stereo_samples": 671616
+  },
+  "recode": {
+    "parsed_frames": 585,
+    "matches_octave": true,
+    "ffmpeg_returncode": 0,
+    "stereo_samples": 671616
+  },
+  "offsets/protected": {
+    "changed_headers": 0,
+    "parsed_frames": 585,
+    "matches_octave": true,
+    "ffmpeg_returncode": 0,
+    "stereo_samples": 671616
+  }
+}

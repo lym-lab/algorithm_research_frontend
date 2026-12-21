@@ -1,0 +1,98 @@
+{
+  "upstream_sha256": {
+    "detect_region.m": "899eab11ac0909cecdc5aa26f87bf3d05fa3cd455496b4eaec98e167918a41f3",
+    "Extractfeatures.m": "ceb981300e95d519dda1bd08cca3237023b2afa69b213641bd117eb90b467d7a",
+    "insertion_feature.m": "d90dee815769ea06c985d3d845cf30c32bd3de8495fbb60fcd72b3362c7e1b37"
+  },
+  "seconds_requested": 16.0,
+  "audio_frames": 584,
+  "payload_bits": 559,
+  "original_candidates": 232231,
+  "valid_region2_signs": 111505,
+  "original_hits": 13378,
+  "raw": {
+    "byte_identical_to_python": true,
+    "decodable": true,
+    "error": "",
+    "size_bytes": 244550,
+    "written_region2_signs": 86,
+    "changed_bits": 269,
+    "bit_errors": 0
+  },
+  "marked": {
+    "byte_identical_to_python": true,
+    "decodable": true,
+    "error": "",
+    "size_bytes": 244550,
+    "written_region2_signs": 559,
+    "changed_bits": 260,
+    "bit_errors": 0
+  },
+  "source_features": {
+    "frames_including_info": 585,
+    "returned": 585,
+    "matches_offsets": true,
+    "matches_pointers": false,
+    "first_offsets": [
+      649,
+      3985,
+      6177,
+      9761,
+      12881,
+      16041
+    ],
+    "first_pointers": [
+      0,
+      0,
+      107,
+      41,
+      33,
+      20
+    ]
+  },
+  "marked_features": {
+    "frames_including_info": 585,
+    "returned": 585,
+    "matches_offsets": true,
+    "matches_pointers": false,
+    "first_offsets": [
+      649,
+      3985,
+      6177,
+      9761,
+      12881,
+      16041
+    ],
+    "first_pointers": [
+      0,
+      0,
+      107,
+      41,
+      33,
+      20
+    ]
+  },
+  "recode_features": {
+    "frames_including_info": 585,
+    "returned": 585,
+    "matches_offsets": true,
+    "matches_pointers": false,
+    "first_offsets": [
+      649,
+      3985,
+      6329,
+      9673,
+      12905,
+      16009
+    ],
+    "first_pointers": [
+      0,
+      0,
+      88,
+      52,
+      30,
+      24
+    ]
+  },
+  "marked_features_unchanged": true
+}

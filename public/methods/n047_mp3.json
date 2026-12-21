@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "id": "n047_mp3",
+  "title": "N047 · MP3 内容保护与检测",
+  "english": "MP3 content protection and verification",
+  "summary": "嵌入压缩域水印，验证已登记 MP3 的完整性与疑似变化区间。",
+  "description": "登记模式验证 MP3 位流，最多 12 MiB 或 15 分钟。另有两种短音频实验，请上传 20 秒以内的 MPEG-1 Layer III。论文实验在 region2 嵌入 main_data_begin，重编码后可能无法同步。同步增强版先转为 44.1 kHz 双声道 128 kbps，额外使用纠错和能量参考，适合同配置 LAME 转码。两种实验都需凭编号回验。结果保留约 10 分钟，高负载时可能提前清理。变化不能证明恶意编辑。",
+  "category": "内容水印",
+  "team": "N047 课程项目组",
+  "version": "1.2.0",
+  "runtime": "Python / 华为云 ECS CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "MPEG-1 Layer III 音频",
+      "kind": "audio",
+      "accept": ["audio/mpeg", "audio/mp3", "audio/x-mp3"],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "parameters": [
+    {
+      "name": "operation",
+      "label": "处理方式",
+      "type": "select",
+      "default": "protect",
+      "required": true,
+      "options": [
+        {"value": "protect", "label": "登记保护 · 生成带水印 MP3"},
+        {"value": "detect", "label": "登记验证 · 检查位流和区间"},
+        {"value": "paper_protect", "label": "论文实验 · 校准并嵌入帧特征"},
+        {"value": "sync_protect", "label": "同步增强 · 嵌入特征和纠错码"},
+        {"value": "experiment_detect", "label": "实验回验 · 按编号检测原样或同配置转码"}
+      ]
+    },
+    {
+      "name": "experiment_id",
+      "type": "text",
+      "label": "实验编号",
+      "help": "实验保护后自动填入。重新打开时可从保护报告复制编号。",
+      "required": false,
+      "max_length": 64
+    }
+  ],
+  "examples": [
+    {
+      "title": "LibriSpeech 朗读音频保护",
+      "description": "实际保护来源为 LibriSpeech 1272-128104-0000。226 帧成功写入标签，可试听对比。",
+      "input": {"src": "samples/n047_mp3/input.mp3", "kind": "audio", "label": "输入 MP3"},
+      "output": {"src": "samples/n047_mp3/protected.mp3", "kind": "audio", "label": "保护后 MP3"},
+      "parameters": {"operation": "protect"}
+    },
+    {
+      "title": "32 帧局部替换的检测与定位",
+      "description": "同一服务的云端实测定位为 1.959–2.795 秒。图中对比该段朗读音频的替换真值与实测区间。其他服务实例使用独立登记密钥时，可先上传并保护音频，再用生成的文件验证。",
+      "input": {"src": "samples/n047_mp3/local_edit.mp3", "kind": "audio", "label": "带局部替换的 MP3"},
+      "output": {"src": "samples/n047_mp3/localization.png", "kind": "image", "label": "真值与检测区间"},
+      "parameters": {"operation": "detect"}
+    },
+    {
+      "title": "转码后定位的 32 次实测",
+      "description": "同步增强版在 4 段音频上测试静音、替换、删除和插入。平均时间 IoU 为 0.966，两次替换仅为 0.584 和 0.664。图中为本组受控实验，论文同步器仍需参考实现核对。可载入朗读样例重新保护并回验。",
+      "input": {"src": "samples/n047_mp3/input.mp3", "kind": "audio", "label": "输入 MP3"},
+      "output": {"src": "samples/n047_mp3/sync_iou.png", "kind": "image", "label": "增强版定位实测"},
+      "parameters": {"operation": "sync_protect"}
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/api/course/n047"
+  }
+}

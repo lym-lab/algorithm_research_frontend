@@ -1,0 +1,1139 @@
+{
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "runs": [
+    {
+      "sample": "1272-128104-0000",
+      "donor": "1272-128104-0001",
+      "table_case": 1,
+      "profile": "paper",
+      "snr_db": 51.4124158679627,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "status": "intact",
+          "nc": 1.0,
+          "ber": 0.0,
+          "ber_baseline": 0.0,
+          "frames": 226,
+          "reference_frames": 226,
+          "ber_compared_frames": 226,
+          "detection_s": 0.3282
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4990649078026931,
+          "frames": 226,
+          "detection_s": 0.3231
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            1.3,
+            3.12
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.5107209280777502,
+          "frames": 226,
+          "detection_s": 0.2365
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            0.78,
+            1.56
+          ],
+          "status": "unverified",
+          "reason": "positions_outside_stream",
+          "frames": 196,
+          "detection_s": 0.2847
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            1.04,
+            1.56
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4792199581145622,
+          "frames": 246,
+          "detection_s": 0.3657
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            0.78,
+            1.3
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4970974804318818,
+          "frames": 226,
+          "detection_s": 0.3295
+        }
+      ]
+    },
+    {
+      "sample": "1272-128104-0000",
+      "donor": "1272-128104-0001",
+      "table_case": 1,
+      "profile": "sync",
+      "snr_db": 41.63452154380556,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 3472,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 226,
+          "reference_frames": 226,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 226,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": [],
+          "detection_s": 0.3696
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 3186,
+          "erasure_bytes": 73,
+          "corrected_bytes": 79,
+          "frames": 226,
+          "reference_frames": 226,
+          "feature_ber": 0.31465093411996065,
+          "ber_compared_frames": 226,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 226,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 58,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 177,
+          "algorithm2_compared_frames": 226,
+          "suspect_pcm_blocks": 0,
+          "intervals": [],
+          "detection_s": 0.5831
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            1.3,
+            3.12
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2307,
+          "erasure_bytes": 183,
+          "corrected_bytes": 189,
+          "frames": 226,
+          "reference_frames": 226,
+          "feature_ber": 0.40658800393313665,
+          "ber_compared_frames": 226,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 226,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 124,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 195,
+          "algorithm2_compared_frames": 226,
+          "suspect_pcm_blocks": 70,
+          "intervals": [
+            {
+              "frame_start": 50,
+              "frame_end_exclusive": 120,
+              "start_s": 1.306122,
+              "end_s": 3.134694
+            }
+          ],
+          "detection_s": 1.2848,
+          "paper_tn": 70,
+          "paper_fp": 1,
+          "paper_fn": 0,
+          "paper_tnr": 0.9859154929577465,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.9859154929577465,
+          "onset_error_ms": 6.122
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            0.78,
+            1.56
+          ],
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 196,
+          "detection_s": 0.9357
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            1.04,
+            1.56
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 3113,
+          "erasure_bytes": 139,
+          "corrected_bytes": 155,
+          "frames": 246,
+          "reference_frames": 226,
+          "feature_ber": 0.35889872173058013,
+          "ber_compared_frames": 226,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 22932,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.041633,
+              "end_s": 1.561633
+            }
+          ],
+          "detection_s": 1.0949,
+          "paper_tn": 21,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 1.633
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            0.78,
+            1.3
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 3136,
+          "erasure_bytes": 95,
+          "corrected_bytes": 129,
+          "frames": 226,
+          "reference_frames": 226,
+          "feature_ber": 0.32595870206489674,
+          "ber_compared_frames": 226,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 226,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 75,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 188,
+          "algorithm2_compared_frames": 226,
+          "suspect_pcm_blocks": 20,
+          "intervals": [
+            {
+              "frame_start": 30,
+              "frame_end_exclusive": 50,
+              "start_s": 0.783673,
+              "end_s": 1.306122
+            }
+          ],
+          "detection_s": 0.5379,
+          "paper_tn": 20,
+          "paper_fp": 1,
+          "paper_fn": 0,
+          "paper_tnr": 0.9523809523809523,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.9523809523809523,
+          "onset_error_ms": 3.673
+        }
+      ]
+    },
+    {
+      "sample": "1272-128104-0001",
+      "donor": "1272-128104-0002",
+      "table_case": 2,
+      "profile": "paper",
+      "snr_db": 55.37232227388132,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "status": "intact",
+          "nc": 1.0,
+          "ber": 0.0,
+          "ber_baseline": 0.0,
+          "frames": 186,
+          "reference_frames": 186,
+          "ber_compared_frames": 186,
+          "detection_s": 0.27
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.49060792865929115,
+          "frames": 186,
+          "detection_s": 0.2775
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            1.3,
+            3.12
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.5141716474096311,
+          "frames": 186,
+          "detection_s": 0.1834
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            0.78,
+            1.56
+          ],
+          "status": "unverified",
+          "reason": "positions_outside_stream",
+          "frames": 156,
+          "detection_s": 0.2219
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            1.04,
+            1.56
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.5010387309014537,
+          "frames": 206,
+          "detection_s": 0.2991
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            0.78,
+            1.3
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4946243232012571,
+          "frames": 186,
+          "detection_s": 0.2686
+        }
+      ]
+    },
+    {
+      "sample": "1272-128104-0001",
+      "donor": "1272-128104-0002",
+      "table_case": 2,
+      "profile": "sync",
+      "snr_db": 44.63736825823997,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 3136,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 186,
+          "reference_frames": 186,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 186,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": [],
+          "detection_s": 0.3113
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2896,
+          "erasure_bytes": 70,
+          "corrected_bytes": 72,
+          "frames": 186,
+          "reference_frames": 186,
+          "feature_ber": 0.2927120669056153,
+          "ber_compared_frames": 186,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 186,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 50,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 170,
+          "algorithm2_compared_frames": 186,
+          "suspect_pcm_blocks": 0,
+          "intervals": [],
+          "detection_s": 0.4664
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            1.3,
+            3.12
+          ],
+          "status": "unverified",
+          "reason": "watermark_recovery_failed",
+          "frames": 186,
+          "detection_s": 0.3464
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            0.78,
+            1.56
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2153,
+          "erasure_bytes": 199,
+          "corrected_bytes": 203,
+          "frames": 156,
+          "reference_frames": 186,
+          "feature_ber": 0.34045584045584043,
+          "ber_compared_frames": 156,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "deletion",
+          "time_axis": "reference",
+          "sample_delta": -34398,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 0.780408,
+              "end_s": 1.560408
+            }
+          ],
+          "detection_s": 0.843,
+          "paper_tn": 31,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 0.408
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            1.04,
+            1.56
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2802,
+          "erasure_bytes": 129,
+          "corrected_bytes": 137,
+          "frames": 206,
+          "reference_frames": 186,
+          "feature_ber": 0.35722819593787336,
+          "ber_compared_frames": 186,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 22932,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 1.038367,
+              "end_s": 1.558367
+            }
+          ],
+          "detection_s": 0.924,
+          "paper_tn": 21,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 1.633
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            0.78,
+            1.3
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 2718,
+          "erasure_bytes": 113,
+          "corrected_bytes": 132,
+          "frames": 186,
+          "reference_frames": 186,
+          "feature_ber": 0.2980884109916368,
+          "ber_compared_frames": 186,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 186,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 58,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 169,
+          "algorithm2_compared_frames": 186,
+          "suspect_pcm_blocks": 20,
+          "intervals": [
+            {
+              "frame_start": 30,
+              "frame_end_exclusive": 50,
+              "start_s": 0.783673,
+              "end_s": 1.306122
+            }
+          ],
+          "detection_s": 0.4663,
+          "paper_tn": 20,
+          "paper_fp": 1,
+          "paper_fn": 0,
+          "paper_tnr": 0.9523809523809523,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.9523809523809523,
+          "onset_error_ms": 3.673
+        }
+      ]
+    },
+    {
+      "sample": "1272-128104-0002",
+      "donor": "classic15",
+      "table_case": 3,
+      "profile": "paper",
+      "snr_db": 54.20952025671512,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "status": "intact",
+          "nc": 1.0,
+          "ber": 0.0,
+          "ber_baseline": 0.0,
+          "frames": 479,
+          "reference_frames": 479,
+          "ber_compared_frames": 479,
+          "detection_s": 0.6914
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4938577516532846,
+          "frames": 479,
+          "detection_s": 0.6915
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4883892698835471,
+          "frames": 479,
+          "detection_s": 0.6724
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "status": "unverified",
+          "reason": "positions_outside_stream",
+          "frames": 460,
+          "detection_s": 0.6749
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.470369033090855,
+          "frames": 499,
+          "detection_s": 0.7328
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4850337831877796,
+          "frames": 479,
+          "detection_s": 0.7012
+        }
+      ]
+    },
+    {
+      "sample": "1272-128104-0002",
+      "donor": "classic15",
+      "table_case": 3,
+      "profile": "sync",
+      "snr_db": 43.725896194471815,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 6080,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 479,
+          "reference_frames": 479,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 479,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": [],
+          "detection_s": 0.7969
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5731,
+          "erasure_bytes": 105,
+          "corrected_bytes": 105,
+          "frames": 479,
+          "reference_frames": 479,
+          "feature_ber": 0.29366736256089077,
+          "ber_compared_frames": 479,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 479,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 127,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 418,
+          "algorithm2_compared_frames": 479,
+          "suspect_pcm_blocks": 0,
+          "intervals": [],
+          "detection_s": 1.0007
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5447,
+          "erasure_bytes": 141,
+          "corrected_bytes": 141,
+          "frames": 479,
+          "reference_frames": 479,
+          "feature_ber": 0.30062630480167013,
+          "ber_compared_frames": 479,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 479,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 140,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 418,
+          "algorithm2_compared_frames": 479,
+          "suspect_pcm_blocks": 19,
+          "intervals": [
+            {
+              "frame_start": 230,
+              "frame_end_exclusive": 249,
+              "start_s": 6.008163,
+              "end_s": 6.50449
+            }
+          ],
+          "detection_s": 0.9846,
+          "paper_tn": 19,
+          "paper_fp": 1,
+          "paper_fn": 0,
+          "paper_tnr": 0.95,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.95,
+          "onset_error_ms": 8.163
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5330,
+          "erasure_bytes": 211,
+          "corrected_bytes": 218,
+          "frames": 460,
+          "reference_frames": 479,
+          "feature_ber": 0.3207729468599034,
+          "ber_compared_frames": 460,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "deletion",
+          "time_axis": "reference",
+          "sample_delta": -22050,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 5.998367,
+              "end_s": 6.498367
+            }
+          ],
+          "detection_s": 2.0878,
+          "paper_tn": 20,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 1.633
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5612,
+          "erasure_bytes": 189,
+          "corrected_bytes": 197,
+          "frames": 499,
+          "reference_frames": 479,
+          "feature_ber": 0.336812804453723,
+          "ber_compared_frames": 479,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 22050,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 5.998367,
+              "end_s": 6.498367
+            }
+          ],
+          "detection_s": 2.0596,
+          "paper_tn": 20,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 1.633
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            6,
+            6.5
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 5569,
+          "erasure_bytes": 139,
+          "corrected_bytes": 141,
+          "frames": 479,
+          "reference_frames": 479,
+          "feature_ber": 0.30062630480167013,
+          "ber_compared_frames": 479,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 479,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 143,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 418,
+          "algorithm2_compared_frames": 479,
+          "suspect_pcm_blocks": 11,
+          "intervals": [
+            {
+              "frame_start": 230,
+              "frame_end_exclusive": 236,
+              "start_s": 6.008163,
+              "end_s": 6.164898
+            },
+            {
+              "frame_start": 241,
+              "frame_end_exclusive": 242,
+              "start_s": 6.29551,
+              "end_s": 6.321633
+            },
+            {
+              "frame_start": 245,
+              "frame_end_exclusive": 249,
+              "start_s": 6.4,
+              "end_s": 6.50449
+            }
+          ],
+          "detection_s": 0.9944,
+          "paper_tn": 11,
+          "paper_fp": 9,
+          "paper_fn": 0,
+          "paper_tnr": 0.55,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.55,
+          "onset_error_ms": 8.163
+        }
+      ]
+    },
+    {
+      "sample": "classic15",
+      "donor": "1272-128104-0000",
+      "table_case": 4,
+      "profile": "paper",
+      "snr_db": 54.9290834093616,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "status": "intact",
+          "nc": 1.0,
+          "ber": 0.0,
+          "ber_baseline": 0.0,
+          "frames": 584,
+          "reference_frames": 584,
+          "ber_compared_frames": 584,
+          "detection_s": 0.9652
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4979339621435453,
+          "frames": 584,
+          "detection_s": 0.9505
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            3,
+            4.004
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.49836505099472217,
+          "frames": 584,
+          "detection_s": 0.9024
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            3,
+            4.004
+          ],
+          "status": "unverified",
+          "reason": "positions_outside_stream",
+          "frames": 546,
+          "detection_s": 0.9206
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            4,
+            5
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.4939644940716899,
+          "frames": 623,
+          "detection_s": 1.0225
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            5,
+            6
+          ],
+          "status": "unverified",
+          "reason": "synchronization_required",
+          "nc": 0.49661527750326423,
+          "frames": 584,
+          "detection_s": 0.9464
+        }
+      ]
+    },
+    {
+      "sample": "classic15",
+      "donor": "1272-128104-0000",
+      "table_case": 4,
+      "profile": "sync",
+      "snr_db": 44.64839228041341,
+      "rows": [
+        {
+          "scenario": "unchanged",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "physical_bits",
+          "granule_shift": null,
+          "observed_bits": 9792,
+          "erasure_bytes": 0,
+          "corrected_bytes": 0,
+          "frames": 584,
+          "reference_frames": 584,
+          "feature_ber": 0.0,
+          "ber_compared_frames": 584,
+          "status": "intact",
+          "basis": "original_feature_vector",
+          "intervals": [],
+          "detection_s": 1.0798
+        },
+        {
+          "scenario": "pcm16",
+          "truth_s": null,
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 9466,
+          "erasure_bytes": 112,
+          "corrected_bytes": 113,
+          "frames": 584,
+          "reference_frames": 584,
+          "feature_ber": 0.4003044140030441,
+          "ber_compared_frames": 584,
+          "status": "intact",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 584,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 223,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 563,
+          "algorithm2_compared_frames": 584,
+          "suspect_pcm_blocks": 0,
+          "intervals": [],
+          "detection_s": 1.2719
+        },
+        {
+          "scenario": "mute",
+          "truth_s": [
+            3,
+            4.004
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 8923,
+          "erasure_bytes": 171,
+          "corrected_bytes": 173,
+          "frames": 584,
+          "reference_frames": 584,
+          "feature_ber": 0.4145738203957382,
+          "ber_compared_frames": 584,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 584,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 259,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 565,
+          "algorithm2_compared_frames": 584,
+          "suspect_pcm_blocks": 38,
+          "intervals": [
+            {
+              "frame_start": 115,
+              "frame_end_exclusive": 153,
+              "start_s": 3.004082,
+              "end_s": 3.996735
+            }
+          ],
+          "detection_s": 1.2288,
+          "paper_tn": 38,
+          "paper_fp": 2,
+          "paper_fn": 0,
+          "paper_tnr": 0.95,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.95,
+          "onset_error_ms": 4.082
+        },
+        {
+          "scenario": "deletion",
+          "truth_s": [
+            3,
+            4.004
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 8816,
+          "erasure_bytes": 247,
+          "corrected_bytes": 248,
+          "frames": 546,
+          "reference_frames": 584,
+          "feature_ber": 0.49043549043549045,
+          "ber_compared_frames": 546,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "deletion",
+          "time_axis": "reference",
+          "sample_delta": -44276,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 3.000816,
+              "end_s": 4.004807
+            }
+          ],
+          "detection_s": 2.6157,
+          "paper_tn": 40,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 0.816
+        },
+        {
+          "scenario": "insertion",
+          "truth_s": [
+            4,
+            5
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 9343,
+          "erasure_bytes": 201,
+          "corrected_bytes": 206,
+          "frames": 623,
+          "reference_frames": 584,
+          "feature_ber": 0.4758371385083714,
+          "ber_compared_frames": 584,
+          "status": "changed",
+          "basis": "pcm_length_resynchronized",
+          "edit": "insertion",
+          "time_axis": "candidate",
+          "sample_delta": 44100,
+          "trailing_samples_trimmed": 0,
+          "intervals": [
+            {
+              "start_s": 4.0,
+              "end_s": 5.0
+            }
+          ],
+          "detection_s": 3.0882,
+          "paper_tn": 39,
+          "paper_fp": 0,
+          "paper_fn": 0,
+          "paper_tnr": 1.0,
+          "paper_fnr": 0.0,
+          "frame_iou": 1.0,
+          "onset_error_ms": 0.0
+        },
+        {
+          "scenario": "substitution",
+          "truth_s": [
+            5,
+            6
+          ],
+          "watermark_recovered": true,
+          "recovery": "spectral_coordinates",
+          "granule_shift": 0,
+          "observed_bits": 9205,
+          "erasure_bytes": 165,
+          "corrected_bytes": 184,
+          "frames": 584,
+          "reference_frames": 584,
+          "feature_ber": 0.4210426179604262,
+          "ber_compared_frames": 584,
+          "status": "changed",
+          "basis": "recovered_watermark_and_rms",
+          "residual_tolerance_bytes": 24,
+          "compared_reencode_frames": 584,
+          "unclassified_frames": 0,
+          "reservoir_outliers": 241,
+          "time_axis": "decoded_pcm",
+          "algorithm2_suspect_frames": 565,
+          "algorithm2_compared_frames": 584,
+          "suspect_pcm_blocks": 36,
+          "intervals": [
+            {
+              "frame_start": 191,
+              "frame_end_exclusive": 213,
+              "start_s": 4.989388,
+              "end_s": 5.564082
+            },
+            {
+              "frame_start": 214,
+              "frame_end_exclusive": 216,
+              "start_s": 5.590204,
+              "end_s": 5.642449
+            },
+            {
+              "frame_start": 217,
+              "frame_end_exclusive": 220,
+              "start_s": 5.668571,
+              "end_s": 5.746939
+            },
+            {
+              "frame_start": 221,
+              "frame_end_exclusive": 230,
+              "start_s": 5.773061,
+              "end_s": 6.008163
+            }
+          ],
+          "detection_s": 1.291,
+          "paper_tn": 36,
+          "paper_fp": 3,
+          "paper_fn": 0,
+          "paper_tnr": 0.9230769230769231,
+          "paper_fnr": 0.0,
+          "frame_iou": 0.9230769230769231,
+          "onset_error_ms": 10.612
+        }
+      ]
+    }
+  ]
+}
