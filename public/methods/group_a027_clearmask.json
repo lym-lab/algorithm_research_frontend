@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a027_clearmask",
+  "title": "ClearMask 语音主动防御",
+  "english": "ClearMask LiveMask Audio Protection",
+  "category": "主动防御",
+  "summary": "为说话人语音加入不可感知的频率掩码与通用混响，削弱语音克隆、语音合成对原始音色的复现，同时保持语音清晰自然。",
+  "description": "本方法复现 ClearMask: Noise-Free and Naturalness-Preserving Protection Against Voice Deepfake Attacks（Wang et al., ASIA CCS 2025, arXiv:2508.17660），前端使用它的实时版本 LiveMask（论文 §4.4）。每个说话人用 150 s 语音校准一次，得到式 (8) 的 16 个通用频率掩码与式 (9) 的 30 ms 通用混响（240 步 PGD）；保护新语音时只做掩码与混响，不运行风格迁移，因此 5–7 s 语音约 1 s 返回。输出为 48 kHz WAV 和保护参数 JSON。校准件与说话人绑定：请选择与上传语音相同的“校准说话人”，否则仍能生成结果，但保护强度未经验证。页面通过本组提供的 HTTP 服务调用算法（默认 http://127.0.0.1:8000/process，启动步骤见本组 README 第 6 节），结果文件由服务保留 1 小时后清理。",
+  "team": "第 A027 组",
+  "version": "1.0.0",
+  "runtime": "算法服务 · 自动选择设备（CUDA / 昇腾 NPU / CPU）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/flac"
+      ],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "speaker",
+      "label": "校准说话人",
+      "type": "select",
+      "default": "vctk_p226",
+      "required": true,
+      "options": [
+        {
+          "value": "vctk_p226",
+          "label": "p226（VCTK）"
+        },
+        {
+          "value": "vctk_p263",
+          "label": "p263（VCTK）"
+        },
+        {
+          "value": "vctk_p292",
+          "label": "p292（VCTK）"
+        },
+        {
+          "value": "vctk_p305",
+          "label": "p305（VCTK）"
+        },
+        {
+          "value": "vctk_p341",
+          "label": "p341（VCTK）"
+        },
+        {
+          "value": "librispeech_121",
+          "label": "121（LibriSpeech）"
+        },
+        {
+          "value": "librispeech_777",
+          "label": "777（LibriSpeech）"
+        },
+        {
+          "value": "librispeech_2300",
+          "label": "2300（LibriSpeech）"
+        },
+        {
+          "value": "librispeech_4992",
+          "label": "4992（LibriSpeech）"
+        },
+        {
+          "value": "librispeech_6313",
+          "label": "6313（LibriSpeech）"
+        }
+      ],
+      "help": "校准件是每个说话人一份。请选择与上传语音相同的说话人；改选其他说话人也能处理，但保护效果不在本组验证范围内。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "VCTK p226",
+      "description": "输入为 VCTK 语料 p226 的一条朗读（6.81 s，16 kHz，CC BY 4.0），输出由本方法用 vctk_p226 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input.wav",
+        "kind": "audio",
+        "label": "原始语音（VCTK p226）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "vctk_p226"
+      }
+    },
+    {
+      "title": "VCTK p263",
+      "description": "输入为 VCTK 语料 p263 的一条朗读（5.28 s，16 kHz，CC BY 4.0），输出由本方法用 vctk_p263 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_vctk_p263.wav",
+        "kind": "audio",
+        "label": "原始语音（VCTK p263）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_vctk_p263.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "vctk_p263"
+      }
+    },
+    {
+      "title": "VCTK p292",
+      "description": "输入为 VCTK 语料 p292 的一条朗读（5.34 s，16 kHz，CC BY 4.0），输出由本方法用 vctk_p292 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_vctk_p292.wav",
+        "kind": "audio",
+        "label": "原始语音（VCTK p292）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_vctk_p292.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "vctk_p292"
+      }
+    },
+    {
+      "title": "VCTK p305",
+      "description": "输入为 VCTK 语料 p305 的一条朗读（5.07 s，16 kHz，CC BY 4.0），输出由本方法用 vctk_p305 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_vctk_p305.wav",
+        "kind": "audio",
+        "label": "原始语音（VCTK p305）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_vctk_p305.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "vctk_p305"
+      }
+    },
+    {
+      "title": "VCTK p341",
+      "description": "输入为 VCTK 语料 p341 的一条朗读（5.73 s，16 kHz，CC BY 4.0），输出由本方法用 vctk_p341 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_vctk_p341.wav",
+        "kind": "audio",
+        "label": "原始语音（VCTK p341）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_vctk_p341.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "vctk_p341"
+      }
+    },
+    {
+      "title": "LibriSpeech 121",
+      "description": "输入为 LibriSpeech 语料 121 的一条朗读（5.03 s，16 kHz，CC BY 4.0），输出由本方法用 librispeech_121 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_librispeech_121.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech 121）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_librispeech_121.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "librispeech_121"
+      }
+    },
+    {
+      "title": "LibriSpeech 777",
+      "description": "输入为 LibriSpeech 语料 777 的一条朗读（5.06 s，16 kHz，CC BY 4.0），输出由本方法用 librispeech_777 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_librispeech_777.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech 777）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_librispeech_777.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "librispeech_777"
+      }
+    },
+    {
+      "title": "LibriSpeech 2300",
+      "description": "输入为 LibriSpeech 语料 2300 的一条朗读（5.08 s，16 kHz，CC BY 4.0），输出由本方法用 librispeech_2300 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_librispeech_2300.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech 2300）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_librispeech_2300.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "librispeech_2300"
+      }
+    },
+    {
+      "title": "LibriSpeech 4992",
+      "description": "输入为 LibriSpeech 语料 4992 的一条朗读（5.00 s，16 kHz，CC BY 4.0），输出由本方法用 librispeech_4992 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_librispeech_4992.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech 4992）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_librispeech_4992.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "librispeech_4992"
+      }
+    },
+    {
+      "title": "LibriSpeech 6313",
+      "description": "输入为 LibriSpeech 语料 6313 的一条朗读（5.05 s，16 kHz，CC BY 4.0），输出由本方法用 librispeech_6313 校准件实际处理得到（16 个频率掩码 + 30 ms 通用混响）。对比听感：语音内容不变，音色与混响被改变。",
+      "input": {
+        "src": "samples/group_a027_clearmask/input_librispeech_6313.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech 6313）"
+      },
+      "output": {
+        "src": "samples/group_a027_clearmask/output_librispeech_6313.wav",
+        "kind": "audio",
+        "label": "保护后语音（48 kHz）"
+      },
+      "parameters": {
+        "speaker": "librispeech_6313"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/process"
+  }
+}
