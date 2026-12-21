@@ -10,14 +10,14 @@
 |---|---|
 | 组号 | **第 N005 组** |
 | 选题名称 | 基于人机感知差异解耦的隐式声纹保护 |
-| 成员 | 成员 A 李佳昕（Stage 1、独立复验与演示收尾）；成员 B 张嘉瑞（Stage 2、消融和平台联调）。|
+| 成员 | 李佳昕（[@Liastar-li](https://github.com/Liastar-li)，Stage 1、独立复验与演示收尾）、张嘉瑞（[@Jefferry-z](https://github.com/Jefferry-z)，Stage 2、消融和平台联调） |
 | 方法 ID | `group_n005_voiceprint_protection`（**必须全小写**，平台契约要求 `/^[a-z][a-z0-9_]{1,63}$/`） |
 | 本组仓库与提交分支 | [Liastar-li/algorithm_research_frontend](https://github.com/Liastar-li/algorithm_research_frontend/tree/group_N005_submission) · 分支 `group_N005_submission` |
 
 **这个方法解决什么问题**
 
-在说话人嵌入（256 维）上加一个人耳听不出来、但语音克隆系统能听出来的扰动，
-让针对这段录音的 AI 声音克隆显著失效，同时人耳听感与说话人可识别性基本不变。
+本组在 256 维说话人嵌入上加入扰动，尝试在保留语音内容与音色的同时降低克隆相似度。
+真实权重推理已跑通。独立测试的 40 段语音在三个阈值下的防御成功率均为 0/40，保护效果未达标。人耳能否察觉扰动仍需正式听感测试。
 
 原理：先训练解耦-重建网络把语音拆成内容码与说话人嵌入，
 再在嵌入上加扰动（`h_adv = h + α·δ`，α = 0.10），最后重新合成音频。
@@ -233,7 +233,17 @@ python algorithms/voiceprint_protection/scripts/smoke_test.py
 
 ---
 
+### 华为云交付包样例
+
+随交付包提供的 `default_report.json` 记录了另一次 Stage 2 推理。输入时长 2.66 秒，`alpha=0.10`、`seed=42`、`attack_mode=clone`。保护音色相似度为 0.8530，克隆相似度由 0.8729 降至 0.8620，仍高于 0.50。核对仓库内的试听文件时，请使用[仓库样例报告](public/samples/group_n005_voiceprint_protection/stage2_report.json)。
+
 ## 9. 附加文档
+
+- [两人分工与复现指南](docs/语音声纹主动防御复现指南_两人分工版.md)
+- [Stage 1 华为云训练指南](docs/notes/cloud_ecs_stage1.md) · [AutoVC 对齐记录](algorithms/voiceprint_protection/docs/notes/autovc_alignment.md)
+- [Stage 1 复核记录](docs/notes/stage1_250k_a_review.json) · [测试结果](algorithms/voiceprint_protection/weights/stage1_fresh_200k/stage1_step250000_wide_test_bn.json) · [VCTK 说话人清单](docs/notes/vctk_speakers.txt)
+- [Stage 2 验证说明](docs/stage2_val_chain/README.md) · [220 步验证结果](docs/stage2_val_220.csv) · [链路数据](docs/stage2_val_chain/chain.csv) · [配对差值](docs/stage2_val_chain/paired_drops.csv) · [交换实验](docs/stage2_val_chain/swaps.csv)
+- 平台文档包括[使用说明](docs/使用说明.md)、[接入规范](docs/算法接入规范.md)、[提交指南](docs/算法提交指南.md)、[自查清单](docs/接入自查清单.md)、[小组 README 模板](docs/小组README模板.md)、[贡献指南](CONTRIBUTING.md)和 [PR 模板](.github/pull_request_template.md)。
 
 - [实验记录（与代码同 commit）](docs/experiments.md)
 - [两人接口契约（形状与签名）](docs/interface-contract.md)
