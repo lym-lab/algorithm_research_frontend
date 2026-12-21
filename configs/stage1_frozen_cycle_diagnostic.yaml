@@ -1,0 +1,44 @@
+model:
+  sample_rate: 24000
+  n_fft: 400
+  win_length: 400
+  hop_length: 80
+  hidden_dim: 64
+  codebook_dim: 32
+  num_codes: 128
+  num_res_blocks: 3
+  transformer_layers: 2
+  transformer_heads: 4
+  transformer_ff_dim: 256
+  dropout: 0.0
+  mask_ratio_min: 0.1
+  mask_ratio_max: 0.5
+
+data:
+  manifest: data/manifest.csv
+  segment_seconds: 1.0
+
+training:
+  seed: 42
+  device: auto
+  batch_size: 2
+  num_workers: 0
+  steps: 50
+  learning_rate: 0.0002
+  manipulation_probability: 0.5
+  token_cycle_weight: 1.0
+  token_cycle_temperature: 1.0
+  # Only new mechanism versus the unfrozen token-cycle control.
+  # The cycle gradient reaches the Decoder through a fixed Encoder.
+  token_cycle_freeze_encoder: true
+  stft_sizes: [256, 128, 64]
+  spectral_weight: 1.0
+  multiresolution_weight: 0.2
+  vq_weight: 1.0
+  localization_weight: 1.0
+  restoration_weight: 1.0
+  log_every: 10
+  eval_every: 50
+  max_val_batches: 10
+  output_dir: results/model/stage1_frozen_cycle_diagnostic
+  checkpoint_dir: checkpoints/stage1_frozen_cycle_diagnostic

@@ -1,0 +1,58 @@
+{
+  "summary": "results\\model\\stage1_token_cycle_experiment\\summary.json",
+  "checkpoint_step": 100,
+  "sample_count": 12,
+  "mean_snr_db": 28.33881665886032,
+  "min_snr_db": 24.07576000449908,
+  "max_snr_db": 34.093786204746536,
+  "samples": [
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+      "snr_db": 27.70649314300349
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+      "snr_db": 29.349948334071808
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+      "snr_db": 27.249804874154858
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+      "snr_db": 30.84527762969296
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+      "snr_db": 27.314928282594128
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+      "snr_db": 27.061486592053868
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+      "snr_db": 31.881495027874635
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+      "snr_db": 25.82203032858393
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+      "snr_db": 28.761362463071944
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+      "snr_db": 34.093786204746536
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+      "snr_db": 25.903427021976576
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+      "snr_db": 24.07576000449908
+    }
+  ]
+}

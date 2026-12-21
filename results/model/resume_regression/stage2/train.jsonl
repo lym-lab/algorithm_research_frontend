@@ -1,0 +1,12 @@
+{"time": "2026-12-19T03:39:12+0800", "event": "start", "stage1_step": 4, "device": "cpu", "total_steps": 2, "initial_step": 0, "resume_from": null, "validation_seed": 42}
+{"time": "2026-12-19T03:39:12+0800", "event": "train", "step": 1, "loss": 4.783538341522217, "masked_token_accuracy": 0.0, "masked_token_perplexity": 119.52652740478516}
+{"time": "2026-12-19T03:39:12+0800", "event": "validation", "step": 1, "loss": 4.517910003662109, "masked_token_accuracy": 0.0, "masked_token_perplexity": 91.64385986328125}
+{"time": "2026-12-19T03:39:12+0800", "event": "train", "step": 2, "loss": 4.720959186553955, "masked_token_accuracy": 0.0, "masked_token_perplexity": 112.27589416503906}
+{"time": "2026-12-19T03:39:12+0800", "event": "validation", "step": 2, "loss": 4.446898937225342, "masked_token_accuracy": 0.0, "masked_token_perplexity": 85.36181640625}
+{"time": "2026-12-19T03:39:12+0800", "event": "finished", "step": 2, "best_validation_loss": 4.446898937225342}
+{"time": "2026-12-19T03:39:18+0800", "event": "start", "stage1_step": 4, "device": "cpu", "total_steps": 4, "initial_step": 2, "resume_from": "checkpoints\\resume_regression\\stage2\\stage2_train.pt", "validation_seed": 42}
+{"time": "2026-12-19T03:39:18+0800", "event": "train", "step": 3, "loss": 4.810881614685059, "masked_token_accuracy": 0.0, "masked_token_perplexity": 122.8398666381836}
+{"time": "2026-12-19T03:39:18+0800", "event": "validation", "step": 3, "loss": 4.378971576690674, "masked_token_accuracy": 0.0, "masked_token_perplexity": 79.75596618652344}
+{"time": "2026-12-19T03:39:18+0800", "event": "train", "step": 4, "loss": 4.46686315536499, "masked_token_accuracy": 0.0, "masked_token_perplexity": 87.0831298828125}
+{"time": "2026-12-19T03:39:18+0800", "event": "validation", "step": 4, "loss": 4.3136091232299805, "masked_token_accuracy": 0.009345794096589088, "masked_token_perplexity": 74.70964050292969}
+{"time": "2026-12-19T03:39:18+0800", "event": "finished", "step": 4, "best_validation_loss": 4.3136091232299805}

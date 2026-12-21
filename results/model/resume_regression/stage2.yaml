@@ -1,0 +1,17 @@
+data:
+  manifest: data/manifest.csv
+  segment_seconds: 1.0
+training:
+  stage1_checkpoint: checkpoints/resume_regression/stage1/stage1.pt
+  seed: 42
+  device: cpu
+  batch_size: 2
+  num_workers: 0
+  steps: 2
+  learning_rate: 0.0002
+  log_every: 1
+  eval_every: 1
+  max_val_batches: 1
+  validation_seed: 42
+  output_dir: results/model/resume_regression/stage2
+  checkpoint_dir: checkpoints/resume_regression/stage2

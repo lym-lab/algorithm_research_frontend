@@ -1,0 +1,37 @@
+model:
+  sample_rate: 24000
+  n_fft: 400
+  win_length: 400
+  hop_length: 80
+  hidden_dim: 64
+  codebook_dim: 32
+  num_codes: 128
+  num_res_blocks: 3
+  transformer_layers: 2
+  transformer_heads: 4
+  transformer_ff_dim: 256
+  dropout: 0.0
+  mask_ratio_min: 0.1
+  mask_ratio_max: 0.5
+data:
+  manifest: data/manifest.csv
+  segment_seconds: 1.0
+training:
+  seed: 42
+  device: cpu
+  batch_size: 2
+  num_workers: 0
+  steps: 2
+  learning_rate: 0.0002
+  stft_sizes: [256, 128, 64]
+  spectral_weight: 1.0
+  multiresolution_weight: 0.2
+  vq_weight: 1.0
+  localization_weight: 1.0
+  restoration_weight: 1.0
+  log_every: 1
+  eval_every: 1
+  max_val_batches: 1
+  validation_seed: 42
+  output_dir: results/model/resume_regression/stage1
+  checkpoint_dir: checkpoints/resume_regression/stage1

@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "config": "configs/stage2_libritts_60min.yaml",
+  "source_stage1_checkpoint": "checkpoints/libritts_60min_stage1/stage1.pt",
+  "source_stage1_step": 2250,
+  "train_samples": 594,
+  "val_samples": 12,
+  "batch_size": 4,
+  "steps": 5000,
+  "approximate_epochs": 33.67003367003367,
+  "validation_records": 20,
+  "elapsed_seconds": 248.0,
+  "best_validation": {
+    "time": "2026-12-19T12:20:47+0800",
+    "event": "validation",
+    "step": 5000,
+    "loss": 0.543731172879537,
+    "masked_token_accuracy": 0.8099373777707418,
+    "masked_token_perplexity": 1.729873816172282
+  },
+  "last_validation": {
+    "time": "2026-12-19T12:20:47+0800",
+    "event": "validation",
+    "step": 5000,
+    "loss": 0.543731172879537,
+    "masked_token_accuracy": 0.8099373777707418,
+    "masked_token_perplexity": 1.729873816172282
+  },
+  "checkpoint": "checkpoints/libritts_60min_stage2/stage2.pt",
+  "checkpoint_step": 5000,
+  "checkpoint_sha256": "df42f51be7ccbcb67aa6ea80b9ae86dae6d609f399e54bf34d9adee0649e6129"
+}

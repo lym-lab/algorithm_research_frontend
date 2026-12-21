@@ -1,0 +1,65 @@
+{
+  "config": {
+    "name": "capacity_extended",
+    "backend": "qim_extended",
+    "seed": 3333,
+    "manifests": [
+      "../../data/stage3/test-clean/manifest.csv",
+      "../../data/stage3/test-other/manifest.csv"
+    ],
+    "split": "test",
+    "per_speaker": 1,
+    "duration_s": [
+      1,
+      2,
+      4,
+      "full"
+    ],
+    "payload_bits": [
+      16,
+      24,
+      40,
+      64
+    ],
+    "strengths": [
+      0.28
+    ],
+    "random_payloads": 5,
+    "special": false,
+    "pesq": true,
+    "attacks": [
+      "clean",
+      "gaussian20",
+      "unmarked"
+    ]
+  },
+  "input_manifests": [
+    "../../data/stage3/test-clean/manifest.csv",
+    "../../data/stage3/test-other/manifest.csv"
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pesq": "0.0.4",
+      "torch": "2.7.1+cpu",
+      "wavmark": null,
+      "Flask": "3.1.3",
+      "waitress": "3.0.2"
+    },
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "rows": 3520,
+  "clips": 20,
+  "statuses": {
+    "capacity_signal": 960,
+    "ok": 1107,
+    "capacity_short": 462,
+    "payload_failed": 595,
+    "source_too_short": 396
+  },
+  "status": "complete",
+  "elapsed_sec": 97.328
+}

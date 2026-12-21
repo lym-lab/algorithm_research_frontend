@@ -1,0 +1,27 @@
+{"time": "2026-12-19T02:10:50+0800", "event": "start", "stage1_step": 400, "device": "cpu", "total_steps": 200}
+{"time": "2026-12-19T02:10:50+0800", "event": "train", "step": 1, "loss": 5.052906036376953, "masked_token_accuracy": 0.0, "masked_token_perplexity": 156.47653198242188}
+{"time": "2026-12-19T02:10:50+0800", "event": "train", "step": 10, "loss": 3.4934496879577637, "masked_token_accuracy": 0.26771652698516846, "masked_token_perplexity": 32.89924621582031}
+{"time": "2026-12-19T02:10:51+0800", "event": "train", "step": 20, "loss": 2.140289545059204, "masked_token_accuracy": 0.6551724076271057, "masked_token_perplexity": 8.501898765563965}
+{"time": "2026-12-19T02:10:51+0800", "event": "train", "step": 30, "loss": 1.5359264612197876, "masked_token_accuracy": 0.5256410241127014, "masked_token_perplexity": 4.645627498626709}
+{"time": "2026-12-19T02:10:51+0800", "event": "train", "step": 40, "loss": 1.5283706188201904, "masked_token_accuracy": 0.5920000076293945, "masked_token_perplexity": 4.610658168792725}
+{"time": "2026-12-19T02:10:52+0800", "event": "train", "step": 50, "loss": 1.8935203552246094, "masked_token_accuracy": 0.44859811663627625, "masked_token_perplexity": 6.642712116241455}
+{"time": "2026-12-19T02:10:52+0800", "event": "validation", "step": 50, "loss": 0.9534047245979309, "masked_token_accuracy": 0.624657154083252, "masked_token_perplexity": 2.616620898246765}
+{"time": "2026-12-19T02:10:52+0800", "event": "train", "step": 60, "loss": 0.8716262578964233, "masked_token_accuracy": 0.5281690359115601, "masked_token_perplexity": 2.3907957077026367}
+{"time": "2026-12-19T02:10:52+0800", "event": "train", "step": 70, "loss": 1.066367268562317, "masked_token_accuracy": 0.6216216087341309, "masked_token_perplexity": 2.9048080444335938}
+{"time": "2026-12-19T02:10:53+0800", "event": "train", "step": 80, "loss": 1.0816800594329834, "masked_token_accuracy": 0.40671640634536743, "masked_token_perplexity": 2.9496309757232666}
+{"time": "2026-12-19T02:10:53+0800", "event": "train", "step": 90, "loss": 1.0056129693984985, "masked_token_accuracy": 0.5150375962257385, "masked_token_perplexity": 2.7335822582244873}
+{"time": "2026-12-19T02:10:53+0800", "event": "train", "step": 100, "loss": 0.6842902898788452, "masked_token_accuracy": 0.8033333420753479, "masked_token_perplexity": 1.9823644161224365}
+{"time": "2026-12-19T02:10:54+0800", "event": "validation", "step": 100, "loss": 0.905896008014679, "masked_token_accuracy": 0.6007850070794424, "masked_token_perplexity": 2.488737861315409}
+{"time": "2026-12-19T02:10:54+0800", "event": "train", "step": 110, "loss": 0.9265571236610413, "masked_token_accuracy": 0.5252100825309753, "masked_token_perplexity": 2.5257980823516846}
+{"time": "2026-12-19T02:10:54+0800", "event": "train", "step": 120, "loss": 0.8543628454208374, "masked_token_accuracy": 0.7416666746139526, "masked_token_perplexity": 2.349876642227173}
+{"time": "2026-12-19T02:10:54+0800", "event": "train", "step": 130, "loss": 0.8036549687385559, "masked_token_accuracy": 0.6142857074737549, "masked_token_perplexity": 2.233690023422241}
+{"time": "2026-12-19T02:10:55+0800", "event": "train", "step": 140, "loss": 1.1569486856460571, "masked_token_accuracy": 0.5573770403862, "masked_token_perplexity": 3.1802146434783936}
+{"time": "2026-12-19T02:10:55+0800", "event": "train", "step": 150, "loss": 0.8960582613945007, "masked_token_accuracy": 0.7160000205039978, "masked_token_perplexity": 2.4499270915985107}
+{"time": "2026-12-19T02:10:55+0800", "event": "validation", "step": 150, "loss": 0.8025555610656738, "masked_token_accuracy": 0.6646651228268942, "masked_token_perplexity": 2.2386433680852256}
+{"time": "2026-12-19T02:10:56+0800", "event": "train", "step": 160, "loss": 0.9331990480422974, "masked_token_accuracy": 0.6276595592498779, "masked_token_perplexity": 2.542630195617676}
+{"time": "2026-12-19T02:10:56+0800", "event": "train", "step": 170, "loss": 1.0571931600570679, "masked_token_accuracy": 0.3815789520740509, "masked_token_perplexity": 2.8782808780670166}
+{"time": "2026-12-19T02:10:56+0800", "event": "train", "step": 180, "loss": 0.8933302760124207, "masked_token_accuracy": 0.5990990996360779, "masked_token_perplexity": 2.4432528018951416}
+{"time": "2026-12-19T02:10:56+0800", "event": "train", "step": 190, "loss": 1.0301110744476318, "masked_token_accuracy": 0.5291666388511658, "masked_token_perplexity": 2.801377058029175}
+{"time": "2026-12-19T02:10:57+0800", "event": "train", "step": 200, "loss": 0.8009883761405945, "masked_token_accuracy": 0.7070707082748413, "masked_token_perplexity": 2.2277417182922363}
+{"time": "2026-12-19T02:10:57+0800", "event": "validation", "step": 200, "loss": 0.8238813777764639, "masked_token_accuracy": 0.6937030355135599, "masked_token_perplexity": 2.2893577218055725}
+{"time": "2026-12-19T02:10:57+0800", "event": "finished", "step": 200, "best_validation_loss": 0.8025555610656738}

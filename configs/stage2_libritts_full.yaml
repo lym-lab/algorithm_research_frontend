@@ -1,0 +1,19 @@
+# Stage 2 starts from the selected stage-1 validation checkpoint.
+data:
+  manifest: data/libritts_full/manifest.csv
+  segment_seconds: 1.0
+
+training:
+  stage1_checkpoint: checkpoints/libritts_full_stage1/stage1.pt
+  seed: 42
+  device: auto
+  batch_size: 16
+  num_workers: 4
+  steps: 50000
+  learning_rate: 0.0002
+  log_every: 50
+  eval_every: 1000
+  max_val_batches: 50
+  validation_seed: 42
+  output_dir: results/model/libritts_full_stage2
+  checkpoint_dir: checkpoints/libritts_full_stage2

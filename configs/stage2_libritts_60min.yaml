@@ -1,0 +1,19 @@
+# Run only after Stage 1 completes and its validation checkpoint is selected.
+data:
+  manifest: data/libritts_60min/manifest.csv
+  segment_seconds: 1.0
+
+training:
+  stage1_checkpoint: checkpoints/libritts_60min_stage1/stage1.pt
+  seed: 42
+  device: auto
+  batch_size: 4
+  num_workers: 0
+  steps: 5000
+  learning_rate: 0.0002
+  log_every: 50
+  eval_every: 250
+  max_val_batches: 3
+  validation_seed: 42
+  output_dir: results/model/libritts_60min_stage2
+  checkpoint_dir: checkpoints/libritts_60min_stage2

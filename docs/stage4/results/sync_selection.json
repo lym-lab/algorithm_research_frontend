@@ -1,0 +1,41 @@
+{
+  "selection": {
+    "threshold": 0.9,
+    "nonclean_complete": 156,
+    "false_accept": 0
+  },
+  "validation": [
+    {
+      "threshold": 0.65,
+      "nonclean_complete": 156,
+      "false_accept": 0
+    },
+    {
+      "threshold": 0.72,
+      "nonclean_complete": 156,
+      "false_accept": 0
+    },
+    {
+      "threshold": 0.78,
+      "nonclean_complete": 156,
+      "false_accept": 0
+    },
+    {
+      "threshold": 0.84,
+      "nonclean_complete": 156,
+      "false_accept": 0
+    },
+    {
+      "threshold": 0.9,
+      "nonclean_complete": 156,
+      "false_accept": 0
+    }
+  ],
+  "coarse_stride_samples": 24,
+  "refinement_peaks": 4,
+  "random_crop_samples": [
+    240,
+    7200
+  ],
+  "runtime_scope": "research decoder only"
+}

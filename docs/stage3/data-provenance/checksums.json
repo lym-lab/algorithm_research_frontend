@@ -1,0 +1,64 @@
+{
+  "public_metadata": [
+    {
+      "public_file": "dev-clean.csv",
+      "local_original": "data/libritts/manifest.csv",
+      "records": 60,
+      "sha256": "a8337b222dde4965b0efcdc40a8e64958a3a74411a38b8ad263a9fe1805c4cff"
+    },
+    {
+      "public_file": "test-clean.csv",
+      "local_original": "data/stage3/test-clean/manifest.csv",
+      "records": 100,
+      "sha256": "eb395c15d34afd56a6cde96128f8f8f99814f55c77519bbfee47154e3257fbde"
+    },
+    {
+      "public_file": "test-other.csv",
+      "local_original": "data/stage3/test-other/manifest.csv",
+      "records": 100,
+      "sha256": "536964d392c228c8b6f59d161a5baaef3abcdfe3e607e5a9aed5d33c7b147ddd"
+    },
+    {
+      "public_file": "wavmark-cohort.csv",
+      "local_original": "data/stage3/wavmark_cohort/manifest.csv",
+      "records": 4,
+      "sha256": "d7bc645024c80cb16d57893f76f6bd27f0649c7a58c3086c12c26d522b8b3f39"
+    }
+  ],
+  "local_training_manifests": [
+    {
+      "local_original": "data/stage3/train-clean-100/manifest.csv",
+      "sha256": "35334522222fa0177c15903ec9bea4956325eef9c75a4b72333baa8ec82ecfd7"
+    },
+    {
+      "local_original": "data/stage3/train-clean-100/manifest_10min.csv",
+      "sha256": "4d57d8657e84bd635e40e5040d8aab32cc62a0f9f02e5598d91ca37bb7b23cd3"
+    },
+    {
+      "local_original": "data/stage3/train-clean-100/manifest_30min.csv",
+      "sha256": "9c32520c4f9ca4ce57f36ee03889fc1330974e0f7a5029e1a2760bd66c93d17b"
+    },
+    {
+      "local_original": "data/stage3/train-clean-100/manifest_60min.csv",
+      "sha256": "f8262f894c307f36d02854c9319638fc8243b8689eaa876d139f2b40d171bd5f"
+    }
+  ],
+  "public_audio": [
+    {
+      "path": "public/samples/group_a046_discretewm/age_of_chivalry.wav",
+      "sha256": "64a535479ad6d322760b98c2790dd9de468da7a8a43d6f285b5471307bc2cfd7"
+    },
+    {
+      "path": "public/samples/group_a046_discretewm/input.wav",
+      "sha256": "165dd92d89e3ca49f7a5d0a6943fd1d6aaabe6c1e70cff3b955e32609dc26367"
+    },
+    {
+      "path": "public/samples/group_a046_discretewm/sense_and_sensibility.wav",
+      "sha256": "d3b1dc1c3477bcd9d1baba844f1f7210fc01e2b11ad0d9956e8ef33fe7aca94a"
+    },
+    {
+      "path": "public/samples/group_a046_discretewm/watermarked.wav",
+      "sha256": "e9c772d8141df42a4d860000c36f808f9ca386bc9bd2b347178dba1b91bb1e50"
+    }
+  ]
+}

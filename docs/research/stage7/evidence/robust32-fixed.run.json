@@ -1,0 +1,71 @@
+{
+  "config": {
+    "name": "stage6_formal_minimal",
+    "backend": "discretewm_lite",
+    "seed": 4455,
+    "manifests": [
+      "../../data/stage4/matched/manifest.csv"
+    ],
+    "split": "test",
+    "subsets": [
+      "test-clean",
+      "test-other"
+    ],
+    "duration_s": [
+      1
+    ],
+    "payload_bits": [
+      32
+    ],
+    "strengths": [
+      0.28
+    ],
+    "random_payloads": 3,
+    "special": false,
+    "pesq": true,
+    "require_checkpoint_role": true,
+    "attacks": [
+      "gaussian",
+      "scale90",
+      "mp3_64"
+    ],
+    "position_mode": "fixed",
+    "checkpoint_role": "formal"
+  },
+  "input_manifests": [
+    "../../data/stage4/matched/manifest.csv"
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pesq": null,
+      "torch": "2.7.1+cpu",
+      "wavmark": null,
+      "Flask": null,
+      "waitress": null
+    },
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "model_revision": "3acd44666656dcbb31a2a67f042bea5dbe8c8d29",
+  "device_request": "cpu",
+  "checkpoint_sha256": "df42f51be7ccbcb67aa6ea80b9ae86dae6d609f399e54bf34d9adee0649e6129",
+  "checkpoint_metadata": {
+    "format_version": 1,
+    "stage": 2,
+    "step": 5000,
+    "manipulator_trained": true
+  },
+  "input_manifest_sha256": {
+    "../../data/stage4/matched/manifest.csv": "e9059a914e0d7c5fddcff6e7a3433400f49f22baa52768c5f16d8a2970572537"
+  },
+  "rows": 108,
+  "clips": 12,
+  "statuses": {
+    "payload_failed": 108
+  },
+  "status": "complete",
+  "elapsed_sec": 23.314
+}

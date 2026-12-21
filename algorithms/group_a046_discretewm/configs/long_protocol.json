@@ -1,0 +1,15 @@
+{
+  "name": "long_protocol",
+  "backend": "baseline",
+  "seed": 1234,
+  "manifests": ["../../data/stage3/test-clean/manifest.csv", "../../data/stage3/test-other/manifest.csv"],
+  "split": "test",
+  "per_speaker": 2,
+  "duration_s": [4],
+  "payload_bits": [8, 32],
+  "strengths": [0.28],
+  "random_payloads": 5,
+  "special": false,
+  "pesq": true,
+  "attacks": ["clean", "gaussian", "gaussian20", "gaussian30", "gaussian40", "scale90", "resample_half", "resample_double", "mp3_64", "median3", "lowpass5k", "echo", "pcm8", "sample_suppress", "pink", "crop100ms", "unmarked"]
+}

@@ -1,0 +1,182 @@
+{
+  "scope": "synthetic_decoder_learnability_only_not_watermark_performance",
+  "description": "Only the production MaskedDecoder is trained on a fixed synthetic token-to-spectrogram mapping. No audio, VQ Encoder, Restorer, Localizer, Manipulator or formal checkpoint is used or changed.",
+  "seed": 42,
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "config": {
+    "num_codes": 128,
+    "codebook_dim": 32,
+    "num_frequencies": 201,
+    "frames": 24,
+    "batch_size": 16,
+    "hidden_dim": 64,
+    "num_blocks": 3,
+    "mask_ratio_min": 0.1,
+    "mask_ratio_max": 0.5,
+    "validation_mask_ratio": 0.3,
+    "steps": 1000,
+    "learning_rate": 0.001,
+    "evaluation_interval": 100,
+    "optimizer": "Adam",
+    "trainable_parameters": 102921,
+    "fixed_token_embedding": true,
+    "fixed_spectral_templates": true,
+    "replacement_rule": "(token + 1) % num_codes"
+  },
+  "acceptance": {
+    "metric": "masked-frame nearest-template exact accuracy",
+    "threshold": 0.95,
+    "requires": [
+      "original_template_accuracy",
+      "replaced_template_accuracy"
+    ]
+  },
+  "initial_metrics": {
+    "original_masked_l1": 0.9309089779853821,
+    "replaced_masked_l1": 0.9279605746269226,
+    "original_template_accuracy": 0.008928571428571428,
+    "replaced_template_accuracy": 0.0,
+    "original_correct": 1,
+    "replaced_correct": 0,
+    "masked_frame_count": 112,
+    "replacement_spectrogram_l1": 0.27881714701652527
+  },
+  "final_train_masked_l1": 0.4113388657569885,
+  "final_metrics": {
+    "original_masked_l1": 0.41398555040359497,
+    "replaced_masked_l1": 0.4770478308200836,
+    "original_template_accuracy": 1.0,
+    "replaced_template_accuracy": 1.0,
+    "original_correct": 112,
+    "replaced_correct": 112,
+    "masked_frame_count": 112,
+    "replacement_spectrogram_l1": 0.8039981722831726
+  },
+  "passed": true,
+  "evaluations": [
+    {
+      "step": 0,
+      "original_masked_l1": 0.9309089779853821,
+      "replaced_masked_l1": 0.9279605746269226,
+      "original_template_accuracy": 0.008928571428571428,
+      "replaced_template_accuracy": 0.0,
+      "original_correct": 1,
+      "replaced_correct": 0,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.27881714701652527
+    },
+    {
+      "step": 100,
+      "original_masked_l1": 0.7787203788757324,
+      "replaced_masked_l1": 0.7825314998626709,
+      "original_template_accuracy": 0.044642857142857144,
+      "replaced_template_accuracy": 0.017857142857142856,
+      "original_correct": 5,
+      "replaced_correct": 2,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.07157458364963531
+    },
+    {
+      "step": 200,
+      "original_masked_l1": 0.7245005965232849,
+      "replaced_masked_l1": 0.728534460067749,
+      "original_template_accuracy": 0.20535714285714285,
+      "replaced_template_accuracy": 0.17857142857142858,
+      "original_correct": 23,
+      "replaced_correct": 20,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.31140413880348206
+    },
+    {
+      "step": 300,
+      "original_masked_l1": 0.6670508980751038,
+      "replaced_masked_l1": 0.6743757128715515,
+      "original_template_accuracy": 0.625,
+      "replaced_template_accuracy": 0.5267857142857143,
+      "original_correct": 70,
+      "replaced_correct": 59,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.4608527719974518
+    },
+    {
+      "step": 400,
+      "original_masked_l1": 0.6147292852401733,
+      "replaced_masked_l1": 0.6255971789360046,
+      "original_template_accuracy": 0.8214285714285714,
+      "replaced_template_accuracy": 0.7767857142857143,
+      "original_correct": 92,
+      "replaced_correct": 87,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.5457785129547119
+    },
+    {
+      "step": 500,
+      "original_masked_l1": 0.5656403303146362,
+      "replaced_masked_l1": 0.5923330783843994,
+      "original_template_accuracy": 0.9642857142857143,
+      "replaced_template_accuracy": 0.8839285714285714,
+      "original_correct": 108,
+      "replaced_correct": 99,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.5963597297668457
+    },
+    {
+      "step": 600,
+      "original_masked_l1": 0.5239707827568054,
+      "replaced_masked_l1": 0.5672283172607422,
+      "original_template_accuracy": 0.9910714285714286,
+      "replaced_template_accuracy": 0.9285714285714286,
+      "original_correct": 111,
+      "replaced_correct": 104,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.6463419795036316
+    },
+    {
+      "step": 700,
+      "original_masked_l1": 0.4837099015712738,
+      "replaced_masked_l1": 0.5435689687728882,
+      "original_template_accuracy": 1.0,
+      "replaced_template_accuracy": 0.9821428571428571,
+      "original_correct": 112,
+      "replaced_correct": 110,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.7057967782020569
+    },
+    {
+      "step": 800,
+      "original_masked_l1": 0.4533538818359375,
+      "replaced_masked_l1": 0.5199359059333801,
+      "original_template_accuracy": 1.0,
+      "replaced_template_accuracy": 0.9910714285714286,
+      "original_correct": 112,
+      "replaced_correct": 111,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.7475572824478149
+    },
+    {
+      "step": 900,
+      "original_masked_l1": 0.43196606636047363,
+      "replaced_masked_l1": 0.49835920333862305,
+      "original_template_accuracy": 1.0,
+      "replaced_template_accuracy": 0.9910714285714286,
+      "original_correct": 112,
+      "replaced_correct": 111,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.7758773565292358
+    },
+    {
+      "step": 1000,
+      "original_masked_l1": 0.41398555040359497,
+      "replaced_masked_l1": 0.4770478308200836,
+      "original_template_accuracy": 1.0,
+      "replaced_template_accuracy": 1.0,
+      "original_correct": 112,
+      "replaced_correct": 112,
+      "masked_frame_count": 112,
+      "replacement_spectrogram_l1": 0.8039981722831726
+    }
+  ],
+  "formal_checkpoint_saved": false,
+  "interpretation_boundary": "Passing only establishes synthetic Decoder learnability. It does not establish real-audio reconstruction, watermark recovery, BER or paper-level performance."
+}

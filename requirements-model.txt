@@ -1,0 +1,5 @@
+# Verified on Windows with Python 3.13.9; CPU and CUDA PyTorch are both supported.
+torch==2.16.0
+numpy==2.5.5
+scipy==1.18.1
+PyYAML==6.0.5

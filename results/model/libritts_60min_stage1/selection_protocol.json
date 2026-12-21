@@ -1,0 +1,21 @@
+{
+  "data_manifest": "data/libritts_60min/manifest.csv",
+  "validation_split": "val",
+  "test_split": "test",
+  "fixed_watermark": "10110010",
+  "seed": 42,
+  "position_mode": "fixed",
+  "serialization": "PCM16 write and re-read before extraction",
+  "model_selection": {
+    "primary_metric": "lowest validation watermarked_ber",
+    "secondary_metrics_in_order": [
+      "highest validation required_change_survived_reconstruction_count",
+      "highest validation mean_snr_db"
+    ],
+    "candidates": [
+      "checkpoints/libritts_60min_stage1/stage1.pt",
+      "checkpoints/libritts_60min_stage2/stage2.pt"
+    ]
+  },
+  "test_policy": "Run the speaker-disjoint test split only for the candidate selected on validation results; do not use test metrics for model selection."
+}

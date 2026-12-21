@@ -1,0 +1,15 @@
+model:
+  sample_rate: 24000
+  n_fft: 400
+  win_length: 400
+  hop_length: 80
+  hidden_dim: 64
+  codebook_dim: 32
+  num_codes: 128
+  num_res_blocks: 3
+  transformer_layers: 2
+  transformer_heads: 4
+  transformer_ff_dim: 256
+  dropout: 0.0
+  mask_ratio_min: 0.1
+  mask_ratio_max: 0.5

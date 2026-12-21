@@ -1,0 +1,60 @@
+{
+  "all": 120,
+  "by_length": {
+    "8": {
+      "trials": 60,
+      "failed": 19,
+      "failed_with_exact_candidate": 19,
+      "overlapping_failed_gates": {
+        "low_vote": 19,
+        "marker": 4
+      },
+      "joint_failed_gates": {
+        "low_vote": 15,
+        "marker+low_vote": 4
+      },
+      "median_source_features": {
+        "passed": {
+          "rms_dbfs": -24.7555226081596,
+          "centroid_hz": 969.782281244727,
+          "band_450_2850_fraction": 0.7279184074116715
+        },
+        "failed": {
+          "rms_dbfs": -23.150288309474398,
+          "centroid_hz": 509.4256509295123,
+          "band_450_2850_fraction": 0.3646830558556624
+        }
+      }
+    },
+    "32": {
+      "trials": 60,
+      "failed": 36,
+      "failed_with_exact_candidate": 23,
+      "overlapping_failed_gates": {
+        "crc": 16,
+        "low_vote": 34,
+        "marker": 10
+      },
+      "joint_failed_gates": {
+        "crc+low_vote": 11,
+        "marker+low_vote": 5,
+        "marker+crc+low_vote": 4,
+        "low_vote": 14,
+        "marker": 1,
+        "crc": 1
+      },
+      "median_source_features": {
+        "passed": {
+          "rms_dbfs": -25.354239024069678,
+          "centroid_hz": 1096.1060453812072,
+          "band_450_2850_fraction": 0.7617585843637651
+        },
+        "failed": {
+          "rms_dbfs": -23.163850010325092,
+          "centroid_hz": 534.3075607630201,
+          "band_450_2850_fraction": 0.4651414038322996
+        }
+      }
+    }
+  }
+}

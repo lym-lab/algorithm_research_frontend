@@ -1,0 +1,51 @@
+{
+  "corpus": "LibriTTS dev-clean",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "archive_url": "https://www.openslr.org/resources/60/dev-clean.tar.gz",
+  "input_kind": "http_stream",
+  "local_archive_name": null,
+  "download_bytes_read": 336068608,
+  "archive_total_bytes": 1291469655,
+  "archive_etag": "\"4cfa4357-58589862c7a55\"",
+  "target_speakers": 10,
+  "clips_per_speaker": 6,
+  "selected_speakers": 10,
+  "selected_clips": 60,
+  "split_seed": 46,
+  "speakers_by_split": {
+    "train": [
+      "2902",
+      "5895",
+      "251",
+      "3536",
+      "6313",
+      "6241"
+    ],
+    "val": [
+      "3000",
+      "1462"
+    ],
+    "test": [
+      "3853",
+      "2086"
+    ]
+  },
+  "min_seconds": 4.0,
+  "max_seconds": 12.0,
+  "excluded_stage1_speaker_ids": [
+    "198",
+    "3436",
+    "5703"
+  ],
+  "stream_error": null,
+  "preprocess_failures": [],
+  "independent_range_download_verification": {
+    "url": "https://www.openslr.org/resources/60/dev-clean.tar.gz",
+    "content_range": "bytes 0-402653183/1291469655",
+    "archive_etag": "\"4cfa4357-58589862c7a55\"",
+    "downloaded_archive_prefix_bytes": 402653184,
+    "downloaded_archive_prefix_sha256": "4c1a906c08bdcb9778006b82c6b518a4343a199b999bdd0b95c973188531e526",
+    "http_range_segments_verified": 11,
+    "manifest_matches_http_stream": true
+  }
+}

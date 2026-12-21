@@ -1,0 +1,46 @@
+model:
+  sample_rate: 24000
+  n_fft: 400
+  win_length: 400
+  hop_length: 80
+  hidden_dim: 64
+  codebook_dim: 32
+  num_codes: 128
+  num_res_blocks: 3
+  transformer_layers: 2
+  transformer_heads: 4
+  transformer_ff_dim: 256
+  dropout: 0.0
+  mask_ratio_min: 0.1
+  mask_ratio_max: 0.5
+
+data:
+  manifest: data/manifest.csv
+  segment_seconds: 1.0
+
+training:
+  seed: 42
+  device: auto
+  batch_size: 2
+  num_workers: 0
+  # Match the original run's best checkpoint step for a controlled comparison.
+  steps: 400
+  learning_rate: 0.0002
+  manipulation_probability: 0.0
+  token_cycle_weight: 0.0
+  # Only new mechanism versus configs/stage1.yaml.
+  cvq_enabled: true
+  cvq_decay: 0.99
+  cvq_anchor: closest
+  cvq_epsilon: 0.001
+  stft_sizes: [256, 128, 64]
+  spectral_weight: 1.0
+  multiresolution_weight: 0.2
+  vq_weight: 1.0
+  localization_weight: 1.0
+  restoration_weight: 1.0
+  log_every: 10
+  eval_every: 50
+  max_val_batches: 10
+  output_dir: results/model/stage1_cvq_reconstruction_diagnostic
+  checkpoint_dir: checkpoints/stage1_cvq_reconstruction_diagnostic

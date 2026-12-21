@@ -1,0 +1,15 @@
+{
+  "name": "capacity_extended",
+  "backend": "qim_extended",
+  "seed": 3333,
+  "manifests": ["../../data/stage3/test-clean/manifest.csv", "../../data/stage3/test-other/manifest.csv"],
+  "split": "test",
+  "per_speaker": 1,
+  "duration_s": [1, 2, 4, "full"],
+  "payload_bits": [16, 24, 40, 64],
+  "strengths": [0.28],
+  "random_payloads": 5,
+  "special": false,
+  "pesq": true,
+  "attacks": ["clean", "gaussian20", "unmarked"]
+}

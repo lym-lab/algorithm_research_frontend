@@ -1,0 +1,48 @@
+{
+  "source": "https://www.openslr.org/resources/60/test-clean.tar.gz",
+  "official_subset": "test-clean",
+  "project_split": "test",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "openslr_full_archive_md5": "7bed3bdb047c4c197f1ad3bc412db59f",
+  "verified_full_archive_md5": null,
+  "archive_name": "test-clean.prefix.tar.gz",
+  "read_bytes": 469762048,
+  "archive_etag": null,
+  "archive_total_bytes": null,
+  "clips": 100,
+  "speakers": 10,
+  "seconds": 737.449,
+  "request": {
+    "speakers": 10,
+    "clips_per_speaker": 10,
+    "minutes": 60,
+    "max_minutes_per_speaker": 8,
+    "min_seconds": 1,
+    "max_seconds": 18,
+    "excluded_speakers": [
+      "1462",
+      "198",
+      "2086",
+      "251",
+      "2902",
+      "3000",
+      "3436",
+      "3536",
+      "3853",
+      "5703",
+      "5895",
+      "6241",
+      "6313"
+    ]
+  },
+  "preprocess_errors": [],
+  "archive_stream_error": null,
+  "training_tiers": {},
+  "range_download": {
+    "prefix_bytes": 469762048,
+    "prefix_sha256": "818a0b0cba1e3a241d4354ed5e88f5b638f937be5a00e4d37b4c806eaa37bc5b",
+    "source_archive_bytes": 1230670113,
+    "etag": "495a8921-5858996c037b9",
+    "verified_ranges": 14
+  }
+}

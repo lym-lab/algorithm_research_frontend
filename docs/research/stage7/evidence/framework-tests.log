@@ -1,0 +1,59 @@
+test_http_embed_artifacts_and_extract (test_pipeline.HttpTest.test_http_embed_artifacts_and_extract) ... ok
+test_invalid_input_is_explained (test_pipeline.HttpTest.test_invalid_input_is_explained) ... ok
+test_unlisted_origin_is_not_allowed (test_pipeline.HttpTest.test_unlisted_origin_is_not_allowed) ... ok
+test_blind_roundtrip_for_both_payload_lengths (test_pipeline.WatermarkTest.test_blind_roundtrip_for_both_payload_lengths) ... ok
+test_failed_embedding_leaves_existing_file_intact (test_pipeline.WatermarkTest.test_failed_embedding_leaves_existing_file_intact) ... ok
+test_original_demo_does_not_validate (test_pipeline.WatermarkTest.test_original_demo_does_not_validate) ... ok
+test_audio_conversion_outputs_seekable_pcm16_wav (test_stage2.DataAndEvaluationTest.test_audio_conversion_outputs_seekable_pcm16_wav) ... ok
+test_evaluation_logs_missing_file_bad_embed_and_failed_attack_then_continues (test_stage2.DataAndEvaluationTest.test_evaluation_logs_missing_file_bad_embed_and_failed_attack_then_continues) ... ok
+test_optional_pesq_measures_real_audio_when_installed (test_stage2.DataAndEvaluationTest.test_optional_pesq_measures_real_audio_when_installed) ... skipped "ModuleNotFoundError: No module named 'pesq'"
+test_optional_pesq_reports_unavailable_and_disabled_explicitly (test_stage2.DataAndEvaluationTest.test_optional_pesq_reports_unavailable_and_disabled_explicitly) ... ok
+test_plot_compares_saved_bits (test_stage2.DataAndEvaluationTest.test_plot_compares_saved_bits) ... ok
+test_prepare_manifest_ignores_links_and_excludes_stage1_speakers (test_stage2.DataAndEvaluationTest.test_prepare_manifest_ignores_links_and_excludes_stage1_speakers) ... ok
+test_range_download_retries_transient_http_error_without_shifting_offset (test_stage2.DataAndEvaluationTest.test_range_download_retries_transient_http_error_without_shifting_offset) ... ok
+test_speaker_split_is_reproducible_and_leakage_is_rejected (test_stage2.DataAndEvaluationTest.test_speaker_split_is_reproducible_and_leakage_is_rejected) ... ok
+test_baseline_uses_protocol_exception_types_and_unknown_bits (test_stage2.UnifiedApiTest.test_baseline_uses_protocol_exception_types_and_unknown_bits) ... ok
+test_cli_extracts_in_a_separate_process (test_stage2.UnifiedApiTest.test_cli_extracts_in_a_separate_process) ... ok
+test_fixed_baseline_keeps_original_audio_schedule_and_ignores_seed_and_checkpoint (test_stage2.UnifiedApiTest.test_fixed_baseline_keeps_original_audio_schedule_and_ignores_seed_and_checkpoint) ... ok
+test_flask_handles_backend_selection_without_user_checkpoint_paths (test_stage2.UnifiedApiTest.test_flask_handles_backend_selection_without_user_checkpoint_paths) ... ok
+test_frozen_signatures_match_member_a_contract (test_stage2.UnifiedApiTest.test_frozen_signatures_match_member_a_contract) ... ok
+test_model_hook_forwards_parameters_and_checks_the_written_file (test_stage2.UnifiedApiTest.test_model_hook_forwards_parameters_and_checks_the_written_file) ... ok
+test_model_missing_checkpoint_and_missing_package_do_not_run_baseline (test_stage2.UnifiedApiTest.test_model_missing_checkpoint_and_missing_package_do_not_run_baseline) ... ok
+test_saved_wav_corruption_does_not_publish_or_replace_output (test_stage2.UnifiedApiTest.test_saved_wav_corruption_does_not_publish_or_replace_output) ... ok
+test_saved_wav_with_same_length_but_wrong_payload_is_rejected (test_stage2.UnifiedApiTest.test_saved_wav_with_same_length_but_wrong_payload_is_rejected) ... ok
+test_applicable_attacks_keep_explicit_pcm_rates_and_lengths (test_stage3.ProtocolTest.test_applicable_attacks_keep_explicit_pcm_rates_and_lengths) ... ok
+test_bootstrap_resamples_speakers_as_groups (test_stage3.ProtocolTest.test_bootstrap_resamples_speakers_as_groups) ... ok
+test_capacity_failures_have_rows_and_do_not_abort (test_stage3.ProtocolTest.test_capacity_failures_have_rows_and_do_not_abort) ... ok
+test_independent_extended_width_reads_real_wav_without_changing_baseline (test_stage3.ProtocolTest.test_independent_extended_width_reads_real_wav_without_changing_baseline) ... ok
+test_missing_lite_and_wavmark_weights_raise (test_stage3.ProtocolTest.test_missing_lite_and_wavmark_weights_raise) ... ok
+test_packet_failure_and_erasure_are_separate_from_candidate_ber (test_stage3.ProtocolTest.test_packet_failure_and_erasure_are_separate_from_candidate_ber) ... ok
+test_reproducible_one_second_crop_and_payloads (test_stage3.ProtocolTest.test_reproducible_one_second_crop_and_payloads) ... ok
+test_large_upload_and_parallel_requests_are_isolated (test_stage3.StageThreeHttpTest.test_large_upload_and_parallel_requests_are_isolated) ... ok
+test_robustness_reports_actual_crop_failure_and_artifacts (test_stage3.StageThreeHttpTest.test_robustness_reports_actual_crop_failure_and_artifacts) ... ok
+test_extract_exact_member_and_preserve_conflicting_existing_file (test_stage4.FrozenRestoreTests.test_extract_exact_member_and_preserve_conflicting_existing_file) ... ok
+test_frozen_paths_and_pcm_metadata_are_checked (test_stage4.FrozenRestoreTests.test_frozen_paths_and_pcm_metadata_are_checked) ... ok
+test_dense_path_does_not_fabricate_bits_on_silence (test_stage4.SyncAndDeploymentTests.test_dense_path_does_not_fabricate_bits_on_silence) ... /workspace/scratch/76b88d7e9136/stage7-work/eval/algorithms/group_a046_discretewm/stage4/sync_qim.py:97: ResourceWarning: unclosed file <_io.FileIO name=4 mode='rb+' closefd=True>
+  include((phase+offset)%FRAME_SIZE)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/76b88d7e9136/stage7-work/eval/algorithms/group_a046_discretewm/stage4/sync_qim.py:97: ResourceWarning: unclosed file <_io.FileIO name=5 mode='rb+' closefd=True>
+  include((phase+offset)%FRAME_SIZE)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/76b88d7e9136/stage7-work/eval/algorithms/group_a046_discretewm/stage4/sync_qim.py:97: ResourceWarning: unclosed file <_io.FileIO name=6 mode='rb+' closefd=True>
+  include((phase+offset)%FRAME_SIZE)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/76b88d7e9136/stage7-work/eval/algorithms/group_a046_discretewm/stage4/sync_qim.py:97: ResourceWarning: unclosed file <_io.FileIO name=7 mode='rb+' closefd=True>
+  include((phase+offset)%FRAME_SIZE)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_frontend_endpoint_and_origin_validation (test_stage4.SyncAndDeploymentTests.test_frontend_endpoint_and_origin_validation) ... ok
+test_static_mode_and_cors_are_explicit (test_stage4.SyncAndDeploymentTests.test_static_mode_and_cors_are_explicit) ... ok
+test_sync_recovers_saved_wav_with_no_true_offset_input (test_stage4.SyncAndDeploymentTests.test_sync_recovers_saved_wav_with_no_true_offset_input) ... ok
+test_modes_pair_without_combining_lengths_or_smoke_with_formal (test_stage5.MatchedTest.test_modes_pair_without_combining_lengths_or_smoke_with_formal) ... ok
+test_explicit_capacity_rejection_has_distinct_status (test_stage5.ReadbackTest.test_explicit_capacity_rejection_has_distinct_status) ... ok
+test_model_mismatch_survives_clean_and_attacked_trials (test_stage5.ReadbackTest.test_model_mismatch_survives_clean_and_attacked_trials) ... ok
+test_formal_pair_requires_same_stage2_weight_and_reference (test_stage6.FormalPairingTest.test_formal_pair_requires_same_stage2_weight_and_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 8.151s
+
+OK (skipped=1)

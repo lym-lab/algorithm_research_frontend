@@ -1,0 +1,8 @@
+{
+  "name": "stage6_formal_minimal", "backend": "discretewm_lite", "seed": 4455,
+  "manifests": ["../../data/stage4/matched/manifest.csv"], "split": "test",
+  "subsets": ["test-clean", "test-other"], "duration_s": [1],
+  "payload_bits": [32], "strengths": [0.28], "random_payloads": 3, "special": false,
+  "pesq": true, "require_checkpoint_role": true,
+  "attacks": ["clean", "gaussian", "scale90", "mp3_64"]
+}

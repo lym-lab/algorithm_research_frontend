@@ -1,0 +1,17 @@
+{
+  "sample": "260_123440_000014_000002",
+  "source_path": "clips/260/260_123440_000014_000002.wav",
+  "speaker_id": "260",
+  "split": "test",
+  "official_subset": "test-clean",
+  "crop_start_sample": 144315,
+  "trial": 0,
+  "seed": 7265015763829425360,
+  "mode": "zero_carrier",
+  "expected": "00001011",
+  "decoded": "00010000",
+  "errors": 4,
+  "ber": 0.5,
+  "complete": 0,
+  "snr_db": 28.15446694580578
+}

@@ -1,0 +1,46 @@
+{
+  "protocol": "results/model/libritts_60min_stage1/selection_protocol.json",
+  "validation_comparison": [
+    {
+      "stage": 1,
+      "checkpoint": "checkpoints\\libritts_60min_stage1\\stage1.pt",
+      "checkpoint_step": 2250,
+      "watermarked_correct_bits": 52,
+      "watermarked_ber": 0.4583333333333333,
+      "watermarked_exact_sample_count": 0,
+      "required_change_survived_reconstruction_count": 9,
+      "required_token_change_count": 49,
+      "mean_snr_db": 33.71848024921825,
+      "min_snr_db": 30.19419321938612
+    },
+    {
+      "stage": 2,
+      "checkpoint": "checkpoints\\libritts_60min_stage2\\stage2.pt",
+      "checkpoint_step": 5000,
+      "watermarked_correct_bits": 61,
+      "watermarked_ber": 0.3645833333333333,
+      "watermarked_exact_sample_count": 0,
+      "required_change_survived_reconstruction_count": 10,
+      "required_token_change_count": 49,
+      "mean_snr_db": 33.73161346960731,
+      "min_snr_db": 30.202543412537906
+    }
+  ],
+  "selected_stage": 2,
+  "selection_reason": "Lowest validation BER; higher required-change survival and mean SNR than Stage 1",
+  "test_result": {
+    "split": "test",
+    "checkpoint": "checkpoints\\libritts_60min_stage2\\stage2.pt",
+    "checkpoint_step": 5000,
+    "sample_count": 46,
+    "bit_count": 368,
+    "watermarked_correct_bits": 212,
+    "watermarked_ber": 0.42391304347826086,
+    "watermarked_exact_sample_count": 0,
+    "required_change_survived_reconstruction_count": 30,
+    "required_token_change_count": 184,
+    "mean_snr_db": 32.89025960156153,
+    "min_snr_db": 24.292969939435487,
+    "max_snr_db": 38.43893408651474
+  }
+}

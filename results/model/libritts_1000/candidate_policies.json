@@ -1,0 +1,1008 @@
+{
+  "evaluation_scope": "exploratory_validation_only_not_test",
+  "checkpoint_step": 400,
+  "watermark": "10110010",
+  "seed": 42,
+  "position_mode": "fixed",
+  "serialization": "in_memory_stft_istft_no_pcm16_for_policy_screening",
+  "policies": {
+    "all_codes_current": {
+      "minimum_train_count": 0,
+      "allowed_code_count": 128,
+      "allowed_codes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "replacement_pairs": {
+        "116->91": 31,
+        "41->42": 15,
+        "117->118": 3,
+        "125->30": 1
+      },
+      "samples": [
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+          "watermark": "00010000",
+          "correct_bits": 5,
+          "confidence": 0.8596699237823486,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 29.895154676363454
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+          "watermark": "10001011",
+          "correct_bits": 4,
+          "confidence": 0.8918261528015137,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 1,
+          "snr_db": 34.25392880287936
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+          "watermark": "11000001",
+          "correct_bits": 3,
+          "confidence": 0.9141668677330017,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 30.958544681593434
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+          "watermark": "10010110",
+          "correct_bits": 6,
+          "confidence": 0.9067628383636475,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 34.30696133098715
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+          "watermark": "10001100",
+          "correct_bits": 3,
+          "confidence": 0.9351372122764587,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 31.77479703455546
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+          "watermark": "11001100",
+          "correct_bits": 2,
+          "confidence": 0.9409213662147522,
+          "reencoded_parity_correct_count": 1,
+          "required_change_survived_count": 0,
+          "snr_db": 30.322881095003915
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+          "watermark": "11010100",
+          "correct_bits": 4,
+          "confidence": 0.9462752938270569,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 34.89641743408688
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+          "watermark": "00101001",
+          "correct_bits": 3,
+          "confidence": 0.9363009929656982,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 28.868374722552055
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+          "watermark": "00111000",
+          "correct_bits": 5,
+          "confidence": 0.9517074823379517,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 33.11623313117846
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+          "watermark": "11101001",
+          "correct_bits": 3,
+          "confidence": 0.8410036563873291,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 2,
+          "snr_db": 35.96009439767487
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+          "watermark": "00000000",
+          "correct_bits": 4,
+          "confidence": 0.8721295595169067,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 29.414475216046363
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+          "watermark": "00110001",
+          "correct_bits": 5,
+          "confidence": 0.9284639954566956,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 26.89842352149728
+        }
+      ],
+      "aggregate": {
+        "sample_count": 12,
+        "bit_count": 96,
+        "correct_bits": 47,
+        "ber": 0.5104166666666666,
+        "exact_sample_count": 0,
+        "mean_confidence": 0.9103637784719467,
+        "reencoded_parity_correct_count": 48,
+        "required_token_change_count": 50,
+        "required_change_survived_count": 3,
+        "mean_snr_db": 31.722190503701555,
+        "min_snr_db": 26.89842352149728
+      }
+    },
+    "train_count_at_least_1": {
+      "minimum_train_count": 1,
+      "allowed_code_count": 27,
+      "allowed_codes": [
+        6,
+        19,
+        31,
+        32,
+        35,
+        41,
+        42,
+        48,
+        50,
+        53,
+        56,
+        68,
+        69,
+        70,
+        76,
+        78,
+        84,
+        85,
+        89,
+        91,
+        98,
+        109,
+        113,
+        116,
+        117,
+        124,
+        125
+      ],
+      "replacement_pairs": {
+        "116->91": 31,
+        "41->42": 15,
+        "117->84": 3,
+        "125->98": 1
+      },
+      "samples": [
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+          "watermark": "00010000",
+          "correct_bits": 5,
+          "confidence": 0.8596699237823486,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 29.895154676363454
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+          "watermark": "10001011",
+          "correct_bits": 4,
+          "confidence": 0.8913096785545349,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 1,
+          "snr_db": 34.252556314328565
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+          "watermark": "11000001",
+          "correct_bits": 3,
+          "confidence": 0.9140396118164062,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 30.957817849792846
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+          "watermark": "10010110",
+          "correct_bits": 6,
+          "confidence": 0.9067628383636475,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 34.30696133098715
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+          "watermark": "10001100",
+          "correct_bits": 3,
+          "confidence": 0.9351372122764587,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 31.77479703455546
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+          "watermark": "11001100",
+          "correct_bits": 2,
+          "confidence": 0.9409213662147522,
+          "reencoded_parity_correct_count": 1,
+          "required_change_survived_count": 0,
+          "snr_db": 30.322881095003915
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+          "watermark": "11010100",
+          "correct_bits": 4,
+          "confidence": 0.9462752938270569,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 34.89641743408688
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+          "watermark": "00101001",
+          "correct_bits": 3,
+          "confidence": 0.9363009929656982,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 28.868374722552055
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+          "watermark": "00111000",
+          "correct_bits": 5,
+          "confidence": 0.9517074823379517,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 33.11623313117846
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+          "watermark": "11101001",
+          "correct_bits": 3,
+          "confidence": 0.8409860134124756,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 2,
+          "snr_db": 35.958387586386166
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+          "watermark": "00000000",
+          "correct_bits": 4,
+          "confidence": 0.8721295595169067,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 29.414475216046363
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+          "watermark": "00110001",
+          "correct_bits": 5,
+          "confidence": 0.9284639954566956,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 26.89842352149728
+        }
+      ],
+      "aggregate": {
+        "sample_count": 12,
+        "bit_count": 96,
+        "correct_bits": 47,
+        "ber": 0.5104166666666666,
+        "exact_sample_count": 0,
+        "mean_confidence": 0.9103086640437444,
+        "reencoded_parity_correct_count": 48,
+        "required_token_change_count": 50,
+        "required_change_survived_count": 3,
+        "mean_snr_db": 31.72187332606488,
+        "min_snr_db": 26.89842352149728
+      }
+    },
+    "train_count_at_least_10": {
+      "minimum_train_count": 10,
+      "allowed_code_count": 17,
+      "allowed_codes": [
+        32,
+        35,
+        41,
+        50,
+        56,
+        68,
+        76,
+        78,
+        84,
+        85,
+        89,
+        91,
+        98,
+        113,
+        116,
+        117,
+        125
+      ],
+      "replacement_pairs": {
+        "116->91": 31,
+        "41->84": 15,
+        "117->84": 3,
+        "125->98": 1
+      },
+      "samples": [
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+          "watermark": "00010000",
+          "correct_bits": 5,
+          "confidence": 0.8596699237823486,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 29.895154676363454
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+          "watermark": "10001011",
+          "correct_bits": 4,
+          "confidence": 0.8913041353225708,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 1,
+          "snr_db": 34.251404722440725
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+          "watermark": "11000001",
+          "correct_bits": 3,
+          "confidence": 0.9140233993530273,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 30.95730475391262
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+          "watermark": "10010110",
+          "correct_bits": 6,
+          "confidence": 0.9067570567131042,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 34.30575822433059
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+          "watermark": "10001100",
+          "correct_bits": 3,
+          "confidence": 0.9351193904876709,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 31.773231480144865
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+          "watermark": "11001100",
+          "correct_bits": 2,
+          "confidence": 0.9408831000328064,
+          "reencoded_parity_correct_count": 1,
+          "required_change_survived_count": 0,
+          "snr_db": 30.32115273805291
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+          "watermark": "11010100",
+          "correct_bits": 4,
+          "confidence": 0.9462629556655884,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 34.89392734222951
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+          "watermark": "00101001",
+          "correct_bits": 3,
+          "confidence": 0.9362893104553223,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 28.867588019904275
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+          "watermark": "00111000",
+          "correct_bits": 5,
+          "confidence": 0.9517027139663696,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 33.11530827309885
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+          "watermark": "11101001",
+          "correct_bits": 3,
+          "confidence": 0.840980589389801,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 2,
+          "snr_db": 35.956743957803205
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+          "watermark": "00000000",
+          "correct_bits": 4,
+          "confidence": 0.8721295595169067,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 29.414475216046363
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+          "watermark": "00110001",
+          "correct_bits": 5,
+          "confidence": 0.9280892610549927,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 26.89769907682825
+        }
+      ],
+      "aggregate": {
+        "sample_count": 12,
+        "bit_count": 96,
+        "correct_bits": 47,
+        "ber": 0.5104166666666666,
+        "exact_sample_count": 0,
+        "mean_confidence": 0.910267616311709,
+        "reencoded_parity_correct_count": 48,
+        "required_token_change_count": 50,
+        "required_change_survived_count": 3,
+        "mean_snr_db": 31.720812373429634,
+        "min_snr_db": 26.89769907682825
+      }
+    },
+    "train_count_at_least_100": {
+      "minimum_train_count": 100,
+      "allowed_code_count": 9,
+      "allowed_codes": [
+        41,
+        56,
+        68,
+        76,
+        78,
+        84,
+        116,
+        117,
+        125
+      ],
+      "replacement_pairs": {
+        "116->125": 31,
+        "41->84": 15,
+        "117->84": 3,
+        "125->76": 1
+      },
+      "samples": [
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+          "watermark": "00010000",
+          "correct_bits": 5,
+          "confidence": 0.8586530685424805,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 29.899708950057008
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+          "watermark": "10001011",
+          "correct_bits": 4,
+          "confidence": 0.8912388682365417,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 1,
+          "snr_db": 34.248126720234296
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+          "watermark": "11000001",
+          "correct_bits": 3,
+          "confidence": 0.9136803150177002,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 30.942290909561905
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+          "watermark": "10010110",
+          "correct_bits": 6,
+          "confidence": 0.9067087173461914,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 34.3062016162878
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+          "watermark": "10001100",
+          "correct_bits": 3,
+          "confidence": 0.9350017309188843,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 31.77004321147529
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+          "watermark": "11001100",
+          "correct_bits": 2,
+          "confidence": 0.9411774277687073,
+          "reencoded_parity_correct_count": 1,
+          "required_change_survived_count": 0,
+          "snr_db": 30.306761243680718
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+          "watermark": "11010100",
+          "correct_bits": 4,
+          "confidence": 0.9461842775344849,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 34.89111152357669
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+          "watermark": "00101001",
+          "correct_bits": 3,
+          "confidence": 0.9360491633415222,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 28.86302616352134
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+          "watermark": "00111000",
+          "correct_bits": 5,
+          "confidence": 0.9515737891197205,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 33.11133735712721
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+          "watermark": "11101001",
+          "correct_bits": 3,
+          "confidence": 0.8383173942565918,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 2,
+          "snr_db": 35.934161507134476
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+          "watermark": "00000000",
+          "correct_bits": 4,
+          "confidence": 0.8717273473739624,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 29.406439835741725
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+          "watermark": "00110001",
+          "correct_bits": 5,
+          "confidence": 0.9279606938362122,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 26.898409793121708
+        }
+      ],
+      "aggregate": {
+        "sample_count": 12,
+        "bit_count": 96,
+        "correct_bits": 47,
+        "ber": 0.5104166666666666,
+        "exact_sample_count": 0,
+        "mean_confidence": 0.9098560661077499,
+        "reencoded_parity_correct_count": 48,
+        "required_token_change_count": 50,
+        "required_change_survived_count": 3,
+        "mean_snr_db": 31.714801569293346,
+        "min_snr_db": 26.898409793121708
+      }
+    },
+    "train_count_at_least_1000": {
+      "minimum_train_count": 1000,
+      "allowed_code_count": 5,
+      "allowed_codes": [
+        41,
+        56,
+        84,
+        116,
+        117
+      ],
+      "replacement_pairs": {
+        "116->117": 31,
+        "41->84": 15,
+        "117->84": 3,
+        "125->84": 1
+      },
+      "samples": [
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+          "watermark": "00010000",
+          "correct_bits": 5,
+          "confidence": 0.8537287712097168,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 29.91808125522697
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+          "watermark": "10001011",
+          "correct_bits": 4,
+          "confidence": 0.8909421563148499,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 1,
+          "snr_db": 34.20430658852419
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+          "watermark": "11000001",
+          "correct_bits": 3,
+          "confidence": 0.912020742893219,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 30.856437861291717
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+          "watermark": "10010110",
+          "correct_bits": 6,
+          "confidence": 0.9064846634864807,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 34.30365393286129
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+          "watermark": "10001100",
+          "correct_bits": 3,
+          "confidence": 0.9344250559806824,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 31.746509023376927
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+          "watermark": "11001100",
+          "correct_bits": 2,
+          "confidence": 0.942474365234375,
+          "reencoded_parity_correct_count": 1,
+          "required_change_survived_count": 0,
+          "snr_db": 30.23694609565868
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+          "watermark": "11010100",
+          "correct_bits": 4,
+          "confidence": 0.9458112120628357,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 34.879210888961694
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+          "watermark": "00101001",
+          "correct_bits": 3,
+          "confidence": 0.9349293112754822,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 28.83129674774032
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+          "watermark": "00111000",
+          "correct_bits": 5,
+          "confidence": 0.9509773254394531,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 33.08993689672449
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+          "watermark": "11101001",
+          "correct_bits": 3,
+          "confidence": 0.8397746682167053,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 2,
+          "snr_db": 35.90135539261763
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+          "watermark": "00000000",
+          "correct_bits": 4,
+          "confidence": 0.8698006868362427,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 29.369479224522657
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+          "watermark": "00110001",
+          "correct_bits": 5,
+          "confidence": 0.9273613691329956,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 26.897449357408107
+        }
+      ],
+      "aggregate": {
+        "sample_count": 12,
+        "bit_count": 96,
+        "correct_bits": 47,
+        "ber": 0.5104166666666666,
+        "exact_sample_count": 0,
+        "mean_confidence": 0.9090608606735865,
+        "reencoded_parity_correct_count": 48,
+        "required_token_change_count": 50,
+        "required_change_survived_count": 3,
+        "mean_snr_db": 31.68622193874289,
+        "min_snr_db": 26.897449357408107
+      }
+    },
+    "train_count_at_least_10000": {
+      "minimum_train_count": 10000,
+      "allowed_code_count": 2,
+      "allowed_codes": [
+        41,
+        116
+      ],
+      "replacement_pairs": {
+        "116->41": 31,
+        "41->116": 15,
+        "117->116": 3,
+        "125->116": 1
+      },
+      "samples": [
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+          "watermark": "00010000",
+          "correct_bits": 5,
+          "confidence": 0.841762363910675,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 29.9403528228462
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+          "watermark": "10001011",
+          "correct_bits": 4,
+          "confidence": 0.881958544254303,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 1,
+          "snr_db": 34.04992078376096
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+          "watermark": "11000001",
+          "correct_bits": 3,
+          "confidence": 0.9056734442710876,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 30.652653605328624
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+          "watermark": "10010110",
+          "correct_bits": 6,
+          "confidence": 0.9058992862701416,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 34.271851166488474
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+          "watermark": "10001100",
+          "correct_bits": 3,
+          "confidence": 0.9328975081443787,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 31.65104997783113
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+          "watermark": "11001100",
+          "correct_bits": 2,
+          "confidence": 0.9440374970436096,
+          "reencoded_parity_correct_count": 1,
+          "required_change_survived_count": 0,
+          "snr_db": 30.04844570010063
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+          "watermark": "11010100",
+          "correct_bits": 4,
+          "confidence": 0.9448081254959106,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 34.802258212354666
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+          "watermark": "00101001",
+          "correct_bits": 3,
+          "confidence": 0.9320754408836365,
+          "reencoded_parity_correct_count": 3,
+          "required_change_survived_count": 0,
+          "snr_db": 28.73856671443352
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+          "watermark": "00111000",
+          "correct_bits": 5,
+          "confidence": 0.9495329260826111,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 33.01329650095567
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+          "watermark": "11101001",
+          "correct_bits": 3,
+          "confidence": 0.8246058821678162,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 2,
+          "snr_db": 35.64668610793139
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+          "watermark": "00000000",
+          "correct_bits": 4,
+          "confidence": 0.8653282523155212,
+          "reencoded_parity_correct_count": 4,
+          "required_change_survived_count": 0,
+          "snr_db": 29.27601711530184
+        },
+        {
+          "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+          "watermark": "00110001",
+          "correct_bits": 5,
+          "confidence": 0.9216111898422241,
+          "reencoded_parity_correct_count": 5,
+          "required_change_survived_count": 0,
+          "snr_db": 26.880902947360834
+        }
+      ],
+      "aggregate": {
+        "sample_count": 12,
+        "bit_count": 96,
+        "correct_bits": 47,
+        "ber": 0.5104166666666666,
+        "exact_sample_count": 0,
+        "mean_confidence": 0.9041825383901596,
+        "reencoded_parity_correct_count": 48,
+        "required_token_change_count": 50,
+        "required_change_survived_count": 3,
+        "mean_snr_db": 31.581000137891163,
+        "min_snr_db": 26.880902947360834
+      }
+    }
+  }
+}

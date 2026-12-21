@@ -1,0 +1,58 @@
+{
+  "summary": "results\\model\\stage1_cvq_experiment\\summary.json",
+  "checkpoint_step": 200,
+  "sample_count": 12,
+  "mean_snr_db": 29.756192802205106,
+  "min_snr_db": 25.351635270746655,
+  "max_snr_db": 35.08149032469701,
+  "samples": [
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+      "snr_db": 29.081348253829475
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+      "snr_db": 31.39656975918351
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+      "snr_db": 28.608522410021035
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+      "snr_db": 32.25024948096381
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+      "snr_db": 28.718556349263935
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+      "snr_db": 28.37874125974411
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+      "snr_db": 33.133624770095615
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+      "snr_db": 27.12326435083216
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+      "snr_db": 30.588492309589324
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+      "snr_db": 35.08149032469701
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+      "snr_db": 27.361819087494613
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+      "snr_db": 25.351635270746655
+    }
+  ]
+}

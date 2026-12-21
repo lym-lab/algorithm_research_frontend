@@ -1,0 +1,49 @@
+{
+  "evaluation_scope": "training_resume_and_split_wiring_regression",
+  "device": "cpu",
+  "seed": 42,
+  "stage1": {
+    "initial_steps": 2,
+    "resume_initial_step": 2,
+    "final_steps": 4,
+    "training_state_step": 4,
+    "best_checkpoint_step": 4,
+    "last_checkpoint_step": 4,
+    "best_validation_loss": 2.1322574615478516,
+    "final_validation_loss": 2.1322574615478516
+  },
+  "stage2": {
+    "stage1_checkpoint_step": 4,
+    "initial_steps": 2,
+    "resume_initial_step": 2,
+    "final_steps": 4,
+    "training_state_step": 4,
+    "best_checkpoint_step": 4,
+    "last_checkpoint_step": 4,
+    "best_validation_loss": 4.3136091232299805,
+    "final_validation_loss": 4.3136091232299805
+  },
+  "test_split_wiring": {
+    "sample_count": 1,
+    "bit_count": 8,
+    "split_field": "test",
+    "pcm16_round_trip_completed": true,
+    "note": "One existing validation row was temporarily relabeled as test solely to verify CLI split routing; this is not an independent test result."
+  },
+  "checks": {
+    "model_and_optimizer_state_round_trip": true,
+    "python_and_torch_rng_round_trip": true,
+    "cvq_average_usage_round_trip": true,
+    "best_and_last_checkpoint_steps_verified": true,
+    "full_data_yaml_parse_and_model_validation": true,
+    "deterministic_validation_metrics_match": true,
+    "validation_preserves_training_rng": true,
+    "validation_center_crop_is_reproducible": true,
+    "automated_test_count": 20,
+    "automated_tests_passed": true
+  },
+  "logs": [
+    "results/model/resume_regression/stage1/train.jsonl",
+    "results/model/resume_regression/stage2/train.jsonl"
+  ]
+}

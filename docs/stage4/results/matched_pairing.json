@@ -1,0 +1,20 @@
+{
+  "paired": 336,
+  "algorithms": [
+    "baseline",
+    "wavmark"
+  ],
+  "speaker_counts": 12,
+  "key_fields": [
+    "official_subset",
+    "speaker_id",
+    "sample",
+    "selection_seed",
+    "condition",
+    "attack_seed",
+    "attack_parameters",
+    "crop_start_sample",
+    "expected_bits",
+    "trial"
+  ]
+}

@@ -1,0 +1,17 @@
+data:
+  manifest: data/manifest.csv
+  segment_seconds: 1.0
+
+training:
+  stage1_checkpoint: checkpoints/stage1.pt
+  seed: 42
+  device: auto
+  batch_size: 2
+  num_workers: 0
+  steps: 1000
+  learning_rate: 0.0002
+  log_every: 10
+  eval_every: 100
+  max_val_batches: 10
+  output_dir: results/model/stage2
+  checkpoint_dir: checkpoints

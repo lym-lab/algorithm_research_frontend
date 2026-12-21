@@ -1,0 +1,6 @@
+{
+  "name": "stage6_stage1_engineering_smoke", "backend": "discretewm_lite", "seed": 4455,
+  "manifests": [], "split": "val", "subsets": ["dev-clean"], "duration_s": [1], "payload_bits": [8, 32],
+  "strengths": [0.28], "random_payloads": 1, "special": false, "pesq": true,
+  "require_checkpoint_role": true, "attacks": ["clean"]
+}

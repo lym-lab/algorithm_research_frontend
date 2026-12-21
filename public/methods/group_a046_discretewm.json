@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a046_discretewm",
+  "title": "语音离散量化水印",
+  "english": "Speech Watermarking with Discrete Intermediate Representations",
+  "category": "内容水印",
+  "summary": "真实语音嵌入、提取、失真实验，以及可选同步恢复研究。",
+  "description": "A046 近似复现 AAAI 2025 Speech Watermarking with Discrete Intermediate Representations。输入为24 kHz单声道PCM16 WAV、最多5 MiB。默认 DCT-QIM 为吴涵语 自行实现的稳定 CPU 基线，支持8/32位；同步粗细/致密搜索为吴涵语的扩展研究（最长8秒）。唐丹霖正式 Stage2（step5000，Manipulator已训练）提供严格回读和研究诊断，最长8秒（云端神经服务4秒），正式独立评估0/360完整恢复；诊断保留实际预测、BER和失败 WAV。无权重时显示不可用，云端基线和正式模型各用独立服务。",
+  "team": "A046",
+  "version": "8.0.1",
+  "runtime": "Python · CPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "语音 WAV（24 kHz、单声道、PCM16）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/wave",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 5
+    }
+  ],
+  "parameters": [
+    {
+      "name": "backend",
+      "label": "算法选择",
+      "type": "select",
+      "default": "baseline",
+      "required": true,
+      "options": [
+        {
+          "value": "baseline",
+          "label": "DCT-QIM（稳定基线）"
+        },
+        {
+          "value": "discretewm_lite",
+          "label": "唐丹霖 Stage2（严格回读）"
+        },
+        {
+          "value": "discretewm_lite_diagnostic",
+          "label": "唐丹霖 Stage2（研究诊断，保留失败样本）"
+        },
+        {
+          "value": "discretewm_lite_smoke",
+          "label": "唐丹霖 Stage1 工程联调（需单独配置）"
+        }
+      ],
+      "help": "默认稳定 DCT-QIM；Stage2 严格回读仅成功恢复时发布音频，研究诊断保留真实预测、BER与失败 WAV；Stage1 工程联调为历史诊断。"
+    },
+    {
+      "name": "position_mode",
+      "label": "位置模式（唐丹霖）",
+      "type": "select",
+      "default": "fixed",
+      "required": true,
+      "options": [
+        {
+          "value": "fixed",
+          "label": "固定位置（默认）"
+        },
+        {
+          "value": "localized",
+          "label": "盲位置（唐丹霖）"
+        }
+      ],
+      "help": "DCT-QIM 基线固定位置；盲位置仅适用于唐丹霖。"
+    },
+    {
+      "name": "operation",
+      "label": "运行模式",
+      "type": "select",
+      "default": "embed_extract",
+      "required": true,
+      "options": [
+        {
+          "value": "embed_extract",
+          "label": "嵌入水印并校验"
+        },
+        {
+          "value": "extract",
+          "label": "提取已有水印"
+        },
+        {
+          "value": "robustness",
+          "label": "嵌入并测试失真"
+        },
+        {
+          "value": "sync_extract",
+          "label": "同步提取（基线研究，≤8 秒）"
+        }
+      ]
+    },
+    {
+      "name": "sync_mode",
+      "label": "同步搜索范围",
+      "type": "select",
+      "default": "coarse",
+      "required": true,
+      "options": [
+        {
+          "value": "coarse",
+          "label": "粗细搜索"
+        },
+        {
+          "value": "dense",
+          "label": "粗细搜索＋致密回退"
+        }
+      ],
+      "help": "仅同步提取时使用。致密回退更慢，研究结果不能视作所有语音的恢复保证。"
+    },
+    {
+      "name": "watermark",
+      "label": "嵌入的水印",
+      "type": "text",
+      "default": "10100101",
+      "max_length": 32,
+      "help": "输入 8 位或 32 位 0/1。提取模式忽略此项。"
+    },
+    {
+      "name": "bit_length",
+      "label": "提取时的水印长度",
+      "type": "select",
+      "default": "8",
+      "required": true,
+      "options": [
+        {
+          "value": "8",
+          "label": "8 位"
+        },
+        {
+          "value": "32",
+          "label": "32 位"
+        }
+      ]
+    },
+    {
+      "name": "strength",
+      "label": "量化步长",
+      "type": "number",
+      "default": 0.28,
+      "min": 0.2,
+      "max": 0.85,
+      "step": 0.01,
+      "required": true,
+      "help": "基线提取必须与嵌入时相同；唐丹霖 模型不使用量化步长。"
+    },
+    {
+      "name": "attack",
+      "label": "鲁棒性测试的失真",
+      "type": "select",
+      "default": "gaussian20",
+      "required": true,
+      "help": "仅在嵌入并测试失真模式使用。",
+      "options": [
+        {
+          "value": "gaussian20",
+          "label": "20 dB 白噪声"
+        },
+        {
+          "value": "gaussian",
+          "label": "20–40 dB 白噪声"
+        },
+        {
+          "value": "scale90",
+          "label": "幅度缩放至 90%"
+        },
+        {
+          "value": "resample_half",
+          "label": "采样率减半再恢复"
+        },
+        {
+          "value": "resample_double",
+          "label": "采样率加倍再恢复"
+        },
+        {
+          "value": "mp3_64",
+          "label": "64 kbps MP3"
+        },
+        {
+          "value": "median3",
+          "label": "3 点中值滤波"
+        },
+        {
+          "value": "lowpass5k",
+          "label": "5 kHz 低通"
+        },
+        {
+          "value": "echo",
+          "label": "100–300 ms 回声"
+        },
+        {
+          "value": "crop100ms",
+          "label": "开头裁剪 100 ms"
+        },
+        {
+          "value": "clean",
+          "label": "无失真"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "LibriSpeech 真人朗读",
+      "description": "原公开朗读输入及DCT-QIM实际含水印输出，使用10100101、8位、固定位置、量化步长0.28；对比声音并重新提取验证。",
+      "input": {
+        "src": "samples/group_a046_discretewm/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_a046_discretewm/watermarked.wav",
+        "kind": "audio",
+        "label": "含水印语音"
+      },
+      "parameters": {
+        "operation": "embed_extract",
+        "watermark": "10100101",
+        "bit_length": "8",
+        "strength": 0.28,
+        "backend": "baseline",
+        "position_mode": "fixed"
+      }
+    },
+    {
+      "title": "正式 Stage2 真实诊断（2秒）",
+      "description": "原公开语音裁剪2秒，正式权重固定位置8位诊断输出，输入10100101，实际提取11110101，BER25%，完整恢复失败；可试听真实输出并独立提取。",
+      "input": {
+        "src": "samples/group_a046_discretewm/stage2-demo-input.wav",
+        "kind": "audio",
+        "label": "短语音原音"
+      },
+      "output": {
+        "src": "samples/group_a046_discretewm/stage2-demo-output.wav",
+        "kind": "audio",
+        "label": "正式模型实际诊断输出"
+      },
+      "parameters": {
+        "backend": "discretewm_lite_diagnostic",
+        "position_mode": "fixed",
+        "operation": "embed_extract",
+        "watermark": "10100101",
+        "bit_length": "8",
+        "strength": 0.28
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/api/process"
+  }
+}

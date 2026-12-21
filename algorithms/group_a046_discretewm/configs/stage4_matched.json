@@ -1,0 +1,14 @@
+{
+  "name": "stage4_matched_1s_32",
+  "backend": "baseline",
+  "seed": 4455,
+  "manifests": ["../../data/stage4/matched/manifest.csv"],
+  "split": "test",
+  "duration_s": [1],
+  "payload_bits": [32],
+  "strengths": [0.28],
+  "random_payloads": 3,
+  "special": false,
+  "pesq": true,
+  "attacks": ["clean","gaussian","scale90","resample_half","resample_double","mp3_64","median3","lowpass5k","echo","unmarked"]
+}

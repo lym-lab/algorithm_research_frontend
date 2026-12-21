@@ -1,0 +1,21 @@
+[Unit]
+Description=A046 CPU speech watermark backend
+After=network.target
+
+[Service]
+Type=simple
+User=a046
+Group=a046
+WorkingDirectory=/opt/a046/algorithms/group_a046_discretewm
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+EnvironmentFile=-/etc/a046/a046.env
+ExecStart=/opt/a046/.venv/bin/python -m deploy.stage4.serve --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

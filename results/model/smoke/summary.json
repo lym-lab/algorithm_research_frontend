@@ -1,0 +1,26 @@
+{
+  "purpose": "Engineering smoke test only; not a model quality result.",
+  "environment": {
+    "device": "cpu",
+    "audio": "synthetic sine waves",
+    "stage1_steps": 2,
+    "stage2_steps": 2
+  },
+  "automated_tests": 8,
+  "input_watermark": "10110010",
+  "embed": {
+    "output_path": "/tmp/discretewm_smoke/wm.wav",
+    "sample_rate": 24000,
+    "bit_length": 8,
+    "duration_sec": 0.5,
+    "position_mode": "fixed"
+  },
+  "extract": {
+    "watermark": "11111111",
+    "bit_length": 8,
+    "position_mode": "fixed",
+    "confidence": 0.6410365700721741
+  },
+  "ber": 0.5,
+  "production_checkpoint_available": false
+}

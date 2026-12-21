@@ -1,0 +1,1607 @@
+{
+  "evaluation_scope": "read_only_direct_decoder_token_gain_screen_not_performance",
+  "label": "cvq_reconstruction_best250",
+  "checkpoint": "checkpoints\\stage1_cvq_reconstruction_diagnostic\\stage1.pt",
+  "checkpoint_sha256": "f016f579710086e6f0a818ce9ae5e2aaca254438d0ad5b2dc294080c671cac85",
+  "checkpoint_step": 250,
+  "sample_count": 12,
+  "gains": [
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "seed": 42,
+  "frame_selection": "middle_of_8_sha256_fixed_frames",
+  "token_replacement": "nearest opposite parity plus all 64 opposite-parity candidates",
+  "gain_application": "Multiply every Decoder token vector; Encoder and all weights unchanged",
+  "aggregate": {
+    "1.0": {
+      "gain": 1.0,
+      "sample_count": 12,
+      "unchanged_direct_exact_count": 7,
+      "unchanged_direct_parity_correct_count": 12,
+      "unchanged_direct_restorer_correct_count": 9,
+      "unchanged_mean_reconstruction_log_l1": 0.1102643230309089,
+      "nearest_direct_exact_count": 0,
+      "nearest_direct_parity_correct_count": 0,
+      "nearest_direct_restorer_correct_count": 3,
+      "nearest_mean_reconstruction_log_l1": 0.11033948448797067,
+      "mean_nearest_replacement_log_l1": 0.0008977337565738708,
+      "candidate_count": 768,
+      "samples_with_direct_parity_candidate": 0,
+      "samples_with_direct_restorer_candidate": 3,
+      "samples_with_direct_joint_candidate": 0,
+      "total_direct_parity_candidate_count": 0,
+      "total_direct_restorer_candidate_count": 192,
+      "total_direct_joint_candidate_count": 0,
+      "mean_best_joint_reconstruction_log_l1": null
+    },
+    "2.0": {
+      "gain": 2.0,
+      "sample_count": 12,
+      "unchanged_direct_exact_count": 7,
+      "unchanged_direct_parity_correct_count": 12,
+      "unchanged_direct_restorer_correct_count": 9,
+      "unchanged_mean_reconstruction_log_l1": 0.11121350588897864,
+      "nearest_direct_exact_count": 0,
+      "nearest_direct_parity_correct_count": 0,
+      "nearest_direct_restorer_correct_count": 3,
+      "nearest_mean_reconstruction_log_l1": 0.11142040168245633,
+      "mean_nearest_replacement_log_l1": 0.0017846179058930527,
+      "candidate_count": 768,
+      "samples_with_direct_parity_candidate": 0,
+      "samples_with_direct_restorer_candidate": 3,
+      "samples_with_direct_joint_candidate": 0,
+      "total_direct_parity_candidate_count": 0,
+      "total_direct_restorer_candidate_count": 192,
+      "total_direct_joint_candidate_count": 0,
+      "mean_best_joint_reconstruction_log_l1": null
+    },
+    "4.0": {
+      "gain": 4.0,
+      "sample_count": 12,
+      "unchanged_direct_exact_count": 7,
+      "unchanged_direct_parity_correct_count": 12,
+      "unchanged_direct_restorer_correct_count": 9,
+      "unchanged_mean_reconstruction_log_l1": 0.11589485344787438,
+      "nearest_direct_exact_count": 0,
+      "nearest_direct_parity_correct_count": 0,
+      "nearest_direct_restorer_correct_count": 3,
+      "nearest_mean_reconstruction_log_l1": 0.11648689893384774,
+      "mean_nearest_replacement_log_l1": 0.0036091607374449572,
+      "candidate_count": 768,
+      "samples_with_direct_parity_candidate": 0,
+      "samples_with_direct_restorer_candidate": 3,
+      "samples_with_direct_joint_candidate": 0,
+      "total_direct_parity_candidate_count": 0,
+      "total_direct_restorer_candidate_count": 192,
+      "total_direct_joint_candidate_count": 0,
+      "mean_best_joint_reconstruction_log_l1": null
+    },
+    "8.0": {
+      "gain": 8.0,
+      "sample_count": 12,
+      "unchanged_direct_exact_count": 7,
+      "unchanged_direct_parity_correct_count": 12,
+      "unchanged_direct_restorer_correct_count": 9,
+      "unchanged_mean_reconstruction_log_l1": 0.13233481720089912,
+      "nearest_direct_exact_count": 0,
+      "nearest_direct_parity_correct_count": 0,
+      "nearest_direct_restorer_correct_count": 3,
+      "nearest_mean_reconstruction_log_l1": 0.1342442942162355,
+      "mean_nearest_replacement_log_l1": 0.007741356190914909,
+      "candidate_count": 768,
+      "samples_with_direct_parity_candidate": 0,
+      "samples_with_direct_restorer_candidate": 3,
+      "samples_with_direct_joint_candidate": 0,
+      "total_direct_parity_candidate_count": 0,
+      "total_direct_restorer_candidate_count": 192,
+      "total_direct_joint_candidate_count": 0,
+      "mean_best_joint_reconstruction_log_l1": null
+    }
+  },
+  "samples": [
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+      "frame_index": 1236,
+      "original_token_id": 37,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 38,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.21076194941997528
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.21078838407993317
+          },
+          "nearest_replacement_log_l1": 0.0006727375439368188,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.21057473123073578
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.21069489419460297
+          },
+          "nearest_replacement_log_l1": 0.001326802303083241,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.21244193613529205
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.2127925604581833
+          },
+          "nearest_replacement_log_l1": 0.0026136250235140324,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.22473546862602234
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 39,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.2255103439092636
+          },
+          "nearest_replacement_log_l1": 0.005255586002022028,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+      "frame_index": 927,
+      "original_token_id": 87,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 98,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.09184744209051132
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.09189414232969284
+          },
+          "nearest_replacement_log_l1": 0.0011506137670949101,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.0933745875954628
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.09357058256864548
+          },
+          "nearest_replacement_log_l1": 0.0023157105315476656,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.0975237488746643
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.09821105003356934
+          },
+          "nearest_replacement_log_l1": 0.004738315939903259,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.10991664230823517
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11260408163070679
+          },
+          "nearest_replacement_log_l1": 0.010300717316567898,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+      "frame_index": 1050,
+      "original_token_id": 38,
+      "target_parity": 1,
+      "nearest_opposite_token_id": 37,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.12793594598770142
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.127833753824234
+          },
+          "nearest_replacement_log_l1": 0.0005630617379210889,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.12862327694892883
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.1284092366695404
+          },
+          "nearest_replacement_log_l1": 0.0011425433913245797,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1338139772415161
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.13320258259773254
+          },
+          "nearest_replacement_log_l1": 0.0023488877341151237,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.15146179497241974
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 110,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.15025949478149414
+          },
+          "nearest_replacement_log_l1": 0.004964842926710844,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+      "frame_index": 1627,
+      "original_token_id": 37,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 38,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11507660895586014
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.11516235768795013
+          },
+          "nearest_replacement_log_l1": 0.0006146464147605002,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11541040241718292
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.11559105664491653
+          },
+          "nearest_replacement_log_l1": 0.0012210357235744596,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11887519061565399
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.11943492293357849
+          },
+          "nearest_replacement_log_l1": 0.002458493458107114,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.13538780808448792
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 69,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.13653665781021118
+          },
+          "nearest_replacement_log_l1": 0.0052383956499397755,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+      "frame_index": 507,
+      "original_token_id": 87,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 98,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.07606568932533264
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.07628954946994781
+          },
+          "nearest_replacement_log_l1": 0.0011954228393733501,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.0770723819732666
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.07756620645523071
+          },
+          "nearest_replacement_log_l1": 0.002359559293836355,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.08245434612035751
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.0837889015674591
+          },
+          "nearest_replacement_log_l1": 0.004721988923847675,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.09898819774389267
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.1032809242606163
+          },
+          "nearest_replacement_log_l1": 0.010126548819243908,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+      "frame_index": 1153,
+      "original_token_id": 87,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 98,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.08479002863168716
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.08499305695295334
+          },
+          "nearest_replacement_log_l1": 0.0012193404836580157,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.08602358400821686
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.0864994153380394
+          },
+          "nearest_replacement_log_l1": 0.00240016239695251,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.09071734547615051
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.09201011806726456
+          },
+          "nearest_replacement_log_l1": 0.004779897630214691,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1064479872584343
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11072663962841034
+          },
+          "nearest_replacement_log_l1": 0.010142062790691853,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+      "frame_index": 1645,
+      "original_token_id": 37,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 38,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.13095621764659882
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.13099676370620728
+          },
+          "nearest_replacement_log_l1": 0.0005689758691005409,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.1306716799736023
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.13082656264305115
+          },
+          "nearest_replacement_log_l1": 0.0011452537728473544,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.1330762654542923
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.13344347476959229
+          },
+          "nearest_replacement_log_l1": 0.0023379947524517775,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.14696137607097626
+          },
+          "nearest_replacement": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 37,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.14758765697479248
+          },
+          "nearest_replacement_log_l1": 0.004990235436707735,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 64,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+      "frame_index": 1296,
+      "original_token_id": 87,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 98,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.07335326820611954
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.0734967440366745
+          },
+          "nearest_replacement_log_l1": 0.001276845345273614,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.07481278479099274
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.07520364224910736
+          },
+          "nearest_replacement_log_l1": 0.0024928974453359842,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.08121486753225327
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.082433320581913
+          },
+          "nearest_replacement_log_l1": 0.004940997343510389,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.10106799006462097
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.10529091954231262
+          },
+          "nearest_replacement_log_l1": 0.01044816430658102,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+      "frame_index": 1193,
+      "original_token_id": 87,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 98,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.07790318131446838
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.07797485589981079
+          },
+          "nearest_replacement_log_l1": 0.0012872030492872,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.0788038894534111
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.07919371873140335
+          },
+          "nearest_replacement_log_l1": 0.00250429124571383,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.0841408371925354
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.08552443236112595
+          },
+          "nearest_replacement_log_l1": 0.004941008519381285,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.10228803008794785
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.10656055808067322
+          },
+          "nearest_replacement_log_l1": 0.010397606529295444,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+      "frame_index": 1467,
+      "original_token_id": 87,
+      "target_parity": 0,
+      "nearest_opposite_token_id": 98,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.07803089171648026
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.07838057726621628
+          },
+          "nearest_replacement_log_l1": 0.001096035703085363,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.07992880046367645
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.08067544549703598
+          },
+          "nearest_replacement_log_l1": 0.0021780168171972036,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.08696799725294113
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.08880777657032013
+          },
+          "nearest_replacement_log_l1": 0.0044123390689492226,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 87,
+            "target_parity": 1,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": true,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1057349219918251
+          },
+          "nearest_replacement": {
+            "target_token_id": 98,
+            "target_parity": 0,
+            "output_token_id": 87,
+            "output_parity": 1,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11023535579442978
+          },
+          "nearest_replacement_log_l1": 0.009674848057329655,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+      "frame_index": 531,
+      "original_token_id": 38,
+      "target_parity": 1,
+      "nearest_opposite_token_id": 37,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1471714973449707
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.14714205265045166
+          },
+          "nearest_replacement_log_l1": 0.0005191960954107344,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1482090801000595
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.14815422892570496
+          },
+          "nearest_replacement_log_l1": 0.0010441661579534411,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.15185873210430145
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.15159635245800018
+          },
+          "nearest_replacement_log_l1": 0.0021246543619781733,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 38,
+            "target_parity": 0,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.16659680008888245
+          },
+          "nearest_replacement": {
+            "target_token_id": 37,
+            "target_parity": 1,
+            "output_token_id": 40,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.16590362787246704
+          },
+          "nearest_replacement_log_l1": 0.004472655244171619,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+      "frame_index": 809,
+      "original_token_id": 114,
+      "target_parity": 1,
+      "nearest_opposite_token_id": 103,
+      "gains": {
+        "1.0": {
+          "gain": 1.0,
+          "unchanged": {
+            "target_token_id": 114,
+            "target_parity": 0,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.10927915573120117
+          },
+          "nearest_replacement": {
+            "target_token_id": 103,
+            "target_parity": 1,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.10912157595157623
+          },
+          "nearest_replacement_log_l1": 0.0006087262299843132,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "2.0": {
+          "gain": 2.0,
+          "unchanged": {
+            "target_token_id": 114,
+            "target_parity": 0,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1110568717122078
+          },
+          "nearest_replacement": {
+            "target_token_id": 103,
+            "target_parity": 1,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11065983027219772
+          },
+          "nearest_replacement_log_l1": 0.001284975791350007,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "4.0": {
+          "gain": 4.0,
+          "unchanged": {
+            "target_token_id": 114,
+            "target_parity": 0,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.1176529973745346
+          },
+          "nearest_replacement": {
+            "target_token_id": 103,
+            "target_parity": 1,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.11659729480743408
+          },
+          "nearest_replacement_log_l1": 0.002891726093366742,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        },
+        "8.0": {
+          "gain": 8.0,
+          "unchanged": {
+            "target_token_id": 114,
+            "target_parity": 0,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": true,
+            "direct_restorer_correct": true,
+            "reconstruction_log_l1": 0.13843078911304474
+          },
+          "nearest_replacement": {
+            "target_token_id": 103,
+            "target_parity": 1,
+            "output_token_id": 74,
+            "output_parity": 0,
+            "direct_exact": false,
+            "direct_parity_correct": false,
+            "direct_restorer_correct": false,
+            "reconstruction_log_l1": 0.13643527030944824
+          },
+          "nearest_replacement_log_l1": 0.006884611211717129,
+          "candidate_count": 64,
+          "direct_parity_candidate_count": 0,
+          "direct_restorer_candidate_count": 0,
+          "direct_joint_candidate_count": 0,
+          "best_joint_candidate": null
+        }
+      }
+    }
+  ],
+  "interpretation_boundary": "Direct-output screening cannot establish PCM16 retention, independent watermark extraction, BER, SNR or paper-level performance. Any promising gain requires a subsequent full-audio check and controlled retraining."
+}

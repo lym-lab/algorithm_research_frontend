@@ -1,0 +1,6 @@
+{"time": "2026-12-18T15:16:49+0800", "event": "start", "stage1_step": 1, "device": "cpu", "total_steps": 2}
+{"time": "2026-12-18T15:16:49+0800", "event": "train", "step": 1, "loss": 2.860870361328125, "masked_token_accuracy": 0.0, "masked_token_perplexity": 17.47673225402832}
+{"time": "2026-12-18T15:16:49+0800", "event": "validation", "step": 1, "loss": 3.2932913303375244, "masked_token_accuracy": 0.0, "masked_token_perplexity": 26.931358337402344}
+{"time": "2026-12-18T15:16:50+0800", "event": "train", "step": 2, "loss": 2.580535411834717, "masked_token_accuracy": 0.0, "masked_token_perplexity": 13.204206466674805}
+{"time": "2026-12-18T15:16:50+0800", "event": "validation", "step": 2, "loss": 3.161564588546753, "masked_token_accuracy": 0.0, "masked_token_perplexity": 23.60750389099121}
+{"time": "2026-12-18T15:16:50+0800", "event": "finished", "step": 2, "best_validation_loss": 3.161564588546753}

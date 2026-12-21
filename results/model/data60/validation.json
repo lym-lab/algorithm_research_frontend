@@ -1,0 +1,42 @@
+{
+  "archive": "data\\archives\\A046_MemberA_Training_Data_60min.zip",
+  "destination": "data\\libritts_60min",
+  "sample_count": 652,
+  "split_counts": {
+    "train": 640,
+    "val": 12
+  },
+  "split_durations_seconds": {
+    "train": 3600.2105416666705,
+    "val": 80.58
+  },
+  "speaker_counts": {
+    "train": 9,
+    "val": 2
+  },
+  "speaker_durations_seconds": {
+    "train": {
+      "1263": 486.01,
+      "2518": 337.280375,
+      "3168": 459.17991666666677,
+      "6367": 482.0198333333334,
+      "6454": 15.88,
+      "669": 481.6104166666666,
+      "7190": 483.79012499999993,
+      "831": 477.3199583333334,
+      "909": 377.1199166666666
+    },
+    "val": {
+      "1462": 36.819916666666664,
+      "3000": 43.76008333333333
+    }
+  },
+  "checks": {
+    "archive_crc": true,
+    "all_files_present": true,
+    "pcm16_mono_24khz": true,
+    "wav_sha256": true,
+    "pcm_sha256": true,
+    "sample_counts": true
+  }
+}

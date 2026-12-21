@@ -1,0 +1,429 @@
+{
+  "evaluation_scope": "diagnostic_only_no_training",
+  "note": "Training-batch diagnostics use the checkpoint in eval mode; no parameters are updated.",
+  "experiments": {
+    "original_1000_best400": {
+      "checkpoint": "checkpoints/stage1.pt",
+      "output_bias": [
+        0.06561372429132462
+      ],
+      "output_weight_abs_mean": 0.05848272889852524,
+      "fixed_validation": {
+        "checkpoint_step": 400,
+        "sample_count": 12,
+        "watermark": "10110010",
+        "original_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.4270833432674408,
+          "accuracy": 0.4895833432674408,
+          "bce": 1.5647293329238892,
+          "logit_mean": 0.5894095301628113,
+          "logit_std": 3.261629581451416,
+          "logit_min": -3.815148115158081,
+          "logit_max": 5.921891212463379,
+          "mean_logit_target_0": 0.5803657174110413,
+          "mean_logit_target_1": 0.5984533429145813
+        },
+        "watermarked_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.3854166567325592,
+          "accuracy": 0.4895833432674408,
+          "bce": 1.596333384513855,
+          "logit_mean": 0.27484723925590515,
+          "logit_std": 3.3784754276275635,
+          "logit_min": -3.6988284587860107,
+          "logit_max": 5.8233561515808105,
+          "mean_logit_target_0": 0.2301822304725647,
+          "mean_logit_target_1": 0.3195122480392456
+        },
+        "watermarked_exact_sample_count": 0,
+        "disk_reencoded_parity_correct_count": 48,
+        "restorer_agrees_with_disk_reencoded_parity_count": 91,
+        "required_change_survived_reconstruction_count": 3,
+        "required_token_change_count": 50,
+        "unique_watermarked_outputs": [
+          "00000000",
+          "00010000",
+          "00101001",
+          "00110001",
+          "00111000",
+          "10001011",
+          "10001100",
+          "10010110",
+          "11000001",
+          "11001100",
+          "11010100",
+          "11101001"
+        ]
+      },
+      "training_batches": {
+        "audio_count": 100,
+        "mask_ratio": 0.3,
+        "manipulation_probability": 0.5,
+        "attack": false,
+        "original_token_one_rate": 0.3727574646472931,
+        "manipulated_frame_count": 4548,
+        "total_frame_count": 30100,
+        "all_frames": {
+          "count": 30100,
+          "target_one_rate": 0.4113621115684509,
+          "predicted_one_rate": 0.40970098972320557,
+          "accuracy": 0.8129568099975586,
+          "bce": 0.6103547811508179,
+          "logit_mean": 0.3762626647949219,
+          "logit_std": 3.425868034362793,
+          "logit_min": -4.2642951011657715,
+          "logit_max": 9.453485488891602,
+          "mean_logit_target_0": -1.4231886863708496,
+          "mean_logit_target_1": 2.9511842727661133
+        },
+        "masked_frames": {
+          "count": 9000,
+          "target_one_rate": 0.5053333044052124,
+          "predicted_one_rate": 0.40122222900390625,
+          "accuracy": 0.4954444468021393,
+          "bce": 1.6361076831817627,
+          "logit_mean": 0.3019292950630188,
+          "logit_std": 3.4435582160949707,
+          "logit_min": -4.2642951011657715,
+          "logit_max": 9.119500160217285,
+          "mean_logit_target_0": 0.27985915541648865,
+          "mean_logit_target_1": 0.32353368401527405
+        }
+      }
+    },
+    "parity_200": {
+      "checkpoint": "checkpoints/stage1_parity_experiment/stage1.pt",
+      "output_bias": [
+        0.0709565058350563
+      ],
+      "output_weight_abs_mean": 0.05854705348610878,
+      "fixed_validation": {
+        "checkpoint_step": 200,
+        "sample_count": 12,
+        "watermark": "10110010",
+        "original_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.9583333134651184,
+          "accuracy": 0.5208333134651184,
+          "bce": 1.140116810798645,
+          "logit_mean": 1.7522706985473633,
+          "logit_std": 1.3006868362426758,
+          "logit_min": -0.171115443110466,
+          "logit_max": 3.739241600036621,
+          "mean_logit_target_0": 1.737261414527893,
+          "mean_logit_target_1": 1.7672797441482544
+        },
+        "watermarked_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.8854166865348816,
+          "accuracy": 0.53125,
+          "bce": 0.8233670592308044,
+          "logit_mean": 0.8050875663757324,
+          "logit_std": 0.7348200082778931,
+          "logit_min": -0.21478666365146637,
+          "logit_max": 2.2543859481811523,
+          "mean_logit_target_0": 0.797264575958252,
+          "mean_logit_target_1": 0.8129105567932129
+        },
+        "watermarked_exact_sample_count": 0,
+        "disk_reencoded_parity_correct_count": 48,
+        "restorer_agrees_with_disk_reencoded_parity_count": 85,
+        "required_change_survived_reconstruction_count": 0,
+        "required_token_change_count": 48,
+        "unique_watermarked_outputs": [
+          "00111111",
+          "10111111",
+          "11100111",
+          "11101111",
+          "11110111",
+          "11111011",
+          "11111100",
+          "11111111"
+        ]
+      },
+      "training_batches": {
+        "audio_count": 100,
+        "mask_ratio": 0.3,
+        "manipulation_probability": 0.5,
+        "attack": false,
+        "original_token_one_rate": 0.9965780973434448,
+        "manipulated_frame_count": 4548,
+        "total_frame_count": 30100,
+        "all_frames": {
+          "count": 30100,
+          "target_one_rate": 0.8468770980834961,
+          "predicted_one_rate": 0.9391362071037292,
+          "accuracy": 0.8193687796592712,
+          "bce": 0.46866580843925476,
+          "logit_mean": 1.3122059106826782,
+          "logit_std": 1.3219107389450073,
+          "logit_min": -1.1083898544311523,
+          "logit_max": 6.3778462409973145,
+          "mean_logit_target_0": 0.7201360464096069,
+          "mean_logit_target_1": 1.4192575216293335
+        },
+        "masked_frames": {
+          "count": 9000,
+          "target_one_rate": 0.4959999918937683,
+          "predicted_one_rate": 0.8956666588783264,
+          "accuracy": 0.495888888835907,
+          "bce": 0.8239924907684326,
+          "logit_mean": 0.7343926429748535,
+          "logit_std": 0.8225412368774414,
+          "logit_min": -0.9847264289855957,
+          "logit_max": 4.2527618408203125,
+          "mean_logit_target_0": 0.7297821640968323,
+          "mean_logit_target_1": 0.7390775084495544
+        }
+      }
+    },
+    "cvq_50": {
+      "checkpoint": "checkpoints/stage1_cvq_diagnostic/stage1.pt",
+      "output_bias": [
+        0.06737713515758514
+      ],
+      "output_weight_abs_mean": 0.059934765100479126,
+      "fixed_validation": {
+        "checkpoint_step": 50,
+        "sample_count": 12,
+        "watermark": "10110010",
+        "original_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.010416666977107525,
+          "accuracy": 0.4895833432674408,
+          "bce": 0.7282119393348694,
+          "logit_mean": -0.35330983996391296,
+          "logit_std": 0.14846844971179962,
+          "logit_min": -0.6001842617988586,
+          "logit_max": 0.044118430465459824,
+          "mean_logit_target_0": -0.3195701241493225,
+          "mean_logit_target_1": -0.3870495557785034
+        },
+        "watermarked_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.0,
+          "accuracy": 0.5,
+          "bce": 0.7246727347373962,
+          "logit_mean": -0.3520175516605377,
+          "logit_std": 0.13362467288970947,
+          "logit_min": -0.5834729075431824,
+          "logit_max": -0.009522702544927597,
+          "mean_logit_target_0": -0.32411712408065796,
+          "mean_logit_target_1": -0.3799179494380951
+        },
+        "watermarked_exact_sample_count": 0,
+        "disk_reencoded_parity_correct_count": 43,
+        "restorer_agrees_with_disk_reencoded_parity_count": 73,
+        "required_change_survived_reconstruction_count": 12,
+        "required_token_change_count": 55,
+        "unique_watermarked_outputs": [
+          "00000000"
+        ]
+      },
+      "training_batches": {
+        "audio_count": 100,
+        "mask_ratio": 0.3,
+        "manipulation_probability": 0.5,
+        "attack": false,
+        "original_token_one_rate": 0.36591362953186035,
+        "manipulated_frame_count": 4548,
+        "total_frame_count": 30100,
+        "all_frames": {
+          "count": 30100,
+          "target_one_rate": 0.4080398678779602,
+          "predicted_one_rate": 0.038704320788383484,
+          "accuracy": 0.5921262502670288,
+          "bce": 0.6631102561950684,
+          "logit_mean": -0.32619479298591614,
+          "logit_std": 0.1577252298593521,
+          "logit_min": -0.9238513112068176,
+          "logit_max": 1.2425588369369507,
+          "mean_logit_target_0": -0.35376831889152527,
+          "mean_logit_target_1": -0.28619271516799927
+        },
+        "masked_frames": {
+          "count": 9000,
+          "target_one_rate": 0.503777801990509,
+          "predicted_one_rate": 0.03166666626930237,
+          "accuracy": 0.4992222189903259,
+          "bce": 0.7098295092582703,
+          "logit_mean": -0.32912129163742065,
+          "logit_std": 0.14736197888851166,
+          "logit_min": -0.7657115459442139,
+          "logit_max": 0.9785569310188293,
+          "mean_logit_target_0": -0.3305199146270752,
+          "mean_logit_target_1": -0.3277435898780823
+        }
+      }
+    },
+    "cvq_200": {
+      "checkpoint": "checkpoints/stage1_cvq_experiment/stage1.pt",
+      "output_bias": [
+        0.07679671794176102
+      ],
+      "output_weight_abs_mean": 0.060680001974105835,
+      "fixed_validation": {
+        "checkpoint_step": 200,
+        "sample_count": 12,
+        "watermark": "10110010",
+        "original_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 1.0,
+          "accuracy": 0.5,
+          "bce": 1.036231517791748,
+          "logit_mean": 1.3820605278015137,
+          "logit_std": 1.1150810718536377,
+          "logit_min": 0.10915182530879974,
+          "logit_max": 3.2465734481811523,
+          "mean_logit_target_0": 1.4393939971923828,
+          "mean_logit_target_1": 1.324727177619934
+        },
+        "watermarked_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 1.0,
+          "accuracy": 0.5,
+          "bce": 0.8587868809700012,
+          "logit_mean": 0.8229638934135437,
+          "logit_std": 0.7318602800369263,
+          "logit_min": 0.10582321882247925,
+          "logit_max": 2.3603127002716064,
+          "mean_logit_target_0": 0.8875535130500793,
+          "mean_logit_target_1": 0.7583743929862976
+        },
+        "watermarked_exact_sample_count": 0,
+        "disk_reencoded_parity_correct_count": 41,
+        "restorer_agrees_with_disk_reencoded_parity_count": 65,
+        "required_change_survived_reconstruction_count": 9,
+        "required_token_change_count": 53,
+        "unique_watermarked_outputs": [
+          "11111111"
+        ]
+      },
+      "training_batches": {
+        "audio_count": 100,
+        "mask_ratio": 0.3,
+        "manipulation_probability": 0.5,
+        "attack": false,
+        "original_token_one_rate": 0.7139534950256348,
+        "manipulated_frame_count": 4548,
+        "total_frame_count": 30100,
+        "all_frames": {
+          "count": 30100,
+          "target_one_rate": 0.6484385132789612,
+          "predicted_one_rate": 0.9999003410339355,
+          "accuracy": 0.6484717726707458,
+          "bce": 0.5907900929450989,
+          "logit_mean": 0.8603136539459229,
+          "logit_std": 0.8365424871444702,
+          "logit_min": -0.005538575351238251,
+          "logit_max": 3.699052572250366,
+          "mean_logit_target_0": 0.5020371675491333,
+          "mean_logit_target_1": 1.0545589923858643
+        },
+        "masked_frames": {
+          "count": 9000,
+          "target_one_rate": 0.4924444556236267,
+          "predicted_one_rate": 1.0,
+          "accuracy": 0.4924444556236267,
+          "bce": 0.7862582206726074,
+          "logit_mean": 0.6443616151809692,
+          "logit_std": 0.5936609506607056,
+          "logit_min": 0.02538853883743286,
+          "logit_max": 2.795210838317871,
+          "mean_logit_target_0": 0.6486815810203552,
+          "mean_logit_target_1": 0.6399091482162476
+        }
+      }
+    },
+    "masked_restoration_50": {
+      "checkpoint": "checkpoints/stage1_masked_restoration_diagnostic/stage1.pt",
+      "output_bias": [
+        0.06885789334774017
+      ],
+      "output_weight_abs_mean": 0.06000562757253647,
+      "fixed_validation": {
+        "checkpoint_step": 50,
+        "sample_count": 12,
+        "watermark": "10110010",
+        "original_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.0,
+          "accuracy": 0.5,
+          "bce": 0.7099629044532776,
+          "logit_mean": -0.2783961594104767,
+          "logit_std": 0.11470562219619751,
+          "logit_min": -0.5299283862113953,
+          "logit_max": -0.06567253172397614,
+          "mean_logit_target_0": -0.26729801297187805,
+          "mean_logit_target_1": -0.2894943058490753
+        },
+        "watermarked_audio": {
+          "count": 96,
+          "target_one_rate": 0.5,
+          "predicted_one_rate": 0.0,
+          "accuracy": 0.5,
+          "bce": 0.7041851878166199,
+          "logit_mean": -0.23125852644443512,
+          "logit_std": 0.09041895717382431,
+          "logit_min": -0.5002226233482361,
+          "logit_max": -0.07440240681171417,
+          "mean_logit_target_0": -0.22453391551971436,
+          "mean_logit_target_1": -0.2379831075668335
+        },
+        "watermarked_exact_sample_count": 0,
+        "disk_reencoded_parity_correct_count": 47,
+        "restorer_agrees_with_disk_reencoded_parity_count": 61,
+        "required_change_survived_reconstruction_count": 16,
+        "required_token_change_count": 51,
+        "unique_watermarked_outputs": [
+          "00000000"
+        ]
+      },
+      "training_batches": {
+        "audio_count": 100,
+        "mask_ratio": 0.3,
+        "manipulation_probability": 0.5,
+        "attack": false,
+        "original_token_one_rate": 0.39252492785453796,
+        "manipulated_frame_count": 4548,
+        "total_frame_count": 30100,
+        "all_frames": {
+          "count": 30100,
+          "target_one_rate": 0.4242857098579407,
+          "predicted_one_rate": 0.02857142873108387,
+          "accuracy": 0.5771760940551758,
+          "bce": 0.6816920042037964,
+          "logit_mean": -0.22292447090148926,
+          "logit_std": 0.11411222815513611,
+          "logit_min": -0.6995090842247009,
+          "logit_max": 0.9855424165725708,
+          "mean_logit_target_0": -0.22705969214439392,
+          "mean_logit_target_1": -0.2173132747411728
+        },
+        "masked_frames": {
+          "count": 9000,
+          "target_one_rate": 0.5011110901832581,
+          "predicted_one_rate": 0.033888887614011765,
+          "accuracy": 0.4987777769565582,
+          "bce": 0.6996117830276489,
+          "logit_mean": -0.19265037775039673,
+          "logit_std": 0.09765814244747162,
+          "logit_min": -0.5684562921524048,
+          "logit_max": 0.9088470339775085,
+          "mean_logit_target_0": -0.19177229702472687,
+          "mean_logit_target_1": -0.1935245394706726
+        }
+      }
+    }
+  }
+}

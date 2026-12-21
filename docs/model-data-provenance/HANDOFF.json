@@ -1,0 +1,32 @@
+{
+  "package": "A046_MemberA_Handoff_20261219",
+  "source_repository": "https://github.com/Wuhanyu405/algorithm_research_frontend",
+  "source_branch": "feature/discretewm-model-A",
+  "source_commit": "3acd44666656dcbb31a2a67f042bea5dbe8c8d29",
+  "selected_checkpoint": "checkpoints/libritts_60min_stage2/stage2.pt",
+  "checkpoint_sha256": {
+    "checkpoints/libritts_60min_stage1/stage1.pt": "0ec18be530b33a4699dfae2cf062159714a5fa24dba3bd0617667824fd609f14",
+    "checkpoints/libritts_60min_stage2/stage2.pt": "df42f51be7ccbcb67aa6ea80b9ae86dae6d609f399e54bf34d9adee0649e6129"
+  },
+  "checkpoint_steps": {
+    "stage1": 2250,
+    "stage2": 5000
+  },
+  "manifest_split_counts": {
+    "train": 594,
+    "val": 12,
+    "test": 46
+  },
+  "audio_files_included": false,
+  "source_code_included": false,
+  "source_code_location": "Use the source branch and commit above; this package contains the requested handoff artifacts.",
+  "included_results": [
+    "Stage 1 and Stage 2 training YAML, JSONL logs, summaries and curves",
+    "Stage 1 and Stage 2 val evaluation",
+    "Selected Stage 2 independent test evaluation",
+    "Manipulator retention, Decoder sensitivity and candidate retention diagnostics",
+    "Synthetic Decoder learnability 1000-step result",
+    "Data validation and speaker-disjoint split records"
+  ],
+  "created_at": "2026-12-19T16:28:30.184637+08:00"
+}

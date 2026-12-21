@@ -1,0 +1,10 @@
+{
+  "python_version": "3.13.9",
+  "python_implementation": "CPython",
+  "operating_system": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "torch_version": "2.16.0+cpu",
+  "torch_cuda_available": false,
+  "torch_num_threads": 14,
+  "command": ".venv/Scripts/python.exe -m pip freeze"
+}

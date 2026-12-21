@@ -1,0 +1,36 @@
+{
+  "manifest": "data/libritts_60min/manifest.csv",
+  "selection": "Speaker 2518 held out from source train split as test",
+  "counts": {
+    "test": 46,
+    "train": 594,
+    "val": 12
+  },
+  "durations_seconds_from_manifest": {
+    "test": 337.28037700000004,
+    "train": 3262.9301709999977,
+    "val": 80.579999
+  },
+  "speakers": {
+    "test": [
+      "2518"
+    ],
+    "train": [
+      "1263",
+      "3168",
+      "6367",
+      "6454",
+      "669",
+      "7190",
+      "831",
+      "909"
+    ],
+    "val": [
+      "1462",
+      "3000"
+    ]
+  },
+  "speaker_disjoint": true,
+  "all_paths_exist": true,
+  "total_source_samples": 652
+}

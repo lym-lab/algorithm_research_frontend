@@ -1,0 +1,3 @@
+# Install CPU wheels first from https://download.pytorch.org/whl/cpu.
+# Tested code targets torch and torchaudio 2.7.1 with matching CPU builds.
+wavmark==0.0.3

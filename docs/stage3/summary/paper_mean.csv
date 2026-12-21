@@ -1,0 +1,7 @@
+﻿protocol,backend,official_subset,strength,length_request_s,bits,families,conditional_candidate_ber,candidate_coverage_mean,conservative_loss_mean,complete_recovery_mean
+paper_protocol,baseline,test-clean,0.28,1,32,8,0.03277853260869565,0.046,0.95595703125,0.025875
+paper_protocol,baseline,test-clean,0.28,1,8,8,0.017606268011527378,0.694,0.32559375,0.51925
+paper_protocol,baseline,test-other,0.28,1,32,8,0.034830729166666664,0.048,0.95433984375,0.027875
+paper_protocol,baseline,test-other,0.28,1,8,8,0.017020089285714284,0.56,0.4574375,0.418875
+wavmark_public_fixed_window,wavmark,test-clean,,1,32,8,0.014453125,1.0,0.014453125,0.8625
+wavmark_public_fixed_window,wavmark,test-other,,1,32,8,0.01328125,1.0,0.01328125,0.9

@@ -1,0 +1,58 @@
+{
+  "summary": "results\\model\\stage2_original_best400_diagnostic\\summary_best.json",
+  "checkpoint_step": 150,
+  "sample_count": 12,
+  "mean_snr_db": 31.58050270750086,
+  "min_snr_db": 26.880337975304865,
+  "max_snr_db": 35.64652112646818,
+  "samples": [
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000023_000000.wav",
+      "snr_db": 29.939964025739517
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000009_000001.wav",
+      "snr_db": 34.049344229396866
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000002_000009.wav",
+      "snr_db": 30.65199708439147
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000004.wav",
+      "snr_db": 34.271441274718406
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000001_000000.wav",
+      "snr_db": 31.650473105831885
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\1462\\1462_170142_000046_000006.wav",
+      "snr_db": 30.047933791522897
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000003_000005.wav",
+      "snr_db": 34.8017618717462
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000012_000000.wav",
+      "snr_db": 28.737881856695495
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000006_000001.wav",
+      "snr_db": 33.01289862958197
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000032_000003.wav",
+      "snr_db": 35.64652112646818
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000016_000001.wav",
+      "snr_db": 29.275477518612576
+    },
+    {
+      "source": "data\\libritts_dev_validation\\clips\\3000\\3000_15664_000039_000002.wav",
+      "snr_db": 26.880337975304865
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "created_at": "2026-12-19T11:58:42.775593+08:00",
+  "status": "completed",
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "python_version": "3.13.9",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "cpu_count": 18,
+  "torch_num_threads": 14,
+  "torch_num_interop_threads": 14,
+  "cuda_device_name": null,
+  "model_config": {
+    "sample_rate": 24000,
+    "n_fft": 400,
+    "win_length": 400,
+    "hop_length": 80,
+    "hidden_dim": 128,
+    "codebook_dim": 32,
+    "num_codes": 128,
+    "num_res_blocks": 3,
+    "transformer_layers": 2,
+    "transformer_heads": 4,
+    "transformer_ff_dim": 256,
+    "dropout": 0.0,
+    "mask_ratio_min": 0.1,
+    "mask_ratio_max": 0.5
+  },
+  "cvq_enabled": true,
+  "waveform": "fixed uniform random values in [-1, 1], generated on CPU with seed 42",
+  "segment_samples": 24000,
+  "segment_seconds": 1.0,
+  "warmup_steps_per_batch_size": 1,
+  "measured_steps_per_batch_size": 3,
+  "results": [
+    {
+      "batch_size": 1,
+      "steps": [
+        {
+          "seconds": 0.1573540000244975,
+          "loss": 2.7552881240844727,
+          "codebook_perplexity": 1.5294055938720703
+        },
+        {
+          "seconds": 0.12452760012820363,
+          "loss": 2.989011526107788,
+          "codebook_perplexity": 2.758277654647827
+        },
+        {
+          "seconds": 0.1234229002147913,
+          "loss": 3.15090012550354,
+          "codebook_perplexity": 3.2000250816345215
+        }
+      ],
+      "seconds_mean": 0.13510150012249747,
+      "seconds_min": 0.1234229002147913,
+      "seconds_max": 0.1573540000244975,
+      "seconds_stdev": 0.01927914428575752,
+      "estimated_1000_steps_minutes": 2.251691668708291,
+      "estimated_5000_steps_hours": 0.18764097239235758,
+      "model_parameters": 1628779
+    },
+    {
+      "batch_size": 2,
+      "steps": [
+        {
+          "seconds": 0.1363413999788463,
+          "loss": 4.443819999694824,
+          "codebook_perplexity": 1.1365656852722168
+        },
+        {
+          "seconds": 0.12652300018817186,
+          "loss": 3.6421589851379395,
+          "codebook_perplexity": 2.8354744911193848
+        },
+        {
+          "seconds": 0.13066110014915466,
+          "loss": 2.8606460094451904,
+          "codebook_perplexity": 3.124234199523926
+        }
+      ],
+      "seconds_mean": 0.13117516677205762,
+      "seconds_min": 0.12652300018817186,
+      "seconds_max": 0.1363413999788463,
+      "seconds_stdev": 0.004929344985083327,
+      "estimated_1000_steps_minutes": 2.1862527795342936,
+      "estimated_5000_steps_hours": 0.1821877316278578,
+      "model_parameters": 1628779
+    },
+    {
+      "batch_size": 4,
+      "steps": [
+        {
+          "seconds": 0.17326939990743995,
+          "loss": 2.5999085903167725,
+          "codebook_perplexity": 2.3101372718811035
+        },
+        {
+          "seconds": 0.1817227997817099,
+          "loss": 3.320251703262329,
+          "codebook_perplexity": 4.679147243499756
+        },
+        {
+          "seconds": 0.1654618000611663,
+          "loss": 4.227333068847656,
+          "codebook_perplexity": 5.045604705810547
+        }
+      ],
+      "seconds_mean": 0.17348466658343872,
+      "seconds_min": 0.1654618000611663,
+      "seconds_max": 0.1817227997817099,
+      "seconds_stdev": 0.008132636889977727,
+      "estimated_1000_steps_minutes": 2.8914111097239785,
+      "estimated_5000_steps_hours": 0.24095092581033156,
+      "model_parameters": 1628779
+    },
+    {
+      "batch_size": 8,
+      "steps": [
+        {
+          "seconds": 0.24154040031135082,
+          "loss": 2.8963053226470947,
+          "codebook_perplexity": 2.9116311073303223
+        },
+        {
+          "seconds": 0.2894346001558006,
+          "loss": 3.102079391479492,
+          "codebook_perplexity": 5.376405715942383
+        },
+        {
+          "seconds": 0.24508260004222393,
+          "loss": 2.9116640090942383,
+          "codebook_perplexity": 5.715508937835693
+        }
+      ],
+      "seconds_mean": 0.25868586683645844,
+      "seconds_min": 0.24154040031135082,
+      "seconds_max": 0.2894346001558006,
+      "seconds_stdev": 0.026688016885699193,
+      "estimated_1000_steps_minutes": 4.311431113940974,
+      "estimated_5000_steps_hours": 0.3592859261617478,
+      "model_parameters": 1628779
+    }
+  ]
+}

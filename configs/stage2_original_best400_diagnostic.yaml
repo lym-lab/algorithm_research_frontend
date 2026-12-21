@@ -1,0 +1,18 @@
+data:
+  manifest: data/manifest.csv
+  segment_seconds: 1.0
+
+training:
+  # Paper-aligned stage 1 uses masked reconstruction without random parity flips.
+  stage1_checkpoint: checkpoints/stage1.pt
+  seed: 42
+  device: auto
+  batch_size: 2
+  num_workers: 0
+  steps: 200
+  learning_rate: 0.0002
+  log_every: 10
+  eval_every: 50
+  max_val_batches: 10
+  output_dir: results/model/stage2_original_best400_diagnostic
+  checkpoint_dir: checkpoints/stage2_original_best400_diagnostic

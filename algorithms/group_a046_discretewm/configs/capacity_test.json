@@ -1,0 +1,15 @@
+{
+  "name": "capacity_test",
+  "backend": "baseline",
+  "seed": 3333,
+  "manifests": ["../../data/stage3/test-clean/manifest.csv", "../../data/stage3/test-other/manifest.csv"],
+  "split": "test",
+  "per_speaker": 2,
+  "duration_s": [0.5, 1, 2, 4, 8, "full"],
+  "payload_bits": [8, 16, 32],
+  "strengths": [0.28],
+  "random_payloads": 5,
+  "special": true,
+  "pesq": true,
+  "attacks": ["clean", "gaussian20", "unmarked"]
+}

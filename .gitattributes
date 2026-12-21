@@ -1,0 +1,10 @@
+# Linux scripts must remain executable by sh/bash on every checkout.
+*.sh text eol=lf
+
+# Preserve frozen research evidence bytes, including report and CSV hashes.
+docs/research/stage7/** -text
+
+# Preserve original training metadata bytes from the verified handoff archive.
+docs/model-data-provenance/*.csv -text
+docs/model-data-provenance/*.json -text
+docs/model-data-provenance/*.txt -text

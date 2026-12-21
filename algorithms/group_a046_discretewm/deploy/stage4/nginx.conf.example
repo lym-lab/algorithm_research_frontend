@@ -1,0 +1,32 @@
+# Install the HTTP-scope settings in http {}. Adjust paths, ports and host for the selected deployment.
+limit_req_zone $binary_remote_addr zone=a046_post:10m rate=4r/s;
+limit_conn_zone $binary_remote_addr zone=a046_conn:10m;
+server {
+    listen 443 ssl;
+    server_name YOUR_REAL_DNS_NAME;
+    ssl_certificate /REPLACE/certificate-chain.pem;
+    ssl_certificate_key /REPLACE/private-key.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 5308416;
+    client_body_timeout 20s;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 60s;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Content-Type-Options nosniff always;
+
+    # Same ECS frontend. For backend-only remove root/location and add location / { return 404; }.
+    root /REPLACE/course-dist;
+    location / { try_files $uri $uri/ =404; }
+    location = /healthz { proxy_pass http://127.0.0.1:8000; }
+    location = /readyz { proxy_pass http://127.0.0.1:8000; }
+    location = /api/process {
+        limit_req zone=a046_post burst=4 nodelay;
+        limit_req_status 429;
+        limit_conn a046_conn 6;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /api/results/ {
+        access_log off;
+        proxy_pass http://127.0.0.1:8000;
+    }
+}

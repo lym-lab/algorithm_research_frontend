@@ -1,0 +1,87 @@
+{
+  "source": "https://www.openslr.org/resources/60/train-clean-100.tar.gz",
+  "official_subset": "train-clean-100",
+  "project_split": "train",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "openslr_full_archive_md5": "4a8c202b78fe1bc0c47916a96a2767b2d",
+  "verified_full_archive_md5": null,
+  "archive_name": "train-clean-100.complete-prefix.tar.gz",
+  "read_bytes": 469762048,
+  "archive_etag": null,
+  "archive_total_bytes": null,
+  "clips": 642,
+  "speakers": 9,
+  "seconds": 3615.581,
+  "request": {
+    "speakers": 10,
+    "clips_per_speaker": 10,
+    "minutes": 60,
+    "max_minutes_per_speaker": 8,
+    "min_seconds": 1,
+    "max_seconds": 18,
+    "excluded_speakers": [
+      "1284",
+      "1462",
+      "198",
+      "2033",
+      "2086",
+      "2300",
+      "251",
+      "260",
+      "2902",
+      "3000",
+      "3436",
+      "3528",
+      "3536",
+      "3570",
+      "3575",
+      "3764",
+      "3853",
+      "3997",
+      "4077",
+      "4970",
+      "5442",
+      "5484",
+      "5703",
+      "5895",
+      "6128",
+      "6241",
+      "6313",
+      "7127",
+      "7729",
+      "7975",
+      "8131",
+      "8455",
+      "8461"
+    ]
+  },
+  "preprocess_errors": [],
+  "archive_stream_error": null,
+  "training_tiers": {
+    "manifest_10min.csv": {
+      "seconds": 612.19,
+      "clips": 100,
+      "speakers": 9,
+      "target_reached": true
+    },
+    "manifest_30min.csv": {
+      "seconds": 1807.021,
+      "clips": 299,
+      "speakers": 9,
+      "target_reached": true
+    },
+    "manifest_60min.csv": {
+      "seconds": 3600.211,
+      "clips": 640,
+      "speakers": 9,
+      "target_reached": true
+    }
+  },
+  "range_download": {
+    "prefix_bytes": 469762048,
+    "prefix_sha256": "6b3c2f931c7466bc635e2f1b36939f5b0329b0592d6ca0d9e8ef6ffca1d3542f",
+    "source_archive_bytes": 7723686890,
+    "etag": "1cc5e1bea-585899ef58c91",
+    "verified_ranges": 14
+  }
+}

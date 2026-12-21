@@ -1,0 +1,67 @@
+{
+  "purpose": "Two-step LibriTTS engineering validation only; not a model quality result.",
+  "environment": {
+    "device": "cpu",
+    "python": "3.13.9",
+    "torch": "2.16.0+cpu"
+  },
+  "data": {
+    "manifest": "data/manifest.csv",
+    "train_samples": 100,
+    "val_samples": 12,
+    "train_speakers": 9,
+    "val_speakers": 2,
+    "speaker_overlap": [],
+    "train_duration_s": 612.190417,
+    "val_duration_s": 80.58,
+    "wav_validation_errors": 0
+  },
+  "training": {
+    "config": "configs/stage1.yaml",
+    "stage1_steps": 2,
+    "log": "results/model/stage1/train.jsonl",
+    "validation": {
+      "time": "2026-12-18T23:57:21+0800",
+      "event": "validation",
+      "step": 2,
+      "loss": 2.5293023188908896,
+      "spectral_loss": 0.41678572694460553,
+      "multiresolution_loss": 0.6183047542969385,
+      "vq_loss": 0.6204374333222707,
+      "localization_loss": 0.6515157222747803,
+      "restoration_loss": 0.7169025043646494,
+      "codebook_perplexity": 11.934019724527994,
+      "codebook_usage": 0.1953125,
+      "localization_accuracy": 0.6998892625172933,
+      "restoration_accuracy": 0.5083056489626566,
+      "masked_restoration_accuracy": 0.5066643158594767
+    }
+  },
+  "inference": {
+    "input_path": "data/libritts_dev_validation/clips/1462/1462_170142_000023_000000.wav",
+    "output_path": "outputs/libritts_smoke/watermarked.wav",
+    "checkpoint": "checkpoints/stage1.pt",
+    "seed": 42,
+    "position_mode": "fixed",
+    "input_watermark": "10110010",
+    "extracted_watermark": "00010000",
+    "bit_errors_recomputed": 3,
+    "bit_length": 8,
+    "ber_recomputed": 0.375,
+    "confidence": 0.573453426361084,
+    "separate_process_extract": true
+  },
+  "checkpoints": {
+    "stage1.pt": {
+      "path": "checkpoints/stage1.pt",
+      "bytes": 2004053,
+      "sha256": "fd0e3c5e16942b626b86e6728cde38f6b09ccb5637cefcde8d92c0edd48ce82b"
+    },
+    "stage1_last.pt": {
+      "path": "checkpoints/stage1_last.pt",
+      "bytes": 2011055,
+      "sha256": "a97e62a79f0b59785f8e7d824e7cf98fd731b4802a3752efef5c6c4e151a563f"
+    }
+  },
+  "production_checkpoint_available": false
+}

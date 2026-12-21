@@ -1,0 +1,15 @@
+{
+  "name": "wavmark_public_fixed_window",
+  "backend": "wavmark",
+  "seed": 1234,
+  "manifests": ["../../data/stage3/test-clean/manifest.csv", "../../data/stage3/test-other/manifest.csv"],
+  "split": "test",
+  "per_speaker": 1,
+  "duration_s": [1],
+  "payload_bits": [32],
+  "strengths": [0.28],
+  "random_payloads": 5,
+  "special": false,
+  "pesq": true,
+  "attacks": ["clean", "gaussian", "scale90", "resample_half", "resample_double", "mp3_64", "median3", "lowpass5k", "echo"]
+}

@@ -1,0 +1,66 @@
+{
+  "config": {
+    "name": "capacity_validation",
+    "backend": "baseline",
+    "seed": 2222,
+    "manifests": [
+      "../../data/libritts/manifest.csv"
+    ],
+    "split": "val",
+    "duration_s": [
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      "full"
+    ],
+    "payload_bits": [
+      8,
+      16,
+      32
+    ],
+    "strengths": [
+      0.2,
+      0.28,
+      0.42
+    ],
+    "random_payloads": 5,
+    "special": true,
+    "pesq": true,
+    "attacks": [
+      "clean",
+      "gaussian20",
+      "unmarked"
+    ]
+  },
+  "input_manifests": [
+    "../../data/libritts/manifest.csv"
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pesq": "0.0.4",
+      "torch": "2.7.1+cpu",
+      "wavmark": null,
+      "Flask": "3.1.3",
+      "waitress": "3.0.2"
+    },
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "rows": 11016,
+  "clips": 12,
+  "statuses": {
+    "capacity_signal": 1760,
+    "ok": 2445,
+    "unsupported_payload": 3264,
+    "capacity_short": 612,
+    "payload_failed": 1711,
+    "source_too_short": 1224
+  },
+  "status": "complete",
+  "elapsed_sec": 371.77
+}
