@@ -1,0 +1,6 @@
+# Server: Linux x86_64 / Python 3.10. Install torch from the CUDA index first.
+numpy==1.26.4
+soundfile==0.13.1
+tensorflow-cpu==2.15.1
+# TF is only used to read checkpoints and independently verify the port.
+# Main optimization uses PyTorch; this is not the original TF1.15.4 runtime.

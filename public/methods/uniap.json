@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "id": "uniap",
+  "title": "UniAP 语音隐私保护",
+  "english": "Universal Adversarial Perturbations for Speech Privacy",
+  "category": "主动防御",
+  "team": "第A107组 · UniAP",
+  "version": "1.0.0",
+  "runtime": "DeepSpeech 0.9.3 · 本机 CPU",
+  "summary": "给英文语音叠加一段训练好的通用扰动，比较 DeepSpeech 的识别文本和错误率。",
+  "description": "复现 Cheng 等人在 IEEE TDSC 2024 发表的 UniAP 数字域实验。使用 16 kHz 单声道 PCM16 WAV，最长 30 秒。标准配置先加 0.5 秒静音，再叠加重复扰动。请对照两段录音试听。识别结果受语音和模型影响，不能由此推断其他识别器的表现。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "英文语音（16 kHz 单声道 PCM16 WAV）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 2
+    }
+  ],
+  "parameters": [
+    {
+      "name": "checkpoint",
+      "label": "实验配置",
+      "type": "select",
+      "default": "Base · seed 0",
+      "required": true,
+      "options": [
+        {
+          "value": "Base · seed 0",
+          "label": "标准配置 · seed 0"
+        },
+        {
+          "value": "Base · seed 1",
+          "label": "标准配置 · seed 1"
+        },
+        {
+          "value": "Base · seed 2",
+          "label": "标准配置 · seed 2"
+        },
+        {
+          "value": "No prepend · seed 0",
+          "label": "无静音前缀 · seed 0"
+        },
+        {
+          "value": "No prepend · seed 1",
+          "label": "无静音前缀 · seed 1"
+        },
+        {
+          "value": "No prepend · seed 2",
+          "label": "无静音前缀 · seed 2"
+        },
+        {
+          "value": "No shift · seed 0",
+          "label": "无随机移位 · seed 0"
+        },
+        {
+          "value": "No shift · seed 1",
+          "label": "无随机移位 · seed 1"
+        },
+        {
+          "value": "No shift · seed 2",
+          "label": "无随机移位 · seed 2"
+        },
+        {
+          "value": "Audio length · seed 0",
+          "label": "全长扰动 · seed 0"
+        }
+      ],
+      "help": "seed 是训练随机种子。不同配置用于比较静音前缀、随机移位和扰动长度的影响。"
+    },
+    {
+      "name": "reference",
+      "label": "参考文本（可选）",
+      "type": "textarea",
+      "required": false,
+      "max_length": 1000,
+      "help": "填写录音中的英文原文后计算字符和词错误率。建议使用小写英文，保留词间空格。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "LibriSpeech 英语朗读片段",
+      "description": "留意句首增加的词和中间的漏词。原始录音长 5.855 秒，标准配置的两段对照音频均含 0.5 秒前缀。",
+      "input": {
+        "src": "samples/uniap/input.wav",
+        "kind": "audio",
+        "label": "原始录音"
+      },
+      "output": {
+        "src": "samples/uniap/protected.wav",
+        "kind": "audio",
+        "label": "叠加扰动后"
+      },
+      "parameters": {
+        "checkpoint": "Base · seed 0",
+        "reference": "mister quilter is the apostle of the middle classes and we are glad to welcome his gospel"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process"
+  }
+}

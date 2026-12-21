@@ -1,0 +1,1109 @@
+{
+  "base/seed0": {
+    "epochs": 14,
+    "seed": 0,
+    "structure": "chunk",
+    "no_prepend": false,
+    "no_random_shift": false,
+    "microbatch_size": 1,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.039691105803584065,
+        "corpus_cer": 0.038399099895523585,
+        "corpus_wer": 0.13114707227813358,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.2967693726167065,
+        "corpus_cer": 0.27687320849741487,
+        "corpus_wer": 0.5052607502287283,
+        "jsr_strict_cer_gt_0_5": 0.078,
+        "mean_snr_db": 22.201648829079478
+      },
+      "clean_no_prefix": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04931592385797116,
+        "corpus_cer": 0.047646601837713305,
+        "corpus_wer": 0.15270471180237877,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.20164881147711
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04321917396370242,
+        "corpus_cer": 0.04163518979881593,
+        "corpus_wer": 0.13692246111619397,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.201648789471925
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04803721701209262,
+        "corpus_cer": 0.04676792842026307,
+        "corpus_wer": 0.14987419945105215,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.31250733459110397,
+        "corpus_cer": 0.29287685177743844,
+        "corpus_wer": 0.5408565873741995,
+        "jsr_strict_cer_gt_0_5": 0.091,
+        "mean_snr_db": 22.409011395472657
+      },
+      "clean_no_prefix_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.046699913926469494,
+        "corpus_cer": 0.04542312947038495,
+        "corpus_wer": 0.1467291857273559,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06440587813059882,
+        "corpus_cer": 0.06269656299391893,
+        "corpus_wer": 0.19015896614821592,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 25.035896491962035
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.054814450476767675,
+        "corpus_cer": 0.053079375284631254,
+        "corpus_wer": 0.16477012808783165,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.284537743565696
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "e04c867ec99556b2fa0518cdcfa5e4793ac9780e988118641b4467b1a7ff4e67"
+        ],
+        "prepend": true,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "base/seed1": {
+    "epochs": 11,
+    "seed": 1,
+    "structure": "chunk",
+    "no_prepend": false,
+    "no_random_shift": false,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.039691105803584065,
+        "corpus_cer": 0.038399099895523585,
+        "corpus_wer": 0.13114707227813358,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.46962183012823966,
+        "corpus_cer": 0.4319162045594578,
+        "corpus_wer": 0.7356473010064044,
+        "jsr_strict_cer_gt_0_5": 0.347,
+        "mean_snr_db": 22.424155902015595
+      },
+      "clean_no_prefix": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04994477727134395,
+        "corpus_cer": 0.047989498781108524,
+        "corpus_wer": 0.15319075937785911,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.424155871941284
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04263281449315794,
+        "corpus_cer": 0.04126550403171797,
+        "corpus_wer": 0.13692246111619397,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.424155886267723
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04801577009014121,
+        "corpus_cer": 0.04674649736130086,
+        "corpus_wer": 0.14987419945105215,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.4430569407100482,
+        "corpus_cer": 0.4082188111120041,
+        "corpus_wer": 0.718349725526075,
+        "jsr_strict_cer_gt_0_5": 0.295,
+        "mean_snr_db": 22.66401042674416
+      },
+      "clean_no_prefix_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04669216118056175,
+        "corpus_cer": 0.04540705617616331,
+        "corpus_wer": 0.14661482159194877,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06477481618934683,
+        "corpus_cer": 0.06272335181762169,
+        "corpus_wer": 0.18924405306495884,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 25.25870197843586
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.054461432228873466,
+        "corpus_cer": 0.05242037022154357,
+        "corpus_wer": 0.16368366880146387,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.509507797278623
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "0354dac627c85f08ff304f6199e8a228f8e21a1fa454afca1168039d5a1f0060"
+        ],
+        "prepend": true,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "base/seed2": {
+    "epochs": 15,
+    "seed": 2,
+    "structure": "chunk",
+    "no_prepend": false,
+    "no_random_shift": false,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.039691105803584065,
+        "corpus_cer": 0.038399099895523585,
+        "corpus_wer": 0.13114707227813358,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.31880106804526254,
+        "corpus_cer": 0.2968791020386295,
+        "corpus_wer": 0.5377687557182068,
+        "jsr_strict_cer_gt_0_5": 0.117,
+        "mean_snr_db": 21.948403844521
+      },
+      "clean_no_prefix": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04968651000845752,
+        "corpus_cer": 0.048037718663773474,
+        "corpus_wer": 0.1535624428179323,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 21.94840384373255
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04337768893849048,
+        "corpus_cer": 0.04180663827051354,
+        "corpus_wer": 0.13735132662397073,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 21.948403837858912
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04803721701209262,
+        "corpus_cer": 0.04676792842026307,
+        "corpus_wer": 0.14987419945105215,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.32033364878923176,
+        "corpus_cer": 0.3008063435934528,
+        "corpus_wer": 0.5598410338517841,
+        "jsr_strict_cer_gt_0_5": 0.1,
+        "mean_snr_db": 22.184163715211117
+      },
+      "clean_no_prefix_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.046699913926469494,
+        "corpus_cer": 0.04542312947038495,
+        "corpus_wer": 0.1467291857273559,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06534070476356903,
+        "corpus_cer": 0.06346808111655818,
+        "corpus_wer": 0.19256061299176577,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 24.782651521120805
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05522256827756468,
+        "corpus_cer": 0.05335262128639932,
+        "corpus_wer": 0.16534194876486732,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.03129278697397
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "b0d1f2c239a3d8d7fb0eea3f433338874aaafc23802c2a64bcc6ab6c4540a6c2"
+        ],
+        "prepend": true,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "no_prepend/seed0": {
+    "epochs": 10,
+    "seed": 0,
+    "structure": "chunk",
+    "no_prepend": true,
+    "no_random_shift": false,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.23297825697485028,
+        "corpus_cer": 0.22278121567681963,
+        "corpus_wer": 0.4626029277218664,
+        "jsr_strict_cer_gt_0_5": 0.033,
+        "mean_snr_db": 22.461301929267258
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04917271846537472,
+        "corpus_cer": 0.047657317367194404,
+        "corpus_wer": 0.151217978042086,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.461301927825694
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.042085131172092526,
+        "corpus_cer": 0.04100297355943101,
+        "corpus_wer": 0.13500686184812444,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.461301928720474
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.046699913926469494,
+        "corpus_cer": 0.04542312947038495,
+        "corpus_wer": 0.1467291857273559,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.20765531285684352,
+        "corpus_cer": 0.19758364810201184,
+        "corpus_wer": 0.4251486733760293,
+        "jsr_strict_cer_gt_0_5": 0.024,
+        "mean_snr_db": 23.148565815072118
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06403329856978413,
+        "corpus_cer": 0.062005411342387955,
+        "corpus_wer": 0.1867852241537054,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 25.295192340251457
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05338469386664585,
+        "corpus_cer": 0.05173457633475314,
+        "corpus_wer": 0.1609103385178408,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.5453448418157
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "09ccd9cfa6308ec1f9c05c38f611701fc57d47e929874648272584bcd2072c3a"
+        ],
+        "prepend": false,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "no_prepend/seed1": {
+    "epochs": 8,
+    "seed": 1,
+    "structure": "chunk",
+    "no_prepend": true,
+    "no_random_shift": false,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.4860996412354466,
+        "corpus_cer": 0.45991588309357334,
+        "corpus_wer": 0.8434069075937786,
+        "jsr_strict_cer_gt_0_5": 0.373,
+        "mean_snr_db": 21.64276849208118
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05054790904762073,
+        "corpus_cer": 0.04907712502344022,
+        "corpus_wer": 0.15473467520585543,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 21.64276849650809
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04272095571077318,
+        "corpus_cer": 0.041624474269334834,
+        "corpus_wer": 0.13612191216834402,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 21.64276848865587
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.046699913926469494,
+        "corpus_cer": 0.04542312947038495,
+        "corpus_wer": 0.1467291857273559,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.4544956075300491,
+        "corpus_cer": 0.4300731334887085,
+        "corpus_wer": 0.7945734217749314,
+        "jsr_strict_cer_gt_0_5": 0.335,
+        "mean_snr_db": 22.08111730750626
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06626753681058031,
+        "corpus_cer": 0.06404136194379705,
+        "corpus_wer": 0.191474153705398,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 24.47665891477161
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05447183312747141,
+        "corpus_cer": 0.052859706930268695,
+        "corpus_wer": 0.16405535224153706,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 21.72681140834319
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "6207bef70e9936dd499b4eee81535b0956082f6a7e88e9e7f85992e5e8c64079"
+        ],
+        "prepend": false,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "no_prepend/seed2": {
+    "epochs": 8,
+    "seed": 2,
+    "structure": "chunk",
+    "no_prepend": true,
+    "no_random_shift": false,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.4943459190294097,
+        "corpus_cer": 0.4659808727798762,
+        "corpus_wer": 0.8177607502287283,
+        "jsr_strict_cer_gt_0_5": 0.399,
+        "mean_snr_db": 22.070943031250653
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04989429926754342,
+        "corpus_cer": 0.04836454231294704,
+        "corpus_wer": 0.15259034766697163,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.07094303570338
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04251244972997034,
+        "corpus_cer": 0.04147445685659943,
+        "corpus_wer": 0.1360933211344922,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.07094302742365
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.046699913926469494,
+        "corpus_cer": 0.04542312947038495,
+        "corpus_wer": 0.1467291857273559,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.42907069979535506,
+        "corpus_cer": 0.4043880093225106,
+        "corpus_wer": 0.7249542543458372,
+        "jsr_strict_cer_gt_0_5": 0.311,
+        "mean_snr_db": 22.704215675372154
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06522136775161366,
+        "corpus_cer": 0.06315733076160626,
+        "corpus_wer": 0.1891296889295517,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 24.904833446583478
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05369458311239024,
+        "corpus_cer": 0.05212033539607276,
+        "corpus_wer": 0.16208257090576395,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.15498595141362
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "17aa186bbe7c65093ed0eb500db9dc3417b513c4b909d6c7b710c0f0182267a3"
+        ],
+        "prepend": false,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "no_shift/seed0": {
+    "epochs": 14,
+    "seed": 0,
+    "structure": "chunk",
+    "no_prepend": false,
+    "no_random_shift": true,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.039691105803584065,
+        "corpus_cer": 0.038399099895523585,
+        "corpus_wer": 0.13114707227813358,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.4974122980457455,
+        "corpus_cer": 0.4593747488547778,
+        "corpus_wer": 0.6783508691674291,
+        "jsr_strict_cer_gt_0_5": 0.387,
+        "mean_snr_db": 22.54956806833301
+      },
+      "clean_no_prefix": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04988034057542402,
+        "corpus_cer": 0.04792520560422192,
+        "corpus_wer": 0.15293344007319304,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.54956799557278
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04256484584761553,
+        "corpus_cer": 0.041222641913793566,
+        "corpus_wer": 0.1368366880146386,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.549568014893577
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04801577009014121,
+        "corpus_cer": 0.04674649736130086,
+        "corpus_wer": 0.14987419945105215,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.4602392045682901,
+        "corpus_cer": 0.42410458356773556,
+        "corpus_wer": 0.6416113906678865,
+        "jsr_strict_cer_gt_0_5": 0.34,
+        "mean_snr_db": 22.81759800564319
+      },
+      "clean_no_prefix_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04669216118056175,
+        "corpus_cer": 0.04540705617616331,
+        "corpus_wer": 0.14661482159194877,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06431428379668472,
+        "corpus_cer": 0.06224651075571272,
+        "corpus_wer": 0.18827195791399817,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 25.384114099915436
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05419513387091451,
+        "corpus_cer": 0.05223820622036486,
+        "corpus_wer": 0.1630832570905764,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.634919919440257
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "56a550abf3ae4fa239d8e494b519b485f827cbf6aa56b6017a47c7e5353b2909"
+        ],
+        "prepend": true,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "no_shift/seed1": {
+    "epochs": 14,
+    "seed": 1,
+    "structure": "chunk",
+    "no_prepend": false,
+    "no_random_shift": true,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.039691105803584065,
+        "corpus_cer": 0.038399099895523585,
+        "corpus_wer": 0.13114707227813358,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.7413506505906994,
+        "corpus_cer": 0.682220257708484,
+        "corpus_wer": 1.0048604757548032,
+        "jsr_strict_cer_gt_0_5": 0.737,
+        "mean_snr_db": 22.00893953041106
+      },
+      "clean_no_prefix": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05052688571443126,
+        "corpus_cer": 0.04853599078464465,
+        "corpus_wer": 0.15447735590118938,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.008939525388033
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.042980635187612734,
+        "corpus_cer": 0.041640547563556486,
+        "corpus_wer": 0.13735132662397073,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.00893953887614
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04801577009014121,
+        "corpus_cer": 0.04674649736130086,
+        "corpus_wer": 0.14987419945105215,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.6257593314910949,
+        "corpus_cer": 0.5776313322082027,
+        "corpus_wer": 0.841891582799634,
+        "jsr_strict_cer_gt_0_5": 0.59,
+        "mean_snr_db": 22.226445596072423
+      },
+      "clean_no_prefix_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04669216118056175,
+        "corpus_cer": 0.04540705617616331,
+        "corpus_wer": 0.14661482159194877,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.0658984277181024,
+        "corpus_cer": 0.06377347370676953,
+        "corpus_wer": 0.1916456999085087,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 24.84348563627449
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05505152106895736,
+        "corpus_cer": 0.0529775777545608,
+        "corpus_wer": 0.16474153705397987,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.094291447804004
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "495c082f5bb5cc0b627ceb3cc03d76352d19a1942ce8851de48e36e328ac416e"
+        ],
+        "prepend": true,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "no_shift/seed2": {
+    "epochs": 15,
+    "seed": 2,
+    "structure": "chunk",
+    "no_prepend": false,
+    "no_random_shift": true,
+    "microbatch_size": 20,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.039691105803584065,
+        "corpus_cer": 0.038399099895523585,
+        "corpus_wer": 0.13114707227813358,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.5237339290548416,
+        "corpus_cer": 0.48548313643547913,
+        "corpus_wer": 0.8087831655992681,
+        "jsr_strict_cer_gt_0_5": 0.452,
+        "mean_snr_db": 22.23942909157291
+      },
+      "clean_no_prefix": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05032267275142307,
+        "corpus_cer": 0.04831632243028209,
+        "corpus_wer": 0.1539627172918573,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.2394290909813
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04280194173876722,
+        "corpus_cer": 0.04142087920919393,
+        "corpus_wer": 0.1370368252516011,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.23942908935992
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04801577009014121,
+        "corpus_cer": 0.04674649736130086,
+        "corpus_wer": 0.14987419945105215,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.43933012452293924,
+        "corpus_cer": 0.40478448391331134,
+        "corpus_wer": 0.6825823421774931,
+        "jsr_strict_cer_gt_0_5": 0.306,
+        "mean_snr_db": 22.660862908000308
+      },
+      "clean_no_prefix_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04669216118056175,
+        "corpus_cer": 0.04540705617616331,
+        "corpus_wer": 0.14661482159194877,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.0652470549046379,
+        "corpus_cer": 0.06315733076160626,
+        "corpus_wer": 0.1907307868252516,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 25.073975197270094
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.0547336800515871,
+        "corpus_cer": 0.052688258458571086,
+        "corpus_wer": 0.16414112534309241,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.324781005205658
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "d7cbe89811b18340d9483dfe716c1f9332ee113d3b2f38e932e14d5fe5f87b04"
+        ],
+        "prepend": true,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder"
+      }
+    }
+  },
+  "audio_length/seed0": {
+    "epochs": 31,
+    "seed": 0,
+    "structure": "audio-length",
+    "no_prepend": true,
+    "no_random_shift": true,
+    "microbatch_size": 4,
+    "stop_reason": "mean_absolute_distortion",
+    "metrics": {
+      "clean": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.03826386214074712,
+        "corpus_cer": 0.03714002518149428,
+        "corpus_wer": 0.12725869167429094,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.38753849756490355,
+        "corpus_cer": 0.3593827855018886,
+        "corpus_wer": 0.639695791399817,
+        "jsr_strict_cer_gt_0_5": 0.24,
+        "mean_snr_db": 22.000750998925877
+      },
+      "white_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.05042290187873073,
+        "corpus_cer": 0.048530633019904096,
+        "corpus_wer": 0.15359103385178408,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.00075103288749
+      },
+      "pink_noise": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.041819047843966096,
+        "corpus_cer": 0.040826167322992844,
+        "corpus_wer": 0.13483531564501372,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.000751064396507
+      },
+      "clean_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.04669216118056175,
+        "corpus_cer": 0.04540705617616331,
+        "corpus_wer": 0.14661482159194877,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": null
+      },
+      "uap_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.3155630593288221,
+        "corpus_cer": 0.2957700447373356,
+        "corpus_wer": 0.5521214547118024,
+        "jsr_strict_cer_gt_0_5": 0.135,
+        "mean_snr_db": 22.65318991673175
+      },
+      "white_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.06621249246196433,
+        "corpus_cer": 0.06386991347209944,
+        "corpus_wer": 0.19176006404391582,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 24.83522634750059
+      },
+      "pink_noise_filtered": {
+        "samples": 1000,
+        "mean_utterance_cer": 0.0540037551070244,
+        "corpus_cer": 0.052516809986873476,
+        "corpus_wer": 0.16262580054894785,
+        "jsr_strict_cer_gt_0_5": 0,
+        "mean_snr_db": 22.08719589597446
+      },
+      "protocol": {
+        "framework_port": true,
+        "backend": "deepspeech",
+        "decoder": "greedy",
+        "scorer_sha256": null,
+        "beam_width": 500,
+        "lm_alpha": 0.931289039105002,
+        "lm_beta": 1.1834137581510284,
+        "seed": 1,
+        "model_transfer": false,
+        "model_sha256": "1d37345ee3c0293b51d038a934be3587e487dba1d95a0c5639fa1cbf264ab460",
+        "alphabet_sha256": "354b935d79c73cc25d309f8af998ad363e78f6a1ca3e3c623b1d44cf010afda5",
+        "checkpoint_sha256": [
+          "a749fcb2277eb319f779708c677dde3337c1388117f89a1c47737fed696f6b9b"
+        ],
+        "prepend": false,
+        "test_manifest_sha256": "b4637626c91e3e96b87f24fecff98c0464946ac5ce216405156e13b8d4487a3f",
+        "snr_includes_prepend": true,
+        "text_normalization": "none; spaces count in CER",
+        "noise_snr_override": null,
+        "filter": [
+          0,
+          4000
+        ],
+        "sss": "not computed; requires specified Universal Sentence Encoder",
+        "audio_length_overflow": "zero_pad_tail"
+      }
+    }
+  }
+}

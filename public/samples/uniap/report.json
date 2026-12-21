@@ -1,0 +1,23 @@
+{
+  "checkpoint": "Base · seed 0",
+  "reference": "mister quilter is the apostle of the middle classes and we are glad to welcome his gospel",
+  "clean": "mister cuilter is the apostle of the middle classes and weare glad to welcome his gospel",
+  "protected": "just just mis the crilder as the apostle of the middle classes and rearglad to welcom his gospeld to",
+  "metrics": {
+    "SNR (dB)": 22.766,
+    "扰动平均绝对幅度 (PCM)": 102.923,
+    "攻击音频峰值 (PCM)": 12770.269,
+    "超出 PCM16 范围的采样点": 0,
+    "偏移量 (samples)": 7845,
+    "静音前缀 (s)": 0.5,
+    "UAP 尾部补零 (samples)": 0,
+    "输入时长 (s)": 5.855,
+    "协议输出时长 (s)": 6.355,
+    "设备": "cpu",
+    "基线 CER": 0.0225,
+    "攻击后 CER": 0.2921,
+    "基线 WER": 0.1765,
+    "攻击后 WER": 0.7059,
+    "攻击成功 (CER > 0.5)": false
+  }
+}
