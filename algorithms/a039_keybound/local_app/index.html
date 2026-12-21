@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KeyBound · 语音水印演示</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><div class="brand"><span class="mark">K</span><span>KEYBOUND <small>语音内容保护演示</small></span></div><span class="badge">CPU 推理演示</span></div></header>
+  <main class="wrap">
+    <section class="hero"><p class="eyebrow">SPEECH PROVENANCE</p><h1>给语音加上可验证的来源标记</h1><p>上传一段语音或现场录音，写入 16 位消息。下载后重新上传，可分别查看水印是否存在，以及密钥能否证明其来源。</p></section>
+    <div class="notice">当前为课程复现演示。支持 16 kHz、单声道、16 位 PCM WAV，文件时长 1–120 秒；页面录音限 60 秒并会在浏览器内转换格式。提交时音频、消息和密钥发送至当前服务端处理。检测到水印不等于来源验证通过。</div>
+    <div class="grid">
+      <section class="card" aria-labelledby="embed-title"><div class="card-head"><span class="number">01</span><div><h2 id="embed-title">嵌入水印</h2><p>输入语音、消息与密钥，生成可下载的 WAV。</p></div></div>
+        <label class="field">原始语音 WAV<input id="embed-file" type="file" accept=".wav,audio/wav"></label>
+        <div class="record-row"><button id="record-button" class="secondary" type="button">开始录音</button><span id="record-status">也可以录制 1–60 秒语音</span></div>
+        <label class="field">16 位二进制消息<input id="embed-message" type="text" inputmode="numeric" maxlength="16" value="1011001010010110" autocomplete="off" spellcheck="false"></label>
+        <label class="field">16 位二进制密钥<input id="embed-secret" type="text" inputmode="numeric" maxlength="16" value="0011100101011010" autocomplete="off" spellcheck="false"></label>
+        <button id="embed-button" class="primary" type="button">生成带水印语音</button>
+        <div id="embed-result" class="result" aria-live="polite"></div>
+      </section>
+      <section class="card" aria-labelledby="verify-title"><div class="card-head"><span class="number">02</span><div><h2 id="verify-title">检测与来源验证</h2><p>重新上传待测语音，比较存在性和消息匹配。</p></div></div>
+        <label class="field">待测语音 WAV<input id="verify-file" type="file" accept=".wav,audio/wav"></label>
+        <label class="field">登记的 16 位消息<input id="verify-message" type="text" inputmode="numeric" maxlength="16" value="1011001010010110" autocomplete="off" spellcheck="false"></label>
+        <label class="field">验证密钥<input id="verify-secret" type="text" inputmode="numeric" maxlength="16" value="0011100101011010" autocomplete="off" spellcheck="false"></label>
+        <div class="record-row"><button id="wrong-key-button" class="secondary" type="button">填入演示错误密钥</button><span>只改 1–2 位仍可能通过 ≥14/16 位规则</span></div>
+        <button id="verify-button" class="primary" type="button">开始验证</button>
+        <div id="verify-result" class="result" aria-live="polite"></div>
+        <button id="export-report-button" class="secondary after-result" type="button" hidden>下载本次验收记录 JSON</button>
+      </section>
+    </div>
+    <section class="explain" id="loc" hidden>
+      <h2>水印时间定位</h2>
+      <p id="loc-summary"></p>
+      <div class="loc-scroll"><div id="tracks"></div></div>
+      <p id="loc-info" aria-live="polite"></p>
+      <p>每格代表一个 1 秒窗口，通常每 0.5 秒滑动一次。点击色块查看区间。窗口重叠，命中比例不能直接换算成水印时长。</p>
+      <h3>整段存在性判定对照</h3><div id="rules"></div>
+      <p>对照规则仅供实验。来源验证仍按任一窗口检出且消息匹配至少 14 位判定。</p>
+    </section>
+    <section class="explain batch" aria-labelledby="batch-title">
+      <h2 id="batch-title">批量本机验证</h2>
+      <p>一次选择最多 8 段 WAV，使用上方登记消息，分别用下方两把密钥逐个验证。音频仍由当前服务端处理。</p>
+      <label class="field">待测 WAV（可多选）<input id="batch-files" type="file" accept=".wav,audio/wav" multiple></label>
+      <label class="field">正确密钥<input id="batch-correct-secret" type="text" inputmode="numeric" maxlength="16" value="0011100101011010" autocomplete="off" spellcheck="false"></label>
+      <label class="field">对照错误密钥<input id="batch-wrong-secret" type="text" inputmode="numeric" maxlength="16" value="1101001101010001" autocomplete="off" spellcheck="false"></label>
+      <div class="batch-actions"><button id="batch-button" class="primary" type="button">开始批量验证</button><button id="batch-cancel-button" class="secondary" type="button" hidden>取消剩余任务</button></div>
+      <div id="batch-result" class="result" aria-live="polite"></div>
+      <button id="batch-export-button" class="secondary after-result" type="button" hidden>下载批量结果 CSV</button>
+    </section>
+    <section class="explain"><h2>如何读结果</h2><div class="explain-grid"><p><strong>水印存在性</strong><br>检测分数超过冻结模型阈值，表示这个窗口可能含水印。</p><p><strong>来源验证</strong><br>还需要用输入的密钥解码，至少 14/16 位与登记消息相同。</p><p><strong>实验范围</strong><br>单个示例通过不代表对所有语音、压缩或攻击都可靠。</p></div></section>
+  </main>
+  <footer class="wrap">KeyBound 课程复现 · 使用演示数据，不要输入真实保密密钥</footer>
+  <script src="/app.js"></script>
+</body></html>
