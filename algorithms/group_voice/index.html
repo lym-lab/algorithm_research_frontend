@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>录音隐私实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#123241;font:17px/1.6 "Microsoft YaHei",sans-serif;margin:0 auto;max-width:980px;padding:3vw}h1{margin:0;font-size:34px;letter-spacing:1px}small,#status{color:#396673}section{background:white;padding:21px 26px;margin:18px 0;border-radius:16px}select,button,textarea,input{font:inherit;max-width:100%;border:1px solid #92b6bc;background:white;color:inherit;padding:8px;border-radius:8px;margin:5px 5px 5px 0}button{cursor:pointer;background:#006960;color:white;padding:8px 18px}textarea{width:100%}audio,canvas{display:block;width:100%}canvas{height:96px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}a{color:#006960;float:right}#info{white-space:pre-line;margin-top:16px}h3{margin:0}button:disabled{opacity:.5}label{display:block}#run{margin-top:12px}
+</style>
+<h1>录音隐私实验室</h1><small id="state"></small>
+<section><select id="sample"><option value="1">样例 1　开会与乘车</option><option value="2">样例 2　公园与车站</option><option value="3">样例 3　读书与居家</option><option value="long">拼接长录音　12 段</option><option value="human_1">AntiFake 作者样例　human_1</option><option value="libri_2">AntiFake 作者样例　libri_2</option></select>
+<select id="mode"><option value="protect">1. 防克隆扰动</option><option value="voice">2. 说话人匿名</option><option value="content">3. 内容匿名</option></select>
+<div id="run" hidden><label>也可上传英文录音（WAV）<input type="file" id="file" accept=".wav"></label>
+<details><summary>校正识别文本或切换模型</summary><textarea id="fix" rows="2" placeholder="换声或内容匿名时可填入校正稿，留空就自动识别"></textarea><select id="backend"><option value="cpu">本地轻量模型</option><option value="original">研究代码接口（需另配环境）</option></select></details>
+<button id="go">开始处理</button><span id="status"></span></div></section>
+<section><article><div><h3>原始录音</h3><canvas id="before"></canvas><audio controls id="src"></audio></div><div><a id="link" download="output.wav">下载 WAV</a><h3>处理结果</h3><canvas id="after"></canvas><audio controls id="dst"></audio></div></article><div id="info"></div></section>
+<small>波形按各自时长展示。余弦相似度只反映当前模型的判断，越接近 1 越相似。请勿用真实隐私录音做公开演示。</small>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id),live=location.protocol.startsWith('http')
+$('run').hidden=!live
+$('state').textContent=live?'本地推理模式　选择样例可直接试听，点击开始处理可重新计算。':'离线试听模式　切换样例和方法可查看实测结果。处理新录音请启动本地服务。'
+let ctx,version=0
+async function draw(id,url,v){
+ ctx??=new AudioContext()
+ const x=(await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer())).getChannelData(0)
+ if(v!==version)return
+ const c=$(id);c.width=860;c.height=192;const g=c.getContext('2d');g.fillStyle=id==='before'?'#244864':'#008879'
+ for(let i=0;i<860;i++){let a=0;for(let j=Math.floor(i*x.length/860);j<(i+1)*x.length/860;j++)a=Math.max(a,Math.abs(x[j]));g.fillRect(i,96-a*94,1,1+188*a)}
+}
+function show(a,b,msg){
+ function local(u){return u.startsWith("data:")?URL.createObjectURL(new Blob([Uint8Array.from(atob(u.split(",")[1]),x=>x.charCodeAt(0))],{type:"audio/wav"})):u} a=local(a);b=local(b)
+ let v=++version;$('src').src=a;$('dst').src=$('link').href=b;$('info').textContent=msg;draw('before',a,v);draw('after',b,v)
+}
+function reset(){
+ $('file').value='';$('fix').value='';$('status').textContent=''
+ let n=$('sample').value,m=$('mode'),r=DATA[n];m.disabled=!r.asr||n==='long'
+ if(m.disabled)m.value=n==='long'?'content':'protect'
+ let k=m.value
+ show(r.input,r[k],r[k+'Msg'])
+}
+$('mode').onchange=$('sample').onchange=reset;reset()
+$('file').onchange=()=>{$('mode').disabled=false;$('fix').value='';$('status').textContent='点击开始处理后更新下方结果'}
+$('mode').onchange=()=>{if(!$('file').files.length)reset()}
+$('go').onclick=async()=>{
+ let b=$('go');b.disabled=true;$('status').textContent='处理中，请稍候…'
+ try{
+ let f=$('file').files[0],url=f?URL.createObjectURL(f):DATA[$('sample').value].input
+ let q=new URLSearchParams({mode:$('mode').value,engine:$('backend').value})
+ let res=await fetch('/process?'+q,{method:'POST',headers:{'X-Text':encodeURIComponent($('fix').value)},body:await(await fetch(url)).blob()})
+ let obj=await res.json();if(!res.ok)throw Error(obj.error)
+ show(url,'data:audio/wav;base64,'+obj.audio,obj.message);if(obj.asr)$('fix').value=obj.asr;$('status').textContent='已完成'
+ }catch(e){$('status').textContent='未更新结果。'+e.message}finally{b.disabled=false}
+}
+</script>

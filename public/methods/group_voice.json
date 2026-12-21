@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "id": "group_voice",
+  "title": "录音隐私保护",
+  "summary": "支持防克隆扰动、说话人匿名和长录音内容匿名三种处理。",
+  "description": "本组复现 AntiFake、Speaker Anonymization 与 Content Anonymization for Privacy in Long-form Audio 三个开源项目，提供语音防克隆、说话人匿名和内容匿名处理。",
+  "team": "第XX组",
+  "version": "1.0.0",
+  "category": "主动防御",
+  "english": "Voice Privacy Protection",
+  "runtime": "Python 3.12，本地/华为云",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "原始录音",
+      "kind": "audio",
+      "accept": ["audio/wav"],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "处理方式",
+      "type": "select",
+      "required": true,
+      "default": "protect",
+      "options": [
+        { "value": "protect", "label": "防克隆" },
+        { "value": "voice", "label": "说话人匿名" },
+        { "value": "content", "label": "内容匿名" }
+      ],
+      "help": "选择要执行的隐私保护处理方式。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "样例1-防克隆",
+      "description": "对比保护前后语音，观察防克隆处理效果。",
+      "input": { "src": "samples/group_voice/1-in.wav", "kind": "audio", "label": "原始录音" },
+      "output": { "src": "samples/group_voice/1-protect.wav", "kind": "audio", "label": "防克隆结果" },
+      "parameters": { "mode": "protect" }
+    },
+    {
+      "title": "样例1-说话人匿名",
+      "description": "对比换声前后语音。",
+      "input": { "src": "samples/group_voice/1-in.wav", "kind": "audio", "label": "原始录音" },
+      "output": { "src": "samples/group_voice/1-voice.wav", "kind": "audio", "label": "匿名结果" },
+      "parameters": { "mode": "voice" }
+    },
+    {
+      "title": "样例1-内容匿名",
+      "description": "对比去口头语前后语音。",
+      "input": { "src": "samples/group_voice/1-in.wav", "kind": "audio", "label": "原始录音" },
+      "output": { "src": "samples/group_voice/1-content.wav", "kind": "audio", "label": "内容匿名结果" },
+      "parameters": { "mode": "content" }
+    },
+{
+  "title": "长录音-内容匿名",
+  "description": "69秒拼接长录音，规则口头语命中数由20降至0。",
+  "input": {
+    "src": "samples/group_voice/long-in.wav",
+    "kind": "audio",
+    "label": "长录音原始输入"
+  },
+  "output": {
+    "src": "samples/group_voice/long-content.wav",
+    "kind": "audio",
+    "label": "长录音内容匿名结果"
+  },
+  "parameters": {
+    "mode": "content"
+  }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://120.46.158.251:8765/process"
+  }
+}
