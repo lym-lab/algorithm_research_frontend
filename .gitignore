@@ -13,3 +13,18 @@ models/
 *.pt
 *.pth
 *.safetensors
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local research inputs and generated presentation material
+/data/
+/results/
+/.vscode/
+/An Adaptive Embedding Approach for High Imperceptible and Robust Audio Watermarking Using Framelet Transform and SVD.pdf
+/docs/Framelet-SVD_*.pptx
+/docs/PRESENTATION*.md
+/docs/REPRODUCTION*.md
+/docs/figures/
+/scripts/build_presentation.py
