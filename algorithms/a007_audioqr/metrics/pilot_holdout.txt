@@ -1,0 +1,14 @@
+datasets/ljspeech_subset/LJ001-0017.wav
+datasets/ljspeech_subset/LJ001-0022.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0310.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0311.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0312.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0313.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0314.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0315.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0316.wav
+datasets/ljspeech_subset/holdout_extra/LJ010-0317.wav
+datasets/ljspeech_subset/holdout_extra/LJ011-0001.wav
+datasets/ljspeech_subset/holdout_extra/LJ011-0002.wav
+datasets/ljspeech_subset/holdout_extra/LJ011-0003.wav
+datasets/ljspeech_subset/holdout_extra/LJ011-0004.wav

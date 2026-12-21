@@ -13,3 +13,5 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+algorithms/repos/

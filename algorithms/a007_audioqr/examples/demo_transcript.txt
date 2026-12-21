@@ -1,0 +1,9 @@
+AudioQR A007 | live WAV round trip
+1. Input: LJ001-0017.wav (held-out speech)
+2. Load the 6,000-step model and embed 50 bits on cuda.
+3. Saved demo_watermarked.wav. Read it back and decode its first block.
+   Expected  11010001111100100000000010110010010100011101101010
+   Recovered 11011001111110100100101010110010010100001101101010
+   Errors        ^       ^    ^  ^ ^                ^          
+   First-block BER: 6/50 = 12.0%
+   Model runtime: 16.2 s

@@ -1,0 +1,17 @@
+[Unit]
+Description=Voice content protection service (A040 Latent-Mark / A003 SampleMask / A007 AudioQR)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/voice_protect/server
+Environment=HF_ENDPOINT=https://hf-mirror.com
+Environment=HF_HUB_OFFLINE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/root/voice_protect/venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8081
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

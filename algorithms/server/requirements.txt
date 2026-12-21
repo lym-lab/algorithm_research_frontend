@@ -1,0 +1,9 @@
+# 服务本身的依赖。torch / snac / numpy 等算法依赖由 setup_a040_env.sh 安装，
+# 版本必须与论文仓库一致（torch 2.1.0、numpy<2、snac 1.2.1），不要在这里升级。
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+
+# A007 (AudioQR) 推理：在 latentmark 环境补装这两个后，audioqr_infer.py 可直接运行
+torch-audiomentations==0.12.0
+torchmetrics==1.8.2

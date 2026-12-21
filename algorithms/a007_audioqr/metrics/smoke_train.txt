@@ -1,0 +1,12 @@
+datasets/ljspeech_subset/LJ001-0001.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0002.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0003.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0004.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0005.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0006.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0008.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0010.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0011.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0012.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0013.wav|LJSpeech
+datasets/ljspeech_subset/LJ001-0014.wav|LJSpeech

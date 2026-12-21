@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "id": "a040_latentmark",
+  "title": "Latent-Mark 潜空间音频水印",
+  "english": "Latent-Mark: An Audio Watermark Robust to Neural Codec Compression",
+  "category": "内容水印",
+  "summary": "在神经编解码器的潜空间里沿秘密轴平移表示，嵌入抗压缩的零比特水印，并可模拟压缩攻击后复检。",
+  "description": "论文：Latent-Mark: An Audio Watermark Robust to Neural Codec Compression（Interspeech 2026）。方法不在波形上叠加噪声，而是先把音频送入神经编解码器，取其第一层量化之前的连续潜表示，沿一条由码本聚类得到的秘密轴平移，使该轴上的投影均值超过校准阈值；检测时用归一化余量是否大于 0 判断有无水印。适用范围：一般语音与朗读片段；输入会被转成单声道，超过 30 秒的部分被截断。效果限制：这是零比特水印，只能回答“有没有”，不能溯源到具体用户；对与校准语音差异很大的音频（例如纯音乐）可能出现误判；扰动预算越小越不可闻，但越容易被强压缩抹掉。耗时与资源：嵌入需要对波形做多步梯度优化，10 秒音频在单张消费级显卡上约需数秒到十几秒，纯 CPU 会明显更慢；选择压缩攻击会额外增加一次编解码往返。取消请求：前端取消等待会中断本次请求，但服务端已开始的计算仍会跑完，结果不会返回。文件保留：结果保存在服务端 outputs/ 目录，保留 24 小时后由服务在下次启动时清理，不提供长期存储。",
+  "team": "第A003-007-040组 · 龚让 / 朱雨东",
+  "version": "1.0.0",
+  "runtime": "算法服务 · GPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始音频",
+      "kind": "audio",
+      "accept": [
+        "audio/*"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "处理方式",
+      "type": "select",
+      "default": "embed",
+      "required": true,
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入水印并自检"
+        },
+        {
+          "value": "detect",
+          "label": "仅检测是否含水印"
+        }
+      ],
+      "help": "嵌入会同时给出原始音频与加水印音频的检测分数，便于确认没有误判。"
+    },
+    {
+      "name": "codec_view",
+      "label": "嵌入所用编解码器",
+      "type": "select",
+      "default": "snac_24",
+      "required": true,
+      "options": [
+        {
+          "value": "snac_24",
+          "label": "SNAC 24 kHz"
+        },
+        {
+          "value": "snac_32",
+          "label": "SNAC 32 kHz"
+        },
+        {
+          "value": "snac_44",
+          "label": "SNAC 44.1 kHz"
+        }
+      ],
+      "help": "水印埋在该编解码器的潜空间里。输出音频的采样率与所选视图一致。"
+    },
+    {
+      "name": "attack",
+      "label": "攻击模拟",
+      "type": "select",
+      "default": "none",
+      "required": true,
+      "options": [
+        {
+          "value": "none",
+          "label": "不攻击"
+        },
+        {
+          "value": "snac_24",
+          "label": "SNAC 24 kHz 压缩"
+        },
+        {
+          "value": "snac_32",
+          "label": "SNAC 32 kHz 压缩"
+        },
+        {
+          "value": "snac_44",
+          "label": "SNAC 44.1 kHz 压缩"
+        },
+        {
+          "value": "gaussian",
+          "label": "高斯噪声（SNR 60 dB）"
+        },
+        {
+          "value": "amplitude",
+          "label": "幅度缩放（×0.5）"
+        },
+        {
+          "value": "lowpass",
+          "label": "低通滤波（4 kHz）"
+        },
+        {
+          "value": "resample",
+          "label": "重采样（16 kHz 往返）"
+        }
+      ],
+      "help": "对加水印后的音频施加一次攻击再复检，用来观察水印是否存活。"
+    },
+    {
+      "name": "target_sdr",
+      "label": "扰动预算 / dB",
+      "type": "number",
+      "default": 42,
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "required": true,
+      "help": "值越大扰动越小越不可闻，但抗压缩能力越弱。论文默认 42。"
+    },
+    {
+      "name": "steps",
+      "label": "优化步数",
+      "type": "integer",
+      "default": 150,
+      "min": 10,
+      "max": 400,
+      "required": true,
+      "help": "嵌入时的梯度优化步数，论文默认 150。调小更快，但可能嵌不进去。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "朗读片段嵌入水印并自检",
+      "description": "输入为一段自然朗读语音。处理后得到加水印的音频与检测报告：原始音频的归一化余量为负（判为无水印），加水印后为正（判为有水印），两者听感无明显差别。",
+      "input": {
+        "src": "samples/a040_latentmark/input.wav",
+        "kind": "audio",
+        "label": "原始朗读语音"
+      },
+      "output": {
+        "src": "samples/a040_latentmark/output.wav",
+        "kind": "audio",
+        "label": "加水印后音频"
+      },
+      "parameters": {
+        "mode": "embed",
+        "codec_view": "snac_24",
+        "attack": "none",
+        "target_sdr": 42,
+        "steps": 150
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://119.3.237.70:8081/a040/process"
+  }
+}

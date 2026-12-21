@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "id": "a007_audioqr",
+  "title": "AudioQR 50 位神经音频水印",
+  "english": "AudioQR: Deep Neural Audio Watermarks For QR Code (IJCAI 2023)",
+  "category": "内容水印",
+  "summary": "把 50 位信息按每 8192 采样点（约 0.37 秒）分块重复嵌入语音，神经网络编码生成带水印音频，鲁棒解码器从保存后的 WAV 第一块读回 50 位并报告误码率与错位位置。",
+  "description": "论文：AudioQR: Deep Neural Audio Watermarks For QR Code（IJCAI 2023）。方法用端到端神经网络把 50 位载荷嵌入 8192 采样点一块的音频，每个完整块写入同一组比特；提取时只读取第一块的 50 位，是面向“音频里藏 QR 码/多比特信息”的多比特水印。适用范围：任意常见音频（服务端会转单声道、重采样到 22.05 kHz、16 位 PCM；至少 8192 采样点≈0.37 秒；超过 30 秒截断），输出为 22.05 kHz 单声道 WAV。效果限制：当前为组员自训的 6,000 步权重，在 12 条 LJSpeech 训练、14 条留出语音的批量测试上无误码率为 10.23%（8,400 位），50 位整串恢复 0/168；样例语音第一块读回 44/50 位（误码 12%）。因此本版本适合展示“写入—提取—误码/错位”的完整链路，尚不能稳定恢复完整载荷或扫码；且提取只反映第一块信号，不能据此判断整段音频是否含水印。耗时与资源：CPU 即可推理，单次嵌入约 1–2 秒、提取 <1 秒，但每次请求含 Python 启动，整体约 6–12 秒；CUDA 可用时更快。取消请求：前端取消只断开浏览器请求，服务端已启动的推理会跑完，结果不返回。文件保留：结果保存在服务端 outputs/ 目录，服务启动时清理超过 24 小时的旧结果，不提供长期存储。",
+  "team": "第A003-007-040组 · 龚让 / 朱雨东",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CPU/GPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "音频文件",
+      "kind": "audio",
+      "accept": [
+        "audio/*"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "处理方式",
+      "type": "select",
+      "default": "embed",
+      "required": true,
+      "options": [
+        {
+          "value": "embed",
+          "label": "写入 50 位水印并自检"
+        },
+        {
+          "value": "extract",
+          "label": "仅提取第一块 50 位"
+        }
+      ],
+      "help": "写入会把同一组 50 位重复写进每个完整块，随后对保存后的音频重新提取并给出错位位置；提取只读第一块。"
+    },
+    {
+      "name": "bits",
+      "label": "50 位载荷（仅写入时使用）",
+      "type": "text",
+      "default": "11010001111100100000000010110010010100011101101010",
+      "required": false,
+      "max_length": 50,
+      "help": "必须恰好 50 个 0/1 字符。默认值即样例使用的载荷，写入后可对照自检的提取结果与误码率。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "LJSpeech 留出语音写入 50 位并提取自检",
+      "description": "输入为未参与训练的 LJSpeech 语音片段（约 7 秒，22.05 kHz 单声道 WAV）。写入后每个完整块写入同一组 50 位；对输出重新提取，第一块读回 44/50 位正确，错 6 位（误码率 12%），错位位置在报告中逐位列出。",
+      "input": {
+        "src": "samples/a007_audioqr/input.wav",
+        "kind": "audio",
+        "label": "原始语音（LJSpeech 留出片段）"
+      },
+      "output": {
+        "src": "samples/a007_audioqr/output.wav",
+        "kind": "audio",
+        "label": "带水印语音（22.05 kHz WAV）"
+      },
+      "parameters": {
+        "mode": "embed",
+        "bits": "11010001111100100000000010110010010100011101101010"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://119.3.237.70:8081/a007/process"
+  }
+}

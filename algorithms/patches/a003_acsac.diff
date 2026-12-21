@@ -1,0 +1,600 @@
+--- a/inference.py
++++ b/inference.py
+@@ -1,102 +1,103 @@
+-import copy
+-import os
+-import pickle
+-import random
+-import sys
+-from pathlib import Path
+-from typing import Dict, Optional, Tuple
+-
+-import cv2
+-import librosa
+-import numpy as np
+-import soundfile as sf
+-import torch
+-import torch.nn as nn
+-import torchaudio
+-import yaml
+-from matplotlib import pyplot as plt
+-from resemblyzer import VoiceEncoder, preprocess_wav
+-from scipy.signal import lfilter
+-from torch import Tensor
+-from data_utils import file2mel, mel2wav, mel_load, normalize, denormalize
+-from model_autovc import get_embed, pad_seq
+-from parameters import args
+-
+-sys.path.append('SV2TTS')
+-from encoder import inference as sv2_encoder
+-from synthesizer.inference import Synthesizer
+-from vocoder import inference as vocoder
+-
+-# def chous_infer(src_path, tgt_mel, out_path:str):
+-def chous_infer(src_path, tgt_path, out_path, model, attr):
+-
+-    src_mel = file2mel(src_path,
+-                       args.sample_rate,
+-                       args.preemph,
+-                       args.n_fft,
+-                       args.hop_length,
+-                       args.win_length,
+-                       args.n_mels,
+-                       args.ref_db,
+-                       args.max_db,
+-                       args.top_db)
+-
+-    tgt_mel = mel_load(tgt_path).T
+-    src_mel = normalize(src_mel, attr)
+-    tgt_mel = normalize(tgt_mel, attr)
+-    src_mel = torch.from_numpy(src_mel).T.unsqueeze(0).to('cuda')
+-    tgt_mel = torch.from_numpy(tgt_mel).T.unsqueeze(0).to('cuda')
+-
+-    with torch.no_grad():
+-        out_mel = model.inference(src_mel, tgt_mel)
+-        out_mel = out_mel.squeeze(0).T
+-
+-    out_mel = denormalize(out_mel.data.cpu().numpy(), attr)
+-    out_wav = mel2wav(out_mel,
+-                      args.sample_rate,
+-                      args.preemph,
+-                      args.n_fft,
+-                      args.hop_length,
+-                      args.win_length,
+-                      args.n_mels,
+-                      args.ref_db,
+-                      args.max_db,
+-                      args.top_db
+-                      )
+-
+-    sf.write(out_path, out_wav, args.sample_rate)
+-
+-
+-
+-def autovc_infer(src_path, tgt_path, out_path, model, vocoder, wav2mel):
+-
+-    tgt_mel, tgt_sr = torchaudio.load(tgt_path)
+-    tgt_mel = wav2mel(tgt_mel, tgt_sr).to('cuda')
+-    tgt_emb = get_embed(model.speaker_encoder, tgt_mel)
+-    src, src_sr = torchaudio.load(src_path)
+-    src_mel = wav2mel(src, src_sr).to('cuda')
+-    src_emb = get_embed(model.speaker_encoder, src_mel)
+-    src_mel, len_pad = pad_seq(src_mel)
+-    src_mel = src_mel[None, :]
+-
+-    with torch.no_grad():
+-      _, mel, _ = model(src_mel, src_emb, tgt_emb)
+-      mel = mel[0, :, :] if len_pad == 0 else mel[0, :-len_pad, :]
+-      wav = vocoder.generate([mel])[0].data.cpu().numpy()
+-
+-    sf.write(out_path, wav.astype(np.float32), wav2mel.sample_rate)
+-
+-
+-def sv2_infer(text, tgt_path, out_path, sv2_encoder, synthesizer, vocoder):
+-
+-    pre_wav = sv2_encoder.preprocess_wav(tgt_path)
+-    tgt_emb = sv2_encoder.embed_utterance(pre_wav)
+-    texts = [text]
+-    embeds = [tgt_emb]
+-    specs = synthesizer.synthesize_spectrograms(texts, embeds)
+-    spec = specs[0]
+-    generated_wav = vocoder.infer_waveform(spec)
+-    generated_wav = np.pad(generated_wav, (0, synthesizer.sample_rate), mode="constant")
+-    generated_wav = sv2_encoder.preprocess_wav(generated_wav)
+-
++import copy
++import os
++import pickle
++import random
++import sys
++from pathlib import Path
++from typing import Dict, Optional, Tuple
++
++import cv2
++import librosa
++import numpy as np
++import soundfile as sf
++import torch
++import torch.nn as nn
++import torchaudio
++import yaml
++from matplotlib import pyplot as plt
++from resemblyzer import VoiceEncoder, preprocess_wav
++from scipy.signal import lfilter
++from torch import Tensor
++from data_utils import file2mel, mel2wav, mel_load, normalize, denormalize
++from model_autovc import get_embed, pad_seq
++from parameters import args
++
++sys.path.append('SV2TTS')
++from encoder import inference as sv2_encoder
++from synthesizer.inference import Synthesizer
++from vocoder import inference as vocoder
++
++# def chous_infer(src_path, tgt_mel, out_path:str):
++def chous_infer(src_path, tgt_path, out_path, model, attr):
++
++    src_mel = file2mel(src_path,
++                       args.sample_rate,
++                       args.preemph,
++                       args.n_fft,
++                       args.hop_length,
++                       args.win_length,
++                       args.n_mels,
++                       args.ref_db,
++                       args.max_db,
++                       args.top_db)
++
++    tgt_mel = mel_load(tgt_path).T
++    src_mel = normalize(src_mel, attr)
++    tgt_mel = normalize(tgt_mel, attr)
++    device = next(model.parameters()).device
++    src_mel = torch.from_numpy(src_mel).T.unsqueeze(0).to(device)
++    tgt_mel = torch.from_numpy(tgt_mel).T.unsqueeze(0).to(device)
++
++    with torch.no_grad():
++        out_mel = model.inference(src_mel, tgt_mel)
++        out_mel = out_mel.squeeze(0).T
++
++    out_mel = denormalize(out_mel.data.cpu().numpy(), attr)
++    out_wav = mel2wav(out_mel,
++                      args.sample_rate,
++                      args.preemph,
++                      args.n_fft,
++                      args.hop_length,
++                      args.win_length,
++                      args.n_mels,
++                      args.ref_db,
++                      args.max_db,
++                      args.top_db
++                      )
++
++    sf.write(out_path, out_wav, args.sample_rate)
++
++
++
++def autovc_infer(src_path, tgt_path, out_path, model, vocoder, wav2mel):
++
++    tgt_mel, tgt_sr = torchaudio.load(tgt_path)
++    tgt_mel = wav2mel(tgt_mel, tgt_sr).to(torch.device(args.device if (args.device != 'cpu' and torch.cuda.is_available()) else 'cpu'))
++    tgt_emb = get_embed(model.speaker_encoder, tgt_mel)
++    src, src_sr = torchaudio.load(src_path)
++    src_mel = wav2mel(src, src_sr).to(torch.device(args.device if (args.device != 'cpu' and torch.cuda.is_available()) else 'cpu'))
++    src_emb = get_embed(model.speaker_encoder, src_mel)
++    src_mel, len_pad = pad_seq(src_mel)
++    src_mel = src_mel[None, :]
++
++    with torch.no_grad():
++      _, mel, _ = model(src_mel, src_emb, tgt_emb)
++      mel = mel[0, :, :] if len_pad == 0 else mel[0, :-len_pad, :]
++      wav = vocoder.generate([mel])[0].data.cpu().numpy()
++
++    sf.write(out_path, wav.astype(np.float32), wav2mel.sample_rate)
++
++
++def sv2_infer(text, tgt_path, out_path, sv2_encoder, synthesizer, vocoder):
++
++    pre_wav = sv2_encoder.preprocess_wav(tgt_path)
++    tgt_emb = sv2_encoder.embed_utterance(pre_wav)
++    texts = [text]
++    embeds = [tgt_emb]
++    specs = synthesizer.synthesize_spectrograms(texts, embeds)
++    spec = specs[0]
++    generated_wav = vocoder.infer_waveform(spec)
++    generated_wav = np.pad(generated_wav, (0, synthesizer.sample_rate), mode="constant")
++    generated_wav = sv2_encoder.preprocess_wav(generated_wav)
++
+     sf.write(out_path, generated_wav.astype(np.float32), synthesizer.sample_rate)
+\ No newline at end of file
+--- a/data_utils.py
++++ b/data_utils.py
+@@ -1,142 +1,142 @@
+-import copy
+-import librosa
+-import numpy as np
+-import os
+-import pickle
+-import soundfile as sf
+-import torch
+-import torch.nn as nn
+-import yaml
+-
+-from resemblyzer import VoiceEncoder, preprocess_wav
+-from scipy.signal import lfilter
+-from typing import Dict, Optional, Tuple
+-from model_chous import AdaInVC
+-from parameters import args
+-
+-def inv_mel_matrix(sample_rate: int, n_fft: int, n_mels: int) -> np.array:
+-    m = librosa.filters.mel(sample_rate, n_fft, n_mels)
+-    p = np.matmul(m, m.T)
+-    d = [1.0 / x if np.abs(x) > 1e-8 else x for x in np.sum(p, axis=0)]
+-
+-    return np.matmul(m.T, np.diag(d))
+-
+-
+-def normalize(mel: np.array, attr: Dict) -> np.array:
+-    mean, std = attr["mean"], attr["std"]
+-    mel = (mel - mean) / std
+-
+-    return mel
+-
+-
+-def denormalize(mel: np.array, attr: Dict) -> np.array:
+-    mean, std = attr["mean"], attr["std"]
+-    mel = mel * std + mean
+-
+-    return mel
+-
+-
+-def file2mel(
+-    audio_path: str,
+-    sample_rate: int,
+-    preemph: float,
+-    n_fft: int,
+-    hop_length: int,
+-    win_length: int,
+-    n_mels: int,
+-    ref_db: float,
+-    max_db: float,
+-    top_db: float
+-) -> np.array:
+-    wav, _ = librosa.load(audio_path, sr=sample_rate)
+-    wav = np.append(wav[0], wav[1:] - preemph * wav[:-1])
+-    linear = librosa.stft(y=wav, n_fft=n_fft, hop_length=hop_length, win_length=win_length)
+-    mag = np.abs(linear)
+-    mel_basis = librosa.filters.mel(sample_rate, n_fft, n_mels)
+-    mel = np.dot(mel_basis, mag)
+-
+-    mel = 20 * np.log10(np.maximum(1e-5, mel))
+-    mel = np.clip((mel - ref_db + max_db) / max_db, 1e-8, 1)
+-    mel = mel.T.astype(np.float32)
+-
+-    return mel
+-
+-
+-def mel2wav(
+-    mel: np.array,
+-    sample_rate: int,
+-    preemph: float,
+-    n_fft: int,
+-    hop_length: int,
+-    win_length: int,
+-    n_mels: int,
+-    ref_db: float,
+-    max_db: float,
+-    top_db: float,
+-) -> np.array:
+-    mel = mel.T
+-    mel = (np.clip(mel, 0, 1) * max_db) - max_db + ref_db
+-    mel = np.power(10.0, mel * 0.05)
+-
+-    inv_mat = inv_mel_matrix(sample_rate, n_fft, n_mels)
+-    mag = np.dot(inv_mat, mel)
+-    wav = griffin_lim(mag, hop_length, win_length, n_fft)
+-    wav = lfilter([1], [1, -preemph], wav)
+-
+-    return wav.astype(np.float32)
+-
+-
+-def griffin_lim(
+-    spect: np.array,
+-    hop_length: int,
+-    win_length: int,
+-    n_fft: int,
+-    n_iter: Optional[int] = 100,
+-) -> np.array:
+-    X_best = copy.deepcopy(spect)
+-    for _ in range(n_iter):
+-        X_t = librosa.istft(X_best, hop_length, win_length, window="hann")
+-        est = librosa.stft(X_t, n_fft, hop_length, win_length)
+-        phase = est / np.maximum(1e-8, np.abs(est))
+-        X_best = spect * phase
+-    X_t = librosa.istft(X_best, hop_length, win_length, window="hann")
+-    y = np.real(X_t)
+-
+-    return y
+-
+-
+-def load_model(model_dir: str) -> Tuple[nn.Module, Dict, Dict, str]: # load Chou's model
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
+-    attr_path = os.path.join(model_dir, "attr.pkl")
+-    cfg_path = os.path.join(model_dir, "config.yaml")
+-    model_path = os.path.join(model_dir, "model.ckpt")
+-
+-    attr = pickle.load(open(attr_path, "rb"))
+-    config = yaml.safe_load(open(cfg_path, "r"))
+-    model = AdaInVC(config["model"]).to(device)
+-    model.load_state_dict(torch.load(model_path))
+-
+-    return model, config, attr, device
+-
+-
+-def mel_load(voice_path):
+-    mel = file2mel(voice_path,
+-                   args.sample_rate,
+-                   args.preemph,
+-                   args.n_fft,
+-                   args.hop_length,
+-                   args.win_length,
+-                   args.n_mels,
+-                   args.ref_db,
+-                   args.max_db,
+-                   args.top_db)
+-
+-    mel = mel.T
+-
+-    return mel
+-
+-
+-def plot_mel(mel):
+-    plt.figure(figsize=(25, 10))
+-    librosa.display.specshow(mel, x_axis="s", y_axis="mel", sr= args.sample_rate, hop_length=  rgs.hop_length)
+-    plt.colorbar(format="%+2.f")
++import copy
++import librosa
++import numpy as np
++import os
++import pickle
++import soundfile as sf
++import torch
++import torch.nn as nn
++import yaml
++
++from resemblyzer import VoiceEncoder, preprocess_wav
++from scipy.signal import lfilter
++from typing import Dict, Optional, Tuple
++from model_chous import AdaInVC
++from parameters import args
++
++def inv_mel_matrix(sample_rate: int, n_fft: int, n_mels: int) -> np.array:
++    m = librosa.filters.mel(sr=sample_rate, n_fft=n_fft, n_mels=n_mels)
++    p = np.matmul(m, m.T)
++    d = [1.0 / x if np.abs(x) > 1e-8 else x for x in np.sum(p, axis=0)]
++
++    return np.matmul(m.T, np.diag(d))
++
++
++def normalize(mel: np.array, attr: Dict) -> np.array:
++    mean, std = attr["mean"], attr["std"]
++    mel = (mel - mean) / std
++
++    return mel
++
++
++def denormalize(mel: np.array, attr: Dict) -> np.array:
++    mean, std = attr["mean"], attr["std"]
++    mel = mel * std + mean
++
++    return mel
++
++
++def file2mel(
++    audio_path: str,
++    sample_rate: int,
++    preemph: float,
++    n_fft: int,
++    hop_length: int,
++    win_length: int,
++    n_mels: int,
++    ref_db: float,
++    max_db: float,
++    top_db: float
++) -> np.array:
++    wav, _ = librosa.load(audio_path, sr=sample_rate)
++    wav = np.append(wav[0], wav[1:] - preemph * wav[:-1])
++    linear = librosa.stft(y=wav, n_fft=n_fft, hop_length=hop_length, win_length=win_length)
++    mag = np.abs(linear)
++    mel_basis = librosa.filters.mel(sr=sample_rate, n_fft=n_fft, n_mels=n_mels)
++    mel = np.dot(mel_basis, mag)
++
++    mel = 20 * np.log10(np.maximum(1e-5, mel))
++    mel = np.clip((mel - ref_db + max_db) / max_db, 1e-8, 1)
++    mel = mel.T.astype(np.float32)
++
++    return mel
++
++
++def mel2wav(
++    mel: np.array,
++    sample_rate: int,
++    preemph: float,
++    n_fft: int,
++    hop_length: int,
++    win_length: int,
++    n_mels: int,
++    ref_db: float,
++    max_db: float,
++    top_db: float,
++) -> np.array:
++    mel = mel.T
++    mel = (np.clip(mel, 0, 1) * max_db) - max_db + ref_db
++    mel = np.power(10.0, mel * 0.05)
++
++    inv_mat = inv_mel_matrix(sample_rate, n_fft, n_mels)
++    mag = np.dot(inv_mat, mel)
++    wav = griffin_lim(mag, hop_length, win_length, n_fft)
++    wav = lfilter([1], [1, -preemph], wav)
++
++    return wav.astype(np.float32)
++
++
++def griffin_lim(
++    spect: np.array,
++    hop_length: int,
++    win_length: int,
++    n_fft: int,
++    n_iter: Optional[int] = 100,
++) -> np.array:
++    X_best = copy.deepcopy(spect)
++    for _ in range(n_iter):
++        X_t = librosa.istft(X_best, hop_length=hop_length, win_length=win_length, window="hann")
++        est = librosa.stft(X_t, n_fft=n_fft, hop_length=hop_length, win_length=win_length)
++        phase = est / np.maximum(1e-8, np.abs(est))
++        X_best = spect * phase
++    X_t = librosa.istft(X_best, hop_length=hop_length, win_length=win_length, window="hann")
++    y = np.real(X_t)
++
++    return y
++
++
++def load_model(model_dir: str) -> Tuple[nn.Module, Dict, Dict, str]: # load Chou's model
++    device = "cuda" if (torch.cuda.is_available() and torch.cuda.device_count() > 0) else "cpu"
++    attr_path = os.path.join(model_dir, "attr.pkl")
++    cfg_path = os.path.join(model_dir, "config.yaml")
++    model_path = os.path.join(model_dir, "model.ckpt")
++
++    attr = pickle.load(open(attr_path, "rb"))
++    config = yaml.safe_load(open(cfg_path, "r"))
++    model = AdaInVC(config["model"]).to(device)
++    model.load_state_dict(torch.load(model_path, map_location=device))
++
++    return model, config, attr, device
++
++
++def mel_load(voice_path):
++    mel = file2mel(voice_path,
++                   args.sample_rate,
++                   args.preemph,
++                   args.n_fft,
++                   args.hop_length,
++                   args.win_length,
++                   args.n_mels,
++                   args.ref_db,
++                   args.max_db,
++                   args.top_db)
++
++    mel = mel.T
++
++    return mel
++
++
++def plot_mel(mel):
++    plt.figure(figsize=(25, 10))
++    librosa.display.specshow(mel, x_axis="s", y_axis="mel", sr= args.sample_rate, hop_length=  rgs.hop_length)
++    plt.colorbar(format="%+2.f")
+--- a/defense.py
++++ b/defense.py
+@@ -65,7 +65,8 @@
+     delta_Qd_best, delta_QI_best = 0, 0
+     win_num = args.b_num if not args.system == 'autovc' else args.b_num-2 # AutoVC automatically trim high frequency thus do not have to search the top 2 window
+ 
+-    for epoch in range(win_num): # iterate over all frequency windows
++    max_epochs = int(getattr(args, "max_epochs", win_num) or win_num)
++    for epoch in range(min(win_num, max_epochs)): # iterate over all frequency windows
+         fsen_list = []
+ 
+         for i in reversed(range(win_num)):
+@@ -128,6 +129,9 @@
+             print("****************************************************************************")
+ 
+         fsen_list.sort(key=lambda x: x[2], reverse=True) # sort the frequency-method pairs by frequency sensitivity
++        if not fsen_list:   # all windows already searched / blocked by overlap
++            print('No available window remains, search stops.')
++            break
+         win_i, mask_i, fs, delta_Qd_best, delta_QI_best = fsen_list[0]  # get meta information
+ 
+         if fs > 0:
+--- a/parameters.py
++++ b/parameters.py
+@@ -1,37 +1,42 @@
+-import argparse
+-
+-'''
+-Audio params
+-'''
+-parser = argparse.ArgumentParser(description='Parameters for audio processing')
+-parser.add_argument('--sample_rate', type=int, default=24000, help='Sample rate.')
+-parser.add_argument('--preemph', type=float, default=0.97, help='Preemphasis.')
+-parser.add_argument('--n_fft', type=int, default=2048, help='Number of FFTs.')
+-parser.add_argument('--hop_length', type=int, default=300, help='Hop length.')
+-parser.add_argument('--win_length', type=int, default=1200, help='Window length.')
+-parser.add_argument('--n_mels', type=int, default=512, help='Number of Mel filters.')
+-parser.add_argument('--ref_db', type=float, default=20.0, help='Reference dB.')
+-parser.add_argument('--max_db', type=float, default=100.0, help='Max dB.')
+-parser.add_argument('--top_db', type=float, default=15.0, help='Top dB.')
+-parser.add_argument('--n_iter', type=int, default=100, help='Number of iterations for griffin_lim.')
+-
+-'''
+-Defense params
+-'''
+-parser.add_argument('--ksize', type=int, default=11, help='kernel size for GB-Mask.')
+-parser.add_argument('--std', type=float, default=1.5, help='standard deviation for GB-Mask.')
+-parser.add_argument('--eps', type=float, default=0.1, help='eps for noise clipping.')
+-parser.add_argument('--thres', type=float, default=0.683, help='The config of Resembylzer.')
+-parser.add_argument('--spk_m', type=bool, default=False, help='Whether apply speaker mask.')
+-parser.add_argument('--distribution', type=str, default='G', help='Distribution of the noise.')
+-parser.add_argument('--b_num', type=int, default='16', help='Block num for the spectrogram.')
+-parser.add_argument('--tau_d', type=float, default='0.06', help='threshold for sample distribution.')
+-parser.add_argument('--rou', type=float, default='0.02', help='relax bounds.')
+-parser.add_argument('--sid', type=str, default='005', help='sample id.')
+-parser.add_argument('--system', type=str, default='chou', help='name if the synthetic system.')
+-parser.add_argument('--device', type=str, default='cuda', help='device name.')
+-parser.add_argument('--repeat', type=int, default='5', help='repeat time of speech synthesis (to overcome the effects of the randomness.')
+-parser.add_argument('--spk_id', type=str, default='p287', help='Thg speaker id of VCTK dataset.')
+-parser.add_argument('--load_es', action='store_true', default=False, help='Load pre calculated speaker embedding.')
+-
+-args = parser.parse_args()
+\ No newline at end of file
++import argparse
++
++'''
++Audio params
++'''
++parser = argparse.ArgumentParser(description='Parameters for audio processing')
++parser.add_argument('--sample_rate', type=int, default=24000, help='Sample rate.')
++parser.add_argument('--preemph', type=float, default=0.97, help='Preemphasis.')
++parser.add_argument('--n_fft', type=int, default=2048, help='Number of FFTs.')
++parser.add_argument('--hop_length', type=int, default=300, help='Hop length.')
++parser.add_argument('--win_length', type=int, default=1200, help='Window length.')
++parser.add_argument('--n_mels', type=int, default=512, help='Number of Mel filters.')
++parser.add_argument('--ref_db', type=float, default=20.0, help='Reference dB.')
++parser.add_argument('--max_db', type=float, default=100.0, help='Max dB.')
++parser.add_argument('--top_db', type=float, default=15.0, help='Top dB.')
++parser.add_argument('--n_iter', type=int, default=100, help='Number of iterations for griffin_lim.')
++
++'''
++Defense params
++'''
++parser.add_argument('--ksize', type=int, default=11, help='kernel size for GB-Mask.')
++parser.add_argument('--std', type=float, default=1.5, help='standard deviation for GB-Mask.')
++parser.add_argument('--eps', type=float, default=0.1, help='eps for noise clipping.')
++parser.add_argument('--thres', type=float, default=0.683, help='The config of Resembylzer.')
++parser.add_argument('--spk_m', type=bool, default=False, help='Whether apply speaker mask.')
++parser.add_argument('--distribution', type=str, default='G', help='Distribution of the noise.')
++parser.add_argument('--b_num', type=int, default='16', help='Block num for the spectrogram.')
++parser.add_argument('--tau_d', type=float, default='0.06', help='threshold for sample distribution.')
++parser.add_argument('--rou', type=float, default='0.02', help='relax bounds.')
++parser.add_argument('--sid', type=str, default='005', help='sample id.')
++parser.add_argument('--system', type=str, default='chou', help='name if the synthetic system.')
++parser.add_argument('--device', type=str, default='cuda', help='device name.')
++parser.add_argument('--repeat', type=int, default='5', help='repeat time of speech synthesis (to overcome the effects of the randomness.')
++parser.add_argument('--max_epochs', type=int, default=0, help='max search rounds (0 = search all windows).')
++parser.add_argument('--tau', type=float, default=None, help='alias of --tau_d (the README example uses --tau).')
++parser.add_argument('--spk_id', type=str, default='p287', help='Thg speaker id of VCTK dataset.')
++parser.add_argument('--load_es', action='store_true', default=False, help='Load pre calculated speaker embedding.')
++
++args = parser.parse_args()
++# `--tau` is just an alias of `--tau_d` (the README example passes --tau by mistake)
++if getattr(args, 'tau', None) is not None:
++    args.tau_d = args.tau

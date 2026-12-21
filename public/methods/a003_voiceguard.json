@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "a003_voiceguard",
+  "title": "SampleMask 语音主动防御（抵抗语音克隆）",
+  "english": "Protecting Your Voice from Speech Synthesis Attacks (ACSAC 2023) · SampleMask",
+  "category": "主动防御",
+  "summary": "在人耳可接受的失真预算内，搜索并改写频谱上最敏感的几个频窗，让攻击者用你的声音合成的克隆语音与你不像，同时原始录音仍可正常使用。",
+  "description": "论文：Protecting Your Voice from Speech Synthesis Attacks（ACSAC 2023，Distinguished Paper Award）。方法把语谱图沿频率切成若干频窗，逐个尝试 Zero / AN / GB 三种掩码，用替代模型（Chou's AdaIN-VC）合成后再用 Resemblyzer 计算相似度，按「频率敏感度」贪心地选出最值得改的频窗组合（SampleMask），最后把改写后的谱图用 Griffin-Lim 还原成音频。适用范围：16 kHz 以上的单人语音（建议 2–10 秒），输入会被转成单声道，超过 10 秒的部分被截断。效果限制：防御效果取决于替代模型，换一种语音合成系统效果会打折扣；失真预算 tau_d 越小越不可闻但防御越弱；轮数少时相似度可能仍高于判定阈值 0.683。耗时与资源：算法是搜索式的，每轮 48 个候选，每个候选需 1 次 Griffin-Lim 重建 + 1 次合成 + 1 次相似度比对；需要 GPU。7 秒音频默认 2 轮：本机 RTX 4060 约 6–7 分钟（1 轮约 3.5 分钟），华为云 T4 实测约 8 分钟（1 轮约 3–4 分钟）；10 秒音频更久。因 Griffin-Lim 初始相位随机，repeat=1 时每次运行选出的掩码与最终相似度会有波动（本机一轮 0.605、云上一轮 0.700，均未绕开阈值的情况需增大 rounds 或 repeat）。取消请求：前端取消等待只会中断浏览器侧请求，服务端已开始的搜索仍会跑完，结果不返回。文件保留：结果保存在服务端 outputs/ 目录，保留 24 小时后由服务在下次启动时清理，不提供长期存储。",
+  "team": "第A003-007-040组 · 龚让 / 朱雨东",
+  "version": "1.0.0",
+  "runtime": "算法服务 · GPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "待保护的语音",
+      "kind": "audio",
+      "accept": [
+        "audio/*"
+      ],
+      "required": true,
+      "max_mb": 25
+    },
+    {
+      "name": "content_file",
+      "label": "驱动内容语音（可选，默认用内置样例）",
+      "kind": "audio",
+      "accept": [
+        "audio/*"
+      ],
+      "required": false,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "rounds",
+      "label": "搜索轮数",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "max": 16,
+      "required": true,
+      "help": "每轮按频率敏感度贪心选出一个频窗并改写。轮数越多防御越强、耗时线性增加；7 秒音频本机 1 轮约 3.5 分钟 / 2 轮约 7 分钟，云上 T4 约 4 / 8 分钟。"
+    },
+    {
+      "name": "repeat",
+      "label": "每次候选的合成次数",
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 5,
+      "required": true,
+      "help": "论文默认 5（为消除随机性取平均）。演示建议 1，耗时与合成次数成正比。"
+    },
+    {
+      "name": "tau_d",
+      "label": "失真容限 τd",
+      "type": "number",
+      "default": 0.06,
+      "min": 0.02,
+      "max": 0.2,
+      "step": 0.01,
+      "required": true,
+      "help": "保护后语音与原声的相似度下降上限。越小越听不出差别，但防御越弱；论文示例用 0.06。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "对一段 VCTK 说话人语音做主动防御",
+      "description": "输入为 VCTK p287 的一段朗读（4 秒）。处理后会得到改写后的音频与防御效果报告：Chou's AdaIN-VC 用它合成出的克隆语音与本人的 Resemblyzer 相似度由 0.745 降到 0.605，越过 0.683 的判定阈值，攻击由成功变为失败；改写只改了 2 个频窗，原声仍可正常使用。",
+      "input": {
+        "src": "samples/a003_voiceguard/input.wav",
+        "kind": "audio",
+        "label": "待保护的语音"
+      },
+      "output": {
+        "src": "samples/a003_voiceguard/output.wav",
+        "kind": "audio",
+        "label": "保护后音频"
+      },
+      "parameters": {
+        "rounds": 2,
+        "repeat": 1,
+        "tau_d": 0.06
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://119.3.237.70:8081/a003/process"
+  }
+}
