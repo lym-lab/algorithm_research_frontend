@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "group_xx_aware",
+  "title": "AWARE：抗编辑对抗语音水印",
+  "english": "AWARE: Audio Watermarking with Adversarial Resistance to Edits",
+  "category": "内容水印",
+  "summary": "在 1–4 kHz 时频域逐样本优化嵌入 20 位对抗水印，由冻结的随机卷积检测器盲检出，对幅度编辑、MP3 压缩与重采样较鲁棒。",
+  "description": "复现 AWARE: Audio Watermarking with Adversarial Resistance to Edits（Pavlović et al., arXiv:2510.17512, 2025，作者仓库 deepmark/aware）。输入统一重采样至 16 kHz，在 1–4 kHz 频带逐样本优化 STFT 幅度（400 次迭代、6 dB 容差）写入 20 位载荷；检测器为随机初始化后冻结的卷积网络，无预训练权重。每个任务在服务端保存约 7 MB 检测器权重（detector.pt），验证时重建同一检测器盲检出，无需原始音频。输入 0.5–30 秒语音（wav / mp3 / m4a / flac / ogg，≤20 MB）；输出 16 kHz 单声道 WAV 与 JSON 处理报告，报告含期望/解码比特、比特错误、检测置信度、PESQ/STOI 与耗时。限制：seed 决定检测器初始化与留空时的载荷生成，换 seed 等于换检测器、同一载荷需用相同 seed 生成并检测；耗时约 15–30 秒，明显慢于 MelShield 与 POP；原始未嵌入音频经同一检测器的比特错误接近随机（约 50%）。",
+  "team": "A015、A034、A112",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CUDA GPU",
+  "inputs": [
+    { "name": "audio", "label": "原始语音", "kind": "audio", "accept": ["audio/*"], "required": true, "max_mb": 20 }
+  ],
+  "parameters": [
+    { "name": "bits", "label": "载荷（20 位 0/1 字符串，可选）", "type": "text", "default": "", "max_length": 20, "required": false, "help": "留空时由 seed 随机生成固定 20 位载荷。" },
+    { "name": "seed", "label": "随机种子 seed", "type": "integer", "default": 1234, "min": 0, "required": true, "help": "决定检测器初始化（随机后冻结）与 bits 留空时的载荷生成；换 seed 等于换检测器。" }
+  ],
+  "examples": [
+    {
+      "title": "9.66 秒英文语音的 AWARE 盲检水印",
+      "description": "输入为 LJSpeech LJ001-0001（9.66 秒）。左：原始语音；右：AWARE 保护后音频（16 kHz 单声道，seed=1234）。实测载荷 11100100001010101110 盲检 0/20 比特错误、检测置信度 0.9994，PESQ 4.313、STOI 0.9847；未嵌入的原始音频经同一检测器接近随机错误。",
+      "input": { "src": "samples/group_xx_aware/input.wav", "kind": "audio", "label": "原始语音" },
+      "output": { "src": "samples/group_xx_aware/output.wav", "kind": "audio", "label": "AWARE 保护后语音" },
+      "parameters": { "seed": 1234 }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/api/process/aware" }
+}
