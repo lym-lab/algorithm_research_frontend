@@ -1,12 +1,12 @@
-# 第XX组：语音生成内容保护平台（MelShield / POP / AWARE）
+# A015、A034、A112：语音生成内容保护平台（MelShield / POP / AWARE）
 
-> 组号 `XX`、选题名称与成员 GitHub 用户名为占位信息，提交前请替换为实际值；PR 标题可随时在 GitHub PR 页面 Edit 修改。
+> 组号为 A015、A034、A112；选题名称与成员 GitHub 用户名为占位信息，提交前请替换为实际值；PR 标题可随时在 GitHub PR 页面 Edit 修改。
 
 ## 1. 小组与项目
 
 | 信息 | 本组填写 |
 | --- | --- |
-| 组号 | 第 XX 组（占位，提交前替换） |
+| 组号 | A015、A034、A112 |
 | 选题名称 | 语音生成内容保护平台：MelShield / POP / AWARE 三篇论文的复现与统一接入（占位，提交前可替换） |
 | 成员 | 黄蔚超（GitHub：[@wei12651](https://github.com/wei12651)）——统一平台 + MelShield；邵永冉（GitHub 用户名待补）——POP + AWARE |
 | 方法 ID | `group_xx_melshield`、`group_xx_pop`、`group_xx_aware` |

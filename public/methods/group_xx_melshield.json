@@ -6,7 +6,7 @@
   "category": "内容水印",
   "summary": "在生成语音的 Mel 频谱上叠加密钥驱动的扩频水印，再由 DiffWave 声码器合成含水印语音；支持 32 位载荷，验证为非盲。",
   "description": "复现 MelShield: Robust Mel-Domain Audio Watermarking for Provenance Attribution of AI Generated Synthesized Speech（ACISP 2026，作者仓库 RaynorYutongJin/Mel_Shield）。流程：原始语音转为 80 维 Mel，在 freq_start–freq_end（默认 20–55）号 Mel 频点按强度 alpha 叠加密钥 key 驱动的扩频水印，再送入冻结的 DiffWave LJSpeech 22.05 kHz 声码器合成波形，声码器权重不修改。输入 0.3–30 秒语音（wav / mp3 / m4a / flac / ogg，≤20 MB）；输出 22.05 kHz WAV 与 JSON 处理报告，报告含期望/解码比特、比特错误、PESQ/STOI 与耗时。限制：验证为非盲水印，解码需要保护时保存的干净 Mel 与同一密钥，不能仅凭音频盲检；PESQ 相对原始输入约 3.6，主要来自 DiffWave 重合成（水印自身约 4.25），强噪声下需提高 alpha（≥0.05）才能保持低比特错误。",
-  "team": "第XX组",
+  "team": "A015、A034、A112",
   "version": "1.0.0",
   "runtime": "算法服务 · CUDA GPU",
   "inputs": [

@@ -6,7 +6,7 @@
   "category": "主动防御",
   "summary": "发布前对语音叠加 L∞ 受限对抗扰动，降低 VITS 代理模型的 Mel 重构损失，干扰基于该语音的微调克隆；不携带载荷。",
   "description": "复现 Mitigating Unauthorized Speech Synthesis for Voice Protection（Zhang et al., LAMPS@CCS 2024, arXiv:2410.20742，作者仓库 wxzyd123/Pivotal_Objective_Perturbation）。目标与官方 protect.py 一致：对波形做符号梯度更新，最小化单说话人 VITS 代理模型（官方 LJSpeech 权重 pretrained_ljs.pth 的 posterior encoder + waveform decoder）对受保护音频的 Mel 重构损失。mode=POP 仅扰动固定首段补丁（8192 采样点，论文默认）；mode=ESP 扰动整段音频（约慢 5–7 倍、PESQ 约 1.25，仅作对照）。输入 0.5–20 秒语音（wav / mp3 / m4a / flac / ogg，≤20 MB）；输出 22.05 kHz WAV 与 JSON 处理报告，报告含代理重构损失、扰动 L∞、SNR、PESQ/STOI 与耗时。限制：无载荷，验证比较受保护音频与干净样本的代理 Mel 重构损失，损失更低即判定保护仍在；强压缩、重录或重采样可能洗掉扰动；文本、时长、对齐与 flow 不在梯度路径上。",
-  "team": "第XX组",
+  "team": "A015、A034、A112",
   "version": "1.0.0",
   "runtime": "算法服务 · CUDA GPU",
   "inputs": [
