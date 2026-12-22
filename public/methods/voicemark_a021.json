@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "voicemark_a021",
+  "title": "VoiceMark 语音水印与来源核验",
+  "english": "VoiceMark",
+  "category": "内容水印",
+  "team": "A021 · VoiceMark 小组",
+  "version": "1.0.0",
+  "runtime": "本机 CPU · 需启动水印服务",
+  "summary": "给语音写入 16 位编号，试听写入结果。上传待检录音可读回编号，并用登记表核对来源。",
+  "description": "Li 等，Interspeech 2025，VoiceMark: Zero-Shot Voice Cloning-Resistant Watermarking Approach Leveraging Speaker-Specific Latents。使用公开预训练模型。输入 2–30 秒 WAV，取第一声道并重采样至 16 kHz。仅检测时，读数本身不能证明归属。登记核验要求分数至少 0.01 且编号唯一全匹配。这里处理原音或已有克隆录音，不在线生成克隆。一次处理一条，取消等待不会中断已开始的推理。结果仅在内存中保留 15 分钟，最多 32 组，重启清空。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "语音 WAV（2–30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 8
+    }
+  ],
+  "parameters": [
+    {
+      "name": "action",
+      "label": "操作",
+      "type": "select",
+      "required": true,
+      "default": "embed",
+      "options": [
+        {
+          "value": "embed",
+          "label": "写入水印并回读"
+        },
+        {
+          "value": "detect",
+          "label": "只检测已有录音"
+        }
+      ],
+      "help": "初次使用先写入。下载水印 WAV 后重新上传，切换为只检测。"
+    },
+    {
+      "name": "bits",
+      "label": "16 位二进制编号",
+      "type": "text",
+      "max_length": 16,
+      "required": false,
+      "default": "0000100001000001",
+      "help": "写入时必填。检测时用于比较位数，不知道编号可清空。"
+    },
+    {
+      "name": "registry",
+      "label": "登记表（可选）",
+      "type": "textarea",
+      "required": false,
+      "default": "",
+      "max_length": 2000,
+      "help": "每个编号 16 位，空格或换行分隔，最多 100 个。相同编号出现多次时转人工复核。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "唯一匹配 · 16/16 位",
+      "description": "LibriSpeech 2300-131720-0041。点击“用样例试一试”再开始处理。本机回读 16/16 位，匹配登记表第 2 行。下载水印 WAV 后可以独立检测。",
+      "input": {
+        "src": "samples/voicemark_a021/original.wav",
+        "kind": "audio",
+        "label": "原音 · LibriSpeech"
+      },
+      "output": {
+        "src": "samples/voicemark_a021/marked.wav",
+        "kind": "audio",
+        "label": "VoiceMark 水印音"
+      },
+      "parameters": {
+        "action": "embed",
+        "bits": "0000100001000001",
+        "registry": "1011000010011111\n0000100001000001"
+      }
+    },
+    {
+      "title": "需要复核 · 14/16 位",
+      "description": "LibriSpeech 4507-16021-0051。试听同一句话写入前后的变化。本机回读 14/16 位，分数 0.9068，编号与两条登记记录均不完全相同，转人工复核。",
+      "input": {
+        "src": "samples/voicemark_a021/review_input.wav",
+        "kind": "audio",
+        "label": "原音 · LibriSpeech"
+      },
+      "output": {
+        "src": "samples/voicemark_a021/review_output.wav",
+        "kind": "audio",
+        "label": "VoiceMark 水印音"
+      },
+      "parameters": {
+        "action": "embed",
+        "bits": "1011000010011111",
+        "registry": "0000100001000001\n1011000010011111"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:7861/process"
+  }
+}
