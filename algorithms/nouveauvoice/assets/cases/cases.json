@@ -1,0 +1,23 @@
+[
+  {
+    "case_id": "case_01",
+    "speaker_id": "6930",
+    "transcript": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+    "duration_seconds": 3.505,
+    "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\assets\\cases\\case_01.wav"
+  },
+  {
+    "case_id": "case_02",
+    "speaker_id": "1320",
+    "transcript": "THE BEAR SHOOK HIS SHAGGY SIDES AND THEN A WELL KNOWN VOICE REPLIED",
+    "duration_seconds": 4.4,
+    "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\assets\\cases\\case_02.wav"
+  },
+  {
+    "case_id": "case_03",
+    "speaker_id": "5639",
+    "transcript": "IT IS THE ONLY AMENDS I ASK OF YOU FOR THE WRONG YOU HAVE DONE ME",
+    "duration_seconds": 4.12,
+    "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\assets\\cases\\case_03.wav"
+  }
+]

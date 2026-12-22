@@ -1,0 +1,81 @@
+{
+  "num_embeddings": 1000,
+  "sampling_temperature": 2.5,
+  "curve": [
+    {
+      "strength": 0,
+      "cosine_to_original": 0.7646436611436196,
+      "cosine_std": 0.09768740915833415,
+      "top5_similarity": 0.9963443347040215,
+      "mmd_to_original": 0.09826962516560378
+    },
+    {
+      "strength": 1,
+      "cosine_to_original": 0.7353730746895007,
+      "cosine_std": 0.10519254397612018,
+      "top5_similarity": 0.9855692016946869,
+      "mmd_to_original": 0.09868574810185449
+    },
+    {
+      "strength": 2,
+      "cosine_to_original": 0.710899587912548,
+      "cosine_std": 0.11250181019704114,
+      "top5_similarity": 0.9795968880465215,
+      "mmd_to_original": 0.103098913864756
+    },
+    {
+      "strength": 3,
+      "cosine_to_original": 0.6733476693450374,
+      "cosine_std": 0.12441166344542552,
+      "top5_similarity": 0.9735583346933192,
+      "mmd_to_original": 0.09813132191610408
+    },
+    {
+      "strength": 4,
+      "cosine_to_original": 0.6316556769989025,
+      "cosine_std": 0.13482679122791133,
+      "top5_similarity": 0.9689785464245575,
+      "mmd_to_original": 0.09204099895680085
+    },
+    {
+      "strength": 5,
+      "cosine_to_original": 0.5845940002287222,
+      "cosine_std": 0.14443260407930397,
+      "top5_similarity": 0.962250702337483,
+      "mmd_to_original": 0.08351863669522841
+    },
+    {
+      "strength": 6,
+      "cosine_to_original": 0.5393935100303814,
+      "cosine_std": 0.1480009221644055,
+      "top5_similarity": 0.9593213466700694,
+      "mmd_to_original": 0.07622964291576595
+    },
+    {
+      "strength": 7,
+      "cosine_to_original": 0.4982644464804514,
+      "cosine_std": 0.1535687290272326,
+      "top5_similarity": 0.954780641419244,
+      "mmd_to_original": 0.07138107071285282
+    },
+    {
+      "strength": 8,
+      "cosine_to_original": 0.46186000614915895,
+      "cosine_std": 0.1589924444151645,
+      "top5_similarity": 0.9514799972819946,
+      "mmd_to_original": 0.06732068262157609
+    }
+  ],
+  "prior_sample": {
+    "top5_similarity": 0.9524763838408933,
+    "mmd_to_original": 0.06792199891701467
+  },
+  "real": {
+    "top5_similarity": 0.8710049220954866
+  },
+  "gmm_baseline": {
+    "components": 16,
+    "top5_similarity": 0.6847072622549584,
+    "mmd_to_original": 0.0022911459678366386
+  }
+}
