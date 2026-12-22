@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "lwt_v3_audio",
+  "title": "音频盲水印 · V3 短句嵌入与提取",
+  "english": "Haar–DCT Blind Audio Watermark",
+  "category": "内容水印",
+  "summary": "为单声道 WAV 嵌入短句，或仅凭含水印的 WAV 读取文字并校验。",
+  "description": "基于 Mushtaq 等 ICRITO 2024 论文 Blind and Robust Watermarking Framework for Audio Signals 的部分复现，V3 自主采用分帧 Haar 低频投影、DCT 系数对和纠错重复编码。仅接受 44.1 kHz、单声道 PCM16 WAV，至少 21504 点。保持原长，变速或大幅裁剪可能导致提取失败。请先启动本机算法服务。",
+  "team": "第N045组 · 宋泽凯",
+  "version": "3.0.0",
+  "runtime": "本机 Python 3.13 · CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始或带水印的 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave"
+      ],
+      "required": true,
+      "max_mb": 4
+    }
+  ],
+  "parameters": [
+    {
+      "name": "action",
+      "label": "操作",
+      "type": "select",
+      "required": true,
+      "default": "embed",
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入短句"
+        },
+        {
+          "value": "extract",
+          "label": "独立提取"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "label": "嵌入短句",
+      "type": "text",
+      "default": "V3 答辩 1221",
+      "max_length": 22,
+      "help": "嵌入必填，最多 22 个 UTF-8 字节。提取时忽略此项。"
+    },
+    {
+      "name": "sync",
+      "label": "搜索起点",
+      "type": "boolean",
+      "default": true,
+      "help": "仅提取时使用，尝试 0 至 32 点偏移。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "真人朗读 · 14.84 秒",
+      "description": "Garth Comira 朗读，CC BY 4.0。试听前后时长，下载水印 WAV 后选择独立提取，验证能否读出 V3 答辩 1221。",
+      "input": {
+        "src": "samples/lwt_v3_audio/input.wav",
+        "kind": "audio",
+        "label": "朗读原音"
+      },
+      "output": {
+        "src": "samples/lwt_v3_audio/output.wav",
+        "kind": "audio",
+        "label": "嵌入后"
+      },
+      "parameters": {
+        "action": "embed",
+        "message": "V3 答辩 1221",
+        "sync": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process"
+  }
+}
