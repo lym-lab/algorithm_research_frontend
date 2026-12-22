@@ -1,16 +1,14 @@
-# 第 XX 组：语音匿名化（Speaker Anonymization）
+# A114 语音匿名化（Speaker Anonymization）
 
-> 待填写：请把本文件中的「第 XX 组」「成员待填」等占位内容替换为真实信息。
 
 ## 1. 小组与项目
 
 | 信息 | 本组填写 |
 | --- | --- |
-| 组号 | 第 XX 组 |
 | 选题名称 | 语音匿名化（Speaker Anonymization） |
-| 成员 | 成员待填：姓名、GitHub 用户名与分工 |
+| 成员 | 王思源 1120241558 |
 | 方法 ID | `speaker_anonymization` |
-| 本组仓库与提交分支 | https://github.com/wsy060314/algorithm_research_frontend ，分支 `submission` |
+| 本组仓库与提交分支 | https://github.com/wsy060314/algorithm_research_frontend ，分支 `distinguishable-speaker-anonymization` |
 
 本方法对上传的语音进行说话人匿名化：同时缩放基频（F0）与共振峰（Formant），
 在不破坏可懂度的前提下改变说话人声学特征，输出 WAV 音频。
