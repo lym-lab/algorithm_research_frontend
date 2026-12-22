@@ -13,7 +13,7 @@
 | 组号 | 第A021组 |
 | 课程选题 | A021 VoiceMark，零样本语音克隆后的水印恢复与来源归属 |
 | 组长 | 辛宏磊（[xhl123XHL352](https://github.com/xhl123XHL352)），水印写入与检测、音频编辑、来源核验 |
-| 组员 | 于瀚博，语音克隆、句式对照和音质评测 |
+| 组员 | 于瀚博（[Hamburger-yhb](https://github.com/Hamburger-yhb)），语音克隆、句式对照和音质评测 |
 | 方法 ID | `voicemark_a021` |
 | 课程前端 | [本组 Fork](https://github.com/xhl123XHL352/algorithm_research_frontend) · [提交分支 voicemark_submission](https://github.com/xhl123XHL352/algorithm_research_frontend/tree/voicemark_submission) · 基于[课程平台 bc0f399](https://github.com/lym-lab/algorithm_research_frontend/tree/bc0f3995608f42b1b225e087f8062287e32376b7) |
 
