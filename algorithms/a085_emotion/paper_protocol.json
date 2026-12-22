@@ -1,0 +1,72 @@
+{
+  "title": "Gu et al. SPSC 2024, Fig. 3, sections 3–4",
+  "mode": "target specification, not a training checkpoint",
+  "vpc_revision": "0ef5506911ca6dd142b6f713adf328051879336d",
+  "hifi_revision": "4769534d45265d52a904b850da5a622601885777",
+  "b5_tag": "hifigan_bn_tdnnf_wav2vec2_vq_48_v1",
+  "b5_local_sha256": "693e4304cae0b45543702e19a49a34098e211ac45a15edfd93e61b8db55c116e",
+  "train": {
+    "corpora": [
+      "LibriTTS/train-clean-100",
+      "ESD/English"
+    ],
+    "content_frozen": true,
+    "style_source": "same_utterance",
+    "use_external_pitch": false,
+    "style": {
+      "mel_channels": 80,
+      "se_resnet_layers": 10,
+      "gru": true,
+      "gst": 10,
+      "heads": 8,
+      "output": 256
+    },
+    "joint_train": [
+      "non_content_learner",
+      "HiFi-GAN generator"
+    ],
+    "optimizer": "Adam",
+    "initial_lr": 0.001,
+    "epoch_decay": 0.998,
+    "batch": 16,
+    "steps": 239700,
+    "reported_hardware": "3x 3090 Ti",
+    "auxiliary_losses": [],
+    "exact_author_loss_weights": null,
+    "exact_author_gan_initialization": null,
+    "exact_author_temporal_alignment": null
+  },
+  "inference": {
+    "ser_fold": 1,
+    "ser_fold_source": "T25 §3.2",
+    "draw": "random_same_emotion",
+    "ref_pools": [
+      [
+        "ESD/English"
+      ],
+      [
+        "ESD/English",
+        "LibriTTS/train-clean-100"
+      ]
+    ],
+    "esd_fifth_class_mapping": null
+  },
+  "main_metrics": [
+    "WER",
+    "UAR",
+    "EER"
+  ],
+  "evaluation_folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "evaluation": {
+    "WER": "VPC LibriSpeech trials; original ASR",
+    "UAR": "VPC IEMOCAP spk2fold, macro recall then mean across folds",
+    "EER": "ECAPA-TDNN trained on anonymized train-clean-360, cosine, anonymized enrollment and trials, f/m separate"
+  },
+  "manual_feedback_per_batch": false
+}
