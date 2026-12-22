@@ -1,0 +1,4 @@
+models/your_tts/
+data/
+.venv/
+__pycache__/
