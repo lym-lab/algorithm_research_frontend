@@ -1,0 +1,101 @@
+{
+  "verified_utc": "2026-12-21T05:56:02.685184+00:00",
+  "base": "http://127.0.0.1:18592",
+  "input_sha256": "2cd414a49fe9ac6e8b7b65ef47c508045c1703c86f4cad5c7773ff055ef5ee6d",
+  "upload_sha256": "2cd414a49fe9ac6e8b7b65ef47c508045c1703c86f4cad5c7773ff055ef5ee6d",
+  "parameters": {
+    "eps": 0.05,
+    "fast_mode": true,
+    "target_speaker": "",
+    "method": "vg-fast",
+    "preserve_context": true
+  },
+  "elapsed_s": 63.11,
+  "downloads": [
+    {
+      "name": "original_trimmed.wav",
+      "bytes": 42028,
+      "sha256": "2cd414a49fe9ac6e8b7b65ef47c508045c1703c86f4cad5c7773ff055ef5ee6d",
+      "status": 200
+    },
+    {
+      "name": "defended.wav",
+      "bytes": 42028,
+      "sha256": "456b035a092f84394b389d84f4a3a682d8db7efa1ad40016aac82f8774fa1d9d",
+      "status": 200
+    },
+    {
+      "name": "delta.wav",
+      "bytes": 42028,
+      "sha256": "cbed16537769816d6c2078da6d5fd160600af0d7cba2d82d35da7842a1dc2530",
+      "status": 200
+    },
+    {
+      "name": "conv_from_clean.wav",
+      "bytes": 47444,
+      "sha256": "36b9fab859e60eeefecdfa09a43bdb51376b153d90fd81b89de1c7f828ec123a",
+      "status": 200
+    },
+    {
+      "name": "conv_from_defended.wav",
+      "bytes": 47444,
+      "sha256": "b5569940cf8806e0d6f29ed83e3126964fe357c3772cd77ba95f1db401af23da",
+      "status": 200
+    },
+    {
+      "name": "report.json",
+      "bytes": 4000,
+      "sha256": "98cb50b77070c485d9d08f24659b817c441f766306ea62fec4de3a3f2e6d4fd6",
+      "status": 200
+    }
+  ],
+  "health_during_request_s": 0.007,
+  "model_backed_http_request_passed": true,
+  "identity_verdict": null,
+  "quality_joint_claim": false,
+  "environment": "Ubuntu 22.04.5 LTS (WSL), Python 3.10.12, PyTorch 2.5.1+cpu, FastAPI 0.112.4",
+  "backend": "00e852f74177bc1630d0c1c3b51f25c22269f782",
+  "browser_run": {
+    "elapsed": 56.4,
+    "stages": [
+      "等待 GPU",
+      "音色优化",
+      "谱投影",
+      "合成对照音频"
+    ],
+    "artifacts": [
+      {
+        "file": "original_trimmed.wav",
+        "bytes": 42028
+      },
+      {
+        "file": "defended.wav",
+        "bytes": 42028
+      },
+      {
+        "file": "delta.wav",
+        "bytes": 42028
+      },
+      {
+        "file": "conv_from_clean.wav",
+        "bytes": 47444
+      },
+      {
+        "file": "conv_from_defended.wav",
+        "bytes": 47444
+      },
+      {
+        "file": "report.json",
+        "bytes": 4109
+      }
+    ],
+    "external": [],
+    "similarities": {
+      "original": 0.696,
+      "defended": 0.641,
+      "conv_clean": 0.187,
+      "conv_def": 0.195
+    },
+    "note": "Separate Edge test on Windows, frontend 5189 to Ubuntu backend 18367 via WSL localhost, p225 registered target. The generic queue label says GPU even on CPU."
+  }
+}
