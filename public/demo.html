@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>语音匿名化演示</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .sub { color: #6b7280; margin: 0 0 28px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    }
+    .card h2 { font-size: 18px; margin: 0 0 16px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; }
+    input[type="file"] { width: 100%; }
+    input[type="range"] { width: 100%; }
+    select { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .row > div { flex: 1; min-width: 200px; }
+    .value { color: #2563eb; font-weight: 700; }
+    button {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 0; border-radius: 10px; padding: 12px 22px;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      background: #2563eb; color: #fff;
+    }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    button.secondary { background: #fff; color: #1f2937; border: 1px solid #d1d5db; }
+    .status { min-height: 24px; margin-top: 14px; color: #4b5563; }
+    .status.error { color: #dc2626; }
+    .status.ok { color: #16a34a; }
+    audio { width: 100%; margin-top: 12px; }
+    .hint { font-size: 13px; color: #6b7280; margin-top: 8px; }
+    .artifact { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>语音匿名化演示</h1>
+    <p class="sub">基于共振峰与基频缩放（Formant / F0 scaling），后端使用 WORLD。</p>
+
+    <div class="card">
+      <h2>1. 输入音频</h2>
+      <input id="file" type="file" accept="audio/*">
+      <p class="hint">可用下方“载入示例”直接使用项目自带语音样本。</p>
+      <button class="secondary" id="sampleBtn" type="button">载入示例音频</button>
+      <audio id="inputAudio" controls hidden></audio>
+    </div>
+
+    <div class="card">
+      <h2>2. 参数</h2>
+      <div class="row">
+        <div>
+          <label for="alpha">缩放系数 α：<span class="value" id="alphaValue">0.50</span></label>
+          <input id="alpha" type="range" min="0.1" max="1.0" step="0.05" value="0.5">
+          <p class="hint">F0 与共振峰都乘以 α。1.0 为透传，0.5 为演示推荐值。</p>
+        </div>
+        <div>
+          <label for="gender">说话人性别</label>
+          <select id="gender">
+            <option value="male" selected>男声</option>
+            <option value="female">女声</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. 运行</h2>
+      <button id="runBtn" type="button">开始处理</button>
+      <div class="status" id="status">等待选择音频。</div>
+    </div>
+
+    <div class="card" id="resultCard" hidden>
+      <h2>4. 处理结果</h2>
+      <div id="message" class="status ok"></div>
+      <audio id="resultAudio" controls></audio>
+      <div class="artifact">
+        <a id="downloadLink" class="secondary" href="#" download="anonymized.wav">下载结果</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://127.0.0.1:8080/anonymize';
+    const fileInput = document.getElementById('file');
+    const sampleBtn = document.getElementById('sampleBtn');
+    const inputAudio = document.getElementById('inputAudio');
+    const alpha = document.getElementById('alpha');
+    const alphaValue = document.getElementById('alphaValue');
+    const gender = document.getElementById('gender');
+    const runBtn = document.getElementById('runBtn');
+    const status = document.getElementById('status');
+    const resultCard = document.getElementById('resultCard');
+    const message = document.getElementById('message');
+    const resultAudio = document.getElementById('resultAudio');
+    const downloadLink = document.getElementById('downloadLink');
+
+    alpha.addEventListener('input', () => {
+      alphaValue.textContent = Number(alpha.value).toFixed(2);
+    });
+
+    function setStatus(text, kind) {
+      status.textContent = text;
+      status.className = 'status' + (kind ? ' ' + kind : '');
+    }
+
+    sampleBtn.addEventListener('click', async () => {
+      setStatus('正在载入示例音频…');
+      try {
+        const response = await fetch('samples/speaker_anonymization/input.wav');
+        if (!response.ok) throw new Error('示例音频加载失败');
+        const blob = await response.blob();
+        const file = new File([blob], 'input.wav', { type: blob.type || 'audio/wav' });
+        const url = URL.createObjectURL(file);
+        inputAudio.src = url;
+        inputAudio.hidden = false;
+        fileInput.files = dataTransfer(file);
+        setStatus('示例已载入，可以开始处理。', 'ok');
+      } catch (error) {
+        setStatus(error.message || '示例加载失败', 'error');
+      }
+    });
+
+    function dataTransfer(file) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      return dt.files;
+    }
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      inputAudio.src = URL.createObjectURL(file);
+      inputAudio.hidden = false;
+      setStatus('已选择 ' + file.name + '，可以开始处理。', 'ok');
+    });
+
+    runBtn.addEventListener('click', async () => {
+      const file = fileInput.files[0];
+      if (!file) { setStatus('请先选择或载入音频。', 'error'); return; }
+      runBtn.disabled = true;
+      resultCard.hidden = true;
+      setStatus('正在提交并处理，请稍候…');
+      try {
+        const body = new FormData();
+        body.append('audio', file, file.name);
+        body.append('method_id', 'speaker_anonymization');
+        body.append('parameters', JSON.stringify({ alpha: Number(alpha.value), gender: gender.value }));
+        const response = await fetch(API, { method: 'POST', body });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+        const artifact = data.artifacts && data.artifacts[0];
+        if (!artifact || !artifact.url) throw new Error('后端未返回结果文件');
+        resultAudio.src = artifact.url;
+        downloadLink.href = artifact.url;
+        message.textContent = data.message || '处理完成';
+        resultCard.hidden = false;
+        setStatus('处理完成。', 'ok');
+      } catch (error) {
+        setStatus('处理失败：' + (error.message || error), 'error');
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+track,mean,std,median,voiced_frames,large_jumps,octave_jumps
+input,189.5,23.2,191.6,237,0,0
+alpha_0.5,112.4,69.8,97.0,237,2,0

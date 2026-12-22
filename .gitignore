@@ -13,3 +13,12 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# 临时音频与缓存不提交；样例音频统一放 public/samples/ 并保留
+*.wav
+.numba_cache/
+__pycache__/
+!public/samples/**/*.wav
+.venv/
+*.npz
+backups/

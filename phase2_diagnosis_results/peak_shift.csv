@@ -1,0 +1,3 @@
+alpha,frames,peaks,above_cutoff,value_diff_median_db,value_diff_mae_db,local_max_fraction,local_max_fraction_nb1,pairs
+alpha_1.0,628,3212,0,0.0000,0.0000,1.0000,1.0000,2529
+alpha_0.5,628,3212,683,0.0000,0.0812,0.7576,1.0000,2518
