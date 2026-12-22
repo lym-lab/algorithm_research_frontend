@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "id": "a085_emotion",
+  "title": "换了声音，还能听出生气吗？",
+  "english": "Emotion-preserving speech anonymization",
+  "category": "主动防御",
+  "summary": "换成另一把声音，听清 Kids are 的连读，再比较语气起伏。支持 A1 和 R16 同条件对照。",
+  "description": "A085 · Gu 等，A Voice Anonymization Method Based on Content and Non-content Disentanglement for Emotion Preservation，SPSC 2024。A1 为论文近似复现，R16 为预训练声码器改造。内容筛选用原声自动转写，不输入标准台词。只在候选发生变化时另列音频。语气调节为可选后处理，不能保证情绪和隐私。支持 0.9–10 秒单人英文 WAV。仅使用获准的录音。上传在本机或所连接的 SSH 转发服务内存处理，最多留 8 组，15 分钟失效。取消等待不会立即终止计算。RAVDESS 样例与参考 © Livingstone & Russo，doi 10.5281/zenodo.1188976。重采样及换声后遵循 CC BY-NC-SA 4.0。",
+  "team": "A085 课程小组",
+  "version": "1.0.0",
+  "runtime": "PyTorch · CUDA / CPU",
+  "inputs": [
+    {
+      "name": "source_audio",
+      "label": "英文语音 · 0.9–10 秒 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 5
+    }
+  ],
+  "parameters": [
+    {
+      "name": "model",
+      "label": "换声模型",
+      "type": "select",
+      "default": "R16",
+      "required": true,
+      "options": [
+        {
+          "value": "R16",
+          "label": "R16 · 自然度对照"
+        },
+        {
+          "value": "A1",
+          "label": "A1 · 论文近似复现"
+        },
+        {
+          "value": "pair",
+          "label": "两模型 · 同一参考"
+        }
+      ],
+      "help": "实际调用模型推理。双模型用时更长。"
+    },
+    {
+      "name": "reference",
+      "label": "参考录音",
+      "type": "select",
+      "default": "female",
+      "required": true,
+      "options": [
+        {
+          "value": "female",
+          "label": "固定女声 · 中性"
+        },
+        {
+          "value": "male",
+          "label": "固定男声 · 中性"
+        },
+        {
+          "value": "auto",
+          "label": "预测同类情绪"
+        },
+        {
+          "value": "strong",
+          "label": "同类中优先强表达"
+        }
+      ],
+      "help": "固定参考用于控制变量。自动模式可能误判。"
+    },
+    {
+      "name": "prosody",
+      "label": "语气调整",
+      "type": "select",
+      "default": "none",
+      "required": true,
+      "options": [
+        {
+          "value": "none",
+          "label": "关闭 · 只做内容筛选"
+        },
+        {
+          "value": "level",
+          "label": "音高与响度"
+        },
+        {
+          "value": "pitch",
+          "label": "仅音高"
+        },
+        {
+          "value": "energy",
+          "label": "仅响度"
+        }
+      ],
+      "help": "额外输出调整版，以比较语调和重音。"
+    },
+    {
+      "name": "seed",
+      "label": "选参种子",
+      "type": "integer",
+      "min": 0,
+      "max": 9999,
+      "default": 17,
+      "required": true,
+      "help": "仅对预测选参生效。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "快速连读 · 听开头的 Kids are",
+      "description": "比较原声与筛选后的读法。点击下方“用样例试一试”，还能听到筛选前的结果。 RAVDESS · CC BY-NC-SA 4.0。",
+      "input": {
+        "src": "samples/a085_emotion/kids-input.wav",
+        "kind": "audio",
+        "label": "输入原声"
+      },
+      "output": {
+        "src": "samples/a085_emotion/kids-output.wav",
+        "kind": "audio",
+        "label": "R16 · 内容筛选后"
+      },
+      "parameters": {
+        "model": "R16",
+        "reference": "female",
+        "prosody": "none",
+        "seed": 17
+      }
+    },
+    {
+      "title": "换声 · 女声变男声",
+      "description": "原声说 Dogs，男声参考说 Kids。检查输出是否仍是 Dogs。 RAVDESS · CC BY-NC-SA 4.0。",
+      "input": {
+        "src": "samples/a085_emotion/dogs-input.wav",
+        "kind": "audio",
+        "label": "输入原声"
+      },
+      "output": {
+        "src": "samples/a085_emotion/dogs-output.wav",
+        "kind": "audio",
+        "label": "A1 · 模型直接输出"
+      },
+      "parameters": {
+        "model": "A1",
+        "reference": "male",
+        "prosody": "none",
+        "seed": 17
+      }
+    },
+    {
+      "title": "强怒 · 重音保留了多少？",
+      "description": "比较 talking 和 door 的力度。恢复部分音高起伏，喊声仍可能变弱。 RAVDESS · CC BY-NC-SA 4.0。",
+      "input": {
+        "src": "samples/a085_emotion/anger-input.wav",
+        "kind": "audio",
+        "label": "输入原声"
+      },
+      "output": {
+        "src": "samples/a085_emotion/anger-output.wav",
+        "kind": "audio",
+        "label": "R16 · 音高与响度调整后"
+      },
+      "parameters": {
+        "model": "R16",
+        "reference": "male",
+        "prosody": "level",
+        "seed": 17
+      }
+    },
+    {
+      "title": "失败样例 · 高音句首",
+      "description": "原词是 Kids are。输入转写本身就可能出错，候选筛选仍可能保留错词。 RAVDESS · CC BY-NC-SA 4.0。",
+      "input": {
+        "src": "samples/a085_emotion/high-input.wav",
+        "kind": "audio",
+        "label": "输入原声"
+      },
+      "output": {
+        "src": "samples/a085_emotion/high-output.wav",
+        "kind": "audio",
+        "label": "A1 · 筛选结果"
+      },
+      "parameters": {
+        "model": "A1",
+        "reference": "female",
+        "prosody": "none",
+        "seed": 17
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8877/process"
+  }
+}
