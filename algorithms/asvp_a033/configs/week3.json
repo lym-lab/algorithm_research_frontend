@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "threads": 4,
+  "spectral": {
+    "n_fft": 512,
+    "win_length": 400,
+    "hop_length": 160
+  },
+  "model_dir": "models/your_tts",
+  "attacks": [
+    {
+      "name": "ifgsm",
+      "method": "ifgsm",
+      "epsilon": 0.02,
+      "alpha": 0.0004,
+      "iterations": 50,
+      "noise_std": 0.0,
+      "random_start": "none"
+    }
+  ]
+}

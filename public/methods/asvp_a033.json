@@ -1,0 +1,11 @@
+{
+ "schema_version":"1.0","id":"asvp_a033","title":"面向个性化语音生成的主动语音隐私保护",
+ "team":"非开源第75组 · 陈玫霖、汪白芸","category":"主动防御","version":"1.0.0","runtime":"CPU",
+ "summary":"在发布前对参考语音进行频谱域 I-FGSM 保护。",
+ "description":"复现 Chen 等 ICASSP 2024 的 Adversarial Speech for Voice Privacy Protection from Personalized Speech Generation。基于 YourTTS 身份编码器调整频谱，处理前 6 秒。传播加噪可能削弱效果，不保证阻止克隆。取消等待不会中止计算。结果仅存于本机内存，最多保留最近 20 条，10 分钟后过期。",
+ "inputs":[{"name":"reference","label":"参考语音（3–60 秒 WAV）","kind":"audio","accept":["audio/wav","audio/x-wav"],"required":true,"max_mb":20}],
+ "parameters":[{"name":"iterations","label":"迭代次数","type":"integer","min":1,"max":50,"step":1,"default":25,"required":true,"help":"每轮重新计算梯度，次数增加会延长处理时间。"}],
+ "examples":[{"title":"LibriSpeech 2830-3979-0000","description":"比较处理前后语音的清晰度。身份保护效果需通过独立克隆评测判断。","input":{"src":"samples/asvp_a033/input.wav","kind":"audio","label":"参考语音"},"output":{"src":"samples/asvp_a033/output.wav","kind":"audio","label":"保护语音"},"parameters":{"iterations":25}}],
+ "adapter":{"type":"http","endpoint":"http://127.0.0.1:8010/process"}
+}
+

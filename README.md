@@ -1,68 +1,35 @@
-# 算法研究平台
+# 第75组 · 面向个性化语音生成的主动语音隐私保护
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+非开源选题 A033 · 方法 ID 为 `asvp_a033` · 提交账号 [@anything0000](https://github.com/anything0000)
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+陈玫霖和汪白芸各承担约一半工作。两人按周轮流负责当周任务，每周末共同讨论实验结果和下一步计划，完成交接。
 
-## 文档导航
+## 方法与成果
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+我们复现了 Chen 等人的 [Adversarial Speech for Voice Privacy Protection from Personalized Speech Generation（ICASSP 2024）](https://arxiv.org/abs/2401.11857)。使用 [Coqui TTS](https://github.com/coqui-ai/TTS) 的 YourTTS 预训练说话人编码器，在频谱幅度上迭代更新扰动，保留原相位重建语音。平台提供普通 I-FGSM 保护，不包含克隆生成或身份打分。
+
+10 位留出说话人的平均克隆身份相似度从 0.4281 降至 0.1318，参考语音 STOI 为 0.9974。测试包含数字传播和设备重录。我们还尝试了 EOT 和听觉掩蔽。后者在 8 人开发实验中改善了重采样表现，白噪声下仍未稳定改善。结果仅针对当前模型和样本，不能保证阻止声音克隆。
+
+## 输入与输出
+
+[配置](public/methods/asvp_a033.json) · [目录索引](public/methods/index.json) · [接口实现](algorithms/asvp_a033/service.py)
+
+上传一个 reference 字段的 WAV 文件，最多 20 MiB，3–60 秒，单声道或双声道，8–192 kHz。取前 6 秒以内的录音，转为 16 kHz 单声道。iterations 为 1–50 的整数，默认 25，控制梯度更新次数。固定频谱预算 0.02、步长 0.0004。输出为 protected.wav。
+
+[原始输入](public/samples/asvp_a033/input.wav) · [25 步实际输出](public/samples/asvp_a033/output.wav)。样例来自 [LibriSpeech](https://www.openslr.org/12/) 的 2830-3979-0000，原语料由 Panayotov 等整理，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过裁剪和归一化，输出另加频谱扰动。Coqui TTS 0.22.0 代码遵循 MPL 2.0，模型权重另按上游规定获取。
 
 ## 本地运行
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+后端使用 Windows、Python 3.10、CPU。从[提交分支](https://github.com/anything0000/algorithm_research_frontend/tree/codex/group75)根目录运行以下 PowerShell 命令。依赖见[版本清单](algorithms/asvp_a033/requirements.txt)，首次下载 [YourTTS 权重](algorithms/asvp_a033/scripts/prepare_model.py)需要网络。
 
-```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
-```
+~~~powershell
+cd algorithms/asvp_a033
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/prepare_model.py
+.\.venv\Scripts\python.exe -m uvicorn service:app --host 127.0.0.1 --port 8010
+~~~
 
-在浏览器打开终端打印的地址。构建与预览命令：
+另开终端，在平台根目录使用 Node.js 22 LTS，运行 npm install 和 npm run dev。访问 http://localhost:5173/#/methods/asvp_a033 ，加载样例，保留 25 步，点击开始处理，试听并下载输出。
 
-```bash
-npm run build
-npm run preview
-```
-
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
-
-## 使用流程
-
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
-
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
-
-## 接入方法
-
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
-
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
-
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
-
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+接口 POST http://127.0.0.1:8010/process 仅供本机使用。取消等待不会终止计算。结果只在内存中保留最近 20 条，最长 10 分钟，重启即清除。已通过本地应用内请求验证实际 WAV 输入、运算和结果读取。
