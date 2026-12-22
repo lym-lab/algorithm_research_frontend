@@ -1,0 +1,45 @@
+seed: 42
+
+data:
+  img_size: 128
+  n_samples: 32
+
+target:
+  repo: hf-internal-testing/tiny-stable-diffusion-torch   # CPU 演示目标模型
+  # 真实复现：runwayml/stable-diffusion-v1-5 + IP-Adapter/MagicAnimate/
+  # EchoMimic 社区权重（需要 GPU）
+
+attack:
+  token_dim: 32              # 与 tiny SD UNet 的 cross_attention_dim 对齐
+  augment: true            # 可微数据增强（鲁棒性）
+  t_range: [0, 1000]       # 采样时间步范围
+
+loss_pgd:                  # 论文 PGD 配置（§5.1）
+  w_adv: 3.0
+  w_con: [5.0, 5.0, 2.0, 2.0]
+  w_reg: 0.0
+
+loss_ane:                  # 论文 ANE 配置（§5.1）
+  w_adv: 30.0
+  w_con: [50.0, 60.0, 30.0, 30.0]
+  w_reg: 200.0
+
+pgd:
+  iters: 300               # 论文 T=300
+  alpha: 0.001             # 论文 α=1e-3
+  eps_bound: 0.05          # 论文 l∞=0.05（≈13/255）
+
+ane:
+  patch: 8                 # 论文 DiT-S/8
+  dim: 384
+  depth: 12
+  heads: 6
+  noise_scale: 0.05
+  lr: 0.0001               # 论文 1e-3（演示下调；CPU 稳定优先）
+  batch_size: 2
+  steps: 300
+  switch_every: 100        # 阶段 2：定期扰动条件模块（论文 1000 步）
+  log_every: 25
+
+eval:
+  t_recon: 400             # 一步重构评估用时间步

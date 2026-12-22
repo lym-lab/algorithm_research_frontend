@@ -1,0 +1,8 @@
+torch
+diffusers
+huggingface_hub
+numpy
+pyyaml
+matplotlib
+# 注意：transformers/peft 非必需（本工程不使用文本编码器），
+# 且当前机器的应用控制策略会拦截其 C 扩展 DLL，请勿安装。

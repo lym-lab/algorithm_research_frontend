@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "id": "liu_anti_reference",
+  "title": "Anti-Reference：图像主动防御（防参考图生成）",
+  "english": "Anti-Reference: Universal and Immediate Defense Against Reference-Based Generation",
+  "category": "主动防御",
+  "summary": "给参考图像加入人眼几乎不可见的对抗噪声，使基于参考图的扩散生成（IP-Adapter、AnimateAnyone 等）产生明显偏差。提供 ANE 即时保护和 PGD 高保真两种模式。",
+  "description": "复现论文 Anti-Reference: Universal and Immediate Defense Against Reference-Based Generation（arXiv:2412.05980）。方法不修改生成模型，只对用户上传的参考图加噪：PGD 模式沿攻击损失迭代 300 步（l∞=0.05），CPU 单张约 9 分钟，PSNR 约 35.8 dB；ANE 模式用训练好的对抗噪声编码器一次前向出噪，单张约 0.06 秒，PSNR 约 44 dB。保护后参考图驱动的生成结果特征余弦距离约 0.995，且对 JPEG 压缩、裁剪缩放、加噪、颜色抖动保持 99% 以上攻击效果。复现使用 tiny-stable-diffusion 作为目标模型（CPU 可运行），论文中的完整 SD1.5 实验需要 GPU。输入为单张人像/图像，输出为保护后的图像和防御报告。",
+  "team": "1120241254 刘仲朝",
+  "version": "1.0.0",
+  "runtime": "算法服务 · 本地 CPU（PGD 模式建议预留约 10 分钟/张）",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "参考图像",
+      "kind": "image",
+      "accept": ["image/png", "image/jpeg"],
+      "required": true,
+      "max_mb": 10
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "保护模式",
+      "type": "select",
+      "default": "ane",
+      "required": true,
+      "options": [
+        { "value": "ane", "label": "ANE 即时保护（约 0.1 秒/张）" },
+        { "value": "pgd", "label": "PGD 迭代优化（约 9 分钟/张，效果最强）" }
+      ],
+      "help": "ANE 需要先训练得到权重；PGD 不依赖权重但耗时较长。"
+    },
+    {
+      "name": "strength",
+      "label": "保护强度",
+      "type": "number",
+      "default": 0.05,
+      "min": 0.01,
+      "max": 0.1,
+      "step": 0.01,
+      "required": true,
+      "help": "噪声 l∞ 上限，0.05 约为 13/255，视觉几乎不可见；越大攻击越强、PSNR 越低。"
+    },
+    {
+      "name": "jpeg_test",
+      "label": "附加 JPEG 鲁棒性测试",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "help": "开启后报告会额外给出 JPEG(q=70) 压缩后的攻击保持率。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "合成人脸样例 1：PGD 保护前后对比",
+      "description": "输入为 128×128 合成人脸，输出为 PGD（300 步，l∞=0.05）保护后的图像。观察重点：两图肉眼几乎无差别（PSNR 35.8 dB），但以其为参考的生成结果特征距离达 0.995。",
+      "input": { "src": "samples/liu_anti_reference/input_1.png", "kind": "image", "label": "原始参考图" },
+      "output": { "src": "samples/liu_anti_reference/output_1.png", "kind": "image", "label": "保护后图像" },
+      "parameters": { "mode": "pgd", "strength": 0.05, "jpeg_test": false }
+    },
+    {
+      "title": "合成人脸样例 2：PGD 保护前后对比",
+      "description": "同一模型另一张测试图，同样经 PGD 保护。可与样例 1 对照观察噪声的输入自适应特性。",
+      "input": { "src": "samples/liu_anti_reference/input_2.png", "kind": "image", "label": "原始参考图" },
+      "output": { "src": "samples/liu_anti_reference/output_2.png", "kind": "image", "label": "保护后图像" },
+      "parameters": { "mode": "pgd", "strength": 0.05, "jpeg_test": false }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8300/process" }
+}
