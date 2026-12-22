@@ -1,0 +1,228 @@
+{
+  "cases": [
+    {
+      "case_id": "case_01",
+      "speaker_id": "6930",
+      "transcript": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "duration_seconds": 3.505,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\assets\\cases\\case_01.wav"
+    },
+    {
+      "case_id": "case_02",
+      "speaker_id": "1320",
+      "transcript": "THE BEAR SHOOK HIS SHAGGY SIDES AND THEN A WELL KNOWN VOICE REPLIED",
+      "duration_seconds": 4.4,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\assets\\cases\\case_02.wav"
+    },
+    {
+      "case_id": "case_03",
+      "speaker_id": "5639",
+      "transcript": "IT IS THE ONLY AMENDS I ASK OF YOU FOR THE WRONG YOU HAVE DONE ME",
+      "duration_seconds": 4.12,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\assets\\cases\\case_03.wav"
+    }
+  ],
+  "strengths": [
+    0,
+    4,
+    8
+  ],
+  "seed": 42,
+  "speaker_model": "speechbrain/spkrec-ecapa-voxceleb",
+  "asr_model": "openai/whisper-tiny",
+  "original_asr_baseline": {
+    "case_01": {
+      "text": "Conquered returned to its place amidst the tents.",
+      "wer": 0.125
+    },
+    "case_02": {
+      "text": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "wer": 0.0
+    },
+    "case_03": {
+      "text": "It is the only amends I ask of you for the wrong you have done me.",
+      "wer": 0.0
+    }
+  },
+  "runs": [
+    {
+      "case_id": "case_01",
+      "speaker_id": "6930",
+      "strength": 0,
+      "transcript": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "original_asr": "Conquered returned to its place amidst the tents.",
+      "original_wer": 0.125,
+      "anonymized_asr": "Concord returned to its place amidst the tents.",
+      "wer": 0.0,
+      "campplus_cosine": 0.5451847527502878,
+      "pseudo_vs_output_cosine": 0.6485478064155101,
+      "ecapa_cosine": 0.13364553451538086,
+      "privacy_gap_ecapa": 0.8663544654846191,
+      "conversion_seconds": 9.178741455078125,
+      "duration_seconds": 3.52,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_01_s0.wav"
+    },
+    {
+      "case_id": "case_01",
+      "speaker_id": "6930",
+      "strength": 4,
+      "transcript": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "original_asr": "Conquered returned to its place amidst the tents.",
+      "original_wer": 0.125,
+      "anonymized_asr": "Concord returned to its place amidst the tents.",
+      "wer": 0.0,
+      "campplus_cosine": 0.49427437301749666,
+      "pseudo_vs_output_cosine": 0.8046987864010404,
+      "ecapa_cosine": 0.13735738396644592,
+      "privacy_gap_ecapa": 0.8626426160335541,
+      "conversion_seconds": 9.024610042572021,
+      "duration_seconds": 3.52,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_01_s4.wav"
+    },
+    {
+      "case_id": "case_01",
+      "speaker_id": "6930",
+      "strength": 8,
+      "transcript": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "original_asr": "Conquered returned to its place amidst the tents.",
+      "original_wer": 0.125,
+      "anonymized_asr": "Concord returned to its place amidst the tents.",
+      "wer": 0.0,
+      "campplus_cosine": 0.4637310272719711,
+      "pseudo_vs_output_cosine": 0.7749391111680279,
+      "ecapa_cosine": 0.15023291110992432,
+      "privacy_gap_ecapa": 0.8497670888900757,
+      "conversion_seconds": 9.243247747421265,
+      "duration_seconds": 3.52,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_01_s8.wav"
+    },
+    {
+      "case_id": "case_02",
+      "speaker_id": "1320",
+      "strength": 0,
+      "transcript": "THE BEAR SHOOK HIS SHAGGY SIDES AND THEN A WELL KNOWN VOICE REPLIED",
+      "original_asr": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "original_wer": 0.0,
+      "anonymized_asr": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "wer": 0.0,
+      "campplus_cosine": 0.5359499556582554,
+      "pseudo_vs_output_cosine": 0.6336996884927932,
+      "ecapa_cosine": 0.15669293701648712,
+      "privacy_gap_ecapa": 0.8433070629835129,
+      "conversion_seconds": 9.80906081199646,
+      "duration_seconds": 4.4,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_02_s0.wav"
+    },
+    {
+      "case_id": "case_02",
+      "speaker_id": "1320",
+      "strength": 4,
+      "transcript": "THE BEAR SHOOK HIS SHAGGY SIDES AND THEN A WELL KNOWN VOICE REPLIED",
+      "original_asr": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "original_wer": 0.0,
+      "anonymized_asr": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "wer": 0.0,
+      "campplus_cosine": 0.4927732400615812,
+      "pseudo_vs_output_cosine": 0.7970216177432503,
+      "ecapa_cosine": 0.1407032459974289,
+      "privacy_gap_ecapa": 0.8592967540025711,
+      "conversion_seconds": 10.450863599777222,
+      "duration_seconds": 4.4,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_02_s4.wav"
+    },
+    {
+      "case_id": "case_02",
+      "speaker_id": "1320",
+      "strength": 8,
+      "transcript": "THE BEAR SHOOK HIS SHAGGY SIDES AND THEN A WELL KNOWN VOICE REPLIED",
+      "original_asr": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "original_wer": 0.0,
+      "anonymized_asr": "The bear shook his shaggy sides and then a well-known voice replied.",
+      "wer": 0.0,
+      "campplus_cosine": 0.47917123089162117,
+      "pseudo_vs_output_cosine": 0.7959955746763945,
+      "ecapa_cosine": 0.20789462327957153,
+      "privacy_gap_ecapa": 0.7921053767204285,
+      "conversion_seconds": 10.56138563156128,
+      "duration_seconds": 4.4,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_02_s8.wav"
+    },
+    {
+      "case_id": "case_03",
+      "speaker_id": "5639",
+      "strength": 0,
+      "transcript": "IT IS THE ONLY AMENDS I ASK OF YOU FOR THE WRONG YOU HAVE DONE ME",
+      "original_asr": "It is the only amends I ask of you for the wrong you have done me.",
+      "original_wer": 0.0,
+      "anonymized_asr": "It is the only immense I ask of you for the wrong you have done me.",
+      "wer": 0.0625,
+      "campplus_cosine": 0.44797216214658764,
+      "pseudo_vs_output_cosine": 0.715109339720595,
+      "ecapa_cosine": 0.08488413691520691,
+      "privacy_gap_ecapa": 0.9151158630847931,
+      "conversion_seconds": 10.731848001480103,
+      "duration_seconds": 4.12,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_03_s0.wav"
+    },
+    {
+      "case_id": "case_03",
+      "speaker_id": "5639",
+      "strength": 4,
+      "transcript": "IT IS THE ONLY AMENDS I ASK OF YOU FOR THE WRONG YOU HAVE DONE ME",
+      "original_asr": "It is the only amends I ask of you for the wrong you have done me.",
+      "original_wer": 0.0,
+      "anonymized_asr": "It is the only amends I ask of you for the wrong you have done me.",
+      "wer": 0.0,
+      "campplus_cosine": 0.4197097310079221,
+      "pseudo_vs_output_cosine": 0.7833204808043008,
+      "ecapa_cosine": 0.05100607872009277,
+      "privacy_gap_ecapa": 0.9489939212799072,
+      "conversion_seconds": 10.073861598968506,
+      "duration_seconds": 4.12,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_03_s4.wav"
+    },
+    {
+      "case_id": "case_03",
+      "speaker_id": "5639",
+      "strength": 8,
+      "transcript": "IT IS THE ONLY AMENDS I ASK OF YOU FOR THE WRONG YOU HAVE DONE ME",
+      "original_asr": "It is the only amends I ask of you for the wrong you have done me.",
+      "original_wer": 0.0,
+      "anonymized_asr": "It is the only amends I ask of you for the wrong you have done me.",
+      "wer": 0.0,
+      "campplus_cosine": 0.371626261273059,
+      "pseudo_vs_output_cosine": 0.7824205017651984,
+      "ecapa_cosine": 0.028583906590938568,
+      "privacy_gap_ecapa": 0.9714160934090614,
+      "conversion_seconds": 10.317920446395874,
+      "duration_seconds": 4.12,
+      "audio_path": "D:\\xuexiziliao\\语音识别与合成\\NouveauVoice\\outputs\\validation\\case_03_s8.wav"
+    }
+  ],
+  "summary": [
+    {
+      "strength": 0,
+      "mean_campplus_cosine": 0.5097022901850435,
+      "mean_ecapa_cosine": 0.12507420281569162,
+      "mean_privacy_gap_ecapa": 0.8749257971843084,
+      "mean_wer": 0.020833333333333332,
+      "mean_conversion_seconds": 9.906550089518229
+    },
+    {
+      "strength": 4,
+      "mean_campplus_cosine": 0.46891911469566666,
+      "mean_ecapa_cosine": 0.10968890289465587,
+      "mean_privacy_gap_ecapa": 0.8903110971053442,
+      "mean_wer": 0.0,
+      "mean_conversion_seconds": 9.849778413772583
+    },
+    {
+      "strength": 8,
+      "mean_campplus_cosine": 0.4381761731455504,
+      "mean_ecapa_cosine": 0.1289038136601448,
+      "mean_privacy_gap_ecapa": 0.8710961863398552,
+      "mean_wer": 0.0,
+      "mean_conversion_seconds": 10.040851275126139
+    }
+  ]
+}

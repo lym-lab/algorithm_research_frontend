@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "id": "nouveauvoice",
+  "title": "NouveauVoice 语音匿名化",
+  "english": "NouveauVoice Pseudo-Speaker Voice Anonymization",
+  "category": "主动防御",
+  "summary": "基于 8 组层级 NVAE 生成伪说话人 embedding，并接入 CosyVoice2 完成端到端语音匿名化。",
+  "description": "围绕 NouveauVoice（Meiying Melissa Chen 等，arXiv:2607.03985，2026）的核心音频链路进行课程级复现：先用 CAM++ 从原始 WAV 提取 192 维说话人 embedding，再由 8 组层级 NVAE 替换前 N 组潜变量生成伪说话人 embedding，最后交给 CosyVoice2 的 Flow / HiFT 语音转换链路输出匿名语音。服务返回匿名 WAV 和本次运行指标 JSON（源-伪说话人、源-匿名输出、伪说话人-匿名输出余弦、隐私间隔、耗时等）。当前实现使用 CosyVoice2-NV 单后端、40 位说话人 1000 条语音训练 NVAE，属于课程级小规模复现，不包含 TFG 实验及论文完整的 1000 条 EER/WER/UAR 评测；推荐输入 3 至 8 秒 WAV，CPU 单条约 18 至 30 秒。",
+  "team": "NouveauVoice 课程项目组",
+  "version": "1.0.0",
+  "runtime": "华为云 ECS · ARM CPU · 2 vCPU / 16 GiB",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "strength",
+      "label": "匿名强度（替换潜变量组数 N）",
+      "type": "integer",
+      "default": 6,
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "required": true,
+      "help": "替换前 N 组潜变量。N 越大，生成的伪说话人通常离原说话人越远；建议先用默认值 6。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "step": 1,
+      "required": true,
+      "help": "随机种子固定时可复现实验设置，建议保持默认值 42。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "NouveauVoice 语音匿名化示例（N=6, seed=42）",
+      "description": "左侧为 4.4 秒 LibriSpeech 原始语音，右侧为华为云 CPU 服务在强度 N=6、随机种子 42 下实际生成的匿名语音。点击“用样例试一试”后可用相同参数重新运行，观察音色变化与指标：CAM++ 源-匿名输出余弦越低表示离原说话人越远，伪说话人-匿名输出余弦越高表示输出更接近生成的伪身份。",
+      "input": {
+        "src": "samples/nouveauvoice/input_case02.wav",
+        "kind": "audio",
+        "label": "原始语音（case_02）"
+      },
+      "output": {
+        "src": "samples/nouveauvoice/output_case02_N6_seed42.wav",
+        "kind": "audio",
+        "label": "匿名输出（N=6, seed=42）"
+      },
+      "parameters": {
+        "strength": 6,
+        "seed": 42
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://1.94.209.3:7862/process"
+  }
+}

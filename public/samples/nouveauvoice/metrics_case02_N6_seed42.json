@@ -1,0 +1,16 @@
+{
+  "mode": "CosyVoice2-NV simplified reproduction",
+  "strength_groups": 6,
+  "seed": 42,
+  "sampling_temperature": 2.5,
+  "source": "/tmp/gradio/6a04bff3d102b4dc5991e73e66817fa06ce517a0792b40bc042259355013deea/case_02.wav",
+  "output": "/opt/nouveauvoice/app/outputs/generated/anon_6_42_94443ac2.wav",
+  "cosine_source_vs_pseudo_embedding": 0.45406341597176547,
+  "cosine_source_vs_anonymized_output": 0.5044000305554728,
+  "cosine_pseudo_vs_anonymized_output": 0.8190202980396867,
+  "privacy_gap": 0.4955999694445272,
+  "duration_seconds": 4.4,
+  "conversion_seconds": 21.809319972991943,
+  "total_seconds": 21.943737030029297,
+  "device": "cpu"
+}
