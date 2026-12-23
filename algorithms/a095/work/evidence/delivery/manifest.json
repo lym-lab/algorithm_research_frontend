@@ -1,0 +1,385 @@
+{
+  "schema": "a095.delivery-evidence.v1",
+  "generated_at": "2026-11-20T08:54:08+00:00",
+  "scope": "A095 交付前审计（未改动论文核心算法、未训练模型、未新增功能）",
+  "project": {
+    "title": "Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance",
+    "official_code": "https://github.com/xs125-stack/voice_anon_simple",
+    "method_id": "a095_voice_anonymization",
+    "platform_source": "lym-lab/algorithm_research_frontend bc0f399",
+    "license": "官方仓库为 GPL-3.0（LICENSE 保留在 voice-anon-simple 下）"
+  },
+  "repository_state": {
+    "git_repository_found": false,
+    "note": "find . -name .git 未发现任何仓库；因此无法验证 GitHub 端是否已有权重，只能验证忽略规则和本地文件范围。",
+    "gitignore_files": [
+      ".gitignore（根：.venv、pretrained、*.pth/*.pt/*.bin/*.safetensors、platform/data、node_modules、dist、.env）",
+      "voice-anon-simple/Projected CFG Anonymization/.gitignore（pretrained、checkpoints、__pycache__、outputs_single、*.log）"
+    ],
+    "gitignore_check": "在 /tmp 临时 git 仓库镜像路径实测：模型权重、.venv、platform/data、.env、node_modules、dist 均被忽略；方法 JSON 与 .env.example 保持可跟踪。",
+    "weights_in_working_tree": "pretrained=896571214 bytes; HF cache(hub, symlinks counted once)=3243021985 bytes（HF 缓存在仓库目录之外）"
+  },
+  "environment_file": "environment.txt",
+  "model_inventory_file": "weights-inventory.txt",
+  "evidence_groups": {
+    "successful_job": {
+      "job_id": "95b80a8baf39",
+      "status": "succeeded",
+      "created_at": "2026-11-18T07:29:02+00:00",
+      "finished_at": "2026-11-18T07:34:25+00:00",
+      "parameters": {
+        "projection_preset": "smooth21",
+        "diffusion_steps": 30
+      },
+      "effective_config": {
+        "preset": "smooth21",
+        "projection_mode": "smooth",
+        "smooth_kernel": 21,
+        "scale1": 1.1,
+        "scale2": 2.8,
+        "diffusion_steps": 30
+      },
+      "timing": {
+        "queue_seconds": 0.0,
+        "inference_seconds": 316.15,
+        "metrics_seconds": 4.88,
+        "total_seconds": 321.03
+      },
+      "speaker_similarity": 0.276114,
+      "input_sha256": "e711e2155dd3dea3364d9054b60f4aa225f12bb53f4ef736fb2d832ac658fca6",
+      "source_original_sha256": "01a856191c32a0bfd09c271816577d36be2e9c961e90345662f92cc20fa5720c",
+      "output": {
+        "sha256": "64c3d6af0421d3132f692b389f86c623b6884cd82df2f10c41d56df4471d38ff",
+        "bytes": 205868,
+        "sample_rate": 22050,
+        "duration_sec": 4.667
+      },
+      "frontend_verification_identical_to_service_artifacts": true,
+      "key_log_lines": [
+        "AR_TARGET_AUDIO        : /root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav",
+        "CAM++ load: missing=0 unexpected=0",
+        "Voice conversion completed in 316.15 seconds"
+      ],
+      "files": [
+        "successful-job/job.json",
+        "successful-job/metrics.json",
+        "successful-job/campplus_raw.json",
+        "successful-job/inference.log",
+        "successful-job/input-recorded.wav",
+        "successful-job/anonymized.wav",
+        "successful-job/frontend-verification/metrics.json",
+        "successful-job/frontend-verification/anonymized.wav"
+      ]
+    },
+    "reproduction": {
+      "offline_run": "work/outputs/run_smooth21_4s_v2（AR_TARGET=work/inputs/ar_target_female_4s.wav）",
+      "cosine_source_output_offline": 0.275995,
+      "cosine_source_output_service": 0.276114,
+      "offline_output_duration_sec": 6.56,
+      "service_output_duration_sec": 4.667,
+      "offline_output_sha256": "675fcfa6fb68430a2874cdd44e697cc7bafd9ee17b11edfb144b2c076dd6c309",
+      "frontend_sample_output_sha256": "675fcfa6fb68430a2874cdd44e697cc7bafd9ee17b11edfb144b2c076dd6c309",
+      "projection_math_check": {
+        "global": {
+          "shape": [
+            1,
+            8,
+            64
+          ],
+          "max_abs_residual_dot_direction": 7e-08
+        },
+        "token": {
+          "shape": [
+            1,
+            8,
+            64
+          ],
+          "max_abs_residual_dot_direction": 1.07e-06
+        },
+        "smooth": {
+          "shape": [
+            1,
+            8,
+            64
+          ],
+          "max_abs_residual_dot_direction": 2e-07
+        }
+      },
+      "peak_rss_mb": {
+        "v1": 2934,
+        "v2": 2448
+      },
+      "patched_files": [
+        "inference_v2.py",
+        "modules/v2/vc_wrapper.py",
+        "modules/astral_quantization/default_model.py",
+        "modules/bigvgan/bigvgan.py"
+      ],
+      "unchanged_core_files": [
+        "modules/v2/cfm.py",
+        "modules/astral_quantization/bsq.py",
+        "run.sh",
+        "configs/v2/vc_wrapper.yaml"
+      ],
+      "files": [
+        "reproduction/cpu_patches.diff",
+        "reproduction/source_sha256.txt",
+        "reproduction/eval_smooth21_4s.json",
+        "reproduction/projection_math_check.json",
+        "reproduction/author_demo_audio_stats.json",
+        "reproduction/run_smooth21_4s_v1/run.log",
+        "reproduction/run_smooth21_4s_v1/resources.csv",
+        "reproduction/run_smooth21_4s_v2/run.log",
+        "reproduction/run_smooth21_4s_v2/resources.csv",
+        "reproduction/run_smooth21_4s_v2/output_offline_female_ar.wav"
+      ]
+    },
+    "behavior_checks": {
+      "script": "behavior/run_checks.py",
+      "results_file": "behavior/checks.json",
+      "started_at": "2026-11-18T09:10:34Z",
+      "finished_at": "2026-11-18T09:11:06Z",
+      "api_cases": {
+        "healthz": 200,
+        "wrong_method_id": 400,
+        "bad_parameters_json": 400,
+        "unknown_parameter": 400,
+        "steps_out_of_range": 400,
+        "non_audio_type": 415,
+        "fake_audio_decode": 422,
+        "missing_file": 422,
+        "oversized_upload": 413,
+        "empty_upload": 413,
+        "unknown_job": 404,
+        "cors_preflight": 200
+      },
+      "queue_full": {
+        "third_request_status": 429,
+        "third_request_seconds": 0.02,
+        "disconnected_clients_curl_code": [
+          "000",
+          "000"
+        ],
+        "jobs": [
+          {
+            "job_id": "5eabf51be92a",
+            "status": "cancelled",
+            "phase": "done",
+            "error": "任务已取消。",
+            "elapsed_seconds": 12.0
+          },
+          {
+            "job_id": "e179bee05c94",
+            "status": "cancelled",
+            "phase": "done",
+            "error": "任务已取消。",
+            "elapsed_seconds": 6.01
+          }
+        ]
+      },
+      "inference_timeout": {
+        "status": 504,
+        "elapsed_seconds": 8.03,
+        "job": {
+          "job_id": "4c0a9661abad",
+          "status": "timed_out",
+          "phase": "done",
+          "error": "推理超过 8 秒，已终止。请缩短音频或降低扩散步数。"
+        }
+      },
+      "request_wait_timeout": {
+        "status": 504,
+        "elapsed_seconds": 7.03,
+        "job": {
+          "job_id": "d34e777ae44a",
+          "status": "cancelled",
+          "phase": "done",
+          "error": "任务已取消。"
+        }
+      },
+      "leftover_inference_processes": "none",
+      "note": "两个 curl 客户端的 HTTP 000 表示按 --max-time 主动断开（模拟用户取消），不是服务错误。"
+    },
+    "platform_tests": {
+      "npm_test": "6/6 通过（exit 0），日志 platform-tests/npm-test.log",
+      "npm_build": "成功，vite 2.08s，产物 dist/，日志 platform-tests/npm-build.log",
+      "manifest_validation": {
+        "validated_by": "platform src/lib/contract.js validateManifest",
+        "valid": true,
+        "id": "a095_voice_anonymization",
+        "category": "主动防御",
+        "examples": 1,
+        "adapter": {
+          "type": "http",
+          "endpoint": "http://127.0.0.1:8000/process"
+        },
+        "default_errors": {},
+        "index": [
+          "image_watermark.json",
+          "audio_marker.json",
+          "a095_voice_anonymization.json"
+        ],
+        "files": [
+          {
+            "name": "input.wav",
+            "bytes": 128044
+          },
+          {
+            "name": "output.wav",
+            "bytes": 289324
+          },
+          {
+            "name": "metrics_smooth21_4s.json",
+            "bytes": 1457
+          },
+          {
+            "name": "projection_math_check.json",
+            "bytes": 452
+          }
+        ],
+        "file": "platform-tests/manifest-validation.json"
+      },
+      "coverage_gap": "平台 npm test 不针对 A095 manifest；本次用同一 validateManifest 单独验证，未加入测试套件。"
+    },
+    "config_snapshot": [
+      "config-snapshot/method.json",
+      "config-snapshot/methods-index.json",
+      "config-snapshot/service-requirements.txt",
+      "config-snapshot/start.sh",
+      "config-snapshot/env.example",
+      "config-snapshot/a095.service.example",
+      "config-snapshot/nginx-a095.conf.example",
+      "config-snapshot/gitignore-root.txt",
+      "config-snapshot/gitignore-official-repo.txt",
+      "config-snapshot/service-source.sha256"
+    ],
+    "ar_fix_e2e": {
+      "purpose": "修复 AR 参考资产后重跑平台真实端到端（smooth21，30 步）",
+      "fixed_asset": "platform/service/assets/ar_reference_female_4s.wav",
+      "asset_before_sha256": "01a856191c32a0bfd09c271816577d36be2e9c961e90345662f92cc20fa5720c",
+      "asset_after_sha256": "b319ef2013a5c62af880444a1485e65f23c6764ea7d09d8c2f347c31445c435b",
+      "job_id": "f998d8bf7543",
+      "status": "succeeded",
+      "created_at": "2026-11-20T08:43:03+00:00",
+      "finished_at": "2026-11-20T08:48:43+00:00",
+      "frontend_wall_seconds": 340.07,
+      "timing": {
+        "queue_seconds": 0.0003662109375,
+        "inference_seconds": 332.38,
+        "metrics_seconds": 5.19,
+        "total_seconds": 337.57
+      },
+      "speaker_similarity": 0.324211,
+      "output": {
+        "sha256": "f3ef025ecd7ec878cba5ee94a87bb9ba6502cd9f4996ae0580147fbfada7acc0",
+        "bytes": 223788,
+        "sample_rate": 22050,
+        "duration_sec": 5.074,
+        "peak_dbfs": 0.0,
+        "clipped_ratio_0_999": 0.070402
+      },
+      "key_log_lines": [
+        "AR_TARGET_AUDIO        : /root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav",
+        "Voice conversion completed in 332.38 seconds"
+      ],
+      "files": [
+        "ar-fix/README.md",
+        "ar-fix/job.json",
+        "ar-fix/metrics.json",
+        "ar-fix/campplus_raw.json",
+        "ar-fix/inference.log",
+        "ar-fix/anonymized.wav",
+        "ar-fix/e2e-console.txt",
+        "ar-fix/asset-before.wav",
+        "ar-fix/asset-after.wav",
+        "ar-fix/checksums.sha256"
+      ],
+      "notes": "AR 与扩散采样均未固定种子，5.074 s 与离线 6.56 s 均为真实结果，不能逐字节复现。"
+    }
+  },
+  "audit_findings": {
+    "file_completeness": "service/frontend/deploy 入口文件齐全；platform/service/tests 为空。",
+    "deployability": "路径/依赖/环境变量静态检查通过（pip check 无冲突）；未在全新主机实际部署。",
+    "weights": "本地权重不在仓库跟踪范围且 .gitignore 实测有效；因无 Git 仓库，无法证明远端状态。",
+    "readme_consistency": "已修正峰值内存（2448MB）、5.3 超时测试参数、补 CPU 环境安装步骤与 HF_HOME 说明；根 README 仍为作者原始说明（见待办）。",
+    "platform_spec": "方法 JSON 通过平台 validateManifest，分类/素材/参数/样例/适配器均符合；生产 endpoint 仍为本机地址。",
+    "ar_reference": "已修复（2026-11-20）：服务 AR 资产原为男性演示源（sha256 01a856...），已替换为离线实验使用的女性参考（b319...），并用平台 runAlgorithm() 重跑真实 E2E（job f998d8bf7543）。"
+  },
+  "open_items": [
+    {
+      "id": "course-submission",
+      "status": "未完成",
+      "detail": "未发现 Git 仓库；课程要求的 Fork、分支、PR（标题 第XX组-选题名称）、提交用根 README 重写、PR 说明均未完成。提交前还要确认不夹带 platform/data 等运行时文件。"
+    },
+    {
+      "id": "ar-reference-mismatch",
+      "status": "已修复",
+      "detail": "2026-11-20 已用 work/inputs/ar_target_female_4s.wav（sha256 b319...）替换服务资产，重启服务后用平台 runAlgorithm() 重跑真实 E2E，job f998d8bf7543 成功：推理 332.38s，CAM++ 0.324211，输出 5.074s；证据见 ar-fix/。"
+    },
+    {
+      "id": "sample-vs-service",
+      "status": "说明（已更新）",
+      "detail": "平台样例 output.wav 是离线女性 AR 真实推理（6.56s，sha256=675f...）；修复后服务 job f998d8bf7543 同样使用女性 AR，输出 5.074s（sha256=f3ef...）。AR 与扩散采样未固定种子，两者均为真实结果但不能逐字节复现；基础实验阶段会固定种子并重复测量。"
+    },
+    {
+      "id": "root-readme",
+      "status": "未完成",
+      "detail": "根 README 仍为作者原始说明：目录树列出不存在的 run_anonymize_one.sh（实际 run.sh），安装步骤为 conda + CUDA 版 torch，未覆盖 CPU wheel、.venv、HF 缓存、bf16 HuBERT；课程要求提交时重写为组说明并保留来源/许可证。"
+    },
+    {
+      "id": "fresh-host-deploy",
+      "status": "未验证",
+      "detail": "未在全新云主机执行 platform/README 6.2 步骤；仅做静态路径/依赖检查。部署前需实际演练，尤其是 HF 缓存 3.1GB（bf16 safetensors 在 snapshot 内）、pretrained 856MB、system ffmpeg。"
+    },
+    {
+      "id": "healthcheck-scope",
+      "status": "已知限制",
+      "detail": "check_environment() 只检查 run.sh/config/AR/venv/metrics 脚本，不检查 pretrained、HF 缓存、ffmpeg、uvicorn；/healthz 可能 200 后推理才失败。"
+    },
+    {
+      "id": "service-tests",
+      "status": "未完成",
+      "detail": "platform/service/tests 为空；服务无自动化单元/集成测试，只有本次归档的人工行为脚本 work/evidence/delivery/behavior/run_checks.py，尚未接入 CI。"
+    },
+    {
+      "id": "platform-test-coverage",
+      "status": "部分",
+      "detail": "npm test 6/6 通过但不覆盖 A095 manifest；已单独运行平台 validateManifest 验证。"
+    },
+    {
+      "id": "production-endpoint",
+      "status": "未完成",
+      "detail": "public/ 与 dist/ 中方法 JSON 的 endpoint 仍为 http://127.0.0.1:8000/process；生产部署必须运行 scripts/set_frontend_endpoint.mjs 指向公网地址并重新构建。"
+    },
+    {
+      "id": "browser-ui",
+      "status": "未验证",
+      "detail": "环境无浏览器且安装被拒；未做真实点击/截图，仅验证平台 runAlgorithm、构建成功与 HTTP 端到端。"
+    },
+    {
+      "id": "auth-rate-limit",
+      "status": "未实现",
+      "detail": "服务无鉴权/限流，CORS 默认 *；仅适合课程演示/内网，公网需网关限流/WAF。"
+    },
+    {
+      "id": "workers-env",
+      "status": "文档/代码不一致",
+      "detail": "A095_WORKERS 只被 config 读取用于状态展示，start.sh 固定 --workers 1；修改该变量不会改变 worker 数。"
+    },
+    {
+      "id": "error-shape",
+      "status": "已知差异",
+      "detail": "缺少 audio 表单字段时由 FastAPI 返回 {\"detail\":[...]}，其余业务错误返回 {\"error\":...}；README 统一描述为 {\"error\"}。前端会把前者显示为 HTTP 422。"
+    },
+    {
+      "id": "license-samples",
+      "status": "需在提交中保留",
+      "detail": "input/AR 片段分别取自官方仓库 docs/audio/male|female/original.wav 的前 4 秒（已逐样本比对一致，官方仓库 GPL-3.0）；output 为本项目真实推理。课程提交需保留来源、GPL-3.0 许可证与作者仓库链接，并确认课程对再分发的要求。"
+    },
+    {
+      "id": "gpu",
+      "status": "不适用",
+      "detail": "仅 CPU 验证，未租用 GPU；论文/官方核心算法文件 cfm.py、bsq.py、run.sh、vc_wrapper.yaml 未改动（sha256 与 pristine 相同）。"
+    }
+  ]
+}

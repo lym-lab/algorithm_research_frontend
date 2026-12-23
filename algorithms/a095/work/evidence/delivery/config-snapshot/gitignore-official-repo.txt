@@ -1,0 +1,11 @@
+# Downloaded checkpoints (never commit)
+pretrained/
+checkpoints/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local inference outputs and logs
+outputs_single/
+*.log

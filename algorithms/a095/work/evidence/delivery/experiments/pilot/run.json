@@ -1,0 +1,102 @@
+{
+  "schema": "a095.experiment.run.v1",
+  "run_id": "cpu_pilot_20261120",
+  "created_at": "2026-11-20T09:11:31+00:00",
+  "argv": [
+    "/root/research/A095-reproduction/experiments/a095_experiments/cli.py",
+    "all",
+    "--device",
+    "cpu",
+    "--per-gender",
+    "1",
+    "--steps",
+    "30",
+    "--seed",
+    "1234",
+    "--run-id",
+    "cpu_pilot_20261120"
+  ],
+  "device_requested": "cpu",
+  "device_effective": "cpu",
+  "steps": 30,
+  "seed": 1234,
+  "threads": 2,
+  "timeout_sec": 2400,
+  "samples": [
+    "ls_m174",
+    "ls_f84"
+  ],
+  "methods": [
+    "original",
+    "seedvc",
+    "global",
+    "token",
+    "smooth21"
+  ],
+  "manifest": "/root/research/A095-reproduction/work/experiments/data/manifest.json",
+  "provenance": {
+    "core_repo": "/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization",
+    "core_files": {
+      "inference_v2.py": {
+        "sha256": "d11a317eaa3c4f6340f9c229fe067c0f32fc55e880f52b9793640195e5caa95e",
+        "bytes": 7194
+      },
+      "run.sh": {
+        "sha256": "80a8b06a116b3c92a08c29b96870686034c1fd5a31cf0cdbd10192eaa8d509da",
+        "bytes": 5039
+      },
+      "modules/v2/vc_wrapper.py": {
+        "sha256": "3e8e66510a21c186347aefc559abcfc713fd7eba74d8942935cd9d75beec7c07",
+        "bytes": 39483
+      },
+      "modules/v2/cfm.py": {
+        "sha256": "f7c61f10f6363b5335d2ef6ce5c48d84e4c30b5b058145544c8675484a43265e",
+        "bytes": 10681
+      }
+    },
+    "package_files": {
+      "__init__.py": {
+        "sha256": "9db4c93ed184ad73c33d9a4e5144b61aed8ed13a5c19d02b5205c0ae676edd9e",
+        "bytes": 186
+      },
+      "cli.py": {
+        "sha256": "782d9e0e4e3d4276cae8a2b33a7c6034b66779add0597ed8634ab3bc2942f422",
+        "bytes": 4771
+      },
+      "infer_entry.py": {
+        "sha256": "c2af718f50bbf37ef3884a07eb758c0e738dc1d2f50d92d5b2d9ce3d924b72c0",
+        "bytes": 6644
+      },
+      "methods.py": {
+        "sha256": "614ba6dd220c5a65b7d36fc8801cd58b17cae8a756a2fc59f844fadf9e88f732",
+        "bytes": 2578
+      },
+      "metrics.py": {
+        "sha256": "7c8e0a3962bc12ce22f6f608bddf681dab9d5f6bf78d359c2287de58c10b88ef",
+        "bytes": 7319
+      },
+      "paths.py": {
+        "sha256": "e52987de7da155f461d88fc5e11a87f546911a753b3c2a0c633c78a7ee7e69e1",
+        "bytes": 1324
+      },
+      "prepare_data.py": {
+        "sha256": "f55863d4621b55da2a655402a6a1c6ad0b5a68c09a5a9751b3ef1954719eedce",
+        "bytes": 12461
+      },
+      "report.py": {
+        "sha256": "0830e54ee2c4c95b308a7c47f690c6547b9788693d776323eea20b12b1f0f8ab",
+        "bytes": 12575
+      },
+      "runner.py": {
+        "sha256": "cbf3dbac550df4079e1058b803bdf0bdc72b5070c580efdf7564dcbe7e25706b",
+        "bytes": 19209
+      }
+    },
+    "methods_config_sha256": "c2780e3d06e9500d48d557ae54d5f3753708e53ee388950f782803f5f20f6d8d",
+    "manifest_sha256": "6679af16fed689c83aba95a436370b168cf82ba30a6e65246025d091fa62b2a3",
+    "whisper_dir": "/root/research/A095-reproduction/work/experiments/models/whisper-small.en",
+    "torch": "2.4.0+cpu",
+    "cuda_available": false,
+    "cuda_device": null
+  }
+}

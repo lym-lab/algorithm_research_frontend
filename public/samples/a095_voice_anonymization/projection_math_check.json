@@ -1,0 +1,32 @@
+{
+  "seed": 0,
+  "B": 1,
+  "C": 8,
+  "T": 64,
+  "results": {
+    "global": {
+      "shape": [
+        1,
+        8,
+        64
+      ],
+      "max_abs_residual_dot_direction": 7e-08
+    },
+    "token": {
+      "shape": [
+        1,
+        8,
+        64
+      ],
+      "max_abs_residual_dot_direction": 1.07e-06
+    },
+    "smooth": {
+      "shape": [
+        1,
+        8,
+        64
+      ],
+      "max_abs_residual_dot_direction": 2e-07
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "voice-anon-simple/docs/audio/female/builtin.wav": {
+    "sr": 16000,
+    "dur": 6.931,
+    "rms_dbfs": -14.2,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.00073,
+    "silence_ratio": 0.013192
+  },
+  "voice-anon-simple/docs/audio/female/global.wav": {
+    "sr": 16000,
+    "dur": 7.071,
+    "rms_dbfs": -7.3,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.038602,
+    "silence_ratio": 0.010908
+  },
+  "voice-anon-simple/docs/audio/female/original.wav": {
+    "sr": 16000,
+    "dur": 6.8,
+    "rms_dbfs": -25.34,
+    "peak_dbfs": -7.63,
+    "clip_ratio": 0.0,
+    "silence_ratio": 0.086121
+  },
+  "voice-anon-simple/docs/audio/female/smooth21.wav": {
+    "sr": 16000,
+    "dur": 6.943,
+    "rms_dbfs": -7.6,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.027772,
+    "silence_ratio": 0.010731
+  },
+  "voice-anon-simple/docs/audio/female/token.wav": {
+    "sr": 16000,
+    "dur": 7.071,
+    "rms_dbfs": -10.07,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.009255,
+    "silence_ratio": 0.016574
+  },
+  "voice-anon-simple/docs/audio/male/builtin.wav": {
+    "sr": 16000,
+    "dur": 7.349,
+    "rms_dbfs": -13.18,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.000952,
+    "silence_ratio": 0.008513
+  },
+  "voice-anon-simple/docs/audio/male/global.wav": {
+    "sr": 16000,
+    "dur": 6.85,
+    "rms_dbfs": -7.25,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.051469,
+    "silence_ratio": 0.008111
+  },
+  "voice-anon-simple/docs/audio/male/original.wav": {
+    "sr": 16000,
+    "dur": 6.965,
+    "rms_dbfs": -22.38,
+    "peak_dbfs": -7.49,
+    "clip_ratio": 0.0,
+    "silence_ratio": 0.073116
+  },
+  "voice-anon-simple/docs/audio/male/smooth21.wav": {
+    "sr": 16000,
+    "dur": 6.954,
+    "rms_dbfs": -7.32,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.045187,
+    "silence_ratio": 0.004997
+  },
+  "voice-anon-simple/docs/audio/male/token.wav": {
+    "sr": 16000,
+    "dur": 7.012,
+    "rms_dbfs": -9.6,
+    "peak_dbfs": 0.0,
+    "clip_ratio": 0.015098,
+    "silence_ratio": 0.011506
+  }
+}

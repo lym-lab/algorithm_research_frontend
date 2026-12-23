@@ -1,0 +1,47 @@
+============================================================
+Projected Seed-VC V2 one-audio anonymization
+============================================================
+SOURCE_AUDIO        : /tmp/a095_audit_b/jobs/4c0a9661abad/input.wav
+CFM_TARGET_AUDIO    : /tmp/a095_audit_b/jobs/4c0a9661abad/input.wav
+AR_TARGET_AUDIO     : /root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav
+OUTPUT_DIR          : /tmp/a095_audit_b/jobs/4c0a9661abad/output
+PROJECTION_PRESET   : smooth21
+PROJECTION_MODE     : smooth
+SMOOTH_KERNEL       : 21
+SCALE1              : 1.1
+SCALE2              : 2.8
+DIFFUSION_STEPS     : 30
+LENGTH_ADJUST       : 1.0
+TOP_P               : 0.9
+TEMPERATURE         : 1.0
+REPETITION_PENALTY  : 1.0
+COMPILE             : false
+CUDA_VISIBLE_DEVICES: not set
+============================================================
+
+Running command:
+ python3 inference_v2.py --source /tmp/a095_audit_b/jobs/4c0a9661abad/input.wav --target /tmp/a095_audit_b/jobs/4c0a9661abad/input.wav --ar-target-audio-path /root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav --output /tmp/a095_audit_b/jobs/4c0a9661abad/output --diffusion-steps 30 --length-adjust 1.0 --intelligibility-cfg-rate 1.1 --similarity-cfg-rate 2.8 --projection-mode smooth --smooth-kernel 21 --top-p 0.9 --temperature 1.0 --repetition-penalty 1.0 --convert-style true --anonymization-only false --compile false
+
+enter main
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:134: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization/modules/v2/vc_wrapper.py:284: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  cfm_checkpoint = torch.load(cfm_checkpoint_path, map_location="cpu", mmap=True)
+CFM load: missing=0 unexpected=3
+CFM length regulator load: missing=0 unexpected=0
+/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization/modules/v2/vc_wrapper.py:294: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ar_checkpoint = torch.load(ar_checkpoint_path, map_location="cpu", mmap=True)
+AR load: missing=0 unexpected=5
+AR length regulator load: missing=0 unexpected=0
+/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization/modules/v2/vc_wrapper.py:305: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  content_extractor_narrow_checkpoint = torch.load(content_extractor_narrow_checkpoint_path, map_location="cpu", mmap=True)
+ASTRAL narrow load: missing=0 unexpected=0
+/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization/modules/v2/vc_wrapper.py:313: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  content_extractor_wide_checkpoint = torch.load(content_extractor_wide_checkpoint_path, map_location="cpu", mmap=True)
+ASTRAL wide load: missing=324 unexpected=0
+/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization/modules/v2/vc_wrapper.py:322: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  style_encoder_checkpoint = torch.load(style_encoder_checkpoint_path, map_location="cpu", mmap=True)
+CAM++ load: missing=0 unexpected=0
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/torch/amp/autocast_mode.py:282: UserWarning: In CPU autocast, but the target dtype is not supported. Disabling autocast.
+CPU Autocast only supports dtype of torch.bfloat16, torch.float16 currently.
+  warnings.warn(error_message)

@@ -1,0 +1,424 @@
+{
+  "schema": "a045.method_identity.v1",
+  "generated_at": "2026-11-21T13:45:10.280896+00:00",
+  "static": {
+    "paper": {
+      "arxiv": "2511.02278",
+      "version_checked": "v3 (2026-10-05)",
+      "title": "Multiplexing Neural Audio Watermarks with Adaptive Routing",
+      "authors": [
+        "Zheqi Yuan",
+        "Yucheng Huang",
+        "Guangzhi Sun",
+        "Zengrui Jin",
+        "Chao Zhang"
+      ],
+      "venue": "Camera-ready accepted at 2026 IEEE Spoken Language Technology Workshop (SLT)",
+      "url": "https://arxiv.org/abs/2511.02278v3",
+      "license": "CC BY-NC-ND 4.0"
+    },
+    "github": {
+      "head": "640465b727dbf671fc967841a7c3fea96070738e",
+      "head_subject": "Update MaskNet inference and evaluation",
+      "history_commit": "cebe3e65262795be0e392a993b3eda501b0b4718",
+      "history_subject": "Release feature-constrained AudioSeal adaptation and verified evaluation pipeline",
+      "tag_containing_history": [
+        "v0.2.0-latent600"
+      ],
+      "history_is_ancestor_of_head": true,
+      "head_package": "src/masknet_watermark (single-watermark presence package)",
+      "head_mentions_perth": 0,
+      "head_mentions_audioseal": 0,
+      "head_dual_residual_routing_line": false,
+      "history_routing_line": "waves['MaskNet_AT_P'] = x+m[:, :1]*da+m[:, 1:2]*dp",
+      "history_has_MaskNet_A_P": false,
+      "train_mask_placeholder_sha256": "6b47ce095010a27a9ae317f7f5c231ebedf9970a25760dbddda7088de7614363",
+      "train_mask_placeholder_first_line": "\"\"\"Placeholder for the manuscript-aligned MaskNet training recipe.\"\"\"",
+      "train_mask_placeholder_exit_line": "raise SystemExit('Not implemented: manuscript-aligned MaskNet training recipe and validated weights are pending. Network and checkpoint-based evaluation are available.')",
+      "readme_a7e8fc9_status_lines": [
+        "| MaskNet network | Implemented |",
+        "| Adapted AudioSeal + PerTh through MaskNet evaluation | Implemented |",
+        "| Manuscript-aligned MaskNet training | Explicit placeholder |"
+      ]
+    },
+    "weights": {
+      "files": {
+        "weights/generator.pt": {
+          "bytes": 58770103,
+          "sha256": "5c23ee044b2c8c87896ab06c7d2d350375463679e999bddbc62283e91fd58933"
+        },
+        "weights/detector.pt": {
+          "bytes": 34623725,
+          "sha256": "b7b3df1beb4e4c10fae2bd77fb78c9fba2ef814db57067ee04f9af728e7d96c9"
+        },
+        "weights/masknet.pt": {
+          "bytes": 70749,
+          "sha256": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991"
+        },
+        "weights/converted/generator_base.restricted.pt": {
+          "bytes": 58751848,
+          "sha256": "ad3ffcd495855b3f204b9aca17e4547c83ee85e6d591a0a70979492997aede66"
+        },
+        "weights/converted/detector_base.restricted.pt": {
+          "bytes": 34614683,
+          "sha256": "448045ea6024a1835998edba6065b0977b63cef15e8b23244410a5d44866d3de"
+        }
+      },
+      "masknet_config": {
+        "channels": 32,
+        "layers": 3,
+        "kernel_size": 15,
+        "activation": "sigmoid"
+      },
+      "masknet_parameters": 16866,
+      "masknet_keys": {
+        "conv_layers.0.weight": [
+          32,
+          1,
+          15
+        ],
+        "conv_layers.0.bias": [
+          32
+        ],
+        "conv_layers.2.weight": [
+          32,
+          32,
+          15
+        ],
+        "conv_layers.2.bias": [
+          32
+        ],
+        "conv_layers.4.weight": [
+          2,
+          32,
+          15
+        ],
+        "conv_layers.4.bias": [
+          2
+        ]
+      },
+      "masknet_checkpoint_origin": "GitHub release v0.2.0-latent600 / commit cebe3e6"
+    },
+    "perth": {
+      "public_methods": [
+        "apply_watermark",
+        "get_watermark",
+        "verify_compatibility"
+      ],
+      "get_watermark_source": "    def get_watermark(self, wm_signal, sample_rate, round=True, **_):\n        change_rate = sample_rate != self.perth_net.hp.sample_rate\n        if change_rate:\n            wm_signal = resample(wm_signal, orig_sr=sample_rate, target_sr=self.perth_net.hp.sample_rate,\n                                 res_type=\"polyphase\")\n        wm_signal = _to_tensor(wm_signal, self.perth_net.device)\n        wm_magspec, _phase = self.perth_net.ap.signal_to_magphase(wm_signal)\n        wm_magspec = wm_magspec.to(self.perth_net.device)\n        wmark_pred = self.perth_net.decoder(wm_magspec[None])[0]\n        wmark_pred = wmark_pred.clip(0., 1.)\n        wmark_pred = wmark_pred.round() if round else wmark_pred\n        return wmark_pred.detach().cpu().numpy()\n",
+      "apply_watermark_source": "    def apply_watermark(self, signal,  sample_rate, **_):\n        change_rate = sample_rate != self.perth_net.hp.sample_rate\n        signal = resample(signal, orig_sr=sample_rate, target_sr=self.perth_net.hp.sample_rate) if change_rate \\\n            else signal\n\n        # split signal into magnitude and phase\n        signal = _to_tensor(signal, self.perth_net.device)\n        magspec, phase = self.perth_net.ap.signal_to_magphase(signal)\n\n        # encode the watermark\n        magspec = magspec[None].to(self.perth_net.device)\n        wm_magspec, _mask = self.perth_net.encoder(magspec)\n        wm_magspec = wm_magspec[0]\n\n        # assemble back into watermarked signal\n        wm_signal = self.perth_net.ap.magphase_to_signal(wm_magspec, phase)\n        wm_signal = wm_signal.detach().cpu().numpy()\n        return resample(wm_signal, orig_sr=self.perth_net.hp.sample_rate, target_sr=sample_rate) if change_rate \\\n            else wm_signal\n",
+      "independent_detector_present": false,
+      "score_definition": "mean of the non-rounded decoder output (scalar per clip)",
+      "internal_sample_rate": 32000
+    },
+    "patfm": {
+      "implementation": "this project's scripts/patfm.py",
+      "paper_unspecified_constants": {
+        "n_fft": 512,
+        "hop": 128,
+        "lsnr_lo_db": -6.0,
+        "lsnr_hi_db": 12.0,
+        "quiet_win": 513,
+        "quiet_amp": 0.01,
+        "tonal_offset": 0.5,
+        "rho": 0.5,
+        "smooth_kernel": 3,
+        "eps": 1e-08
+      },
+      "status": "independent implementation of Eq.4 structure, not paper numbers"
+    }
+  },
+  "dynamic_mask_checks": [
+    {
+      "sample": "test:5694-64029-0028",
+      "speaker_id": 5694,
+      "gender": "M",
+      "duration_sec": 6.06,
+      "MaskNet_AT_P": {
+        "parallel_reference": "Parallel_AT_P",
+        "mask_channel_A": {
+          "min": 0.9486525058746338,
+          "max": 0.9995649456977844,
+          "mean": 0.9980424619793105,
+          "std": 0.000377523183613674,
+          "p10": 0.9977405071258545,
+          "p50": 0.9979215264320374,
+          "p90": 0.9984591007232666,
+          "frac_gt_0.99": 0.9999174917491749,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_channel_P": {
+          "min": 0.998369038105011,
+          "max": 1.0,
+          "mean": 0.9999993345156164,
+          "std": 6.4092074040751426e-06,
+          "p10": 0.9999991655349731,
+          "p50": 0.9999992847442627,
+          "p90": 0.9999996423721313,
+          "frac_gt_0.99": 1.0,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_sum_mean": 1.9980417490005493,
+        "difference_power_db_vs_parallel_residual": -67.68122863769531,
+        "snr_delta_db_vs_parallel": 0.0008240412690359022,
+        "score_delta_vs_parallel": {
+          "A": -0.0006582140922546387,
+          "A_T": -4.0531158447265625e-06,
+          "P": 0.0
+        },
+        "quality": {
+          "snr_db": 14.371267135824983,
+          "pesq_wb": 3.667207956314087,
+          "stoi": 0.9910847112408107
+        },
+        "parallel_quality": {
+          "snr_db": 14.370443094555947,
+          "pesq_wb": 3.6656103134155273,
+          "stoi": 0.9910811295166922
+        }
+      },
+      "MaskNet_A_P": {
+        "parallel_reference": "Parallel_A_P",
+        "mask_channel_A": {
+          "min": 0.9486525058746338,
+          "max": 0.9995649456977844,
+          "mean": 0.9980424619793105,
+          "std": 0.000377523183613674,
+          "p10": 0.9977405071258545,
+          "p50": 0.9979215264320374,
+          "p90": 0.9984591007232666,
+          "frac_gt_0.99": 0.9999174917491749,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_channel_P": {
+          "min": 0.998369038105011,
+          "max": 1.0,
+          "mean": 0.9999993345156164,
+          "std": 6.4092074040751426e-06,
+          "p10": 0.9999991655349731,
+          "p50": 0.9999992847442627,
+          "p90": 0.9999996423721313,
+          "frac_gt_0.99": 1.0,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_sum_mean": 1.9980417490005493,
+        "difference_power_db_vs_parallel_residual": -65.96542358398438,
+        "snr_delta_db_vs_parallel": 0.001091604781743527,
+        "score_delta_vs_parallel": {
+          "A": -1.7881393432617188e-07,
+          "A_T": 1.7881393432617188e-07,
+          "P": 0.0
+        },
+        "quality": {
+          "snr_db": 14.338430124141714,
+          "pesq_wb": 4.37043571472168,
+          "stoi": 0.9904774843290702
+        },
+        "parallel_quality": {
+          "snr_db": 14.337338519359971,
+          "pesq_wb": 4.369926452636719,
+          "stoi": 0.9904735127810279
+        }
+      }
+    },
+    {
+      "sample": "test:6313-76958-0021",
+      "speaker_id": 6313,
+      "gender": "F",
+      "duration_sec": 11.925,
+      "MaskNet_AT_P": {
+        "parallel_reference": "Parallel_AT_P",
+        "mask_channel_A": {
+          "min": 0.9486457705497742,
+          "max": 0.9993829727172852,
+          "mean": 0.997916912030374,
+          "std": 0.0002180170415025067,
+          "p10": 0.9978225231170654,
+          "p50": 0.9978773593902588,
+          "p90": 0.9980276226997375,
+          "frac_gt_0.99": 0.999958071278826,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_channel_P": {
+          "min": 0.9983685612678528,
+          "max": 0.9999998807907104,
+          "mean": 0.9999992919486773,
+          "std": 4.569067059099205e-06,
+          "p10": 0.9999992847442627,
+          "p50": 0.9999992847442627,
+          "p90": 0.9999994039535522,
+          "frac_gt_0.99": 1.0,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_sum_mean": 1.9979159832000732,
+        "difference_power_db_vs_parallel_residual": -66.2507095336914,
+        "snr_delta_db_vs_parallel": 0.0010805001306088968,
+        "score_delta_vs_parallel": {
+          "A": -0.0026128366589546204,
+          "A_T": -3.635883331298828e-06,
+          "P": 0.0
+        },
+        "quality": {
+          "snr_db": 16.24861227626344,
+          "pesq_wb": 4.415035724639893,
+          "stoi": 0.9925722114431033
+        },
+        "parallel_quality": {
+          "snr_db": 16.24753177613283,
+          "pesq_wb": 4.414575099945068,
+          "stoi": 0.99256862935955
+        }
+      },
+      "MaskNet_A_P": {
+        "parallel_reference": "Parallel_A_P",
+        "mask_channel_A": {
+          "min": 0.9486457705497742,
+          "max": 0.9993829727172852,
+          "mean": 0.997916912030374,
+          "std": 0.0002180170415025067,
+          "p10": 0.9978225231170654,
+          "p50": 0.9978773593902588,
+          "p90": 0.9980276226997375,
+          "frac_gt_0.99": 0.999958071278826,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_channel_P": {
+          "min": 0.9983685612678528,
+          "max": 0.9999998807907104,
+          "mean": 0.9999992919486773,
+          "std": 4.569067059099205e-06,
+          "p10": 0.9999992847442627,
+          "p50": 0.9999992847442627,
+          "p90": 0.9999994039535522,
+          "frac_gt_0.99": 1.0,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_sum_mean": 1.9979159832000732,
+        "difference_power_db_vs_parallel_residual": -61.02130889892578,
+        "snr_delta_db_vs_parallel": 0.0033137536683405244,
+        "score_delta_vs_parallel": {
+          "A": -6.0617923736572266e-05,
+          "A_T": -5.960464477539063e-08,
+          "P": 0.0
+        },
+        "quality": {
+          "snr_db": 15.639961775919272,
+          "pesq_wb": 4.412103176116943,
+          "stoi": 0.991939739331317
+        },
+        "parallel_quality": {
+          "snr_db": 15.636648022250931,
+          "pesq_wb": 4.411740303039551,
+          "stoi": 0.9919348887870594
+        }
+      }
+    },
+    {
+      "sample": "test:6241-66616-0010",
+      "speaker_id": 6241,
+      "gender": "M",
+      "duration_sec": 9.4,
+      "MaskNet_AT_P": {
+        "parallel_reference": "Parallel_AT_P",
+        "mask_channel_A": {
+          "min": 0.948739767074585,
+          "max": 0.999963641166687,
+          "mean": 0.9980550854752197,
+          "std": 0.0004897572724405981,
+          "p10": 0.997628390789032,
+          "p50": 0.9979123473167419,
+          "p90": 0.9987139701843262,
+          "frac_gt_0.99": 0.9999468085106383,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_channel_P": {
+          "min": 0.99837327003479,
+          "max": 1.0,
+          "mean": 0.9999993489757972,
+          "std": 5.13715969045851e-06,
+          "p10": 0.9999991655349731,
+          "p50": 0.9999992847442627,
+          "p90": 0.9999996423721313,
+          "frac_gt_0.99": 1.0,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_sum_mean": 1.9980543851852417,
+        "difference_power_db_vs_parallel_residual": -69.5642318725586,
+        "snr_delta_db_vs_parallel": 0.0005029001070848693,
+        "score_delta_vs_parallel": {
+          "A": -0.0011232495307922363,
+          "A_T": -2.3424625396728516e-05,
+          "P": 0.0
+        },
+        "quality": {
+          "snr_db": 14.435739446865657,
+          "pesq_wb": 4.045233249664307,
+          "stoi": 0.9922005206225198
+        },
+        "parallel_quality": {
+          "snr_db": 14.435236546758572,
+          "pesq_wb": 4.043524742126465,
+          "stoi": 0.9921939746493381
+        }
+      },
+      "MaskNet_A_P": {
+        "parallel_reference": "Parallel_A_P",
+        "mask_channel_A": {
+          "min": 0.948739767074585,
+          "max": 0.999963641166687,
+          "mean": 0.9980550854752197,
+          "std": 0.0004897572724405981,
+          "p10": 0.997628390789032,
+          "p50": 0.9979123473167419,
+          "p90": 0.9987139701843262,
+          "frac_gt_0.99": 0.9999468085106383,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_channel_P": {
+          "min": 0.99837327003479,
+          "max": 1.0,
+          "mean": 0.9999993489757972,
+          "std": 5.13715969045851e-06,
+          "p10": 0.9999991655349731,
+          "p50": 0.9999992847442627,
+          "p90": 0.9999996423721313,
+          "frac_gt_0.99": 1.0,
+          "frac_lt_0.5": 0.0
+        },
+        "mask_sum_mean": 1.9980543851852417,
+        "difference_power_db_vs_parallel_residual": -69.5527114868164,
+        "snr_delta_db_vs_parallel": 0.00047492160718931586,
+        "score_delta_vs_parallel": {
+          "A": -2.086162567138672e-06,
+          "A_T": -2.384185791015625e-07,
+          "P": 0.0
+        },
+        "quality": {
+          "snr_db": 14.465924619316741,
+          "pesq_wb": 4.326566219329834,
+          "stoi": 0.9931279973832404
+        },
+        "parallel_quality": {
+          "snr_db": 14.465449697709552,
+          "pesq_wb": 4.326357841491699,
+          "stoi": 0.9931252335021452
+        }
+      }
+    }
+  ],
+  "verdict": {
+    "A": "official AudioSeal base generator + base detector; paper-aligned single system",
+    "A_T": "released step-600 adapted generator/detector (historical constrain/cap); paper's tokenizer-adapted system, not the paper's primary A",
+    "P": "PerTh generator/decoder confidence; no independent PerTh detector; cross-responds to AudioSeal residuals",
+    "Parallel_A_P": "direct A+P addition, alpha=1; paper Eq.1 baseline",
+    "Parallel_AT_P": "direct A_T+P addition; diagnostic only",
+    "PA_TFM": "independent implementation of Eq.4 structure with 8+ self-chosen constants; not the paper's PA-TFM numbers",
+    "MaskNet_A_P": "NOT AVAILABLE: no paper MaskNet(A,P) weights or training code",
+    "MaskNet_AT_P": "historical v0.2.0-latent600 router; not paper-validated weights; on real clips masks saturate near 1 and output is near-identical to Parallel"
+  },
+  "smoke_sample_ids": [
+    "test:5694-64029-0028",
+    "test:6313-76958-0021",
+    "test:6241-66616-0010"
+  ]
+}

@@ -1,0 +1,32 @@
+=== post-audit watcher started 2026-11-21T15:43:00+08:00
+=== post-processing finished 2026-11-21T20:45:00+08:00
+runs.jsonl: 300 ok: 270 errors: 30
+metrics rows: 270 metric_ok: 270
+methods: [('global', 30), ('nort_cfg', 30), ('nort_smooth21', 30), ('original', 30), ('rt_only', 30), ('rt_smooth21_fixed', 30), ('seedvc', 30), ('smooth21', 30), ('token', 30)]
+=== formal-manifest baseline audit 2026-11-21T20:45:00+08:00
+audit dir: /root/research/A095-reproduction/work/experiments/audit/baseline_20261121T124502Z
+samples: ['ls_m174', 'ls_f84']; cases: 17; steps: 5
+[ok] 1/17 ls_m174__ar_target_a raw=fa4a3f7331b8 ar_calls=1 ar_target_used=False
+[ok] 2/17 ls_m174__base raw=fa4a3f7331b8 ar_calls=1 ar_target_used=False
+[ok] 3/17 ls_m174__ar_target_b raw=fa4a3f7331b8 ar_calls=1 ar_target_used=False
+[ok] 4/17 ls_m174__cfg2_high raw=fa4a3f7331b8 ar_calls=1 ar_target_used=False
+[ok] 5/17 ls_m174__projection_token raw=fa4a3f7331b8 ar_calls=1 ar_target_used=False
+[ok] 6/17 ls_m174__stage2_source_condition raw=50915d2058df ar_calls=1 ar_target_used=False
+[ok] 7/17 ls_m174__target_pool_a raw=6de366cd916a ar_calls=1 ar_target_used=False
+[ok] 8/17 ls_m174__cfg1_high raw=42edc92d2542 ar_calls=1 ar_target_used=False
+[ok] 9/17 ls_m174__cfg1_low raw=07566f7981b1 ar_calls=1 ar_target_used=False
+[ok] 10/17 ls_m174__no_convert_style raw=282c4b39b0d8 ar_calls=0 ar_target_used=False
+[ok] 11/17 ls_f84__base raw=9cf7be584eb3 ar_calls=1 ar_target_used=False
+[ok] 12/17 ls_f84__ar_target_a raw=9cf7be584eb3 ar_calls=1 ar_target_used=False
+[ok] 13/17 ls_f84__ar_target_b raw=9cf7be584eb3 ar_calls=1 ar_target_used=False
+[ok] 14/17 ls_f84__cfg2_high raw=9cf7be584eb3 ar_calls=1 ar_target_used=False
+[ok] 15/17 ls_f84__projection_token raw=9cf7be584eb3 ar_calls=1 ar_target_used=False
+[ok] 16/17 ls_f84__stage2_source_condition raw=dffc0e197d6c ar_calls=1 ar_target_used=False
+[ok] 17/17 ls_f84__target_pool_a raw=f3d886920605 ar_calls=1 ar_target_used=False
+checks: 12 passed, 0 failed
+audit dir: /root/research/A095-reproduction/work/experiments/audit/baseline_20261121T124502Z
+=== regenerate report with matching audit 2026-11-21T20:54:03+08:00
+report: ../work/experiments/results/formal30_20261121_cpu/report.md
+=== final analysis 2026-11-21T20:55:26+08:00
+analysis: /root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/analysis/analysis.md
+=== post-audit done 2026-11-21T20:55:34+08:00

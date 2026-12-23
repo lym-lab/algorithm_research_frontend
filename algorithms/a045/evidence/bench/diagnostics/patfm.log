@@ -1,0 +1,9 @@
+[load] models
+loaded PerthNet (Implicit) at step 250,000
+[clip 1/2] test:5694-64029-0028
+[checkpoint] /root/research/A045-reproduction/evidence/bench/diagnostics/patfm.json
+[clip 2/2] test:6241-66616-0010
+[checkpoint] /root/research/A045-reproduction/evidence/bench/diagnostics/patfm.json
+[out] /root/research/A045-reproduction/evidence/bench/diagnostics/patfm.json
+[out] /root/research/A045-reproduction/evidence/bench/diagnostics/patfm.md
+[time] 41.1s

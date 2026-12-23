@@ -13,3 +13,8 @@ models/
 *.pt
 *.pth
 *.safetensors
+algorithms/a095/platform/data/
+.venv/
+__pycache__/
+*.pyc
+algorithms/a045/weights/

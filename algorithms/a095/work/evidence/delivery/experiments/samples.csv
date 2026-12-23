@@ -1,0 +1,11 @@
+id,speaker_id,gender,duration_sec,transcript,path
+ls_m174,174,M,3.355,"BUT NOW IT DOESN'T SEEM TO MATTER VERY MUCH",data/librispeech_eval/ls_m174.wav
+ls_m251,251,M,3.54,"FOR MINUTES NO ONE STIRRED AMONG THE WRECKAGE",data/librispeech_eval/ls_m251.wav
+ls_m422,422,M,3.665,"AND WHOEVER THOU ART WHAT IS IT THAT NOW PLEASES THEE",data/librispeech_eval/ls_m422.wav
+ls_m652,652,M,3.43,"POUR MAYONNAISE OVER ALL CHILL AND SERVE",data/librispeech_eval/ls_m652.wav
+ls_m777,777,M,3.48,"I DON'T SAY THAT PROTESTED MICHAELIS GENTLY",data/librispeech_eval/ls_m777.wav
+ls_f84,84,F,3.55,"MORREL SUFFERED AN EXCLAMATION OF HORROR AND SURPRISE TO ESCAPE HIM",data/librispeech_eval/ls_f84.wav
+ls_f1462,1462,F,3.46,"IF YOU'D SENT ME A NOTE OR TELEPHONED ME OR ANYTHING",data/librispeech_eval/ls_f1462.wav
+ls_f1673,1673,F,3.6,"BUT THE VATICAN RECEIVED WITH OPEN ARMS THE MESSENGERS OF EGYPT",data/librispeech_eval/ls_f1673.wav
+ls_f1919,1919,F,3.61,"SUFFICIENT TO SERVE WITH FIVE OR SIX MACKEREL",data/librispeech_eval/ls_f1919.wav
+ls_f1988,1988,F,3.47,"VERY GLAD VERY GLAD SHE EJACULATED",data/librispeech_eval/ls_f1988.wav

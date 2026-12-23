@@ -1,0 +1,164 @@
+{
+  "started_at": "2026-11-18T09:10:34Z",
+  "api_contract": [
+    {
+      "name": "healthz",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "problems": [],
+        "queue": {
+          "waiting": 0,
+          "running": 0,
+          "max_queue": 1,
+          "workers": 1
+        }
+      }
+    },
+    {
+      "name": "wrong_method_id",
+      "status": 400,
+      "body": {
+        "error": "method_id 不受支持，应为 a095_voice_anonymization。"
+      }
+    },
+    {
+      "name": "bad_parameters_json",
+      "status": 400,
+      "body": {
+        "error": "parameters 必须是合法 JSON 字符串。"
+      }
+    },
+    {
+      "name": "unknown_parameter",
+      "status": 400,
+      "body": {
+        "error": "不支持的参数：foo。"
+      }
+    },
+    {
+      "name": "steps_out_of_range",
+      "status": 400,
+      "body": {
+        "error": "diffusion_steps 范围是 10–50。"
+      }
+    },
+    {
+      "name": "non_audio_type",
+      "status": 415,
+      "body": {
+        "error": "请上传常见音频文件（WAV / MP3 / FLAC / OGG / M4A）。"
+      }
+    },
+    {
+      "name": "fake_audio_decode",
+      "status": 422,
+      "body": {
+        "error": "音频无法解码：Error opening input files: Invalid data found when processing input"
+      }
+    },
+    {
+      "name": "missing_file",
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "audio"
+            ],
+            "msg": "Field required",
+            "input": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "oversized_upload",
+      "status": 413,
+      "body": {
+        "error": "音频文件不能超过 10 MB。"
+      }
+    },
+    {
+      "name": "empty_upload",
+      "status": 413,
+      "body": {
+        "error": "上传的音频为空，请重新选择文件。"
+      }
+    },
+    {
+      "name": "unknown_job",
+      "status": 404,
+      "body": {
+        "error": "任务不存在或已清理。"
+      }
+    },
+    {
+      "name": "cors_preflight",
+      "status": 200,
+      "allow_origin": "*",
+      "allow_methods": "GET, POST, OPTIONS"
+    }
+  ],
+  "queue_full_and_cancel": {
+    "third_request_status": 429,
+    "third_request_seconds": 0.02,
+    "third_request_body": {
+      "error": "当前排队已满（CPU 单任务顺序处理），请稍后重试。"
+    },
+    "first_client_http_code": "000",
+    "second_client_http_code": "000",
+    "jobs": [
+      {
+        "job_id": "5eabf51be92a",
+        "status": "cancelled",
+        "phase": "done",
+        "error": "任务已取消。",
+        "elapsed_seconds": 12.0
+      },
+      {
+        "job_id": "e179bee05c94",
+        "status": "cancelled",
+        "phase": "done",
+        "error": "任务已取消。",
+        "elapsed_seconds": 6.01
+      }
+    ],
+    "queue": {
+      "waiting": 0,
+      "running": 0,
+      "max_queue": 1,
+      "workers": 1
+    }
+  },
+  "inference_timeout": {
+    "status": 504,
+    "elapsed_seconds": 8.03,
+    "body": {
+      "error": "推理超过 8 秒，已终止。请缩短音频或降低扩散步数。"
+    },
+    "job": {
+      "job_id": "4c0a9661abad",
+      "status": "timed_out",
+      "phase": "done",
+      "error": "推理超过 8 秒，已终止。请缩短音频或降低扩散步数。"
+    }
+  },
+  "request_wait_timeout": {
+    "status": 504,
+    "elapsed_seconds": 7.03,
+    "body": {
+      "error": "等待超时（4 秒）。CPU 推理较慢，请缩短音频或稍后重试。"
+    },
+    "job": {
+      "job_id": "d34e777ae44a",
+      "status": "cancelled",
+      "phase": "done",
+      "error": "任务已取消。"
+    }
+  },
+  "leftover_inference_processes": "none",
+  "finished_at": "2026-11-18T09:11:06Z"
+}

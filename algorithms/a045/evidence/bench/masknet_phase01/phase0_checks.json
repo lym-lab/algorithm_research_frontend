@@ -1,0 +1,421 @@
+{
+  "schema": "a045.masknet_ap.phase0.v1",
+  "generated_at": "2026-11-27T12:21:46.199772+00:00",
+  "identity": {
+    "statement": "A045 independent reimplementation of the paper's MaskNet(A,P); random initialisation, not the authors' checkpoint",
+    "independent_reimplementation": true,
+    "authors_checkpoint_loaded": false,
+    "authors_official_masknet_available": false
+  },
+  "router": {
+    "config": {
+      "channels": 24,
+      "layers": 4,
+      "kernel_size": 9,
+      "activation": "sigmoid"
+    },
+    "parameters": 11090,
+    "state_sha256": "607c3e8c7f0c357e2f4003d8cca71121d8b4fe7cc8e65ef47358739c1045cc1e",
+    "historical_checkpoint": {
+      "path": "weights/masknet.pt",
+      "file_sha256": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991",
+      "state_sha256": "4bec199b74886d12820a567f26c3b70ef2e83c6b26683995cab0450ae2daccf7",
+      "parameter_count": 16866,
+      "tensor_shapes": {
+        "conv_layers.0.weight": [
+          32,
+          1,
+          15
+        ],
+        "conv_layers.0.bias": [
+          32
+        ],
+        "conv_layers.2.weight": [
+          32,
+          32,
+          15
+        ],
+        "conv_layers.2.bias": [
+          32
+        ],
+        "conv_layers.4.weight": [
+          2,
+          32,
+          15
+        ],
+        "conv_layers.4.bias": [
+          2
+        ]
+      },
+      "role": "this project's historical diagnostic router; not an authors' checkpoint",
+      "loaded_for_training": false,
+      "inspected_metadata_only": true,
+      "architecture_differs_from_new_router": true
+    }
+  },
+  "perth_consistency": {
+    "n_pairs": 30,
+    "torchaudio_path_vs_public": {
+      "n": 30,
+      "mean_signed": 1.7277120302120846e-05,
+      "mean_abs": 3.639357164502144e-05,
+      "max_abs": 0.00033605098724365234,
+      "p95_abs": 0.00016165375709533675
+    },
+    "librosa_control_vs_public": {
+      "n": 30,
+      "mean_signed": 0.0,
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "p95_abs": 0.0
+    },
+    "resampler_only_difference": {
+      "n": 30,
+      "mean_signed": 1.7277120302120846e-05,
+      "mean_abs": 3.639357164502144e-05,
+      "max_abs": 0.00033605098724365234,
+      "p95_abs": 0.00016165375709533675
+    },
+    "pearson_r": 0.9999999812957538,
+    "spearman_rho": 1.0,
+    "pre_registered_tolerance": {
+      "internal_vs_public_mean_abs_max": 0.002,
+      "internal_vs_public_max_abs_max": 0.01,
+      "internal_vs_public_pearson_min": 0.999,
+      "librosa_control_vs_public_max_abs_max": 1e-05
+    },
+    "passed": true,
+    "pairs": [
+      {
+        "sample_id": "calibration_negative:1673-143397-0000",
+        "speaker_id": 1673,
+        "variant": "clean",
+        "P_internal_raw": 1.9031576812267303e-05,
+        "P_internal": 1.9031576812267303e-05,
+        "P_librosa_control": 1.9060447812080383e-05,
+        "P_public": 1.9060447812080383e-05
+      },
+      {
+        "sample_id": "calibration_negative:1673-143397-0000",
+        "speaker_id": 1673,
+        "variant": "parallel",
+        "P_internal_raw": 1.0004074573516846,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:1673-143397-0000",
+        "speaker_id": 1673,
+        "variant": "router_init",
+        "P_internal_raw": 0.705723762512207,
+        "P_internal": 0.705723762512207,
+        "P_librosa_control": 0.7056928873062134,
+        "P_public": 0.7056928873062134
+      },
+      {
+        "sample_id": "calibration_negative:1673-143397-0000",
+        "speaker_id": 1673,
+        "variant": "parallel_gn20",
+        "P_internal_raw": 0.5611240863800049,
+        "P_internal": 0.5611240863800049,
+        "P_librosa_control": 0.5611564517021179,
+        "P_public": 0.5611564517021179
+      },
+      {
+        "sample_id": "calibration_negative:1673-143397-0000",
+        "speaker_id": 1673,
+        "variant": "router_init_gn20",
+        "P_internal_raw": 0.06959778070449829,
+        "P_internal": 0.06959778070449829,
+        "P_librosa_control": 0.06957737356424332,
+        "P_public": 0.06957737356424332
+      },
+      {
+        "sample_id": "calibration_negative:2277-149874-0014",
+        "speaker_id": 2277,
+        "variant": "clean",
+        "P_internal_raw": 0.0029985010623931885,
+        "P_internal": 0.0029985010623931885,
+        "P_librosa_control": 0.0030030347406864166,
+        "P_public": 0.0030030347406864166
+      },
+      {
+        "sample_id": "calibration_negative:2277-149874-0014",
+        "speaker_id": 2277,
+        "variant": "parallel",
+        "P_internal_raw": 1.0003141164779663,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:2277-149874-0014",
+        "speaker_id": 2277,
+        "variant": "router_init",
+        "P_internal_raw": 0.9288782477378845,
+        "P_internal": 0.9288782477378845,
+        "P_librosa_control": 0.9288941621780396,
+        "P_public": 0.9288941621780396
+      },
+      {
+        "sample_id": "calibration_negative:2277-149874-0014",
+        "speaker_id": 2277,
+        "variant": "parallel_gn20",
+        "P_internal_raw": 0.9230209589004517,
+        "P_internal": 0.9230209589004517,
+        "P_librosa_control": 0.923005998134613,
+        "P_public": 0.923005998134613
+      },
+      {
+        "sample_id": "calibration_negative:2277-149874-0014",
+        "speaker_id": 2277,
+        "variant": "router_init_gn20",
+        "P_internal_raw": 0.3913295269012451,
+        "P_internal": 0.3913295269012451,
+        "P_librosa_control": 0.3914191722869873,
+        "P_public": 0.3914191722869873
+      },
+      {
+        "sample_id": "calibration_negative:2803-161169-0013",
+        "speaker_id": 2803,
+        "variant": "clean",
+        "P_internal_raw": 2.7080997824668884e-05,
+        "P_internal": 2.7080997824668884e-05,
+        "P_librosa_control": 2.713128924369812e-05,
+        "P_public": 2.713128924369812e-05
+      },
+      {
+        "sample_id": "calibration_negative:2803-161169-0013",
+        "speaker_id": 2803,
+        "variant": "parallel",
+        "P_internal_raw": 1.0030076503753662,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:2803-161169-0013",
+        "speaker_id": 2803,
+        "variant": "router_init",
+        "P_internal_raw": 0.38893067836761475,
+        "P_internal": 0.38893067836761475,
+        "P_librosa_control": 0.38889849185943604,
+        "P_public": 0.38889849185943604
+      },
+      {
+        "sample_id": "calibration_negative:2803-161169-0013",
+        "speaker_id": 2803,
+        "variant": "parallel_gn20",
+        "P_internal_raw": 0.5281428694725037,
+        "P_internal": 0.5281428694725037,
+        "P_librosa_control": 0.5282224416732788,
+        "P_public": 0.5282224416732788
+      },
+      {
+        "sample_id": "calibration_negative:2803-161169-0013",
+        "speaker_id": 2803,
+        "variant": "router_init_gn20",
+        "P_internal_raw": 0.07558038085699081,
+        "P_internal": 0.07558038085699081,
+        "P_librosa_control": 0.07559040188789368,
+        "P_public": 0.07559040188789368
+      },
+      {
+        "sample_id": "calibration_negative:3752-4944-0066",
+        "speaker_id": 3752,
+        "variant": "clean",
+        "P_internal_raw": 0.0008434569463133812,
+        "P_internal": 0.0008434569463133812,
+        "P_librosa_control": 0.0008429177105426788,
+        "P_public": 0.0008429177105426788
+      },
+      {
+        "sample_id": "calibration_negative:3752-4944-0066",
+        "speaker_id": 3752,
+        "variant": "parallel",
+        "P_internal_raw": 1.00034499168396,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:3752-4944-0066",
+        "speaker_id": 3752,
+        "variant": "router_init",
+        "P_internal_raw": 0.9967527985572815,
+        "P_internal": 0.9967527985572815,
+        "P_librosa_control": 0.9967532753944397,
+        "P_public": 0.9967532753944397
+      },
+      {
+        "sample_id": "calibration_negative:3752-4944-0066",
+        "speaker_id": 3752,
+        "variant": "parallel_gn20",
+        "P_internal_raw": 0.6158398985862732,
+        "P_internal": 0.6158398985862732,
+        "P_librosa_control": 0.6158416867256165,
+        "P_public": 0.6158416867256165
+      },
+      {
+        "sample_id": "calibration_negative:3752-4944-0066",
+        "speaker_id": 3752,
+        "variant": "router_init_gn20",
+        "P_internal_raw": 0.22111991047859192,
+        "P_internal": 0.22111991047859192,
+        "P_librosa_control": 0.22106696665287018,
+        "P_public": 0.22106696665287018
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0003",
+        "speaker_id": 84,
+        "variant": "clean",
+        "P_internal_raw": 0.0005885837599635124,
+        "P_internal": 0.0005885837599635124,
+        "P_librosa_control": 0.0005888994783163071,
+        "P_public": 0.0005888994783163071
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0003",
+        "speaker_id": 84,
+        "variant": "parallel",
+        "P_internal_raw": 1.0004023313522339,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0003",
+        "speaker_id": 84,
+        "variant": "router_init",
+        "P_internal_raw": 0.9968209266662598,
+        "P_internal": 0.9968209266662598,
+        "P_librosa_control": 0.9968264102935791,
+        "P_public": 0.9968264102935791
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0003",
+        "speaker_id": 84,
+        "variant": "parallel_gn20",
+        "P_internal_raw": 0.8945083022117615,
+        "P_internal": 0.8945083022117615,
+        "P_librosa_control": 0.8941722512245178,
+        "P_public": 0.8941722512245178
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0003",
+        "speaker_id": 84,
+        "variant": "router_init_gn20",
+        "P_internal_raw": 0.4579543173313141,
+        "P_internal": 0.4579543173313141,
+        "P_librosa_control": 0.4579561650753021,
+        "P_public": 0.4579561650753021
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0024",
+        "speaker_id": 84,
+        "variant": "clean",
+        "P_internal_raw": 0.08178935945034027,
+        "P_internal": 0.08178935945034027,
+        "P_librosa_control": 0.08183406293392181,
+        "P_public": 0.08183406293392181
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0024",
+        "speaker_id": 84,
+        "variant": "parallel",
+        "P_internal_raw": 1.000293254852295,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0024",
+        "speaker_id": 84,
+        "variant": "router_init",
+        "P_internal_raw": 1.0006803274154663,
+        "P_internal": 1.0,
+        "P_librosa_control": 1.0,
+        "P_public": 1.0
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0024",
+        "speaker_id": 84,
+        "variant": "parallel_gn20",
+        "P_internal_raw": 0.8564321398735046,
+        "P_internal": 0.8564321398735046,
+        "P_librosa_control": 0.8563046455383301,
+        "P_public": 0.8563046455383301
+      },
+      {
+        "sample_id": "calibration_negative:84-121123-0024",
+        "speaker_id": 84,
+        "variant": "router_init_gn20",
+        "P_internal_raw": 0.47097739577293396,
+        "P_internal": 0.47097739577293396,
+        "P_librosa_control": 0.47078779339790344,
+        "P_public": 0.47078779339790344
+      }
+    ]
+  },
+  "gradient_checks": {
+    "A_grad_wrt_waveform_norm": 231.07208251953125,
+    "P_grad_wrt_waveform_norm": 12.836235046386719,
+    "waveform_gradients_positive": true,
+    "final_layer_channel_grad_norms": {
+      "A": 1.2969311475753784,
+      "P": 0.1490096151828766
+    },
+    "both_channels_positive": true,
+    "router_parameter_grad_norms": [
+      0.016119875013828278,
+      0.17595337331295013,
+      0.5436809062957764,
+      0.45153510570526123,
+      0.43688246607780457,
+      0.8017445206642151,
+      1.305463194847107,
+      2.41188907623291
+    ],
+    "router_parameter_grads_finite": true,
+    "A_presence": 0.06278619915246964,
+    "P_confidence_raw": 0.116228848695755,
+    "P_confidence_clipped": 0.116228848695755,
+    "A_bit_acc": 0.578125,
+    "loss_A": 5.453278064727783,
+    "loss_P": 0.8837711811065674,
+    "loss_wav_norm": 0.0076547288335859776,
+    "loss_wav_raw": 5.394940671976656e-05,
+    "loss_quiet": 0.19714482128620148,
+    "loss_reg": 0.051736604422330856,
+    "loss_total": 6.93617057800293,
+    "pre_clip_fraction": 0.0
+  },
+  "frozen_weights": {
+    "before": {
+      "audioseal_generator": {
+        "trainable_parameters": 0,
+        "all_requires_grad_false": true,
+        "state_sha256": "7adc6af8509b728b128d232b898a126d7e1ff1d21ac8f635d54216fadb04ac5d"
+      },
+      "audioseal_detector": {
+        "trainable_parameters": 0,
+        "all_requires_grad_false": true,
+        "state_sha256": "6feb06df4da73af098ca2cc71118e9adb78a0a0f82479b44ac00ada793718d5e"
+      },
+      "perth_net": {
+        "trainable_parameters": 0,
+        "all_requires_grad_false": true,
+        "state_sha256": "f09a27eb40a83797218fbe37418d9803e39c55f575acf552552daf062d90be57"
+      }
+    },
+    "after": {
+      "audioseal_generator": "7adc6af8509b728b128d232b898a126d7e1ff1d21ac8f635d54216fadb04ac5d",
+      "audioseal_detector": "6feb06df4da73af098ca2cc71118e9adb78a0a0f82479b44ac00ada793718d5e",
+      "perth_net": "f09a27eb40a83797218fbe37418d9803e39c55f575acf552552daf062d90be57"
+    },
+    "unchanged": true,
+    "all_requires_grad_false": true
+  },
+  "pass": true
+}

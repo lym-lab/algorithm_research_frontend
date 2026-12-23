@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "patfm",
+  "title": "PA-TFM 时频掩码复用（本项目实现）",
+  "english": "PA-TFM Time-Frequency Multiplexing (project implementation)",
+  "category": "内容水印",
+  "summary": "本项目按论文 Eq. 4 结构自行实现的训练无关时频路由：在掩码前加入掩蔽先验，参数可在页面调节。",
+  "description": "对应论文《Multiplexing Neural Audio Watermarks with Adaptive Routing》(arXiv:2511.02278v3) §III-B 的 PA-TFM：对同一份 A/P 残差（按上游 evaluate.py 构造）在复数 STFT（n_fft=512、hop=128、hann 窗）域计算时频掩码，再融合回波形。本项目按 Eq. 4 结构独立实现，STFT 尺寸、局部信噪比斜坡上下界、频谱平坦度组合、rho 范围与平滑核长度等常数由本项目设定。参数含义：rho 控制掩蔽先验在可掩蔽时频单元上的容量倾斜，0 时退化为与两路残差功率相关的纯掩码分配；tonal_offset 是平坦度项的偏移；smooth_kernel 是掩码在时间轴上的滑动平均长度（1–9 的奇数）；power_match_to_parallel 勾选后把整体残差功率缩放到 Parallel A+P 水平。结果 JSON 回显 parameters_used、掩码两路分位数、sum_mean、flatness_mean、local_snr_mean_db 与缩放前残差功率。仅接受未压缩 WAV（按解码内容判定容器），时长 0.5–20 s，采样率 8–48 kHz（统一为 16 kHz 单声道），上限 25 MB，处理超时 180 s；结果文件保留 60 分钟。",
+  "team": "第A045-095-103组 · 杨一诺、赵磊",
+  "version": "0.4.0",
+  "runtime": "算法服务 · CPU（华为云 8 vCPU / 16 GB）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始音频",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "message_bits",
+      "label": "16 位水印载荷",
+      "type": "text",
+      "default": "1010000001000101",
+      "required": true,
+      "max_length": 16,
+      "help": "16 个 0/1 组成的载荷，同一条消息同时送入 A、P 两路；默认值 0xA045 为项目自选。"
+    },
+    {
+      "name": "rho",
+      "label": "掩蔽先验容量 rho",
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "required": true,
+      "help": "默认为 0.5，取值范围 0–1。"
+    },
+    {
+      "name": "tonal_offset",
+      "label": "音调性偏移",
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "required": true,
+      "help": "加在频谱平坦度项上的偏移，取值范围 0–2。"
+    },
+    {
+      "name": "smooth_kernel",
+      "label": "掩码平滑核",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 9,
+      "required": true,
+      "help": "时间轴滑动平均长度，取 1–9 之间的奇数。"
+    },
+    {
+      "name": "power_match_to_parallel",
+      "label": "功率对齐到 Parallel",
+      "type": "boolean",
+      "default": false,
+      "help": "勾选后整体残差功率缩放到 Parallel A+P 水平。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "rho=0.5 默认参数下的同一条 LibriSpeech 语音",
+      "description": "输入是 LibriSpeech dev-clean 真实英文语音（utterance 7850-286674-0003，OpenSLR SLR12，CC BY 4.0）的 PCM_16 转码副本，输出是服务端推理结果，SHA256、出处与掩码统计见 public/samples/patfm/provenance.json。实测：未加水印音频 A=0.0156、P=0.0000；rho=0.5 融合后 A=0.1049、P=0.0000，SNR≈35.52 dB，高于 Parallel（15.47 dB）；两路分数相对未加水印基线仅小幅抬升（A 0.0156→0.1049，P 仍约 0）。",
+      "input": {
+        "src": "samples/patfm/input.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech）"
+      },
+      "output": {
+        "src": "samples/patfm/output.wav",
+        "kind": "audio",
+        "label": "PA-TFM（rho=0.5）融合后"
+      },
+      "parameters": {
+        "message_bits": "1010000001000101",
+        "rho": 0.5,
+        "tonal_offset": 0.5,
+        "smooth_kernel": 3,
+        "power_match_to_parallel": false
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8100/process"
+  }
+}

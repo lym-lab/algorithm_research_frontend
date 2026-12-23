@@ -1,0 +1,790 @@
+{
+  "schema": "a095.baseline_audit.v1",
+  "created_at": "2026-11-21T12:54:03+00:00",
+  "manifest": "/root/research/A095-reproduction/work/experiments/data_formal/manifest.json",
+  "manifest_sha256": "cad693aefc8069154ef352b04e88467fc8c0264a63a8372fa307393fd7bf4e4d",
+  "steps": 5,
+  "seed": 1234,
+  "samples": [
+    "ls_m174",
+    "ls_f84"
+  ],
+  "core_files": {
+    "inference_v2.py": "d11a317eaa3c4f6340f9c229fe067c0f32fc55e880f52b9793640195e5caa95e",
+    "modules/v2/vc_wrapper.py": "3e8e66510a21c186347aefc559abcfc713fd7eba74d8942935cd9d75beec7c07",
+    "modules/v2/cfm.py": "f7c61f10f6363b5335d2ef6ce5c48d84e4c30b5b058145544c8675484a43265e",
+    "modules/bigvgan/bigvgan.py": "426f78b61574337a20bb4d12d093acac8691885471e43aecb561906d001c6264"
+  },
+  "checks": [
+    {
+      "name": "ls_f84: ignored inputs leave raw waveform unchanged",
+      "passed": true,
+      "detail": "identical to base: ['9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813', '9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813', '9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813', '9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813']; expected ['ar_target_a', 'ar_target_b', 'cfg2_high', 'projection_token']"
+    },
+    {
+      "name": "ls_f84: AR receives an empty external target",
+      "passed": true,
+      "detail": "all recorded AR calls have target_tokens=0"
+    },
+    {
+      "name": "ls_f84: external AR target does not change CFM prompt length",
+      "passed": true,
+      "detail": "prompt_frames=[604]"
+    },
+    {
+      "name": "ls_f84: source-condition override changes output",
+      "passed": true,
+      "detail": "stage2_zero_condition=False must differ from base"
+    },
+    {
+      "name": "ls_f84: CFM target identity changes output",
+      "passed": true,
+      "detail": "target=pool must differ from target=source"
+    },
+    {
+      "name": "ls_m174: ignored inputs leave raw waveform unchanged",
+      "passed": true,
+      "detail": "identical to base: ['fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9', 'fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9', 'fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9', 'fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9']; expected ['ar_target_a', 'ar_target_b', 'cfg2_high', 'projection_token']"
+    },
+    {
+      "name": "ls_m174: AR receives an empty external target",
+      "passed": true,
+      "detail": "all recorded AR calls have target_tokens=0"
+    },
+    {
+      "name": "ls_m174: external AR target does not change CFM prompt length",
+      "passed": true,
+      "detail": "prompt_frames=[605]"
+    },
+    {
+      "name": "ls_m174: source-condition override changes output",
+      "passed": true,
+      "detail": "stage2_zero_condition=False must differ from base"
+    },
+    {
+      "name": "ls_m174: CFM target identity changes output",
+      "passed": true,
+      "detail": "target=pool must differ from target=source"
+    },
+    {
+      "name": "ls_m174: cfg1 changes output",
+      "passed": true,
+      "detail": "cfg1=0.2 and 1.2 must both differ from 0.7"
+    },
+    {
+      "name": "ls_m174: non-convert_style bypasses AR",
+      "passed": true,
+      "detail": "ar_generate_calls=0"
+    }
+  ],
+  "records": [
+    {
+      "target": "source",
+      "ar_target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "external AR target supplied but must be ignored",
+      "id": "ar_target_a",
+      "case_id": "ls_f84__ar_target_a",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_f84.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 95.03,
+      "raw_sha256": "9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813",
+      "duration_sec": 6.861,
+      "raw_peak": 1.08779,
+      "inference_seconds": 93.488,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        604
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "second external AR target must also be ignored",
+      "id": "ar_target_b",
+      "case_id": "ls_f84__ar_target_b",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_f84.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 79.49,
+      "raw_sha256": "9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813",
+      "duration_sec": 6.861,
+      "raw_peak": 1.08779,
+      "inference_seconds": 77.77,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        604
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "built-in reference",
+      "id": "base",
+      "case_id": "ls_f84__base",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_f84.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 98.39,
+      "raw_sha256": "9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813",
+      "duration_sec": 6.861,
+      "raw_peak": 1.08779,
+      "inference_seconds": 96.676,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        604
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 2.8,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "cfg2 is unused in the built-in random-voice branch",
+      "id": "cfg2_high",
+      "case_id": "ls_f84__cfg2_high",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_f84.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 93.08,
+      "raw_sha256": "9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813",
+      "duration_sec": 6.861,
+      "raw_peak": 1.08779,
+      "inference_seconds": 91.425,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        604
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          2.8
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "token",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "projection is unused in the built-in random-voice branch",
+      "id": "projection_token",
+      "case_id": "ls_f84__projection_token",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_f84.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 98.44,
+      "raw_sha256": "9cf7be584eb3f59cb1c52ff195cba7f9cf30980bfec5652a109f04d5531f7813",
+      "duration_sec": 6.861,
+      "raw_peak": 1.08779,
+      "inference_seconds": 96.808,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        604
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": false,
+      "note": "decoupling check: source prompt/style must change output",
+      "id": "stage2_source_condition",
+      "case_id": "ls_f84__stage2_source_condition",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_f84.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 96.94,
+      "raw_sha256": "dffc0e197d6c1d2d5b6b43a794b3180723932560e05e4c1a4f5a2b80a8d565f0",
+      "duration_sec": 6.861,
+      "raw_peak": 1.079792,
+      "inference_seconds": 95.23,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": false,
+      "cfm_prompt_frames": [
+        604
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "CFM target identity must matter for the self-target baseline",
+      "id": "target_pool_a",
+      "case_id": "ls_f84__target_pool_a",
+      "sample_id": "ls_f84",
+      "sample_gender": "F",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 63.92,
+      "raw_sha256": "f3d8869206053c19fab0c7601434fa480256f17cdbfa043ed9c71183f2baf704",
+      "duration_sec": 6.861,
+      "raw_peak": 1.113391,
+      "inference_seconds": 62.633,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        387
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m5694.wav",
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "external AR target supplied but must be ignored",
+      "id": "ar_target_a",
+      "case_id": "ls_m174__ar_target_a",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 79.25,
+      "raw_sha256": "fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9",
+      "duration_sec": 6.954,
+      "raw_peak": 1.12063,
+      "inference_seconds": 76.958,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m6241.wav",
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "second external AR target must also be ignored",
+      "id": "ar_target_b",
+      "case_id": "ls_m174__ar_target_b",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 93.22,
+      "raw_sha256": "fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9",
+      "duration_sec": 6.954,
+      "raw_peak": 1.12063,
+      "inference_seconds": 91.647,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "built-in reference",
+      "id": "base",
+      "case_id": "ls_m174__base",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 91.79,
+      "raw_sha256": "fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9",
+      "duration_sec": 6.954,
+      "raw_peak": 1.12063,
+      "inference_seconds": 90.126,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 1.2,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "cfg1 must change the built-in output",
+      "id": "cfg1_high",
+      "case_id": "ls_m174__cfg1_high",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 87.86,
+      "raw_sha256": "42edc92d25423e787add87b322ad14eb44ebb79af8624c18ad904f07341021fd",
+      "duration_sec": 6.954,
+      "raw_peak": 1.233009,
+      "inference_seconds": 86.202,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          1.2,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.2,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "cfg1 must change the built-in output",
+      "id": "cfg1_low",
+      "case_id": "ls_m174__cfg1_low",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 96.23,
+      "raw_sha256": "07566f7981b1330a963e4e1ac9a10091a4716a487da67a6ba6f8b4b8f690c6aa",
+      "duration_sec": 6.954,
+      "raw_peak": 0.539498,
+      "inference_seconds": 94.559,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.2,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 2.8,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "cfg2 is unused in the built-in random-voice branch",
+      "id": "cfg2_high",
+      "case_id": "ls_m174__cfg2_high",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 90.23,
+      "raw_sha256": "fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9",
+      "duration_sec": 6.954,
+      "raw_peak": 1.12063,
+      "inference_seconds": 88.524,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          2.8
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": false,
+      "stage2_zero_condition": null,
+      "note": "non-convert_style branch must bypass AR entirely",
+      "id": "no_convert_style",
+      "case_id": "ls_m174__no_convert_style",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 70.76,
+      "raw_sha256": "282c4b39b0d8c93b97fac9b59f547985f393889c31113cbcd548a4abdf180d27",
+      "duration_sec": 7.024,
+      "raw_peak": 1.051396,
+      "inference_seconds": 68.826,
+      "ar_generate_calls": 0,
+      "ar_target_used": false,
+      "ar_calls": [],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "token",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "projection is unused in the built-in random-voice branch",
+      "id": "projection_token",
+      "case_id": "ls_m174__projection_token",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 104.92,
+      "raw_sha256": "fa4a3f7331b82f38e233a4e6ca1f1d3b4be8ac1d9d73f358f47431c2c3d0c0a9",
+      "duration_sec": 6.954,
+      "raw_peak": 1.12063,
+      "inference_seconds": 103.081,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "source",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": false,
+      "note": "decoupling check: source prompt/style must change output",
+      "id": "stage2_source_condition",
+      "case_id": "ls_m174__stage2_source_condition",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 104.8,
+      "raw_sha256": "50915d2058df2e4df9c26258408fb318e995159e830c20e0623183d0103dfb37",
+      "duration_sec": 6.954,
+      "raw_peak": 1.028768,
+      "inference_seconds": 102.834,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": false,
+      "cfm_prompt_frames": [
+        605
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m5694.wav",
+      "ar_target": null,
+      "cfg1": 0.7,
+      "cfg2": 0.7,
+      "projection": "smooth",
+      "convert_style": true,
+      "stage2_zero_condition": null,
+      "note": "CFM target identity must matter for the self-target baseline",
+      "id": "target_pool_a",
+      "case_id": "ls_m174__target_pool_a",
+      "sample_id": "ls_m174",
+      "sample_gender": "M",
+      "target_path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m5694.wav",
+      "status": "ok",
+      "returncode": 0,
+      "error": null,
+      "wall_seconds": 88.26,
+      "raw_sha256": "6de366cd916a771f43d311b37710bc13fa6b73575987d898037666a131dc45a2",
+      "duration_sec": 6.954,
+      "raw_peak": 1.009209,
+      "inference_seconds": 86.601,
+      "ar_generate_calls": 1,
+      "ar_target_used": false,
+      "ar_calls": [
+        {
+          "condition_tokens": 768,
+          "target_tokens": 0,
+          "uses_external_target": false
+        }
+      ],
+      "cfm_zero_condition_effective": true,
+      "cfm_prompt_frames": [
+        393
+      ],
+      "cfm_cfg": [
+        [
+          0.7,
+          0.7
+        ]
+      ]
+    }
+  ]
+}

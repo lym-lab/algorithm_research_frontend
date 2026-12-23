@@ -1,0 +1,51 @@
+{
+  "source": "/root/research/A095-reproduction/work/inputs/source_male_4s.wav",
+  "output": "/root/research/A095-reproduction/work/outputs/run_smooth21_4s_v2/vc_v2_source_male_4s_source_male_4s_smoothk21_s11.1_s22.8_len1.0_steps30.wav",
+  "cosine_source_output": 0.275995,
+  "audio": {
+    "source": {
+      "sample_rate": 16000,
+      "duration_sec": 4.0,
+      "rms_dbfs": -22.54,
+      "peak_dbfs": -7.49,
+      "clipped_ratio": 0.0,
+      "silent_ratio": 0.089531
+    },
+    "output": {
+      "sample_rate": 22050,
+      "duration_sec": 6.56,
+      "rms_dbfs": -8.39,
+      "peak_dbfs": 0.0,
+      "clipped_ratio": 0.045368,
+      "silent_ratio": 0.004473
+    }
+  },
+  "references": {
+    "ar_target_female": {
+      "path": "/root/research/A095-reproduction/work/inputs/ar_target_female_4s.wav",
+      "cosine_source": 0.293622,
+      "cosine_output": 0.161272,
+      "audio": {
+        "sample_rate": 16000,
+        "duration_sec": 4.0,
+        "rms_dbfs": -24.66,
+        "peak_dbfs": -11.12,
+        "clipped_ratio": 0.0,
+        "silent_ratio": 0.038687
+      }
+    },
+    "source_copy": {
+      "path": "/root/research/A095-reproduction/work/inputs/source_male_4s.wav",
+      "cosine_source": 1.0,
+      "cosine_output": 0.275995,
+      "audio": {
+        "sample_rate": 16000,
+        "duration_sec": 4.0,
+        "rms_dbfs": -22.54,
+        "peak_dbfs": -7.49,
+        "clipped_ratio": 0.0,
+        "silent_ratio": 0.089531
+      }
+    }
+  }
+}

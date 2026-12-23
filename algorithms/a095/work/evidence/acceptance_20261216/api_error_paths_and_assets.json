@@ -1,0 +1,93 @@
+{
+  "schema": "a095.acceptance_checks.v1",
+  "captured_utc": "2026-12-16T07:21:58.172455+00:00",
+  "service": "http://127.0.0.1:8000",
+  "preview": "http://127.0.0.1:4174",
+  "error_paths": [
+    {
+      "case": "wrong_method",
+      "http_status": 400,
+      "detail": "{\"error\":\"method_id 不受支持，应为 a095_voice_anonymization。\"}"
+    },
+    {
+      "case": "bad_preset",
+      "http_status": 400,
+      "detail": "{\"error\":\"projection_preset 必须是 smooth21, smooth, global, token 之一。\"}"
+    },
+    {
+      "case": "bad_steps",
+      "http_status": 400,
+      "detail": "{\"error\":\"diffusion_steps 范围是 10–50。\"}"
+    },
+    {
+      "case": "too_long_6s",
+      "http_status": 422,
+      "detail": "{\"error\":\"CPU 单任务最多处理 5.0 秒音频（当前约 6.0 秒），请先截取片段。\"}"
+    },
+    {
+      "case": "too_short_02s",
+      "http_status": 422,
+      "detail": "{\"error\":\"音频太短（0.20 秒），请上传至少 0.8 秒的语音。\"}"
+    },
+    {
+      "case": "too_large_11MB",
+      "http_status": 413,
+      "detail": "{\"error\":\"音频文件不能超过 10 MB。\"}"
+    },
+    {
+      "case": "non_audio_txt",
+      "http_status": 415,
+      "detail": "{\"error\":\"请上传常见音频文件（WAV / MP3 / FLAC / OGG / M4A）。\"}"
+    }
+  ],
+  "assets": [
+    {
+      "url": "http://127.0.0.1:4174/",
+      "http_status": 200,
+      "bytes": 704,
+      "content_type": "text/html"
+    },
+    {
+      "url": "http://127.0.0.1:4174/methods/index.json",
+      "http_status": 200,
+      "bytes": 87,
+      "content_type": "application/json"
+    },
+    {
+      "url": "http://127.0.0.1:4174/methods/a095_voice_anonymization.json",
+      "http_status": 200,
+      "bytes": 4018,
+      "content_type": "application/json"
+    },
+    {
+      "url": "http://127.0.0.1:4174/samples/a095_voice_anonymization/input.wav",
+      "http_status": 200,
+      "bytes": 128044,
+      "content_type": "audio/wav"
+    },
+    {
+      "url": "http://127.0.0.1:4174/samples/a095_voice_anonymization/output.wav",
+      "http_status": 200,
+      "bytes": 289324,
+      "content_type": "audio/wav"
+    },
+    {
+      "url": "http://127.0.0.1:4174/samples/a095_voice_anonymization/metrics_smooth21_4s.json",
+      "http_status": 200,
+      "bytes": 1457,
+      "content_type": "application/json"
+    }
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8000/healthz",
+      "http_status": 200,
+      "bytes": 85
+    },
+    {
+      "url": "http://127.0.0.1:8000/api/jobs",
+      "http_status": 200,
+      "bytes": 2442
+    }
+  ]
+}

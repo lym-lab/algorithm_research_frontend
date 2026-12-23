@@ -1,0 +1,203 @@
+{
+  "schema": "a045.masknet_ap.run_meta.v1",
+  "generated_at": "2026-11-27T12:27:08.545322+00:00",
+  "identity": "A045 independent reimplementation of the paper's MaskNet(A,P); random initialisation, not the authors' checkpoint",
+  "config_path": "masknet_ap/configs/phase01.json",
+  "config_sha256": "aa0bafb7ccf985aab8444111da3f18bd862cd68de199cc69708bf335bf5b2a6b",
+  "split_sha256": "885f40f3886be761ce93ca88f87f4ef79b89e2c1f1418b82367d658ff18fbdca",
+  "manifest_sha256": "38159a01519ceaead4b947f11ab2d0c38a71668eed633d1e51d30b9be25f5011",
+  "command": "/root/research/A045-reproduction/.venv/bin/python scripts/bench/train_masknet_phase01.py --outdir evidence/bench/masknet_phase01",
+  "weights": {
+    "audioseal_generator": "ad3ffcd495855b3f204b9aca17e4547c83ee85e6d591a0a70979492997aede66",
+    "audioseal_detector": "448045ea6024a1835998edba6065b0977b63cef15e8b23244410a5d44866d3de",
+    "historical_masknet": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991",
+    "perth_state_sha256": "f09a27eb40a83797218fbe37418d9803e39c55f575acf552552daf062d90be57"
+  },
+  "environment": {
+    "torch": "2.10.0+cpu",
+    "torchaudio": "2.10.0+cpu",
+    "cuda": null,
+    "threads": 4,
+    "cpu_count": 4
+  },
+  "frozen_before": {
+    "audioseal_generator": {
+      "trainable_parameters": 0,
+      "all_requires_grad_false": true,
+      "state_sha256": "7adc6af8509b728b128d232b898a126d7e1ff1d21ac8f635d54216fadb04ac5d"
+    },
+    "audioseal_detector": {
+      "trainable_parameters": 0,
+      "all_requires_grad_false": true,
+      "state_sha256": "6feb06df4da73af098ca2cc71118e9adb78a0a0f82479b44ac00ada793718d5e"
+    },
+    "perth_net": {
+      "trainable_parameters": 0,
+      "all_requires_grad_false": true,
+      "state_sha256": "f09a27eb40a83797218fbe37418d9803e39c55f575acf552552daf062d90be57"
+    }
+  },
+  "frozen_after": {
+    "audioseal_generator": "7adc6af8509b728b128d232b898a126d7e1ff1d21ac8f635d54216fadb04ac5d",
+    "audioseal_detector": "6feb06df4da73af098ca2cc71118e9adb78a0a0f82479b44ac00ada793718d5e",
+    "perth_net": "f09a27eb40a83797218fbe37418d9803e39c55f575acf552552daf062d90be57"
+  },
+  "frozen_unchanged": true,
+  "frozen_parameter_count": 32675738,
+  "optimizer": {
+    "parameter_tensor_count": 8,
+    "parameter_element_count": 11090,
+    "parameters_only_router": true,
+    "overlaps_frozen": false,
+    "parameter_names": [
+      "layers.0.weight",
+      "layers.0.bias",
+      "layers.2.weight",
+      "layers.2.bias",
+      "layers.4.weight",
+      "layers.4.bias",
+      "layers.6.weight",
+      "layers.6.bias"
+    ]
+  },
+  "phase0_pass": true,
+  "router_init_state_sha256": "607c3e8c7f0c357e2f4003d8cca71121d8b4fe7cc8e65ef47358739c1045cc1e",
+  "router_final_state_sha256": "e2540e4602a2b692745696b4b861977aa4f2b3ef164022f25fa0d41e10bd0875",
+  "phase0_consistency": {
+    "passed": true,
+    "torchaudio_path_vs_public": {
+      "n": 30,
+      "mean_signed": 1.7277120302120846e-05,
+      "mean_abs": 3.639357164502144e-05,
+      "max_abs": 0.00033605098724365234,
+      "p95_abs": 0.00016165375709533675
+    },
+    "librosa_control_vs_public": {
+      "n": 30,
+      "mean_signed": 0.0,
+      "mean_abs": 0.0,
+      "max_abs": 0.0,
+      "p95_abs": 0.0
+    },
+    "pearson_r": 0.9999999812957538
+  },
+  "training": {
+    "steps_completed": 400,
+    "requested_steps": 400,
+    "elapsed_sec": 321.574,
+    "truncated_by_budget": false,
+    "stopped_by_budget": false,
+    "training_budget_sec": 2700.0,
+    "rows": 400,
+    "failure": null,
+    "optimizer_parameter_names": [
+      "layers.0.weight",
+      "layers.0.bias",
+      "layers.2.weight",
+      "layers.2.bias",
+      "layers.4.weight",
+      "layers.4.bias",
+      "layers.6.weight",
+      "layers.6.bias"
+    ],
+    "optimizer_parameter_tensor_count": 8,
+    "optimizer_parameter_element_count": 11090,
+    "optimizer_parameters_only_router": true,
+    "optimizer_overlaps_frozen": false
+  },
+  "total_elapsed_sec": 536.886,
+  "peak_rss_mb": 2408.9,
+  "test_used": false,
+  "test_loaded": false,
+  "test_used_for_training_or_tuning": false,
+  "calibration_used": false,
+  "official_weights_modified": false,
+  "authors_masknet_used": false,
+  "max_seconds_cap": 3300.0,
+  "status": "PHASE1_COMPLETED",
+  "evaluation_elapsed_sec": 201.421,
+  "equivalence_all_pass": false,
+  "mask_degeneration": {
+    "train": {
+      "Learned_init": {
+        "n": 4,
+        "A_mean": 0.5023174732923508,
+        "P_mean": 0.5123429596424103,
+        "A_saturation_frac_gt_0.99": 0.0,
+        "P_saturation_frac_gt_0.99": 0.0,
+        "A_silence_frac_lt_0.01": 0.0,
+        "P_silence_frac_lt_0.01": 0.0,
+        "A_vs_P_corr_mean": -0.6725604439322361,
+        "A_all_zero": false,
+        "A_all_one": false,
+        "P_all_zero": false,
+        "P_all_one": false,
+        "A_constant": false,
+        "P_constant": false,
+        "single_channel_suppressed": false,
+        "channels_identical": false,
+        "degenerate": false
+      },
+      "Learned_final": {
+        "n": 4,
+        "A_mean": 0.9999723583459854,
+        "P_mean": 0.00020565827071550302,
+        "A_saturation_frac_gt_0.99": 0.99996875,
+        "P_saturation_frac_gt_0.99": 0.0,
+        "A_silence_frac_lt_0.01": 0.0,
+        "P_silence_frac_lt_0.01": 0.9999375,
+        "A_vs_P_corr_mean": -0.9311313777114888,
+        "A_all_zero": false,
+        "A_all_one": true,
+        "P_all_zero": true,
+        "P_all_one": false,
+        "A_constant": false,
+        "P_constant": false,
+        "single_channel_suppressed": true,
+        "channels_identical": false,
+        "degenerate": true
+      }
+    },
+    "validation": {
+      "Learned_init": {
+        "n": 40,
+        "A_mean": 0.5023187533020973,
+        "P_mean": 0.5122761771082878,
+        "A_saturation_frac_gt_0.99": 0.0,
+        "P_saturation_frac_gt_0.99": 0.0,
+        "A_silence_frac_lt_0.01": 0.0,
+        "P_silence_frac_lt_0.01": 0.0,
+        "A_vs_P_corr_mean": -0.7366778519142427,
+        "A_all_zero": false,
+        "A_all_one": false,
+        "P_all_zero": false,
+        "P_all_one": false,
+        "A_constant": false,
+        "P_constant": false,
+        "single_channel_suppressed": false,
+        "channels_identical": false,
+        "degenerate": false
+      },
+      "Learned_final": {
+        "n": 40,
+        "A_mean": 0.9999720722436904,
+        "P_mean": 0.0002080926962662488,
+        "A_saturation_frac_gt_0.99": 0.9999687500000001,
+        "P_saturation_frac_gt_0.99": 0.0,
+        "A_silence_frac_lt_0.01": 0.0,
+        "P_silence_frac_lt_0.01": 0.9999367187500001,
+        "A_vs_P_corr_mean": -0.9329517262104904,
+        "A_all_zero": false,
+        "A_all_one": true,
+        "P_all_zero": true,
+        "P_all_one": false,
+        "A_constant": false,
+        "P_constant": false,
+        "single_channel_suppressed": true,
+        "channels_identical": false,
+        "degenerate": true
+      }
+    }
+  },
+  "wall_clock_under_cap": true
+}

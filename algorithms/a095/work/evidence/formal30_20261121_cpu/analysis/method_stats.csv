@@ -1,0 +1,100 @@
+method_id,method_label,n,metric,metric_label,mean,std,ci_low,ci_high
+original,Original,30,cam_similarity,CAM++ 相似度,1.0,0.0,1.0,1.0
+original,Original,30,ecapa_similarity,ECAPA 相似度,1.0,0.0,1.0,1.0
+original,Original,30,wer,逐句 WER,0.028095,0.035525,0.01483,0.04136
+original,Original,30,duration_ratio,时长比,1.0,0.0,1.0,1.0
+original,Original,30,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0,0.0,0.0
+original,Original,30,vocoder_preclamp_peak_max,clamp 前峰值,,,,
+original,Original,30,output_lufs,输出 LUFS,-24.9671,4.755475,-26.742823,-23.191377
+original,Original,30,lufs_delta,LUFS 输出-源,0.0,0.0,0.0,0.0
+original,Original,30,inference_seconds,推理秒,0.0,0.0,0.0,0.0
+original,Original,30,peak_rss_mb,峰值 RSS MB,0.0,0.0,0.0,0.0
+original,Original,30,corpus_wer,语料级 WER,0.025773,,0.014157,0.036842
+seedvc,Seed-VC Baseline,30,cam_similarity,CAM++ 相似度,0.308933,0.084887,0.277236,0.34063
+seedvc,Seed-VC Baseline,30,ecapa_similarity,ECAPA 相似度,0.071551,0.097837,0.035018,0.108084
+seedvc,Seed-VC Baseline,30,wer,逐句 WER,0.062198,0.066363,0.037417,0.086978
+seedvc,Seed-VC Baseline,30,duration_ratio,时长比,1.01496,0.035406,1.001739,1.028181
+seedvc,Seed-VC Baseline,30,clipped_ratio_pct,PCM16 削波率 %,0.14572,0.196025,0.072523,0.218917
+seedvc,Seed-VC Baseline,30,vocoder_preclamp_peak_max,clamp 前峰值,1.177007,0.107,1.137053,1.216962
+seedvc,Seed-VC Baseline,30,output_lufs,输出 LUFS,-12.883267,1.182674,-13.324884,-12.441649
+seedvc,Seed-VC Baseline,30,lufs_delta,LUFS 输出-源,12.083833,5.145053,10.162639,14.005028
+seedvc,Seed-VC Baseline,30,inference_seconds,推理秒,178.080667,15.945295,172.126596,184.034738
+seedvc,Seed-VC Baseline,30,peak_rss_mb,峰值 RSS MB,2918.803333,50.833776,2899.82169,2937.784977
+seedvc,Seed-VC Baseline,30,corpus_wer,语料级 WER,0.060137,,0.037765,0.084533
+global,Global,30,cam_similarity,CAM++ 相似度,0.252166,0.087672,0.219429,0.284903
+global,Global,30,ecapa_similarity,ECAPA 相似度,0.074009,0.087408,0.04137,0.106648
+global,Global,30,wer,逐句 WER,0.078023,0.076522,0.049449,0.106597
+global,Global,30,duration_ratio,时长比,1.01839,0.033173,1.006003,1.030777
+global,Global,30,clipped_ratio_pct,PCM16 削波率 %,6.384867,1.580002,5.794884,6.974849
+global,Global,30,vocoder_preclamp_peak_max,clamp 前峰值,1.673306,0.089945,1.63972,1.706893
+global,Global,30,output_lufs,输出 LUFS,-6.600433,0.438274,-6.764088,-6.436779
+global,Global,30,lufs_delta,LUFS 输出-源,18.366667,4.70801,16.608667,20.124667
+global,Global,30,inference_seconds,推理秒,205.7482,17.556693,199.192423,212.303977
+global,Global,30,peak_rss_mb,峰值 RSS MB,2920.54,32.909349,2908.251447,2932.828553
+global,Global,30,corpus_wer,语料级 WER,0.072165,,0.048076,0.09822
+token,Token,30,cam_similarity,CAM++ 相似度,0.305032,0.075628,0.276792,0.333272
+token,Token,30,ecapa_similarity,ECAPA 相似度,0.076438,0.099221,0.039388,0.113487
+token,Token,30,wer,逐句 WER,0.072431,0.07707,0.043652,0.101209
+token,Token,30,duration_ratio,时长比,1.01839,0.033173,1.006003,1.030777
+token,Token,30,clipped_ratio_pct,PCM16 削波率 %,1.22152,0.536027,1.021364,1.421676
+token,Token,30,vocoder_preclamp_peak_max,clamp 前峰值,1.431602,0.099808,1.394333,1.468871
+token,Token,30,output_lufs,输出 LUFS,-9.462133,0.726341,-9.733354,-9.190913
+token,Token,30,lufs_delta,LUFS 输出-源,15.504967,4.752807,13.730239,17.279694
+token,Token,30,inference_seconds,推理秒,213.7748,20.061507,206.28371,221.26589
+token,Token,30,peak_rss_mb,峰值 RSS MB,2926.646667,41.769893,2911.049532,2942.243801
+token,Token,30,corpus_wer,语料级 WER,0.06701,,0.043854,0.093181
+smooth21,Smooth-21 (A095),30,cam_similarity,CAM++ 相似度,0.264942,0.084817,0.233271,0.296613
+smooth21,Smooth-21 (A095),30,ecapa_similarity,ECAPA 相似度,0.075195,0.088575,0.042121,0.10827
+smooth21,Smooth-21 (A095),30,wer,逐句 WER,0.083286,0.080064,0.05339,0.113182
+smooth21,Smooth-21 (A095),30,duration_ratio,时长比,1.01839,0.033173,1.006003,1.030777
+smooth21,Smooth-21 (A095),30,clipped_ratio_pct,PCM16 削波率 %,6.188453,1.542466,5.612487,6.76442
+smooth21,Smooth-21 (A095),30,vocoder_preclamp_peak_max,clamp 前峰值,1.697111,0.110391,1.65589,1.738332
+smooth21,Smooth-21 (A095),30,output_lufs,输出 LUFS,-6.649833,0.422663,-6.807658,-6.492008
+smooth21,Smooth-21 (A095),30,lufs_delta,LUFS 输出-源,18.317267,4.708317,16.559152,20.075381
+smooth21,Smooth-21 (A095),30,inference_seconds,推理秒,211.4399,15.45273,205.669756,217.210044
+smooth21,Smooth-21 (A095),30,peak_rss_mb,峰值 RSS MB,2916.956667,43.214092,2900.82026,2933.093074
+smooth21,Smooth-21 (A095),30,corpus_wer,语料级 WER,0.07732,,0.05141,0.105351
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,cam_similarity,CAM++ 相似度,0.256795,0.087312,0.224192,0.289398
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,ecapa_similarity,ECAPA 相似度,0.073824,0.090715,0.039951,0.107698
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,wer,逐句 WER,0.078023,0.076522,0.049449,0.106597
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,duration_ratio,时长比,1.01839,0.033173,1.006003,1.030777
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,clipped_ratio_pct,PCM16 削波率 %,7.029623,1.607904,6.429222,7.630024
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,vocoder_preclamp_peak_max,clamp 前峰值,1.733502,0.082495,1.702698,1.764307
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,output_lufs,输出 LUFS,-6.4228,0.39331,-6.569664,-6.275936
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,lufs_delta,LUFS 输出-源,18.5443,4.739874,16.774402,20.314198
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,inference_seconds,推理秒,225.252967,25.01428,215.912481,234.593452
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,peak_rss_mb,峰值 RSS MB,2925.37,50.025987,2906.689989,2944.050011
+rt_smooth21_fixed,Ablation: RT + Projected CFG,30,corpus_wer,语料级 WER,0.072165,,0.048938,0.098644
+rt_only,Ablation: RT only,30,cam_similarity,CAM++ 相似度,0.245444,0.09159,0.211244,0.279644
+rt_only,Ablation: RT only,30,ecapa_similarity,ECAPA 相似度,0.071863,0.08705,0.039358,0.104368
+rt_only,Ablation: RT only,30,wer,逐句 WER,0.074514,0.075134,0.046458,0.10257
+rt_only,Ablation: RT only,30,duration_ratio,时长比,1.01839,0.033173,1.006003,1.030777
+rt_only,Ablation: RT only,30,clipped_ratio_pct,PCM16 削波率 %,7.86742,1.604311,7.268361,8.466479
+rt_only,Ablation: RT only,30,vocoder_preclamp_peak_max,clamp 前峰值,1.794617,0.096057,1.758749,1.830485
+rt_only,Ablation: RT only,30,output_lufs,输出 LUFS,-6.228967,0.364909,-6.365226,-6.092707
+rt_only,Ablation: RT only,30,lufs_delta,LUFS 输出-源,18.738133,4.818366,16.938926,20.537341
+rt_only,Ablation: RT only,30,inference_seconds,推理秒,234.654967,22.285119,226.333566,242.976367
+rt_only,Ablation: RT only,30,peak_rss_mb,峰值 RSS MB,2917.54,37.340877,2903.596687,2931.483313
+rt_only,Ablation: RT only,30,corpus_wer,语料级 WER,0.068729,,0.044091,0.092821
+nort_cfg,Ablation: No-RT + CFG,30,cam_similarity,CAM++ 相似度,0.247382,0.087067,0.214871,0.279894
+nort_cfg,Ablation: No-RT + CFG,30,ecapa_similarity,ECAPA 相似度,0.073538,0.092475,0.039007,0.108069
+nort_cfg,Ablation: No-RT + CFG,30,wer,逐句 WER,0.067424,0.073962,0.039806,0.095042
+nort_cfg,Ablation: No-RT + CFG,30,duration_ratio,时长比,1.01496,0.035406,1.001739,1.028181
+nort_cfg,Ablation: No-RT + CFG,30,clipped_ratio_pct,PCM16 削波率 %,8.46796,1.844456,7.779229,9.156691
+nort_cfg,Ablation: No-RT + CFG,30,vocoder_preclamp_peak_max,clamp 前峰值,1.780372,0.09031,1.74665,1.814095
+nort_cfg,Ablation: No-RT + CFG,30,output_lufs,输出 LUFS,-6.099333,0.429222,-6.259607,-5.939059
+nort_cfg,Ablation: No-RT + CFG,30,lufs_delta,LUFS 输出-源,18.867767,4.827211,17.065256,20.670277
+nort_cfg,Ablation: No-RT + CFG,30,inference_seconds,推理秒,238.844733,13.534361,233.79092,243.898547
+nort_cfg,Ablation: No-RT + CFG,30,peak_rss_mb,峰值 RSS MB,2942.783333,58.41257,2920.971721,2964.594945
+nort_cfg,Ablation: No-RT + CFG,30,corpus_wer,语料级 WER,0.060137,,0.035936,0.084923
+nort_smooth21,Ablation: No-RT + Projected CFG,30,cam_similarity,CAM++ 相似度,0.262604,0.084154,0.231181,0.294028
+nort_smooth21,Ablation: No-RT + Projected CFG,30,ecapa_similarity,ECAPA 相似度,0.076419,0.093024,0.041683,0.111154
+nort_smooth21,Ablation: No-RT + Projected CFG,30,wer,逐句 WER,0.06909,0.07753,0.04014,0.09804
+nort_smooth21,Ablation: No-RT + Projected CFG,30,duration_ratio,时长比,1.01496,0.035406,1.001739,1.028181
+nort_smooth21,Ablation: No-RT + Projected CFG,30,clipped_ratio_pct,PCM16 削波率 %,7.513833,1.766451,6.85423,8.173437
+nort_smooth21,Ablation: No-RT + Projected CFG,30,vocoder_preclamp_peak_max,clamp 前峰值,1.747464,0.10049,1.70994,1.784987
+nort_smooth21,Ablation: No-RT + Projected CFG,30,output_lufs,输出 LUFS,-6.286033,0.429839,-6.446538,-6.125529
+nort_smooth21,Ablation: No-RT + Projected CFG,30,lufs_delta,LUFS 输出-源,18.681067,4.72623,16.916263,20.44587
+nort_smooth21,Ablation: No-RT + Projected CFG,30,inference_seconds,推理秒,239.599067,19.774404,232.215183,246.982951
+nort_smooth21,Ablation: No-RT + Projected CFG,30,peak_rss_mb,峰值 RSS MB,2936.126667,52.242042,2916.619167,2955.634166
+nort_smooth21,Ablation: No-RT + Projected CFG,30,corpus_wer,语料级 WER,0.061856,,0.037542,0.08757

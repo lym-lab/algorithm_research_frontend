@@ -1,0 +1,47 @@
+method=a095_voice_anonymization endpoint=http://127.0.0.1:8000/process
+audio=/root/research/A095-reproduction/work/inputs/source_male_4s.wav (128044 bytes) values={"projection_preset":"smooth21","diffusion_steps":30,"intelligibility_cfg_rate":"","similarity_cfg_rate":""}
+completed in 340.07s
+message: A095 Smooth-21 Projected CFG 真实 CPU 推理完成。CAM++ 源-输出说话人相似度 0.3242（同一说话人自比为 1.0）。输出时长 5.07 秒。推理 332.4 秒，总耗时 337.6 秒。
+artifact audio 匿名化音频 -> data/frontend-verification-arfix/anonymized.wav (223788 bytes)
+artifact json 本次实验指标（CAM++、音频统计、参数与耗时） -> data/frontend-verification-arfix/metrics.json (1845 bytes)
+{
+  "speaker_similarity": {
+    "metric": "CAM++ speaker embedding cosine",
+    "source_output": 0.324211,
+    "self_baseline": 1,
+    "range": "约 -1 至 1；同一说话人自比为 1.0，数值越低表示输出与源说话人越不相似。",
+    "note": "该数值是客观说话人相似度指标，不等同于完整的主观匿名性评估。"
+  },
+  "timing": {
+    "queue_seconds": 0,
+    "inference_seconds": 332.38,
+    "metrics_seconds": 5.19,
+    "total_seconds": 337.57
+  },
+  "audio": {
+    "source": {
+      "sample_rate": 16000,
+      "duration_sec": 4,
+      "rms_dbfs": -22.54,
+      "peak_dbfs": -7.49,
+      "clipped_ratio": 0,
+      "silent_ratio": 0.089531
+    },
+    "output": {
+      "sample_rate": 22050,
+      "duration_sec": 5.074,
+      "rms_dbfs": -6.81,
+      "peak_dbfs": 0,
+      "clipped_ratio": 0.070402,
+      "silent_ratio": 0.002825
+    }
+  }
+}
+{
+  "method_id": "a095_voice_anonymization",
+  "elapsed_seconds": 340.07,
+  "artifacts": [
+    "anonymized.wav",
+    "metrics.json"
+  ]
+}

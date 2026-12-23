@@ -1,0 +1,103 @@
+{
+  "fit": "frozen",
+  "thresholds": {
+    "P": {
+      "clean": {
+        "channels": [
+          "P"
+        ],
+        "values": {
+          "P": 0.6453455090522767
+        },
+        "cal_tpr": 1.0,
+        "cal_fpr": 0.0,
+        "cal_fp": 0,
+        "cal_n_neg": 30,
+        "cal_n_pos": 30
+      },
+      "gn20": {
+        "channels": [
+          "P"
+        ],
+        "values": {
+          "P": 0.08866347372531892
+        },
+        "cal_tpr": 1.0,
+        "cal_fpr": 0.0,
+        "cal_fp": 0,
+        "cal_n_neg": 30,
+        "cal_n_pos": 30
+      }
+    },
+    "Parallel_A_P": {
+      "clean": {
+        "channels": [
+          "A",
+          "P"
+        ],
+        "values": {
+          "A": 0.03156895190477372,
+          "P": 0.6453455090522767
+        },
+        "cal_tpr": 1.0,
+        "cal_fpr": 0.0,
+        "cal_fp": 0,
+        "cal_n_neg": 30,
+        "cal_n_pos": 30
+      },
+      "gn20": {
+        "channels": [
+          "A",
+          "P"
+        ],
+        "values": {
+          "A": 0.012509759515523912,
+          "P": 0.08866347372531892
+        },
+        "cal_tpr": 1.0,
+        "cal_fpr": 0.0,
+        "cal_fp": 0,
+        "cal_n_neg": 30,
+        "cal_n_pos": 30
+      }
+    }
+  },
+  "reproduction": {
+    "P": {
+      "clean": {
+        "reproduced": true,
+        "expected": 0.6453455090522767,
+        "fitted": 0.6453455090522767
+      },
+      "gn20": {
+        "reproduced": true,
+        "expected": 0.08866347372531892,
+        "fitted": 0.08866347372531892
+      }
+    },
+    "Parallel_A_P": {
+      "clean": {
+        "reproduced": true,
+        "expected": {
+          "A": 0.03156895190477372,
+          "P": 0.6453455090522767
+        },
+        "fitted": [
+          0.03156895190477372,
+          0.6453455090522767
+        ]
+      },
+      "gn20": {
+        "reproduced": true,
+        "expected": {
+          "A": 0.012509759515523912,
+          "P": 0.08866347372531892
+        },
+        "fitted": [
+          0.012509759515523912,
+          0.08866347372531892
+        ]
+      }
+    }
+  }
+}

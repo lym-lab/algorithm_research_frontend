@@ -1,0 +1,7 @@
+condition,metric,n,mean,sd,median,min,max
+NA,router_minus_parallel_db,30,-68.497493,1.811978,-68.02947,-71.948213,-65.463135
+MP3,router_minus_parallel_db,30,-35.112846,6.318153,-36.965028,-44.85428,-21.12699
+OPUS,router_minus_parallel_db,30,-7.420525,2.285544,-7.787544,-11.009816,-3.357235
+GN20,router_minus_parallel_db,30,-68.499274,1.8125,-68.030503,-71.948175,-65.463364
+RS8,router_minus_parallel_db,30,-68.417183,1.829555,-67.75797,-71.774531,-65.431685
+LP3400,router_minus_parallel_db,30,-68.436944,1.834713,-67.765413,-71.798704,-65.444744

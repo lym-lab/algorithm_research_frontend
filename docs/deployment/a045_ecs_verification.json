@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "topic": "A045",
+  "purpose": "A045 华为云 ECS 部署复核：回环服务、前端预览、五方法网页闭环、测试与产物哈希（2026-12-22）。",
+  "captured_at_utc": "2026-12-22T13:08:33Z",
+  "host": {
+    "hostname": "ecs-743c",
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "5.15.0-186-generic",
+    "arch": "x86_64",
+    "cpu_count": 8,
+    "cpu_model": "General Purpose Processor",
+    "memory_total_gib": 15.24,
+    "gpu": null
+  },
+  "access": "所有服务仅监听 127.0.0.1；未开放公网端口、未修改安全组、无 TLS/鉴权；通过 SSH 隧道（4173、8100）访问。",
+  "services": {
+    "backend": {
+      "url": "http://127.0.0.1:8100/healthz",
+      "launch": ".venv/bin/python -m backend --host 127.0.0.1 --port 8100 --log-level warning（ECS 部署工作区中的 backend/ 与本仓库 algorithms/a045/backend/ 逐文件一致，diff -rq 无差异）",
+      "http_status": 200,
+      "body": {
+        "status": "ok",
+        "service_version": "0.4.0-stage4",
+        "pipeline_mode": "real",
+        "uptime_s": 40307.9,
+        "jobs_completed": 27,
+        "errors": 15,
+        "busy": false,
+        "methods": [
+          "audio_seal",
+          "perth",
+          "parallel_ap",
+          "masknet_at_p",
+          "patfm"
+        ],
+        "caliber": "raw-scores-only",
+        "limits": {
+          "max_upload_mb": 25.0,
+          "max_seconds": 20.0,
+          "min_seconds": 0.5,
+          "job_timeout_s": 180.0,
+          "queue_wait_s": 10.0,
+          "artefact_ttl_s": 3600.0,
+          "artefact_max_tasks": 200,
+          "concurrent_jobs": 1,
+          "torch_threads": 2,
+          "accepted": "WAV / PCM, 8-48 kHz, 1-8 channels (downmixed to mono at 16 kHz)"
+        }
+      }
+    },
+    "frontend_preview": {
+      "url": "http://127.0.0.1:4173/",
+      "http_status": 200,
+      "build": "npm run build（2026-12-22 重新构建 dist；dist 不提交）"
+    }
+  },
+  "listening_loopback_ports": {
+    "4173": {
+      "bind": "127.0.0.1",
+      "process": "node"
+    },
+    "4174": {
+      "bind": "127.0.0.1",
+      "process": "node"
+    },
+    "4175": {
+      "bind": "127.0.0.1",
+      "process": "node"
+    },
+    "5173": {
+      "bind": "127.0.0.1",
+      "process": "node"
+    },
+    "8000": {
+      "bind": "127.0.0.1",
+      "process": "uvicorn"
+    },
+    "8100": {
+      "bind": "127.0.0.1",
+      "process": "python"
+    },
+    "18793": {
+      "bind": "127.0.0.1",
+      "process": "python"
+    }
+  },
+  "preview_samples": {
+    "audio_seal": {
+      "input.wav": {
+        "bytes": 199084,
+        "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "public_sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "served_equals_public": true
+      },
+      "output.wav": {
+        "bytes": 199084,
+        "sha256": "530b44534c1a0e22f1e778f4fecceac319ca7292a97544e50a87f6e6e3693eca",
+        "public_sha256": "530b44534c1a0e22f1e778f4fecceac319ca7292a97544e50a87f6e6e3693eca",
+        "served_equals_public": true
+      }
+    },
+    "perth": {
+      "input.wav": {
+        "bytes": 199084,
+        "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "public_sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "served_equals_public": true
+      },
+      "output.wav": {
+        "bytes": 199084,
+        "sha256": "10385fcda9f1b482940305c7dd8014d947c5ea1b70802594b5b30e6d90546261",
+        "public_sha256": "10385fcda9f1b482940305c7dd8014d947c5ea1b70802594b5b30e6d90546261",
+        "served_equals_public": true
+      }
+    },
+    "parallel_ap": {
+      "input.wav": {
+        "bytes": 199084,
+        "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "public_sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "served_equals_public": true
+      },
+      "output.wav": {
+        "bytes": 199084,
+        "sha256": "190e15f6c7d250fdc5b4a2a877459d247c6f98f4ad9ebd0671ae9df0fabb88f3",
+        "public_sha256": "190e15f6c7d250fdc5b4a2a877459d247c6f98f4ad9ebd0671ae9df0fabb88f3",
+        "served_equals_public": true
+      }
+    },
+    "masknet_at_p": {
+      "input.wav": {
+        "bytes": 199084,
+        "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "public_sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "served_equals_public": true
+      },
+      "output.wav": {
+        "bytes": 199084,
+        "sha256": "5c905aa9903d2af6dd48297bcf0842d3c770e0d70ddbfffad1eac5a3c1905c1b",
+        "public_sha256": "5c905aa9903d2af6dd48297bcf0842d3c770e0d70ddbfffad1eac5a3c1905c1b",
+        "served_equals_public": true
+      }
+    },
+    "patfm": {
+      "input.wav": {
+        "bytes": 199084,
+        "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "public_sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+        "served_equals_public": true
+      },
+      "output.wav": {
+        "bytes": 199084,
+        "sha256": "2ed7bae3828efbff2b8c2814d92fae5694150cd30da31fd111424b4de30e21bc",
+        "public_sha256": "2ed7bae3828efbff2b8c2814d92fae5694150cd30da31fd111424b4de30e21bc",
+        "served_equals_public": true
+      }
+    }
+  },
+  "closed_loop": {
+    "evidence_file": "docs/deployment/a045_closed_loop.json",
+    "created_utc": "2026-12-22T13:05:59.646Z",
+    "command": "node scripts/verify_closed_loop.mjs（import 平台 src/lib/contract.js 与 src/services/algorithms.js，真实调用 127.0.0.1:8100）",
+    "summary": {
+      "methods_verified": 5,
+      "checks_failed": 0,
+      "wall_seconds": [
+        2.438,
+        2.415,
+        2.424,
+        2.915,
+        2.883
+      ]
+    },
+    "runs": [
+      {
+        "method_id": "audio_seal",
+        "wall_seconds": 2.438,
+        "audio_sha256": "530b44534c1a0e22f1e778f4fecceac319ca7292a97544e50a87f6e6e3693eca",
+        "audio_bytes": 199084,
+        "public_samples_differing": 0,
+        "public_samples_max_abs_diff": 0,
+        "replay_audio_sha256": "530b44534c1a0e22f1e778f4fecceac319ca7292a97544e50a87f6e6e3693eca",
+        "replay_task_id": "ec13d0c3c0d147428927eb2de4ecc440",
+        "replay_deterministic": true
+      },
+      {
+        "method_id": "perth",
+        "wall_seconds": 2.415,
+        "audio_sha256": "10385fcda9f1b482940305c7dd8014d947c5ea1b70802594b5b30e6d90546261",
+        "audio_bytes": 199084,
+        "public_samples_differing": 0,
+        "public_samples_max_abs_diff": 0,
+        "replay_audio_sha256": "10385fcda9f1b482940305c7dd8014d947c5ea1b70802594b5b30e6d90546261",
+        "replay_task_id": "a027afd444764d4980d2000564e631c4",
+        "replay_deterministic": true
+      },
+      {
+        "method_id": "parallel_ap",
+        "wall_seconds": 2.424,
+        "audio_sha256": "190e15f6c7d250fdc5b4a2a877459d247c6f98f4ad9ebd0671ae9df0fabb88f3",
+        "audio_bytes": 199084,
+        "public_samples_differing": 0,
+        "public_samples_max_abs_diff": 0,
+        "replay_audio_sha256": "190e15f6c7d250fdc5b4a2a877459d247c6f98f4ad9ebd0671ae9df0fabb88f3",
+        "replay_task_id": "66bf3129c3ef4709a4aae305b3ff4e56",
+        "replay_deterministic": true
+      },
+      {
+        "method_id": "masknet_at_p",
+        "wall_seconds": 2.915,
+        "audio_sha256": "5c905aa9903d2af6dd48297bcf0842d3c770e0d70ddbfffad1eac5a3c1905c1b",
+        "audio_bytes": 199084,
+        "public_samples_differing": 0,
+        "public_samples_max_abs_diff": 0,
+        "replay_audio_sha256": "5c905aa9903d2af6dd48297bcf0842d3c770e0d70ddbfffad1eac5a3c1905c1b",
+        "replay_task_id": "a00c27d6c37c4d17bf307badc8a52d8e",
+        "replay_deterministic": true
+      },
+      {
+        "method_id": "patfm",
+        "wall_seconds": 2.883,
+        "audio_sha256": "2ed7bae3828efbff2b8c2814d92fae5694150cd30da31fd111424b4de30e21bc",
+        "audio_bytes": 199084,
+        "public_samples_differing": 0,
+        "public_samples_max_abs_diff": 0,
+        "replay_audio_sha256": "2ed7bae3828efbff2b8c2814d92fae5694150cd30da31fd111424b4de30e21bc",
+        "replay_task_id": "2dbeecc86d2049e3a39225f13811a73d",
+        "replay_deterministic": true
+      }
+    ],
+    "failure_paths": [
+      {
+        "case": "未知方法 ID",
+        "http_status": 400,
+        "expected_status": 400,
+        "error": "未知的方法 ID：a045_ghost。可用：audio_seal、perth、parallel_ap、masknet_at_p、patfm"
+      },
+      {
+        "case": "参数不是 JSON",
+        "http_status": 400,
+        "expected_status": 400,
+        "error": "parameters 不是合法 JSON：Expecting value"
+      },
+      {
+        "case": "非 WAV 内容",
+        "http_status": 400,
+        "expected_status": 400,
+        "error": "无法读取音频文件（LibsndfileError）。请上传未压缩 WAV。"
+      },
+      {
+        "case": "越界参数",
+        "http_status": 400,
+        "expected_status": 400,
+        "error": "rho 需在 0-1 之间。"
+      }
+    ],
+    "problems": [],
+    "input_sample": {
+      "served_from": "http://127.0.0.1:4173/samples/audio_seal/input.wav",
+      "http_status": 200,
+      "content_type": "audio/wav",
+      "bytes": 199084,
+      "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c",
+      "wav": {
+        "format": 1,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bit_depth": 16,
+        "data_offset": 44,
+        "data_bytes": 199040,
+        "frames": 99520,
+        "seconds": 6.22
+      }
+    },
+    "service_after_run": {
+      "status": "ok",
+      "jobs_completed": 27,
+      "errors": 15,
+      "pipeline_mode": "real"
+    }
+  },
+  "weights_on_ecs": [
+    {
+      "file": "generator.pt",
+      "bytes": 58770103,
+      "sha256": "5c23ee044b2c8c87896ab06c7d2d350375463679e999bddbc62283e91fd58933",
+      "matches_archive_readme": true
+    },
+    {
+      "file": "detector.pt",
+      "bytes": 34623725,
+      "sha256": "b7b3df1beb4e4c10fae2bd77fb78c9fba2ef814db57067ee04f9af728e7d96c9",
+      "matches_archive_readme": true
+    },
+    {
+      "file": "masknet.pt",
+      "bytes": 70749,
+      "sha256": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991",
+      "matches_archive_readme": true
+    }
+  ],
+  "verification": {
+    "npm_test": {
+      "command": "npm test",
+      "passed": 6,
+      "failed": 0
+    },
+    "npm_build": {
+      "command": "npm run build",
+      "result": "ok"
+    }
+  },
+  "runtime": {
+    "algorithm_venv": {
+      "python": "3.10.12",
+      "torch": "2.10.0+cpu",
+      "torchaudio": "2.10.0+cpu",
+      "audioseal": "0.1.4",
+      "resemble-perth": "1.0.1",
+      "soundfile": "0.12.1",
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "pesq": "0.0.4",
+      "pystoi": "0.4.1",
+      "matplotlib": "3.10.9",
+      "fastapi": "0.162.5",
+      "uvicorn": "0.54.0",
+      "python-multipart": "0.0.32",
+      "omegaconf": "2.4.0"
+    },
+    "node": {
+      "node": "v22.23.0",
+      "npm": "10.9.8"
+    }
+  },
+  "not_rerun": [
+    "未重新训练 MaskNet / 未改动权重；使用既有权重（哈希见 weights_on_ecs 与 algorithms/a045/README.md）。",
+    "未在 2026-12-22 重跑 formal30 / MaskNet 阶段实验；其证据保留在 algorithms/a045/evidence/（历史封存）。",
+    "浏览器人工点击与试听仍待人工完成；自动化闭环只覆盖代码路径与 WAV 解析（见 algorithms/a045/BROWSER_ACCEPTANCE.md）。"
+  ]
+}

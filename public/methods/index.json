@@ -1,4 +1,11 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "audio_seal.json",
+  "perth.json",
+  "parallel_ap.json",
+  "masknet_at_p.json",
+  "patfm.json",
+  "a095_voice_anonymization.json",
+  "audioshield.json"
 ]

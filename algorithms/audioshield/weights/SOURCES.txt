@@ -1,0 +1,3 @@
+VITS: https://zenodo.org/records/14711220
+LS-TUAP: https://github.com/WeifeiJin/AudioShield/tree/d4df96bfc2f2a78bb2b8d8e1858b7406cb824e8e
+final.pth: AudioShield reproduction, 480000 steps.

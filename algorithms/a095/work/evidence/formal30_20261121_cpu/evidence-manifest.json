@@ -1,0 +1,18 @@
+{
+  "schema": "a095.formal-evidence.v1",
+  "generated_at": "2026-11-21T12:57:43+00:00",
+  "run_id": "formal30_20261121_cpu",
+  "run_dir": "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu",
+  "manifest_sha256": "cad693aefc8069154ef352b04e88467fc8c0264a63a8372fa307393fd7bf4e4d",
+  "methods_config_sha256": "ab324a0bb7c8ebf3c634b94a42a40800b5e6117e0c255fb41f62a341e9cea401",
+  "files": 203,
+  "bytes": 85603118,
+  "baseline_audit": "/root/research/A095-reproduction/work/experiments/audit/baseline_20261121T124502Z/baseline_audit.json",
+  "representative_samples": [
+    "ls_m174",
+    "ls_f84"
+  ],
+  "overall": "pass",
+  "checks_failed": [],
+  "clip_study_status": "pass"
+}

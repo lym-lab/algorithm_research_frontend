@@ -1,0 +1,433 @@
+=== post-processing started 2026-11-21T15:25:45+08:00
+=== formal batch process exited 2026-11-21T20:06:45+08:00
+=== resume Original copy rows 2026-11-21T20:06:45+08:00
+run dir: /root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu
+samples: ['ls_m174', 'ls_m251', 'ls_m422', 'ls_m652', 'ls_m777', 'ls_m1272', 'ls_m2078', 'ls_m2086', 'ls_m2428', 'ls_m2803', 'ls_m2902', 'ls_m3000', 'ls_m3170', 'ls_m3752', 'ls_m5536', 'ls_f84', 'ls_f1462', 'ls_f1673', 'ls_f1919', 'ls_f1988', 'ls_f1993', 'ls_f2035', 'ls_f2277', 'ls_f2412', 'ls_f3081', 'ls_f3536', 'ls_f3576', 'ls_f3853', 'ls_f5338', 'ls_f5895']
+methods: ['original', 'seedvc', 'global', 'token', 'smooth21', 'rt_smooth21_fixed', 'rt_only', 'nort_cfg', 'nort_smooth21']
+workers: 1, threads/worker: 2
+resume: 240 completed runs
+[ok] 1/30 original / ls_m174 wall=0.0006s rss=0.0MB raw_peak=None
+[ok] 2/30 original / ls_m251 wall=0.0006s rss=0.0MB raw_peak=None
+[ok] 3/30 original / ls_m422 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 4/30 original / ls_m652 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 5/30 original / ls_m777 wall=0.0003s rss=0.0MB raw_peak=None
+[ok] 6/30 original / ls_m1272 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 7/30 original / ls_m2078 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 8/30 original / ls_m2086 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 9/30 original / ls_m2428 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 10/30 original / ls_m2803 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 11/30 original / ls_m2902 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 12/30 original / ls_m3000 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 13/30 original / ls_m3170 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 14/30 original / ls_m3752 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 15/30 original / ls_m5536 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 16/30 original / ls_f84 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 17/30 original / ls_f1462 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 18/30 original / ls_f1673 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 19/30 original / ls_f1919 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 20/30 original / ls_f1988 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 21/30 original / ls_f1993 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 22/30 original / ls_f2035 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 23/30 original / ls_f2277 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 24/30 original / ls_f2412 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 25/30 original / ls_f3081 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 26/30 original / ls_f3536 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 27/30 original / ls_f3576 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 28/30 original / ls_f3853 wall=0.0004s rss=0.0MB raw_peak=None
+[ok] 29/30 original / ls_f5338 wall=0.0005s rss=0.0MB raw_peak=None
+[ok] 30/30 original / ls_f5895 wall=0.0005s rss=0.0MB raw_peak=None
+run dir: /root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu
+=== recompute metrics for all rows 2026-11-21T20:06:47+08:00
+/root/research/A095-reproduction/experiments/a095_experiments/metrics.py:137: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(checkpoint, map_location="cpu", mmap=True)
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/speechbrain/utils/autocast.py:188: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  wrapped_fwd = torch.cuda.amp.custom_fwd(fwd, cast_inputs=cast_inputs)
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/speechbrain/utils/checkpoints.py:200: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(path, map_location=device)
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/speechbrain/processing/features.py:1529: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  stats = torch.load(path, map_location=device)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+CAM++ loaded: matched=937 missing=0 unexpected=0
+metrics [1/270] seedvc / ls_m422: CAM++=0.4278 ECAPA=0.0885 WER=0.083333
+metrics [2/270] seedvc / ls_m251: CAM++=0.4094 ECAPA=0.0027 WER=0.0
+metrics [3/270] seedvc / ls_m174: CAM++=0.3819 ECAPA=0.1041 WER=0.0
+metrics [4/270] seedvc / ls_m777: CAM++=0.3335 ECAPA=0.1450 WER=0.0
+metrics [5/270] seedvc / ls_m652: CAM++=0.4336 ECAPA=0.1100 WER=0.142857
+metrics [6/270] seedvc / ls_m1272: CAM++=0.1510 ECAPA=0.1195 WER=0.111111
+metrics [7/270] seedvc / ls_m2078: CAM++=0.3913 ECAPA=0.2393 WER=0.0
+metrics [8/270] seedvc / ls_m2086: CAM++=0.3402 ECAPA=0.1682 WER=0.0
+metrics [9/270] seedvc / ls_m2428: CAM++=0.3527 ECAPA=0.0463 WER=0.090909
+metrics [10/270] seedvc / ls_m2803: CAM++=0.1568 ECAPA=0.0139 WER=0.071429
+metrics [11/270] seedvc / ls_m2902: CAM++=0.3735 ECAPA=0.1060 WER=0.0
+metrics [12/270] seedvc / ls_m3000: CAM++=0.2819 ECAPA=-0.1325 WER=0.058824
+metrics [13/270] seedvc / ls_m3170: CAM++=0.2377 ECAPA=0.2717 WER=0.157895
+metrics [14/270] seedvc / ls_m3752: CAM++=0.3950 ECAPA=-0.0948 WER=0.125
+metrics [15/270] seedvc / ls_m5536: CAM++=0.2721 ECAPA=-0.1409 WER=0.0
+metrics [16/270] seedvc / ls_f84: CAM++=0.3318 ECAPA=0.0170 WER=0.25
+metrics [17/270] seedvc / ls_f1462: CAM++=0.2375 ECAPA=0.0526 WER=0.105263
+metrics [18/270] seedvc / ls_f1673: CAM++=0.2690 ECAPA=0.1026 WER=0.0
+metrics [19/270] seedvc / ls_f1919: CAM++=0.3222 ECAPA=0.1078 WER=0.05
+metrics [20/270] seedvc / ls_f1988: CAM++=0.4771 ECAPA=0.0983 WER=0.0
+metrics [21/270] seedvc / ls_f1993: CAM++=0.2547 ECAPA=0.0077 WER=0.105263
+metrics [22/270] seedvc / ls_f2035: CAM++=0.2506 ECAPA=0.0880 WER=0.04
+metrics [23/270] seedvc / ls_f2412: CAM++=0.2360 ECAPA=-0.0575 WER=0.041667
+metrics [24/270] seedvc / ls_f2277: CAM++=0.2400 ECAPA=0.1210 WER=0.0
+metrics [25/270] seedvc / ls_f3081: CAM++=0.1713 ECAPA=0.0072 WER=0.0
+metrics [26/270] seedvc / ls_f3536: CAM++=0.3037 ECAPA=0.0262 WER=0.08
+metrics [27/270] seedvc / ls_f3576: CAM++=0.3571 ECAPA=0.2242 WER=0.066667
+metrics [28/270] seedvc / ls_f3853: CAM++=0.3100 ECAPA=0.1205 WER=0.190476
+metrics [29/270] seedvc / ls_f5338: CAM++=0.2063 ECAPA=0.1285 WER=0.095238
+metrics [30/270] seedvc / ls_f5895: CAM++=0.3623 ECAPA=0.0551 WER=0.0
+metrics [31/270] global / ls_m174: CAM++=0.3435 ECAPA=0.0750 WER=0.0
+metrics [32/270] global / ls_m422: CAM++=0.3050 ECAPA=0.1349 WER=0.083333
+metrics [33/270] global / ls_m251: CAM++=0.2963 ECAPA=0.0512 WER=0.0
+metrics [34/270] global / ls_m652: CAM++=0.3879 ECAPA=0.0677 WER=0.142857
+metrics [35/270] global / ls_m1272: CAM++=0.2054 ECAPA=0.1783 WER=0.055556
+metrics [36/270] global / ls_m777: CAM++=0.2380 ECAPA=0.1549 WER=0.0
+metrics [37/270] global / ls_m2078: CAM++=0.3282 ECAPA=0.0958 WER=0.272727
+metrics [38/270] global / ls_m2086: CAM++=0.2835 ECAPA=0.2192 WER=0.0
+metrics [39/270] global / ls_m2428: CAM++=0.3703 ECAPA=0.0596 WER=0.045455
+metrics [40/270] global / ls_m2803: CAM++=0.1629 ECAPA=0.0241 WER=0.071429
+metrics [41/270] global / ls_m2902: CAM++=0.2860 ECAPA=0.0040 WER=0.0
+metrics [42/270] global / ls_m3000: CAM++=0.2067 ECAPA=-0.0840 WER=0.058824
+metrics [43/270] global / ls_m3170: CAM++=0.2671 ECAPA=0.3071 WER=0.105263
+metrics [44/270] global / ls_m3752: CAM++=0.3177 ECAPA=-0.0138 WER=0.125
+metrics [45/270] global / ls_m5536: CAM++=0.3375 ECAPA=-0.0623 WER=0.045455
+metrics [46/270] global / ls_f84: CAM++=0.2979 ECAPA=-0.0165 WER=0.2
+metrics [47/270] global / ls_f1462: CAM++=0.2646 ECAPA=0.1329 WER=0.210526
+metrics [48/270] global / ls_f1673: CAM++=0.1616 ECAPA=0.1169 WER=0.090909
+metrics [49/270] global / ls_f1919: CAM++=0.0299 ECAPA=0.0354 WER=0.2
+metrics [50/270] global / ls_f1988: CAM++=0.4153 ECAPA=0.1427 WER=0.0
+metrics [51/270] global / ls_f1993: CAM++=0.1759 ECAPA=-0.0297 WER=0.052632
+metrics [52/270] global / ls_f2035: CAM++=0.1911 ECAPA=0.0174 WER=0.04
+metrics [53/270] global / ls_f2412: CAM++=0.2367 ECAPA=0.0119 WER=0.041667
+metrics [54/270] global / ls_f2277: CAM++=0.0988 ECAPA=-0.0014 WER=0.0
+metrics [55/270] global / ls_f3081: CAM++=0.1418 ECAPA=0.0382 WER=0.0
+metrics [56/270] global / ls_f3536: CAM++=0.2626 ECAPA=0.0596 WER=0.08
+metrics [57/270] global / ls_f3853: CAM++=0.3022 ECAPA=0.1617 WER=0.190476
+metrics [58/270] global / ls_f3576: CAM++=0.2306 ECAPA=0.1685 WER=0.133333
+metrics [59/270] global / ls_f5338: CAM++=0.1520 ECAPA=0.1273 WER=0.095238
+metrics [60/270] token / ls_m174: CAM++=0.3586 ECAPA=0.1300 WER=0.0
+metrics [61/270] global / ls_f5895: CAM++=0.2678 ECAPA=0.0435 WER=0.0
+metrics [62/270] token / ls_m251: CAM++=0.3841 ECAPA=0.0642 WER=0.0
+metrics [63/270] token / ls_m422: CAM++=0.3954 ECAPA=0.1375 WER=0.083333
+metrics [64/270] token / ls_m652: CAM++=0.3853 ECAPA=0.0662 WER=0.142857
+metrics [65/270] token / ls_m777: CAM++=0.2656 ECAPA=0.1640 WER=0.0
+metrics [66/270] token / ls_m2078: CAM++=0.3161 ECAPA=0.1048 WER=0.272727
+metrics [67/270] token / ls_m1272: CAM++=0.1619 ECAPA=0.1537 WER=0.055556
+metrics [68/270] token / ls_m2086: CAM++=0.3547 ECAPA=0.2580 WER=0.0
+metrics [69/270] token / ls_m2803: CAM++=0.2109 ECAPA=-0.0244 WER=0.071429
+metrics [70/270] token / ls_m2428: CAM++=0.3809 ECAPA=0.0617 WER=0.045455
+metrics [71/270] token / ls_m2902: CAM++=0.3202 ECAPA=0.0518 WER=0.0
+metrics [72/270] token / ls_m3000: CAM++=0.2626 ECAPA=-0.1171 WER=0.058824
+metrics [73/270] token / ls_m3170: CAM++=0.2519 ECAPA=0.2877 WER=0.0
+metrics [74/270] token / ls_m3752: CAM++=0.3919 ECAPA=-0.0493 WER=0.0625
+metrics [75/270] token / ls_m5536: CAM++=0.3571 ECAPA=-0.0917 WER=0.045455
+metrics [76/270] token / ls_f84: CAM++=0.3747 ECAPA=-0.0541 WER=0.2
+metrics [77/270] token / ls_f1462: CAM++=0.3348 ECAPA=0.0945 WER=0.210526
+metrics [78/270] token / ls_f1673: CAM++=0.2661 ECAPA=0.1206 WER=0.090909
+metrics [79/270] token / ls_f1919: CAM++=0.1954 ECAPA=0.0401 WER=0.2
+metrics [80/270] token / ls_f1988: CAM++=0.4655 ECAPA=0.1331 WER=0.0
+metrics [81/270] token / ls_f1993: CAM++=0.2162 ECAPA=-0.0404 WER=0.052632
+metrics [82/270] token / ls_f2035: CAM++=0.2604 ECAPA=-0.0025 WER=0.04
+metrics [83/270] token / ls_f2277: CAM++=0.1917 ECAPA=0.0330 WER=0.0
+metrics [84/270] token / ls_f2412: CAM++=0.2819 ECAPA=-0.0109 WER=0.041667
+metrics [85/270] token / ls_f3081: CAM++=0.1912 ECAPA=0.0637 WER=0.0
+metrics [86/270] token / ls_f3536: CAM++=0.3386 ECAPA=0.0910 WER=0.08
+metrics [87/270] token / ls_f3576: CAM++=0.3051 ECAPA=0.1903 WER=0.133333
+metrics [88/270] token / ls_f3853: CAM++=0.3503 ECAPA=0.2172 WER=0.190476
+metrics [89/270] token / ls_f5338: CAM++=0.2523 ECAPA=0.1623 WER=0.095238
+metrics [90/270] token / ls_f5895: CAM++=0.3298 ECAPA=0.0581 WER=0.0
+metrics [91/270] smooth21 / ls_m174: CAM++=0.3471 ECAPA=0.0800 WER=0.0
+metrics [92/270] smooth21 / ls_m251: CAM++=0.3167 ECAPA=0.0215 WER=0.0
+metrics [93/270] smooth21 / ls_m422: CAM++=0.3218 ECAPA=0.1351 WER=0.083333
+metrics [94/270] smooth21 / ls_m652: CAM++=0.4153 ECAPA=0.0719 WER=0.142857
+metrics [95/270] smooth21 / ls_m777: CAM++=0.2453 ECAPA=0.1565 WER=0.0
+metrics [96/270] smooth21 / ls_m1272: CAM++=0.2085 ECAPA=0.1898 WER=0.055556
+metrics [97/270] smooth21 / ls_m2078: CAM++=0.3389 ECAPA=0.1217 WER=0.272727
+metrics [98/270] smooth21 / ls_m2086: CAM++=0.2960 ECAPA=0.2458 WER=0.0
+metrics [99/270] smooth21 / ls_m2803: CAM++=0.1839 ECAPA=0.0231 WER=0.071429
+metrics [100/270] smooth21 / ls_m2428: CAM++=0.3705 ECAPA=0.0646 WER=0.045455
+metrics [101/270] smooth21 / ls_m2902: CAM++=0.2942 ECAPA=0.0043 WER=0.0
+metrics [102/270] smooth21 / ls_m3000: CAM++=0.2247 ECAPA=-0.0955 WER=0.058824
+metrics [103/270] smooth21 / ls_m3170: CAM++=0.2865 ECAPA=0.2983 WER=0.105263
+metrics [104/270] smooth21 / ls_m3752: CAM++=0.3341 ECAPA=-0.0054 WER=0.125
+metrics [105/270] smooth21 / ls_f84: CAM++=0.3098 ECAPA=0.0091 WER=0.2
+metrics [106/270] smooth21 / ls_m5536: CAM++=0.3469 ECAPA=-0.0703 WER=0.045455
+metrics [107/270] smooth21 / ls_f1462: CAM++=0.2695 ECAPA=0.1144 WER=0.210526
+metrics [108/270] smooth21 / ls_f1919: CAM++=0.0506 ECAPA=0.0360 WER=0.2
+metrics [109/270] smooth21 / ls_f1673: CAM++=0.1769 ECAPA=0.1072 WER=0.090909
+metrics [110/270] smooth21 / ls_f1988: CAM++=0.4161 ECAPA=0.1267 WER=0.0
+metrics [111/270] smooth21 / ls_f1993: CAM++=0.1824 ECAPA=-0.0348 WER=0.210526
+metrics [112/270] smooth21 / ls_f2035: CAM++=0.2074 ECAPA=0.0199 WER=0.04
+metrics [113/270] smooth21 / ls_f2277: CAM++=0.1292 ECAPA=0.0120 WER=0.0
+metrics [114/270] smooth21 / ls_f2412: CAM++=0.2330 ECAPA=0.0101 WER=0.041667
+metrics [115/270] smooth21 / ls_f3081: CAM++=0.1615 ECAPA=0.0425 WER=0.0
+metrics [116/270] smooth21 / ls_f3536: CAM++=0.2666 ECAPA=0.0572 WER=0.08
+metrics [117/270] smooth21 / ls_f3576: CAM++=0.2640 ECAPA=0.1647 WER=0.133333
+metrics [118/270] smooth21 / ls_f3853: CAM++=0.3135 ECAPA=0.1610 WER=0.190476
+metrics [119/270] smooth21 / ls_f5338: CAM++=0.1654 ECAPA=0.1366 WER=0.095238
+metrics [120/270] smooth21 / ls_f5895: CAM++=0.2722 ECAPA=0.0519 WER=0.0
+metrics [121/270] rt_smooth21_fixed / ls_m174: CAM++=0.3385 ECAPA=0.0720 WER=0.0
+metrics [122/270] rt_smooth21_fixed / ls_m251: CAM++=0.3182 ECAPA=0.0198 WER=0.0
+metrics [123/270] rt_smooth21_fixed / ls_m422: CAM++=0.3383 ECAPA=0.1404 WER=0.083333
+metrics [124/270] rt_smooth21_fixed / ls_m652: CAM++=0.4037 ECAPA=0.0762 WER=0.142857
+metrics [125/270] rt_smooth21_fixed / ls_m777: CAM++=0.2200 ECAPA=0.1573 WER=0.0
+metrics [126/270] rt_smooth21_fixed / ls_m1272: CAM++=0.2198 ECAPA=0.1891 WER=0.055556
+metrics [127/270] rt_smooth21_fixed / ls_m2078: CAM++=0.3279 ECAPA=0.1092 WER=0.272727
+metrics [128/270] rt_smooth21_fixed / ls_m2086: CAM++=0.3050 ECAPA=0.2449 WER=0.0
+metrics [129/270] rt_smooth21_fixed / ls_m2428: CAM++=0.3785 ECAPA=0.0562 WER=0.045455
+metrics [130/270] rt_smooth21_fixed / ls_m2803: CAM++=0.1856 ECAPA=0.0371 WER=0.071429
+metrics [131/270] rt_smooth21_fixed / ls_m2902: CAM++=0.2912 ECAPA=0.0002 WER=0.0
+metrics [132/270] rt_smooth21_fixed / ls_m3170: CAM++=0.2613 ECAPA=0.2935 WER=0.105263
+metrics [133/270] rt_smooth21_fixed / ls_m3000: CAM++=0.2200 ECAPA=-0.0937 WER=0.058824
+metrics [134/270] rt_smooth21_fixed / ls_m3752: CAM++=0.3401 ECAPA=-0.0151 WER=0.125
+metrics [135/270] rt_smooth21_fixed / ls_f84: CAM++=0.3019 ECAPA=0.0029 WER=0.2
+metrics [136/270] rt_smooth21_fixed / ls_m5536: CAM++=0.3289 ECAPA=-0.0790 WER=0.045455
+metrics [137/270] rt_smooth21_fixed / ls_f1462: CAM++=0.2239 ECAPA=0.1164 WER=0.210526
+metrics [138/270] rt_smooth21_fixed / ls_f1673: CAM++=0.1690 ECAPA=0.1236 WER=0.090909
+metrics [139/270] rt_smooth21_fixed / ls_f1919: CAM++=0.0381 ECAPA=0.0380 WER=0.2
+metrics [140/270] rt_smooth21_fixed / ls_f1988: CAM++=0.4089 ECAPA=0.1432 WER=0.0
+metrics [141/270] rt_smooth21_fixed / ls_f1993: CAM++=0.1662 ECAPA=-0.0414 WER=0.052632
+metrics [142/270] rt_smooth21_fixed / ls_f2035: CAM++=0.2014 ECAPA=0.0104 WER=0.04
+metrics [143/270] rt_smooth21_fixed / ls_f2277: CAM++=0.1147 ECAPA=-0.0024 WER=0.0
+metrics [144/270] rt_smooth21_fixed / ls_f2412: CAM++=0.2221 ECAPA=0.0057 WER=0.041667
+metrics [145/270] rt_smooth21_fixed / ls_f3081: CAM++=0.1569 ECAPA=0.0428 WER=0.0
+metrics [146/270] rt_smooth21_fixed / ls_f3536: CAM++=0.2596 ECAPA=0.0476 WER=0.08
+metrics [147/270] rt_smooth21_fixed / ls_f3576: CAM++=0.2191 ECAPA=0.1650 WER=0.133333
+metrics [148/270] rt_smooth21_fixed / ls_f3853: CAM++=0.3216 ECAPA=0.1628 WER=0.190476
+metrics [149/270] rt_smooth21_fixed / ls_f5338: CAM++=0.1694 ECAPA=0.1396 WER=0.095238
+metrics [150/270] rt_smooth21_fixed / ls_f5895: CAM++=0.2540 ECAPA=0.0525 WER=0.0
+metrics [151/270] rt_only / ls_m174: CAM++=0.2953 ECAPA=0.0693 WER=0.0
+metrics [152/270] rt_only / ls_m251: CAM++=0.2913 ECAPA=0.0037 WER=0.0
+metrics [153/270] rt_only / ls_m422: CAM++=0.3058 ECAPA=0.1340 WER=0.083333
+metrics [154/270] rt_only / ls_m777: CAM++=0.2094 ECAPA=0.1388 WER=0.0
+metrics [155/270] rt_only / ls_m652: CAM++=0.3937 ECAPA=0.0729 WER=0.142857
+metrics [156/270] rt_only / ls_m1272: CAM++=0.2199 ECAPA=0.1961 WER=0.055556
+metrics [157/270] rt_only / ls_m2078: CAM++=0.3348 ECAPA=0.1183 WER=0.272727
+metrics [158/270] rt_only / ls_m2086: CAM++=0.2944 ECAPA=0.2456 WER=0.0
+metrics [159/270] rt_only / ls_m2428: CAM++=0.4019 ECAPA=0.0792 WER=0.045455
+metrics [160/270] rt_only / ls_m2902: CAM++=0.2807 ECAPA=-0.0110 WER=0.0
+metrics [161/270] rt_only / ls_m2803: CAM++=0.1430 ECAPA=0.0295 WER=0.071429
+metrics [162/270] rt_only / ls_m3000: CAM++=0.2101 ECAPA=-0.0706 WER=0.058824
+metrics [163/270] rt_only / ls_m3170: CAM++=0.2299 ECAPA=0.2716 WER=0.0
+metrics [164/270] rt_only / ls_m3752: CAM++=0.3385 ECAPA=-0.0127 WER=0.125
+metrics [165/270] rt_only / ls_m5536: CAM++=0.3123 ECAPA=-0.0853 WER=0.045455
+metrics [166/270] rt_only / ls_f84: CAM++=0.2941 ECAPA=-0.0002 WER=0.2
+metrics [167/270] rt_only / ls_f1462: CAM++=0.2401 ECAPA=0.1029 WER=0.157895
+metrics [168/270] rt_only / ls_f1673: CAM++=0.1399 ECAPA=0.1125 WER=0.090909
+metrics [169/270] rt_only / ls_f1919: CAM++=0.0199 ECAPA=0.0262 WER=0.2
+metrics [170/270] rt_only / ls_f1988: CAM++=0.4035 ECAPA=0.1264 WER=0.0
+metrics [171/270] rt_only / ls_f1993: CAM++=0.1641 ECAPA=-0.0318 WER=0.105263
+metrics [172/270] rt_only / ls_f2035: CAM++=0.1813 ECAPA=0.0114 WER=0.04
+metrics [173/270] rt_only / ls_f2277: CAM++=0.1282 ECAPA=0.0173 WER=0.0
+metrics [174/270] rt_only / ls_f2412: CAM++=0.2030 ECAPA=-0.0131 WER=0.041667
+metrics [175/270] rt_only / ls_f3081: CAM++=0.1165 ECAPA=0.0505 WER=0.0
+metrics [176/270] rt_only / ls_f3536: CAM++=0.2567 ECAPA=0.0382 WER=0.08
+metrics [177/270] rt_only / ls_f3576: CAM++=0.2391 ECAPA=0.1579 WER=0.133333
+metrics [178/270] rt_only / ls_f3853: CAM++=0.3206 ECAPA=0.1644 WER=0.190476
+metrics [179/270] rt_only / ls_f5338: CAM++=0.1375 ECAPA=0.1261 WER=0.095238
+metrics [180/270] rt_only / ls_f5895: CAM++=0.2580 ECAPA=0.0878 WER=0.0
+metrics [181/270] nort_cfg / ls_m174: CAM++=0.2952 ECAPA=0.0099 WER=0.0
+metrics [182/270] nort_cfg / ls_m251: CAM++=0.3176 ECAPA=-0.0414 WER=0.0
+metrics [183/270] nort_cfg / ls_m422: CAM++=0.2362 ECAPA=0.0612 WER=0.083333
+metrics [184/270] nort_cfg / ls_m777: CAM++=0.2739 ECAPA=0.1712 WER=0.0
+metrics [185/270] nort_cfg / ls_m652: CAM++=0.4332 ECAPA=0.0947 WER=0.142857
+metrics [186/270] nort_cfg / ls_m1272: CAM++=0.2217 ECAPA=0.1578 WER=0.055556
+metrics [187/270] nort_cfg / ls_m2078: CAM++=0.3966 ECAPA=0.1977 WER=0.272727
+metrics [188/270] nort_cfg / ls_m2086: CAM++=0.2632 ECAPA=0.1961 WER=0.0
+metrics [189/270] nort_cfg / ls_m2428: CAM++=0.3496 ECAPA=0.1218 WER=0.090909
+metrics [190/270] nort_cfg / ls_m2803: CAM++=0.1412 ECAPA=0.0683 WER=0.071429
+metrics [191/270] nort_cfg / ls_m2902: CAM++=0.2776 ECAPA=0.0256 WER=0.0
+metrics [192/270] nort_cfg / ls_m3000: CAM++=0.2229 ECAPA=-0.0836 WER=0.058824
+metrics [193/270] nort_cfg / ls_m3170: CAM++=0.2603 ECAPA=0.2704 WER=0.0
+metrics [194/270] nort_cfg / ls_m3752: CAM++=0.3443 ECAPA=0.0161 WER=0.125
+metrics [195/270] nort_cfg / ls_m5536: CAM++=0.3186 ECAPA=-0.1386 WER=0.0
+metrics [196/270] nort_cfg / ls_f84: CAM++=0.2497 ECAPA=0.0200 WER=0.2
+metrics [197/270] nort_cfg / ls_f1462: CAM++=0.2389 ECAPA=0.1600 WER=0.105263
+metrics [198/270] nort_cfg / ls_f1673: CAM++=0.1710 ECAPA=0.1355 WER=0.0
+metrics [199/270] nort_cfg / ls_f1919: CAM++=0.1042 ECAPA=0.0392 WER=0.05
+metrics [200/270] nort_cfg / ls_f1988: CAM++=0.3638 ECAPA=0.0723 WER=0.0
+metrics [201/270] nort_cfg / ls_f1993: CAM++=0.2134 ECAPA=-0.0356 WER=0.105263
+metrics [202/270] nort_cfg / ls_f2035: CAM++=0.1759 ECAPA=0.0607 WER=0.0
+metrics [203/270] nort_cfg / ls_f2277: CAM++=0.1306 ECAPA=0.1089 WER=0.0
+metrics [204/270] nort_cfg / ls_f2412: CAM++=0.1799 ECAPA=-0.0225 WER=0.041667
+metrics [205/270] nort_cfg / ls_f3081: CAM++=0.1361 ECAPA=0.0058 WER=0.0
+metrics [206/270] nort_cfg / ls_f3536: CAM++=0.2158 ECAPA=0.0072 WER=0.08
+metrics [207/270] nort_cfg / ls_f3576: CAM++=0.2233 ECAPA=0.1905 WER=0.066667
+metrics [208/270] nort_cfg / ls_f3853: CAM++=0.3115 ECAPA=0.1024 WER=0.190476
+metrics [209/270] nort_cfg / ls_f5338: CAM++=0.0681 ECAPA=0.1439 WER=0.095238
+metrics [210/270] nort_cfg / ls_f5895: CAM++=0.2870 ECAPA=0.0906 WER=0.1875
+metrics [211/270] nort_smooth21 / ls_m174: CAM++=0.2983 ECAPA=-0.0005 WER=0.0
+metrics [212/270] nort_smooth21 / ls_m251: CAM++=0.3457 ECAPA=0.0155 WER=0.0
+metrics [213/270] nort_smooth21 / ls_m422: CAM++=0.2625 ECAPA=0.0752 WER=0.083333
+metrics [214/270] nort_smooth21 / ls_m652: CAM++=0.4510 ECAPA=0.0921 WER=0.142857
+metrics [215/270] nort_smooth21 / ls_m1272: CAM++=0.2324 ECAPA=0.1602 WER=0.055556
+metrics [216/270] nort_smooth21 / ls_m777: CAM++=0.3068 ECAPA=0.1811 WER=0.0
+metrics [217/270] nort_smooth21 / ls_m2078: CAM++=0.4000 ECAPA=0.2036 WER=0.272727
+metrics [218/270] nort_smooth21 / ls_m2086: CAM++=0.2796 ECAPA=0.2038 WER=0.0
+metrics [219/270] nort_smooth21 / ls_m2428: CAM++=0.3539 ECAPA=0.1149 WER=0.090909
+metrics [220/270] nort_smooth21 / ls_m2803: CAM++=0.1668 ECAPA=0.0498 WER=0.071429
+metrics [221/270] nort_smooth21 / ls_m2902: CAM++=0.2793 ECAPA=0.0051 WER=0.0
+metrics [222/270] nort_smooth21 / ls_m3000: CAM++=0.2581 ECAPA=-0.0917 WER=0.058824
+metrics [223/270] nort_smooth21 / ls_m3170: CAM++=0.3050 ECAPA=0.2848 WER=0.0
+metrics [224/270] nort_smooth21 / ls_m3752: CAM++=0.3371 ECAPA=0.0251 WER=0.125
+metrics [225/270] nort_smooth21 / ls_m5536: CAM++=0.3180 ECAPA=-0.1527 WER=0.0
+metrics [226/270] nort_smooth21 / ls_f84: CAM++=0.2693 ECAPA=0.0342 WER=0.25
+metrics [227/270] nort_smooth21 / ls_f1462: CAM++=0.2556 ECAPA=0.1486 WER=0.105263
+metrics [228/270] nort_smooth21 / ls_f1673: CAM++=0.1898 ECAPA=0.1309 WER=0.0
+metrics [229/270] nort_smooth21 / ls_f1919: CAM++=0.1312 ECAPA=0.0640 WER=0.05
+metrics [230/270] nort_smooth21 / ls_f1988: CAM++=0.3825 ECAPA=0.0827 WER=0.0
+metrics [231/270] nort_smooth21 / ls_f1993: CAM++=0.2232 ECAPA=-0.0085 WER=0.105263
+metrics [232/270] nort_smooth21 / ls_f2277: CAM++=0.1439 ECAPA=0.1098 WER=0.0
+metrics [233/270] nort_smooth21 / ls_f2035: CAM++=0.2051 ECAPA=0.0607 WER=0.0
+metrics [234/270] nort_smooth21 / ls_f2412: CAM++=0.1906 ECAPA=-0.0132 WER=0.041667
+metrics [235/270] nort_smooth21 / ls_f3081: CAM++=0.1463 ECAPA=-0.0133 WER=0.0
+metrics [236/270] nort_smooth21 / ls_f3536: CAM++=0.2148 ECAPA=0.0130 WER=0.08
+metrics [237/270] nort_smooth21 / ls_f3576: CAM++=0.2166 ECAPA=0.1850 WER=0.066667
+metrics [238/270] nort_smooth21 / ls_f3853: CAM++=0.3008 ECAPA=0.0936 WER=0.190476
+metrics [239/270] nort_smooth21 / ls_f5338: CAM++=0.0957 ECAPA=0.1508 WER=0.095238
+metrics [240/270] nort_smooth21 / ls_f5895: CAM++=0.3181 ECAPA=0.0881 WER=0.1875
+metrics [241/270] original / ls_m174: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [242/270] original / ls_m251: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [243/270] original / ls_m422: CAM++=1.0000 ECAPA=1.0000 WER=0.083333
+metrics [244/270] original / ls_m652: CAM++=1.0000 ECAPA=1.0000 WER=0.071429
+metrics [245/270] original / ls_m777: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [246/270] original / ls_m1272: CAM++=1.0000 ECAPA=1.0000 WER=0.111111
+metrics [247/270] original / ls_m2078: CAM++=1.0000 ECAPA=1.0000 WER=0.090909
+metrics [248/270] original / ls_m2086: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [249/270] original / ls_m2428: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [250/270] original / ls_m2803: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [251/270] original / ls_m2902: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [252/270] original / ls_m3000: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [253/270] original / ls_m3170: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [254/270] original / ls_m3752: CAM++=1.0000 ECAPA=1.0000 WER=0.0625
+metrics [255/270] original / ls_m5536: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [256/270] original / ls_f84: CAM++=1.0000 ECAPA=1.0000 WER=0.05
+metrics [257/270] original / ls_f1462: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [258/270] original / ls_f1673: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [259/270] original / ls_f1919: CAM++=1.0000 ECAPA=1.0000 WER=0.05
+metrics [260/270] original / ls_f1988: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [261/270] original / ls_f1993: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [262/270] original / ls_f2035: CAM++=1.0000 ECAPA=1.0000 WER=0.04
+metrics [263/270] original / ls_f2277: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [264/270] original / ls_f2412: CAM++=1.0000 ECAPA=1.0000 WER=0.041667
+metrics [265/270] original / ls_f3081: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+metrics [266/270] original / ls_f3536: CAM++=1.0000 ECAPA=1.0000 WER=0.08
+metrics [267/270] original / ls_f3576: CAM++=1.0000 ECAPA=1.0000 WER=0.066667
+metrics [268/270] original / ls_f3853: CAM++=1.0000 ECAPA=1.0000 WER=0.047619
+metrics [269/270] original / ls_f5338: CAM++=1.0000 ECAPA=1.0000 WER=0.047619
+metrics [270/270] original / ls_f5895: CAM++=1.0000 ECAPA=1.0000 WER=0.0
+wrote /root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/metrics.csv
+=== formal clipping study 2026-11-21T20:22:10+08:00
+/root/research/A095-reproduction/experiments/a095_experiments/metrics.py:137: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(checkpoint, map_location="cpu", mmap=True)
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/speechbrain/utils/autocast.py:188: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  wrapped_fwd = torch.cuda.amp.custom_fwd(fwd, cast_inputs=cast_inputs)
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/speechbrain/utils/checkpoints.py:200: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(path, map_location=device)
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/speechbrain/processing/features.py:1529: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  stats = torch.load(path, map_location=device)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+raw runs: 12 pending, 0 reused; workers=2
+raw [1/12] ok global_raw / ls_m174 wall=170.562s
+raw [2/12] ok global_raw / ls_m251 wall=170.763s
+raw [3/12] ok global_raw / ls_f84 wall=170.465s
+raw [4/12] ok global_raw / ls_m422 wall=171.117s
+raw [5/12] ok global_raw / ls_f1673 wall=167.879s
+raw [6/12] ok global_raw / ls_f1462 wall=174.742s
+raw [7/12] ok smooth21_raw / ls_m174 wall=151.456s
+raw [8/12] ok smooth21_raw / ls_m251 wall=152.858s
+raw [9/12] ok smooth21_raw / ls_m422 wall=152.457s
+raw [10/12] ok smooth21_raw / ls_f84 wall=150.453s
+raw [11/12] ok smooth21_raw / ls_f1673 wall=158.23s
+raw [12/12] ok smooth21_raw / ls_f1462 wall=165.094s
+CAM++ loaded: matched=937 missing=0 unexpected=0
+metrics [1/84] global / ls_m174 / raw: ok
+metrics [2/84] global / ls_m174 / clamp_full: ok
+metrics [3/84] global / ls_m174 / peak_norm: ok
+metrics [4/84] global / ls_m174 / limiter: ok
+metrics [5/84] global / ls_m174 / loudness_match: ok
+metrics [6/84] global / ls_m174 / loudness_peak: ok
+metrics [7/84] global / ls_m174 / loudness_limiter: ok
+metrics [8/84] global / ls_m251 / raw: ok
+metrics [9/84] global / ls_m251 / clamp_full: ok
+metrics [10/84] global / ls_m251 / peak_norm: ok
+metrics [11/84] global / ls_m251 / limiter: ok
+metrics [12/84] global / ls_m251 / loudness_match: ok
+metrics [13/84] global / ls_m251 / loudness_peak: ok
+metrics [14/84] global / ls_m251 / loudness_limiter: ok
+metrics [15/84] global / ls_m422 / raw: ok
+metrics [16/84] global / ls_m422 / clamp_full: ok
+metrics [17/84] global / ls_m422 / peak_norm: ok
+metrics [18/84] global / ls_m422 / limiter: ok
+metrics [19/84] global / ls_m422 / loudness_match: ok
+metrics [20/84] global / ls_m422 / loudness_peak: ok
+metrics [21/84] global / ls_m422 / loudness_limiter: ok
+metrics [22/84] global / ls_f84 / raw: ok
+metrics [23/84] global / ls_f84 / clamp_full: ok
+metrics [24/84] global / ls_f84 / peak_norm: ok
+metrics [25/84] global / ls_f84 / limiter: ok
+metrics [26/84] global / ls_f84 / loudness_match: ok
+metrics [27/84] global / ls_f84 / loudness_peak: ok
+metrics [28/84] global / ls_f84 / loudness_limiter: ok
+metrics [29/84] global / ls_f1462 / raw: ok
+metrics [30/84] global / ls_f1462 / clamp_full: ok
+metrics [31/84] global / ls_f1462 / peak_norm: ok
+metrics [32/84] global / ls_f1462 / limiter: ok
+metrics [33/84] global / ls_f1462 / loudness_match: ok
+metrics [34/84] global / ls_f1462 / loudness_peak: ok
+metrics [35/84] global / ls_f1462 / loudness_limiter: ok
+metrics [36/84] global / ls_f1673 / raw: ok
+metrics [37/84] global / ls_f1673 / clamp_full: ok
+metrics [38/84] global / ls_f1673 / peak_norm: ok
+metrics [39/84] global / ls_f1673 / limiter: ok
+metrics [40/84] global / ls_f1673 / loudness_match: ok
+metrics [41/84] global / ls_f1673 / loudness_peak: ok
+metrics [42/84] global / ls_f1673 / loudness_limiter: ok
+metrics [43/84] smooth21 / ls_m174 / raw: ok
+metrics [44/84] smooth21 / ls_m174 / clamp_full: ok
+metrics [45/84] smooth21 / ls_m174 / peak_norm: ok
+metrics [46/84] smooth21 / ls_m174 / limiter: ok
+metrics [47/84] smooth21 / ls_m174 / loudness_match: ok
+metrics [48/84] smooth21 / ls_m174 / loudness_peak: ok
+metrics [49/84] smooth21 / ls_m174 / loudness_limiter: ok
+metrics [50/84] smooth21 / ls_m251 / raw: ok
+metrics [51/84] smooth21 / ls_m251 / clamp_full: ok
+metrics [52/84] smooth21 / ls_m251 / peak_norm: ok
+metrics [53/84] smooth21 / ls_m251 / limiter: ok
+metrics [54/84] smooth21 / ls_m251 / loudness_match: ok
+metrics [55/84] smooth21 / ls_m251 / loudness_peak: ok
+metrics [56/84] smooth21 / ls_m251 / loudness_limiter: ok
+metrics [57/84] smooth21 / ls_m422 / raw: ok
+metrics [58/84] smooth21 / ls_m422 / clamp_full: ok
+metrics [59/84] smooth21 / ls_m422 / peak_norm: ok
+metrics [60/84] smooth21 / ls_m422 / limiter: ok
+metrics [61/84] smooth21 / ls_m422 / loudness_match: ok
+metrics [62/84] smooth21 / ls_m422 / loudness_peak: ok
+metrics [63/84] smooth21 / ls_m422 / loudness_limiter: ok
+metrics [64/84] smooth21 / ls_f84 / raw: ok
+metrics [65/84] smooth21 / ls_f84 / clamp_full: ok
+metrics [66/84] smooth21 / ls_f84 / peak_norm: ok
+metrics [67/84] smooth21 / ls_f84 / limiter: ok
+metrics [68/84] smooth21 / ls_f84 / loudness_match: ok
+metrics [69/84] smooth21 / ls_f84 / loudness_peak: ok
+metrics [70/84] smooth21 / ls_f84 / loudness_limiter: ok
+metrics [71/84] smooth21 / ls_f1462 / raw: ok
+metrics [72/84] smooth21 / ls_f1462 / clamp_full: ok
+metrics [73/84] smooth21 / ls_f1462 / peak_norm: ok
+metrics [74/84] smooth21 / ls_f1462 / limiter: ok
+metrics [75/84] smooth21 / ls_f1462 / loudness_match: ok
+metrics [76/84] smooth21 / ls_f1462 / loudness_peak: ok
+metrics [77/84] smooth21 / ls_f1462 / loudness_limiter: ok
+metrics [78/84] smooth21 / ls_f1673 / raw: ok
+metrics [79/84] smooth21 / ls_f1673 / clamp_full: ok
+metrics [80/84] smooth21 / ls_f1673 / peak_norm: ok
+metrics [81/84] smooth21 / ls_f1673 / limiter: ok
+metrics [82/84] smooth21 / ls_f1673 / loudness_match: ok
+metrics [83/84] smooth21 / ls_f1673 / loudness_peak: ok
+metrics [84/84] smooth21 / ls_f1673 / loudness_limiter: ok
+clip study dir: /root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/clip_study
+=== generate formal report 2026-11-21T20:42:45+08:00
+report: ../work/experiments/results/formal30_20261121_cpu/report.md
+=== post-processing done 2026-11-21T20:44:05+08:00

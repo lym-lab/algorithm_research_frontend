@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-12-05",
+  "training": {
+    "global_steps": 480000,
+    "completed_epoch_index": 2,
+    "last_batch_index": 31,
+    "reached_step_limit": false,
+    "training_elapsed_seconds": 41961.262120723724,
+    "started_at_utc": "2026-12-02T00:46:53.505683+00:00",
+    "finished_at_utc": "2026-12-02T12:26:14.767776+00:00"
+  },
+  "official_pretrained": {
+    "clip_count": 2000,
+    "adversarial": {
+      "asr": {
+        "clip_count": 2000,
+        "eligible_count": 1623,
+        "anomaly_count": 377,
+        "psr_percent": 80.46826863832409,
+        "mean_cer_percent": 70.07796670045722,
+        "mean_wer_percent": 96.86184853005557,
+        "corpus_cer_percent": 70.79843458542116,
+        "corpus_wer_percent": 98.0255303517311
+      },
+      "nisqa": {
+        "count": 2000,
+        "mean": 2.4632108730375766,
+        "std": 0.6206366895651079,
+        "ci95_low": 2.435994291578557,
+        "ci95_high": 2.4904274544965963
+      }
+    }
+  },
+  "full_retrain": {
+    "clip_count": 2000,
+    "original": {
+      "asr": {
+        "clip_count": 2000,
+        "eligible_count": 1999,
+        "anomaly_count": 1,
+        "psr_percent": 0.05002501250625312,
+        "mean_cer_percent": 0.6889754442810301,
+        "mean_wer_percent": 1.9503492727604785,
+        "corpus_cer_percent": 0.6103537378597523,
+        "corpus_wer_percent": 1.7373797628812169
+      },
+      "nisqa": {
+        "count": 2000,
+        "mean": 3.9908659709095953,
+        "std": 0.6135529446854996,
+        "ci95_low": 3.9639600306401674,
+        "ci95_high": 4.0177719111790235
+      }
+    },
+    "adversarial": {
+      "asr": {
+        "clip_count": 2000,
+        "eligible_count": 796,
+        "anomaly_count": 1204,
+        "psr_percent": 91.33165829145729,
+        "mean_cer_percent": 91.28025211581647,
+        "mean_wer_percent": 127.28820418832983,
+        "corpus_cer_percent": 95.31519376358594,
+        "corpus_wer_percent": 131.5839154238248
+      },
+      "nisqa": {
+        "count": 2000,
+        "mean": 2.3761274963617325,
+        "std": 0.719303841432676,
+        "ci95_low": 2.344584095974211,
+        "ci95_high": 2.407670896749254
+      }
+    }
+  },
+  "all_sample_sensitivity": {
+    "count": 2000,
+    "psr_percent": 96.55,
+    "mean_cer_percent": 99.41817670573127,
+    "mean_wer_percent": 113.71070526695524
+  },
+  "audio_counts": {
+    "official": 4000,
+    "retrained": 4000
+  },
+  "anomaly_counts": {
+    "empty": 1202,
+    "repeated": 2
+  },
+  "final_checkpoint_sha256": "586ed429889c1243f77fbd951721aeb8239373ab3bc854ff08d1c4655e75344d"
+}

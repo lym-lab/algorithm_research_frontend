@@ -1,0 +1,18 @@
+# Model weight inventory (not committed; .gitignore verified)
+pretrained_total_bytes=896571214
+hf_cache_total_bytes=3243021985
+
+# sha256  bytes  path (files > 10MB; totals count symlinks once, so snapshot links are not double-counted)
+b01d6ba14a7af57ecc02b3eb5897a7e2abdaefab06b3f218d6709dc98b0e83a3      78156693  /root/.cache/huggingface/hub/models--Plachta--ASTRAL-quantization/blobs/b01d6ba14a7af57ecc02b3eb5897a7e2abdaefab06b3f218d6709dc98b0e83a3
+d7953115a60609c72a50bc79e88aa7248ffd4444b3912f89e8375ec1c6485fc6      78181599  /root/.cache/huggingface/hub/models--Plachta--ASTRAL-quantization/blobs/d7953115a60609c72a50bc79e88aa7248ffd4444b3912f89e8375ec1c6485fc6
+42e2afabf97e5d856580af1f81a9705423b4fb21bb9475cece9925b62355cc5c     358846893  /root/.cache/huggingface/hub/models--Plachta--Seed-VC/blobs/42e2afabf97e5d856580af1f81a9705423b4fb21bb9475cece9925b62355cc5c
+73ae18615dc8cb01710086629973198226dedc63ebeaab0aee17863d767b3474     353349694  /root/.cache/huggingface/hub/models--Plachta--Seed-VC/blobs/73ae18615dc8cb01710086629973198226dedc63ebeaab0aee17863d767b3474
+45a299050945479a68cffe2ab7a63fd08931718ba18f05a42dbb86a5164178e0    1261920069  /root/.cache/huggingface/hub/models--facebook--hubert-large-ll60k/blobs/45a299050945479a68cffe2ab7a63fd08931718ba18f05a42dbb86a5164178e0
+33d7c5c88da9b4252ff41d08c07f68ce489ba0b9ed4791a3890fcd3ce7cbb542     630926216  /root/.cache/huggingface/hub/models--facebook--hubert-large-ll60k/snapshots/ff022d095678a2995f3c49bab18a96a9e553f782/model.safetensors
+3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8      28036335  /root/.cache/huggingface/hub/models--funasr--campplus/blobs/3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8
+e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced     449228171  /root/.cache/huggingface/hub/models--nvidia--bigvgan_v2_22khz_80band_256x/blobs/e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced
+d7953115a60609c72a50bc79e88aa7248ffd4444b3912f89e8375ec1c6485fc6      78181599  voice-anon-simple/Projected CFG Anonymization/pretrained/astral/bsq2048/bsq2048_light.pth
+b01d6ba14a7af57ecc02b3eb5897a7e2abdaefab06b3f218d6709dc98b0e83a3      78156693  voice-anon-simple/Projected CFG Anonymization/pretrained/astral/bsq32/bsq32_light.pth
+3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8      28036335  voice-anon-simple/Projected CFG Anonymization/pretrained/campplus/campplus_cn_common.bin
+42e2afabf97e5d856580af1f81a9705423b4fb21bb9475cece9925b62355cc5c     358846893  voice-anon-simple/Projected CFG Anonymization/pretrained/seedvc_v2/v2/ar_base.pth
+73ae18615dc8cb01710086629973198226dedc63ebeaab0aee17863d767b3474     353349694  voice-anon-simple/Projected CFG Anonymization/pretrained/seedvc_v2/v2/cfm_small.pth

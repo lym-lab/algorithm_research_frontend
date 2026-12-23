@@ -1,0 +1,79 @@
+{
+  "schema": "a045.gn20_confirmation.run_meta.v1",
+  "experiment_id": "A045-GN20-CONF-1",
+  "generated_at": "2026-11-21T16:14:13.182588+00:00",
+  "design": "docs/bench/GN20_CONFIRMATION_DESIGN.md",
+  "design_sha256": "7dcc7cb7b5c4b59e0bf697b40fa3aefbc3e1caf9c1c2bdbb3e3849dc175f561c",
+  "reproduction_commands": [
+    ".venv/bin/python scripts/bench/run_gn20_confirmation.py audit",
+    ".venv/bin/python scripts/bench/run_gn20_confirmation.py fit",
+    ".venv/bin/python scripts/bench/run_gn20_confirmation.py evaluate --include-parallel",
+    ".venv/bin/python scripts/bench/run_gn20_confirmation.py analyze --include-parallel"
+  ],
+  "stages": {
+    "audit": {
+      "log": "evidence/bench/gn20_confirmation/audit.log",
+      "result": "passed"
+    },
+    "fit": {
+      "log": "evidence/bench/gn20_confirmation/fit.log",
+      "result": "thresholds reproduced and frozen; test_used_for_fit=false"
+    },
+    "evaluate": {
+      "log": "evidence/bench/gn20_confirmation/evaluate.log",
+      "runtime_seconds": 142.7,
+      "records": 520,
+      "failures": 0
+    },
+    "analyze": {
+      "log": "evidence/bench/gn20_confirmation/analyze.log",
+      "result": "metrics, tables, figures, cases, analysis.md generated"
+    }
+  },
+  "protocol_correction": {
+    "when": "2026-11-22, before any negative test score existed",
+    "issue": "The first evaluate implementation constructed A+P watermarked audio for Parallel negative samples, which would turn negatives into positives.",
+    "action": "Stopped the first evaluate run after 13 positive records; archived all partial outputs; corrected the design and runner so Parallel negatives use the unwatermarked source audio and reuse A/P scores from that same clean audio.",
+    "archived_directory": "evidence/bench/gn20_confirmation/aborted_pre_protocol_fix/",
+    "archived_contents": {
+      "old_design_sha256": "0473df48cfc88c19e599f297e867616cc40ecaff5f5b98a030a86d73778e68f9",
+      "records": 13,
+      "negative_records": 0,
+      "note": "The archived score records are all positive/NA/GN20 from an aborted pre-correction run; they are not used in the final analysis."
+    },
+    "final_design_sha256": "7dcc7cb7b5c4b59e0bf697b40fa3aefbc3e1caf9c1c2bdbb3e3849dc175f561c"
+  },
+  "thresholds": {
+    "P": {
+      "clean": 0.6453455090522767,
+      "gn20": 0.08866347372531892
+    },
+    "Parallel_A_P": {
+      "clean": {
+        "A": 0.03156895190477372,
+        "P": 0.6453455090522767
+      },
+      "gn20": {
+        "A": 0.012509759515523912,
+        "P": 0.08866347372531892
+      }
+    }
+  },
+  "environment": {
+    "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "torch": "2.10.0+cpu",
+    "torchaudio": "2.10.0+cpu",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "cpu_count": 8,
+    "torch_threads": 4,
+    "device": "cpu"
+  },
+  "constraints": [
+    "CPU only; no training; no modification of official weights.",
+    "Thresholds fitted only on 30 calibration clips; test IDs were not used for fitting.",
+    "No claim of TPR@1%FPR: 30 calibration negatives and 100 test negatives are insufficient for a 1% FPR certification.",
+    "TPR gain accompanied by FPR increase is an operating-point tradeoff, not a cost-free improvement."
+  ]
+}

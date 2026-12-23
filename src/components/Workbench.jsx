@@ -2,21 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Upload, ArrowUpRight, CheckCircle2, RotateCcw, Download, SlidersHorizontal, Loader2, X, Play, ShieldCheck } from 'lucide-react';
 import { MediaPreview, mediaIcons, useFileUrl } from './MediaPreview.jsx';
 import ParameterField from './ParameterField.jsx';
+import AudioRecorder from './AudioRecorder.jsx';
 import { defaultsFor, kindLabels, validateFile, validateParameters, normalizeParameters } from '../lib/contract.js';
 import { assetUrl, downloadFile, downloadJson } from '../lib/catalog.js';
 import { runAlgorithm } from '../services/algorithms.js';
 
-function FileInput({ input, file, onChange, disabled, error }) {
+function FileInput({ input, file, onChange, disabled, error, recordable, recordingBusy, onRecordingBusyChange }) {
   const url = useFileUrl(file);
   const Icon = mediaIcons[input.kind];
   return <div className="file_field">
     <div className="field_heading"><label htmlFor={`file_${input.name}`}>{input.label}{input.required && <em> *</em>}</label><span>{kindLabels[input.kind]} · 最大 {input.max_mb} MB</span></div>
+    {recordable && <AudioRecorder disabled={disabled} onRecorded={onChange} onBusyChange={onRecordingBusyChange} />}
     {file && <MediaPreview src={url} kind={input.kind} label={file.name} />}
     <label className={`upload_area ${file ? 'has_file' : ''} ${error ? 'invalid' : ''}`}>
-      <input id={`file_${input.name}`} type="file" accept={input.accept.join(',')} disabled={disabled} onChange={event => { const selected = event.target.files[0]; if (selected) onChange(selected); event.target.value = ''; }} />
+      <input id={`file_${input.name}`} type="file" accept={input.accept.join(',')} disabled={disabled || recordingBusy} onChange={event => { const selected = event.target.files[0]; if (selected) onChange(selected); event.target.value = ''; }} />
       {file ? <CheckCircle2 size={24} /> : <Upload size={28} />}<div><strong>{file ? file.name : `点击选择${kindLabels[input.kind]}文件`}</strong><span>{file ? '点击重新选择文件' : `${input.accept.join(' / ')} · 文件仅在点击运行后交给算法`}</span></div><ArrowUpRight size={20} />
     </label>
-    {file && <button type="button" className="text_button" disabled={disabled} onClick={() => onChange(null)}><X size={14} />移除此素材</button>}
+    {file && <button type="button" className="text_button" disabled={disabled || recordingBusy} onClick={() => onChange(null)}><X size={14} />移除此素材</button>}
     {error && <p className="field_error" role="alert">{error}</p>}
   </div>;
 }
@@ -46,11 +48,13 @@ export default function Workbench({ method, example }) {
   const [result, setResult] = useState(null);
   const [elapsed, setElapsed] = useState(0);
   const [loadingSample, setLoadingSample] = useState(false);
+  const [recordingBusy, setRecordingBusy] = useState(false);
   const controller = useRef(null);
   const sampleController = useRef(null);
   const started = useRef(0);
   const resultRef = useRef(null);
   const processing = status === 'processing';
+  const editingDisabled = processing || loadingSample || recordingBusy;
   useEffect(() => () => { controller.current?.abort(); sampleController.current?.abort(); }, []);
   useEffect(() => {
     if (!processing) return;
@@ -93,6 +97,7 @@ export default function Workbench({ method, example }) {
   }
   async function run(event) {
     event.preventDefault();
+    if (editingDisabled) return;
     const nextErrors = validateParameters(method, values);
     for (const input of method.inputs) { const message = validateFile(input, files[input.name]); if (message) nextErrors[input.name] = message; }
     setErrors(nextErrors); setError('');
@@ -114,15 +119,25 @@ export default function Workbench({ method, example }) {
     <div className="section_heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>上传素材，运行你的方法</h2><p>选择文件，再填写此方法需要的参数。</p></div><span className="pill"><ShieldCheck size={15} />{method.adapter.type === 'browser' ? '素材在浏览器本地处理' : '调用该组提供的算法服务'}</span></div>
     <form onSubmit={run} noValidate>
       <div className="workspace_grid">
-        <div className="panel upload_panel"><div className="panel_title"><span className="step_number">01</span><h3>输入素材</h3><button type="button" className="text_button" disabled={processing || loadingSample} onClick={useSample}>{loadingSample ? <Loader2 size={15} className="spin" /> : <Play size={15} />}用样例试一试</button></div>
-          {method.inputs.map(input => <FileInput key={input.name} input={input} file={files[input.name]} onChange={file => chooseFile(input.name, file)} disabled={processing || loadingSample} error={errors[input.name]} />)}
+        <div className="panel upload_panel"><div className="panel_title"><span className="step_number">01</span><h3>输入素材</h3><button type="button" className="text_button" disabled={editingDisabled} onClick={useSample}>{loadingSample ? <Loader2 size={15} className="spin" /> : <Play size={15} />}用样例试一试</button></div>
+          {method.inputs.map(input => <FileInput
+            key={input.name}
+            input={input}
+            file={files[input.name]}
+            onChange={file => chooseFile(input.name, file)}
+            disabled={processing || loadingSample}
+            error={errors[input.name]}
+            recordable={method.id === 'audioshield' && input.kind === 'audio'}
+            recordingBusy={recordingBusy}
+            onRecordingBusyChange={setRecordingBusy}
+          />)}
           <p className="input_note">{method.adapter.type === 'browser' ? '这个基础样例不会将文件上传到服务器；刷新或清空后会释放本页素材。' : '点击开始后，文件将发送到该方法的接口。请使用获准处理的素材。'}</p>
         </div>
         <div className="panel parameters_panel"><div className="panel_title"><span className="step_number">02</span><h3>方法参数</h3><SlidersHorizontal size={18} /></div><p className="muted">以下输入框由当前方法自行定义。</p>
-          {method.parameters.length ? method.parameters.map(parameter => <ParameterField key={parameter.name} parameter={parameter} value={values[parameter.name]} error={errors[parameter.name]} disabled={processing || loadingSample} onChange={value => { clearResult(); setValues(previous => ({ ...previous, [parameter.name]: value })); }} />) : <p className="empty_parameters">此方法无需额外参数，选择素材即可开始。</p>}
+          {method.parameters.length ? method.parameters.map(parameter => <ParameterField key={parameter.name} parameter={parameter} value={values[parameter.name]} error={errors[parameter.name]} disabled={editingDisabled} onChange={value => { clearResult(); setValues(previous => ({ ...previous, [parameter.name]: value })); }} />) : <p className="empty_parameters">此方法无需额外参数，选择素材即可开始。</p>}
         </div>
       </div>
-      <div className="run_bar"><div><strong>{processing ? '算法正在处理素材' : status === 'completed' ? '处理已完成，可下载结果' : '准备好后，即可开始'}</strong><span>{processing ? `已等待 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={processing || loadingSample}><RotateCcw size={17} />清空本页</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消等待</button> : <button key="submit" className="button primary" type="submit" disabled={loadingSample}>开始处理<ArrowUpRight size={18} /></button>}</div></div>
+      <div className="run_bar"><div><strong>{processing ? '算法正在处理素材' : recordingBusy ? '录音完成后即可处理' : status === 'completed' ? '处理已完成，可下载结果' : '准备好后，即可开始'}</strong><span>{processing ? `已等待 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={editingDisabled}><RotateCcw size={17} />清空本页</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消等待</button> : <button key="submit" className="button primary" type="submit" disabled={editingDisabled}>开始处理<ArrowUpRight size={18} /></button>}</div></div>
     </form>
     {error && <div className="notice error" role="alert">{error}</div>}
     {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{method.adapter.type === 'browser' ? '正在读取并处理文件…' : '文件已提交请求，正在等待算法返回…'}</strong><p>此处显示真实等待状态，完成时间由素材和算法决定。</p><div className="indeterminate"><i /></div></div></div>}

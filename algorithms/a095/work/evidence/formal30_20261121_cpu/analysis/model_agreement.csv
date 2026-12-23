@@ -1,0 +1,12 @@
+scope,method_id,n,pearson,spearman,mean_cam_minus_ecapa,diff_sd,loa_low,loa_high
+all_rows,,240,0.100039,0.116289,0.193808,0.119594,-0.040596,0.428212
+within_method_centered,,240,0.103334,0.106784,,,,
+per_method,seedvc,30,0.125084,0.094549,,,,
+per_method,global,30,0.14429,0.143938,,,,
+per_method,token,30,0.062944,0.055395,,,,
+per_method,smooth21,30,0.142565,0.119021,,,,
+per_method,rt_smooth21_fixed,30,0.124741,0.136819,,,,
+per_method,rt_only,30,0.130583,0.139488,,,,
+per_method,nort_cfg,30,0.027785,0.072303,,,,
+per_method,nort_smooth21,30,0.072994,0.126585,,,,
+method_mean_rank,,8,0.101605,0.285714,,,,

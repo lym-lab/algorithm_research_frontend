@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "perth",
+  "title": "PerTh 隐式音频水印",
+  "english": "PerTh Implicit Neural Watermark",
+  "category": "内容水印",
+  "summary": "用 resemble-perth 1.0.1 对一段语音嵌入隐式水印，返回可试听的水印音频与解码器置信度分数。",
+  "description": "对应论文《Multiplexing Neural Audio Watermarks with Adaptive Routing》(arXiv:2511.02278v3) 的 P 路水印。生成与打分使用上游 v0.2.0-latent600（commit cebe3e6）包装的 resemble-perth 1.0.1，残差按上游 evaluate.py 构造，与 A 路共用同一份基座。P 列分数为 PerTh 生成器自带解码器的置信度。输出为 16 kHz 单声道 PCM_16 WAV，附含分数、SNR、残差统计、耗时、内存与权重哈希的 JSON 记录。支持未压缩 WAV，时长 0.5–20 s，采样率 8–48 kHz（统一为 16 kHz 单声道），上限 25 MB，处理超时 180 s；结果文件保留 60 分钟。",
+  "team": "第A045-095-103组 · 杨一诺、赵磊",
+  "version": "0.4.0",
+  "runtime": "算法服务 · CPU（华为云 8 vCPU / 16 GB）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始音频",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "message_bits",
+      "label": "16 位水印载荷",
+      "type": "text",
+      "default": "1010000001000101",
+      "required": true,
+      "max_length": 16,
+      "help": "16 个 0/1 组成的载荷，与 A 路共用同一份消息；PerTh 不逐位还原消息。默认值 0xA045 为项目自选。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "同一条 LibriSpeech 语音的加水印前后",
+      "description": "输入是 LibriSpeech dev-clean 真实英文语音（utterance 7850-286674-0003，OpenSLR SLR12，CC BY 4.0）的 PCM_16 转码副本，输出是服务端推理结果，SHA256、出处与分数见 public/samples/perth/provenance.json。实测：未加水印音频 P=0.0000、A=0.0156；加水印后 P=1.0000、A=0.0084，SNR≈15.59 dB。P 为解码器置信度。",
+      "input": {
+        "src": "samples/perth/input.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech）"
+      },
+      "output": {
+        "src": "samples/perth/output.wav",
+        "kind": "audio",
+        "label": "PerTh 水印后"
+      },
+      "parameters": {
+        "message_bits": "1010000001000101"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8100/process"
+  }
+}

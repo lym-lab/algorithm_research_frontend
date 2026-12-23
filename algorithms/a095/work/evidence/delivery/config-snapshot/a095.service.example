@@ -1,0 +1,20 @@
+[Unit]
+Description=A095 voice anonymization FastAPI service
+After=network.target
+
+[Service]
+Type=simple
+User=a095
+WorkingDirectory=/opt/a095/platform/service
+EnvironmentFile=/opt/a095/platform/service/.env
+# HF cache must be readable by User=a095. Copy it to that user's HOME or set:
+# Environment=HF_HOME=/opt/a095/.cache/huggingface
+ExecStart=/opt/a095/platform/service/start.sh
+Restart=on-failure
+RestartSec=10
+# The CPU run holds ~2.5 GB RSS; do not use multiple uvicorn workers.
+KillMode=mixed
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

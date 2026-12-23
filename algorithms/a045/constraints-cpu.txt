@@ -1,0 +1,7 @@
+# Guards the CPU-only PyTorch build against being replaced by the CUDA wheel
+# when later `pip install` commands re-resolve dependencies (notably PerTh,
+# which ships no Requires-Dist metadata at all).
+# Verified state after G2: torch.__version__ == 2.10.0+cpu, torch.version.cuda is None.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.10.0+cpu
+torchaudio==2.10.0+cpu

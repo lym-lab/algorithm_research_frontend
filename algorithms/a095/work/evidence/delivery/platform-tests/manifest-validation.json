@@ -1,0 +1,89 @@
+{
+  "validated_by": "platform src/lib/contract.js validateManifest",
+  "valid": true,
+  "id": "a095_voice_anonymization",
+  "category": "主动防御",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "待匿名化语音",
+      "kind": "audio",
+      "accept": [
+        "audio/*"
+      ],
+      "required": true,
+      "max_mb": 10
+    }
+  ],
+  "parameters": [
+    {
+      "name": "projection_preset",
+      "type": "select",
+      "required": true,
+      "default": "smooth21"
+    },
+    {
+      "name": "diffusion_steps",
+      "type": "integer",
+      "required": true,
+      "default": 30,
+      "min": 10,
+      "max": 50
+    },
+    {
+      "name": "intelligibility_cfg_rate",
+      "type": "number",
+      "required": false,
+      "min": 0,
+      "max": 5,
+      "step": 0.05
+    },
+    {
+      "name": "similarity_cfg_rate",
+      "type": "number",
+      "required": false,
+      "min": 0,
+      "max": 5,
+      "step": 0.05
+    }
+  ],
+  "examples": 1,
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/process"
+  },
+  "defaults": {
+    "projection_preset": "smooth21",
+    "diffusion_steps": 30,
+    "intelligibility_cfg_rate": "",
+    "similarity_cfg_rate": ""
+  },
+  "default_errors": {},
+  "normalized_defaults": {
+    "projection_preset": "smooth21",
+    "diffusion_steps": 30
+  },
+  "index": [
+    "image_watermark.json",
+    "audio_marker.json",
+    "a095_voice_anonymization.json"
+  ],
+  "files": [
+    {
+      "name": "input.wav",
+      "bytes": 128044
+    },
+    {
+      "name": "output.wav",
+      "bytes": 289324
+    },
+    {
+      "name": "metrics_smooth21_4s.json",
+      "bytes": 1457
+    },
+    {
+      "name": "projection_math_check.json",
+      "bytes": 452
+    }
+  ]
+}

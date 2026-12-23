@@ -1,0 +1,20 @@
+{
+  "job_id": "e179bee05c94",
+  "status": "cancelled",
+  "phase": "done",
+  "source_filename": "source_male_4s.wav",
+  "parameters": {
+    "projection_preset": "smooth21",
+    "diffusion_steps": 30
+  },
+  "effective_config": null,
+  "error": "任务已取消。",
+  "created_at": "2026-11-18T09:10:34+00:00",
+  "started_at": "2026-11-18T09:10:34+00:00",
+  "finished_at": "2026-11-18T09:10:40+00:00",
+  "queue_seconds": 0.0003414154052734375,
+  "inference_seconds": null,
+  "metrics_seconds": null,
+  "audio_result": null,
+  "metrics_result": null
+}

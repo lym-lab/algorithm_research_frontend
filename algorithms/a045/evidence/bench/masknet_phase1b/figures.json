@@ -1,0 +1,47 @@
+{
+  "schema": "a045.masknet_ap.phase1b.figures.v1",
+  "generated_at": "2026-11-27T13:28:21.718031+00:00",
+  "source_run": "evidence/bench/masknet_phase1b",
+  "figures": [
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/stage11_gradient_diagnostics.png",
+      "sha256": "9395ec99f83ec3a0c52143c4e4e079a04b54e316621edad2ce213eacc5ae97de"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/channel_gradient_ratio.png",
+      "sha256": "b1b6dd50268f6267355fcde6811ab55eb52acb9864bdc5cb48200ade17b0b4be"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/scan_tradeoff.png",
+      "sha256": "ccabddc5a35c59d1bd9e2d5834eb903b207675c3e7b4a253ba80e4c53ebb0739"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/scan_heatmaps.png",
+      "sha256": "b23e88ec24ad8020eca79bf7804519e589ce13717aa3bf8a0ac36551bcc20b3b"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/variant_training_curves.png",
+      "sha256": "c6776b0297fbdce89dea736679903d967597976e0a78babec26339fde5357980"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/variant_channel_gradients.png",
+      "sha256": "4b2bbe93a1a87c32a50cd6742714c89a95d45b40290a2ab969e909d9fdea9bc5"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/variant_validation_masks.png",
+      "sha256": "719e801ada2c4b20959822720541ad9951ed17504fc304cc43d51bd415cbbe87"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/validation_comparison.png",
+      "sha256": "b81ff9100158212e093ef69134a157460d4e3b84ee36d6ea736182ff08a2028d"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/screening_matrix.png",
+      "sha256": "af07621a699c364c2c6495b9df066b717ea9efe7881ab55076d2a8322213273e"
+    },
+    {
+      "path": "evidence/bench/masknet_phase1b/figures/variant_margins.png",
+      "sha256": "1e1d60264603d14e3441bf30f0d5b8df375097cd49cc3fa039e4e6508963c8e9"
+    }
+  ]
+}

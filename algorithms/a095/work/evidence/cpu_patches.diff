@@ -1,0 +1,248 @@
+--- a/inference_v2.py
++++ b/inference_v2.py
+@@ -34,7 +34,14 @@
+     from omegaconf import DictConfig
+ 
+     cfg = DictConfig(yaml.safe_load(open("configs/v2/vc_wrapper.yaml", "r")))
++    lazy_vocoder_cfg = None
++    if device.type == "cpu":
++        # Defer BigVGAN until HuBERT/ASTRAL have been released to keep the CPU peak under 3.6 GB.
++        lazy_vocoder_cfg = cfg.vocoder
++        cfg.vocoder = None
+     vc_wrapper = instantiate(cfg)
++    if lazy_vocoder_cfg is not None:
++        vc_wrapper.cpu_vocoder_cfg = lazy_vocoder_cfg
+     vc_wrapper.load_checkpoints(
+         ar_checkpoint_path=args.ar_checkpoint_path,
+         cfm_checkpoint_path=args.cfm_checkpoint_path
+@@ -42,7 +49,8 @@
+     vc_wrapper.to(device)
+     vc_wrapper.eval()
+ 
+-    vc_wrapper.setup_ar_caches(max_batch_size=1, max_seq_len=4096, dtype=dtype, device=device)
++    ar_cache_len = 1536 if device.type == "cpu" else 4096
++    vc_wrapper.setup_ar_caches(max_batch_size=1, max_seq_len=ar_cache_len, dtype=dtype, device=device)
+ 
+     if args.compile:
+         torch._inductor.config.coordinate_descent_tuning = True
+--- a/modules/v2/vc_wrapper.py
++++ b/modules/v2/vc_wrapper.py
+@@ -3,6 +3,8 @@
+ # License: GNU General Public License v3.0
+ # Modifications: projected CFG anonymization and configurable projection modes.
+ 
++import ctypes
++import gc
+ import torch
+ import librosa
+ import torchaudio
+@@ -10,6 +12,15 @@
+ from pydub import AudioSegment
+ from hf_utils import load_custom_model_from_hf
+ 
++
++def _malloc_trim():
++    # glibc keeps freed model/activation arenas in the process; return them
++    # before the next model is loaded so the 3.6 GB CPU box does not OOM.
++    try:
++        ctypes.CDLL("libc.so.6").malloc_trim(0)
++    except Exception:
++        pass
++
+ DEFAULT_REPO_ID = "Plachta/Seed-VC"
+ DEFAULT_CFM_CHECKPOINT = "v2/cfm_small.pth"
+ DEFAULT_AR_CHECKPOINT = "v2/ar_base.pth"
+@@ -270,40 +281,76 @@
+         else:
+             print(f"Loading AR checkpoint from {ar_checkpoint_path}...")
+         # cfm
+-        cfm_checkpoint = torch.load(cfm_checkpoint_path, map_location="cpu")
++        cfm_checkpoint = torch.load(cfm_checkpoint_path, map_location="cpu", mmap=True)
+         cfm_length_regulator_state_dict = self.strip_prefix(cfm_checkpoint["net"]['length_regulator'], "module.")
+         cfm_state_dict = self.strip_prefix(cfm_checkpoint["net"]['cfm'], "module.")
+         missing_keys, unexpected_keys = self.cfm.load_state_dict(cfm_state_dict, strict=False)
++        print(f"CFM load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
+         missing_keys, unexpected_keys = self.cfm_length_regulator.load_state_dict(cfm_length_regulator_state_dict, strict=False)
++        print(f"CFM length regulator load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
++        del cfm_checkpoint, cfm_state_dict, cfm_length_regulator_state_dict
+ 
+         # ar
+-        ar_checkpoint = torch.load(ar_checkpoint_path, map_location="cpu")
++        ar_checkpoint = torch.load(ar_checkpoint_path, map_location="cpu", mmap=True)
+         ar_length_regulator_state_dict = self.strip_prefix(ar_checkpoint["net"]['length_regulator'], "module.")
+         ar_state_dict = self.strip_prefix(ar_checkpoint["net"]['ar'], "module.")
+         missing_keys, unexpected_keys = self.ar.load_state_dict(ar_state_dict, strict=False)
++        print(f"AR load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
+         missing_keys, unexpected_keys = self.ar_length_regulator.load_state_dict(ar_length_regulator_state_dict, strict=False)
++        print(f"AR length regulator load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
++        del ar_checkpoint, ar_state_dict, ar_length_regulator_state_dict
+ 
+         # content extractor
+         content_extractor_narrow_checkpoint_path = "./pretrained/astral/bsq32/bsq32_light.pth"
+-        content_extractor_narrow_checkpoint = torch.load(content_extractor_narrow_checkpoint_path, map_location="cpu")
+-        self.content_extractor_narrow.load_state_dict(
++        content_extractor_narrow_checkpoint = torch.load(content_extractor_narrow_checkpoint_path, map_location="cpu", mmap=True)
++        missing_keys, unexpected_keys = self.content_extractor_narrow.load_state_dict(
+             content_extractor_narrow_checkpoint, strict=False
+         )
++        print(f"ASTRAL narrow load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
++        del content_extractor_narrow_checkpoint
+ 
+         content_extractor_wide_checkpoint_path = "./pretrained/astral/bsq2048/bsq2048_light.pth"
+-        content_extractor_wide_checkpoint = torch.load(content_extractor_wide_checkpoint_path, map_location="cpu")
+-        self.content_extractor_wide.load_state_dict(
++        content_extractor_wide_checkpoint = torch.load(content_extractor_wide_checkpoint_path, map_location="cpu", mmap=True)
++        missing_keys, unexpected_keys = self.content_extractor_wide.load_state_dict(
+             content_extractor_wide_checkpoint, strict=False
+         )
++        print(f"ASTRAL wide load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
++        del content_extractor_wide_checkpoint
+ 
+         # style encoder
+         style_encoder_checkpoint_path = "./pretrained/campplus/campplus_cn_common.bin"
+-        style_encoder_checkpoint = torch.load(style_encoder_checkpoint_path, map_location="cpu")
+-        self.style_encoder.load_state_dict(style_encoder_checkpoint, strict=False)
++        style_encoder_checkpoint = torch.load(style_encoder_checkpoint_path, map_location="cpu", mmap=True)
++        # CAMPPlus.load_state_dict remaps keys but returns None, so call the base
++        # loader with the same remap to keep the load diagnostics.
++        style_encoder_state = {
++            k.replace("xvector.stats", "stats").replace("xvector.dense", "dense"): v
++            for k, v in style_encoder_checkpoint.items()
++        }
++        missing_keys, unexpected_keys = torch.nn.Module.load_state_dict(
++            self.style_encoder, style_encoder_state, strict=False
++        )
++        print(f"CAM++ load: missing={len(missing_keys)} unexpected={len(unexpected_keys)}")
++        del style_encoder_checkpoint, style_encoder_state
+ 
+     def setup_ar_caches(self, max_batch_size=1, max_seq_len=4096, dtype=torch.float32, device=torch.device("cpu")):
+         self.ar.setup_caches(max_batch_size=max_batch_size, max_seq_len=max_seq_len, dtype=dtype, device=device)
+ 
++    def _release_content_extractors(self):
++        # One-shot CLI inference only: free HuBERT and ASTRAL before CFM/AR/vocoder.
++        self.content_extractor_wide.ssl_model = None
++        self.content_extractor_wide = None
++        self.content_extractor_narrow = None
++        gc.collect()
++        _malloc_trim()
++
++    def _ensure_vocoder(self):
++        if self.vocoder is None:
++            from hydra.utils import instantiate
++            self.vocoder = instantiate(self.cpu_vocoder_cfg)
++            self.vocoder.eval()
++            gc.collect()
++            _malloc_trim()
++
+     @torch.no_grad()
+     def compute_style(self, waves_16k: torch.Tensor, wave_lens_16k: torch.Tensor = None):
+         if wave_lens_16k is None:
+@@ -598,6 +645,8 @@
+             with torch.autocast(device_type=device.type, dtype=dtype):
+                 source_narrow_indices = self._process_content_features(source_wave_16k_tensor, is_narrow=True)
+                 target_narrow_indices = self._process_content_features(ar_target_wave_16k_tensor, is_narrow=True)
++            if device.type == "cpu":
++                self._release_content_extractors()
+             src_narrow_reduced, src_narrow_len = self.duration_reduction_func(source_narrow_indices[0], 1)
+             tgt_narrow_reduced, tgt_narrow_len = self.duration_reduction_func(target_narrow_indices[0], 1)
+             # Process src_narrow_reduced in chunks of max 1000 tokens
+@@ -626,6 +675,12 @@
+                         -1) * chunk_ar_out.size(-1) * length_adjust)]).to(device)
+                     # Length regulation
+                     chunk_cond, _ = self.cfm_length_regulator(chunk_ar_out, ylens=torch.LongTensor([chunkar_out_mel_len]).to(device))
++                    if device.type == "cpu" and is_last_chunk:
++                        # Last chunk of a one-shot CLI run: AR will not be used again,
++                        # so free its weights and KV cache before CFM/vocoder peaks.
++                        self.ar = None
++                        gc.collect()
++                        _malloc_trim()
+                     cat_condition = torch.cat([prompt_condition, chunk_cond], dim=1)
+                     original_len = cat_condition.size(1)
+                     # pad cat_condition to compile_len
+@@ -644,6 +699,13 @@
+                         smooth_kernel=smooth_kernel,
+                     )
+                     vc_mel = vc_mel[:, :, target_mel_len:original_len]
++                if device.type == "cpu" and is_last_chunk:
++                    # Last chunk of a one-shot CLI run: free CFM before BigVGAN.
++                    self.cfm = None
++                    self.cfm_length_regulator = None
++                    gc.collect()
++                    _malloc_trim()
++                self._ensure_vocoder()
+                 vc_wave = self.vocoder(vc_mel).squeeze()[None]
+                 processed_frames, previous_chunk, should_break, mp3_bytes, full_audio = self._stream_wave_chunks(
+                     vc_wave, processed_frames, vc_mel, overlap_wave_len,
+@@ -655,6 +717,13 @@
+                 if should_break:
+                     break
+         else:
++            if device.type == "cpu":
++                self._release_content_extractors()
++                # This branch never uses AR; free it before the CFM peak.
++                self.ar = None
++                self.ar_length_regulator = None
++                gc.collect()
++                _malloc_trim()
+             cond, _ = self.cfm_length_regulator(source_content_indices, ylens=torch.LongTensor([source_mel_len]).to(device))
+ 
+             # Process in chunks for streaming
+@@ -682,6 +751,13 @@
+                         smooth_kernel=smooth_kernel,
+                     )
+                 vc_mel = vc_mel[:, :, target_mel_len:original_len]
++                if device.type == "cpu" and is_last_chunk:
++                    # Last chunk of a one-shot CLI run: free CFM before BigVGAN.
++                    self.cfm = None
++                    self.cfm_length_regulator = None
++                    gc.collect()
++                    _malloc_trim()
++                self._ensure_vocoder()
+                 vc_wave = self.vocoder(vc_mel).squeeze()[None]
+ 
+                 processed_frames, previous_chunk, should_break, mp3_bytes, full_audio = self._stream_wave_chunks(
+--- a/modules/astral_quantization/default_model.py
++++ b/modules/astral_quantization/default_model.py
+@@ -25,7 +25,11 @@
+         if skip_ssl:  # in case the same SSL model has been loaded somewhere else
+             self.ssl_model = None
+         else:
+-            self.ssl_model = AutoModel.from_pretrained(ssl_model_name).eval()
++            load_kwargs = {}
++            if not torch.cuda.is_available():
++                # HuBERT fp32 does not fit alongside the other checkpoints in 3.6 GB RAM.
++                load_kwargs = {"torch_dtype": torch.bfloat16, "low_cpu_mem_usage": True}
++            self.ssl_model = AutoModel.from_pretrained(ssl_model_name, **load_kwargs).eval()
+             self.ssl_model.encoder.layers = self.ssl_model.encoder.layers[:ssl_output_layer]
+             self.ssl_model.encoder.layer_norm = torch.nn.Identity()
+ 
+@@ -59,11 +63,14 @@
+         ).to(waves_16k.device)
+         feature_lens = alt_inputs.data['attention_mask'].sum(-1) // 320  # frame rate of hubert is 50 Hz
+ 
++        ssl_dtype = next(ssl_fn.parameters()).dtype
+         outputs = ssl_fn(
+-            alt_inputs.input_values,
++            alt_inputs.input_values.to(dtype=ssl_dtype),
+             attention_mask=alt_inputs.attention_mask,
+         )
+         last_hidden_states = outputs.last_hidden_state
++        if last_hidden_states.dtype == torch.bfloat16:
++            last_hidden_states = last_hidden_states.float()
+         last_hidden_states = last_hidden_states[:, :feature_lens.max(), :]
+         feature_lens = feature_lens.clamp(max=last_hidden_states.size(1))
+         last_hidden_states = last_hidden_states.transpose(1, 2)
+--- a/modules/bigvgan/bigvgan.py
++++ b/modules/bigvgan/bigvgan.py
+@@ -478,7 +478,10 @@
+                 local_files_only=local_files_only,
+             )
+ 
+-        checkpoint_dict = torch.load(model_file, map_location=map_location)
++        # CPU inference: mmap the 428 MB checkpoint instead of copying it into
++        # anonymous memory, which keeps the peak low when models share 3.6 GB RAM.
++        load_kwargs = {"mmap": True} if str(map_location).startswith("cpu") else {}
++        checkpoint_dict = torch.load(model_file, map_location=map_location, **load_kwargs)
+ 
+         try:
+             model.load_state_dict(checkpoint_dict["generator"])

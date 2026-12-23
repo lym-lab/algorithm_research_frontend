@@ -1,0 +1,246 @@
+{
+  "status": "ok",
+  "started_at": "2026-11-21T18:30:52+0800",
+  "argv": [
+    "/root/research/A095-reproduction/experiments/a095_experiments/infer_entry.py",
+    "--repo",
+    "/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization",
+    "--source",
+    "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+    "--target",
+    "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+    "--out",
+    "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/audio/nort_cfg/ls_m174.wav",
+    "--raw-out",
+    "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/raw/nort_cfg/ls_m174.npy",
+    "--meta-out",
+    "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/meta/nort_cfg__ls_m174.json",
+    "--projection",
+    "smooth",
+    "--smooth-kernel",
+    "21",
+    "--steps",
+    "30",
+    "--cfg1",
+    "0.0",
+    "--cfg2",
+    "3.0",
+    "--convert-style",
+    "true",
+    "--anonymization-only",
+    "true",
+    "--vocoder-clamp",
+    "true",
+    "--seed",
+    "1234",
+    "--device",
+    "auto",
+    "--length-adjust",
+    "1.0",
+    "--top-p",
+    "0.9",
+    "--temperature",
+    "1.0",
+    "--repetition-penalty",
+    "1.0",
+    "--stage2-zero-condition",
+    "false"
+  ],
+  "seed": 1234,
+  "device_requested": "auto",
+  "cwd": "/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "HF_HOME": "/root/.cache/huggingface",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "torch": "2.4.0+cpu",
+  "cuda_available": false,
+  "cuda_device": null,
+  "output": "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/audio/nort_cfg/ls_m174.wav",
+  "output_sha256": "8493e0f971b0b9df3c943a96519cece83d02b4dd147b1ec8b1ac81a60066b526",
+  "raw_output": "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/raw/nort_cfg/ls_m174.npy",
+  "raw_sha256": "d39895efea484ce09f182385c9d2be9dcc95dee77d1f4988c2bbf9859aba37b4",
+  "sample_rate": 22050,
+  "duration_sec": 6.954,
+  "inference_seconds": 228.37,
+  "raw_stats": {
+    "samples": 153344,
+    "peak": 1.0,
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -6.339,
+    "abs_gt1_ratio": 0.0,
+    "abs_ge0999_ratio": 0.073045,
+    "abs_gt095_ratio": 0.093391
+  },
+  "pcm16_stats": {
+    "samples": 153344,
+    "peak": 1.0,
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -6.339,
+    "abs_gt1_ratio": 0.0,
+    "abs_ge0999_ratio": 0.073045,
+    "abs_gt095_ratio": 0.093398
+  },
+  "diagnostics": {
+    "ar_calls": [
+      {
+        "condition_tokens": 768,
+        "target_tokens": 0,
+        "uses_external_target": false
+      }
+    ],
+    "cfm_calls": [
+      {
+        "random_voice_requested": true,
+        "random_voice_effective": false,
+        "zero_condition_override": false,
+        "cfg": [
+          0.0,
+          3.0
+        ],
+        "projection_mode": "smooth",
+        "smooth_kernel": 21,
+        "mu_frames": 512,
+        "prompt_frames": 605,
+        "prompt_abs_mean": 5.777136,
+        "style_abs_mean": 0.864184,
+        "output_mel_stats": {
+          "shape": [
+            1,
+            80,
+            1204
+          ],
+          "samples": 96320,
+          "mean": -2.126454,
+          "std": 2.862824,
+          "peak": 11.53241,
+          "rms": 3.56617,
+          "abs_mean": 2.187792,
+          "abs_gt1_ratio": 0.440833,
+          "abs_gt095_ratio": 0.443449
+        }
+      }
+    ],
+    "mel_calls": [
+      {
+        "input_samples": 155012,
+        "mel_frames": 605,
+        "mel_stats": {
+          "shape": [
+            1,
+            80,
+            605
+          ],
+          "samples": 48400,
+          "mean": -5.776602,
+          "std": 2.726672,
+          "peak": 11.512925,
+          "rms": 6.387791,
+          "abs_mean": 5.777136,
+          "abs_gt1_ratio": 0.983719,
+          "abs_gt095_ratio": 0.985227
+        }
+      },
+      {
+        "input_samples": 155012,
+        "mel_frames": 605,
+        "mel_stats": {
+          "shape": [
+            1,
+            80,
+            605
+          ],
+          "samples": 48400,
+          "mean": -5.776602,
+          "std": 2.726672,
+          "peak": 11.512925,
+          "rms": 6.387791,
+          "abs_mean": 5.777136,
+          "abs_gt1_ratio": 0.983719,
+          "abs_gt095_ratio": 0.985227
+        }
+      }
+    ],
+    "vocoder_calls": [
+      {
+        "call_index": 0,
+        "mel_frames": 599,
+        "mel_stats": {
+          "shape": [
+            1,
+            80,
+            599
+          ],
+          "samples": 47920,
+          "mean": -4.274208,
+          "std": 2.70068,
+          "peak": 11.53241,
+          "rms": 5.055939,
+          "abs_mean": 4.397497,
+          "abs_gt1_ratio": 0.886081,
+          "abs_gt095_ratio": 0.89134
+        },
+        "preclamp_stats": {
+          "shape": [
+            1,
+            1,
+            153344
+          ],
+          "samples": 153344,
+          "mean": 0.002454,
+          "std": 0.507244,
+          "peak": 1.733623,
+          "rms": 0.50725,
+          "abs_mean": 0.344529,
+          "abs_gt1_ratio": 0.072641,
+          "abs_gt095_ratio": 0.093391
+        },
+        "output_stats": {
+          "shape": [
+            1,
+            1,
+            153344
+          ],
+          "samples": 153344,
+          "mean": 0.003305,
+          "std": 0.482018,
+          "peak": 1.0,
+          "rms": 0.482029,
+          "abs_mean": 0.333486,
+          "abs_gt1_ratio": 0.0,
+          "abs_gt095_ratio": 0.093391
+        },
+        "use_tanh_at_final": false,
+        "clamp_enabled": true
+      }
+    ],
+    "ar_generate_calls": 1,
+    "ar_target_used": false,
+    "cfm_call_count": 1,
+    "cfm_zero_condition_effective": false,
+    "vocoder_call_count": 1,
+    "vocoder_preclamp_peak_max": 1.733623,
+    "cfm_output_mel_peak_max": 11.53241,
+    "vocoder_clamp": true
+  },
+  "effective": {
+    "target": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+    "ar_target": null,
+    "projection": "smooth",
+    "smooth_kernel": 21,
+    "steps": 30,
+    "cfg1": 0.0,
+    "cfg2": 3.0,
+    "convert_style": true,
+    "anonymization_only": true,
+    "stage2_zero_condition": false,
+    "vocoder_clamp": true
+  }
+}

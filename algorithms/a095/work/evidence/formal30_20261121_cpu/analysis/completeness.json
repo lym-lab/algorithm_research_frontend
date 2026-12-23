@@ -1,0 +1,212 @@
+{
+  "run_id": "formal30_20261121_cpu",
+  "created_at": "2026-11-21T12:06:47+00:00",
+  "expected": {
+    "methods": 9,
+    "samples": 30,
+    "pairs": 270,
+    "inference": 240,
+    "original": 30
+  },
+  "observed": {
+    "metrics_ok": 270,
+    "pairs_ok": 270,
+    "inference_ok": 240,
+    "original_ok": 30,
+    "run_records": 300,
+    "run_errors": 30,
+    "run_errors_superseded": 30,
+    "metric_errors": 0
+  },
+  "checks": [
+    {
+      "name": "grid_complete",
+      "passed": true,
+      "detail": "期望 270 对（9 方法 × 30 样本），指标成功 270 对；缺失 0，多余 0。",
+      "expected": 270,
+      "present": 270,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "name": "inference_count",
+      "passed": true,
+      "detail": "推理方法 8 个 × 30 样本 = 240 次；成功 240 次。",
+      "expected": 240,
+      "present": 240
+    },
+    {
+      "name": "original_count",
+      "passed": true,
+      "detail": "Original 对照期望 30 条；成功 30 条。",
+      "expected": 30,
+      "present": 30
+    },
+    {
+      "name": "no_duplicate_metrics",
+      "passed": true,
+      "detail": "metrics.json 中重复 (method, sample) 记录：0 对。",
+      "duplicates": []
+    },
+    {
+      "name": "no_duplicate_success",
+      "passed": true,
+      "detail": "runs.jsonl 中同一 (method, sample) 成功记录重复：0 对。",
+      "duplicates": []
+    },
+    {
+      "name": "run_errors_resolved",
+      "passed": true,
+      "detail": "runs.jsonl 错误记录 30 条：已由后续成功记录覆盖 30 条，未解决 0 条。",
+      "unresolved": []
+    },
+    {
+      "name": "metrics_errors",
+      "passed": true,
+      "detail": "指标计算失败 0 条。",
+      "errors": []
+    },
+    {
+      "name": "output_files",
+      "passed": true,
+      "detail": "缺失/空输出音频 0 条。",
+      "missing": []
+    },
+    {
+      "name": "raw_and_sidecars",
+      "passed": true,
+      "detail": "推理方法缺失 raw npy 0 条、meta 0 条、log/resource 0 条。",
+      "missing_raw": [],
+      "missing_meta": [],
+      "missing_sidecars": []
+    },
+    {
+      "name": "original_byte_copy",
+      "passed": true,
+      "detail": "Original 输出与源文件 sha256 不一致 0 条。",
+      "mismatches": []
+    },
+    {
+      "name": "original_zero_cost",
+      "passed": true,
+      "detail": "Original 的推理耗时/RSS 未记为 0 的记录 0 条。",
+      "samples": []
+    },
+    {
+      "name": "inference_not_copy",
+      "passed": true,
+      "detail": "推理输出与源文件逐字节相同的记录 0 条（应为 0）。",
+      "samples": []
+    },
+    {
+      "name": "sample_rate_matches_metrics",
+      "passed": true,
+      "detail": "解码采样率与指标记录不一致 0 条；推理输出应全部为 22050 Hz。",
+      "mismatches": []
+    },
+    {
+      "name": "duration_matches_metrics",
+      "passed": true,
+      "detail": "解码时长与指标记录偏差 >0.02 s 的记录 0 条。",
+      "mismatches": []
+    },
+    {
+      "name": "no_24k_outputs",
+      "passed": true,
+      "detail": "采样率 24000 Hz 的输出文件数：0。"
+    },
+    {
+      "name": "config_consistent",
+      "passed": true,
+      "detail": "运行参数/方法配置与 run.json、methods_formal.json 不一致 0 项。",
+      "issues": []
+    },
+    {
+      "name": "random_target_consistent",
+      "passed": true,
+      "detail": "随机目标池选择与 run.json 不一致 0 条。",
+      "issues": []
+    },
+    {
+      "name": "stage1_ar_behavior",
+      "passed": true,
+      "detail": "AR 外部目标使用行为异常 0 条。",
+      "issues": []
+    },
+    {
+      "name": "stage2_zero_behavior",
+      "passed": true,
+      "detail": "CFM 零条件行为异常 0 条。",
+      "issues": []
+    },
+    {
+      "name": "metrics_fresh",
+      "passed": true,
+      "detail": "在 metrics.json 之后被修改的输出/raw 文件 0 个。",
+      "stale": []
+    }
+  ],
+  "failed_checks": [],
+  "critical_checks": [
+    "config_consistent",
+    "duration_matches_metrics",
+    "grid_complete",
+    "inference_count",
+    "inference_not_copy",
+    "metrics_errors",
+    "metrics_fresh",
+    "no_24k_outputs",
+    "no_duplicate_metrics",
+    "no_duplicate_success",
+    "original_byte_copy",
+    "original_count",
+    "original_zero_cost",
+    "output_files",
+    "random_target_consistent",
+    "raw_and_sidecars",
+    "run_errors_resolved",
+    "sample_rate_matches_metrics",
+    "stage1_ar_behavior",
+    "stage2_zero_behavior"
+  ],
+  "clip_study": {
+    "status": "pass",
+    "dir": "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/clip_study",
+    "methods": [
+      "global",
+      "smooth21"
+    ],
+    "samples": [
+      "ls_f1462",
+      "ls_f1673",
+      "ls_f84",
+      "ls_m174",
+      "ls_m251",
+      "ls_m422"
+    ],
+    "controls": [
+      "raw",
+      "clamp_full",
+      "peak_norm",
+      "limiter",
+      "loudness_match",
+      "loudness_peak",
+      "loudness_limiter"
+    ],
+    "rows": 84,
+    "expected_rows": 84,
+    "metric_errors": [],
+    "duplicates": [],
+    "sr_mismatch": [],
+    "duration_mismatch": [],
+    "variant_missing": [],
+    "clamp_full_max_abs_diff": {
+      "cam_similarity": 0.0,
+      "ecapa_similarity": 0.0,
+      "wer": 0.0
+    },
+    "official_metrics_hash_match": true,
+    "issues": []
+  },
+  "overall": "pass"
+}

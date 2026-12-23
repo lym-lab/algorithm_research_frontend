@@ -1,0 +1,332 @@
+{
+  "run_id": "formal30_20261121_cpu",
+  "created_at": "2026-11-21T12:06:47+00:00",
+  "seed": 1234,
+  "steps": 30,
+  "device_requested": "cpu",
+  "device_effective": "cpu",
+  "workers": 1,
+  "threads": 2,
+  "argv": [
+    "/root/research/A095-reproduction/experiments/a095_experiments/cli.py",
+    "run",
+    "--data-dir",
+    "../work/experiments/data_formal",
+    "--methods-config",
+    "configs/methods_formal.json",
+    "--methods",
+    "original,seedvc,global,token,smooth21,rt_smooth21_fixed,rt_only,nort_cfg,nort_smooth21",
+    "--device",
+    "cpu",
+    "--steps",
+    "30",
+    "--seed",
+    "1234",
+    "--workers",
+    "1",
+    "--threads",
+    "2",
+    "--timeout",
+    "600",
+    "--run-id",
+    "formal30_20261121_cpu",
+    "--skip-metrics"
+  ],
+  "manifest": "/root/research/A095-reproduction/work/experiments/data_formal/manifest.json",
+  "methods_config": "/root/research/A095-reproduction/experiments/configs/methods_formal.json",
+  "provenance": {
+    "core_repo": "/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization",
+    "core_files": {
+      "inference_v2.py": {
+        "sha256": "d11a317eaa3c4f6340f9c229fe067c0f32fc55e880f52b9793640195e5caa95e",
+        "bytes": 7194
+      },
+      "run.sh": {
+        "sha256": "80a8b06a116b3c92a08c29b96870686034c1fd5a31cf0cdbd10192eaa8d509da",
+        "bytes": 5039
+      },
+      "modules/v2/vc_wrapper.py": {
+        "sha256": "3e8e66510a21c186347aefc559abcfc713fd7eba74d8942935cd9d75beec7c07",
+        "bytes": 39483
+      },
+      "modules/v2/cfm.py": {
+        "sha256": "f7c61f10f6363b5335d2ef6ce5c48d84e4c30b5b058145544c8675484a43265e",
+        "bytes": 10681
+      },
+      "modules/bigvgan/bigvgan.py": {
+        "sha256": "426f78b61574337a20bb4d12d093acac8691885471e43aecb561906d001c6264",
+        "bytes": 18110
+      },
+      "modules/astral_quantization/default_model.py": {
+        "sha256": "77c5469e706ac5386319508e07e762d81ab0dd5938ab4d50e18421af03c63aea",
+        "bytes": 4048
+      }
+    },
+    "package_files": {
+      "__init__.py": {
+        "sha256": "9db4c93ed184ad73c33d9a4e5144b61aed8ed13a5c19d02b5205c0ae676edd9e",
+        "bytes": 186
+      },
+      "amplitude.py": {
+        "sha256": "99dd9598b1b13430f37c980ea2875a8e427c45af0dd951190f741c7b94410189",
+        "bytes": 40253
+      },
+      "analysis.py": {
+        "sha256": "1c1bc8fdba8356bc5f6050858f7cde9022b4877af6d1da8710761883725a524b",
+        "bytes": 96565
+      },
+      "audit.py": {
+        "sha256": "f6cb463fe48175aa11793ad3cec0a14900ece6c863b360233dca10c9cd91573b",
+        "bytes": 13869
+      },
+      "cli.py": {
+        "sha256": "806be616b5c7b0684a09d86ce0ebe5b508700a36cdcc121901db984508d3e9d6",
+        "bytes": 9492
+      },
+      "infer_entry.py": {
+        "sha256": "dcfcd5efbcb093ac2eefc056c3ba0dab0c1f47ce86df6d9a3cff8649e16a4321",
+        "bytes": 16475
+      },
+      "methods.py": {
+        "sha256": "77161069a661a0105bf60d00aa6a19e6f0cef8a8e5fb30dc52eba07e69ed7a40",
+        "bytes": 2898
+      },
+      "metrics.py": {
+        "sha256": "b65d38dc5360e2d9970605ff9d489f1c07eaa55a6046c0d2f1c3698ecb49d622",
+        "bytes": 13224
+      },
+      "paths.py": {
+        "sha256": "2603cb703372c9f5127df3926d339932eb5b5a75d97c1fa2cbfaed4567f0f47b",
+        "bytes": 1438
+      },
+      "prepare_data.py": {
+        "sha256": "2aa3c8560eb686b36da36b310a9be46bac5438c67574c06045079e66eeb81f0a",
+        "bytes": 21458
+      },
+      "report.py": {
+        "sha256": "e150fbf0cee959952e12ade9af5f4c7fd791b90f65833da2574a0dbc105b28d2",
+        "bytes": 29247
+      },
+      "runner.py": {
+        "sha256": "d885284b7f8e4c0780e71547b18267a163460c4743204ce93d0f0e9018b426ae",
+        "bytes": 25283
+      }
+    },
+    "methods_config": "/root/research/A095-reproduction/experiments/configs/methods_formal.json",
+    "methods_config_sha256": "ab324a0bb7c8ebf3c634b94a42a40800b5e6117e0c255fb41f62a341e9cea401",
+    "manifest_sha256": "cad693aefc8069154ef352b04e88467fc8c0264a63a8372fa307393fd7bf4e4d",
+    "whisper_dir": "/root/research/A095-reproduction/work/experiments/models/whisper-small.en",
+    "torch": "2.4.0+cpu",
+    "cuda_available": false,
+    "cuda_device": null
+  },
+  "random_targets": {
+    "ls_m174": {
+      "id": "tgt_f7850",
+      "speaker_id": "7850",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f7850.wav",
+      "utterance_id": "7850-73752-0012"
+    },
+    "ls_m251": {
+      "id": "tgt_f6319",
+      "speaker_id": "6319",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "utterance_id": "6319-64726-0003"
+    },
+    "ls_m422": {
+      "id": "tgt_m6295",
+      "speaker_id": "6295",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m6295.wav",
+      "utterance_id": "6295-64301-0014"
+    },
+    "ls_m652": {
+      "id": "tgt_f6345",
+      "speaker_id": "6345",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6345.wav",
+      "utterance_id": "6345-93306-0005"
+    },
+    "ls_m777": {
+      "id": "tgt_m8297",
+      "speaker_id": "8297",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m8297.wav",
+      "utterance_id": "8297-275154-0007"
+    },
+    "ls_m1272": {
+      "id": "tgt_m7976",
+      "speaker_id": "7976",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m7976.wav",
+      "utterance_id": "7976-105575-0010"
+    },
+    "ls_m2078": {
+      "id": "tgt_f6313",
+      "speaker_id": "6313",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "utterance_id": "6313-66125-0001"
+    },
+    "ls_m2086": {
+      "id": "tgt_f7850",
+      "speaker_id": "7850",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f7850.wav",
+      "utterance_id": "7850-73752-0012"
+    },
+    "ls_m2428": {
+      "id": "tgt_f8842",
+      "speaker_id": "8842",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f8842.wav",
+      "utterance_id": "8842-302203-0008"
+    },
+    "ls_m2803": {
+      "id": "tgt_f8842",
+      "speaker_id": "8842",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f8842.wav",
+      "utterance_id": "8842-302203-0008"
+    },
+    "ls_m2902": {
+      "id": "tgt_f8842",
+      "speaker_id": "8842",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f8842.wav",
+      "utterance_id": "8842-302203-0008"
+    },
+    "ls_m3000": {
+      "id": "tgt_m8297",
+      "speaker_id": "8297",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m8297.wav",
+      "utterance_id": "8297-275154-0007"
+    },
+    "ls_m3170": {
+      "id": "tgt_f6319",
+      "speaker_id": "6319",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "utterance_id": "6319-64726-0003"
+    },
+    "ls_m3752": {
+      "id": "tgt_f6313",
+      "speaker_id": "6313",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "utterance_id": "6313-66125-0001"
+    },
+    "ls_m5536": {
+      "id": "tgt_f6319",
+      "speaker_id": "6319",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "utterance_id": "6319-64726-0003"
+    },
+    "ls_f84": {
+      "id": "tgt_f6319",
+      "speaker_id": "6319",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "utterance_id": "6319-64726-0003"
+    },
+    "ls_f1462": {
+      "id": "tgt_f6345",
+      "speaker_id": "6345",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6345.wav",
+      "utterance_id": "6345-93306-0005"
+    },
+    "ls_f1673": {
+      "id": "tgt_m5694",
+      "speaker_id": "5694",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m5694.wav",
+      "utterance_id": "5694-64029-0005"
+    },
+    "ls_f1919": {
+      "id": "tgt_f6313",
+      "speaker_id": "6313",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "utterance_id": "6313-66125-0001"
+    },
+    "ls_f1988": {
+      "id": "tgt_m7976",
+      "speaker_id": "7976",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m7976.wav",
+      "utterance_id": "7976-105575-0010"
+    },
+    "ls_f1993": {
+      "id": "tgt_f6319",
+      "speaker_id": "6319",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "utterance_id": "6319-64726-0003"
+    },
+    "ls_f2035": {
+      "id": "tgt_f6313",
+      "speaker_id": "6313",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6313.wav",
+      "utterance_id": "6313-66125-0001"
+    },
+    "ls_f2277": {
+      "id": "tgt_m5694",
+      "speaker_id": "5694",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m5694.wav",
+      "utterance_id": "5694-64029-0005"
+    },
+    "ls_f2412": {
+      "id": "tgt_m6241",
+      "speaker_id": "6241",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m6241.wav",
+      "utterance_id": "6241-61943-0010"
+    },
+    "ls_f3081": {
+      "id": "tgt_f7850",
+      "speaker_id": "7850",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f7850.wav",
+      "utterance_id": "7850-73752-0012"
+    },
+    "ls_f3536": {
+      "id": "tgt_f8842",
+      "speaker_id": "8842",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f8842.wav",
+      "utterance_id": "8842-302203-0008"
+    },
+    "ls_f3576": {
+      "id": "tgt_m8297",
+      "speaker_id": "8297",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m8297.wav",
+      "utterance_id": "8297-275154-0007"
+    },
+    "ls_f3853": {
+      "id": "tgt_f6345",
+      "speaker_id": "6345",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6345.wav",
+      "utterance_id": "6345-93306-0005"
+    },
+    "ls_f5338": {
+      "id": "tgt_m6295",
+      "speaker_id": "6295",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_m6295.wav",
+      "utterance_id": "6295-64301-0014"
+    },
+    "ls_f5895": {
+      "id": "tgt_f6319",
+      "speaker_id": "6319",
+      "path": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f6319.wav",
+      "utterance_id": "6319-64726-0003"
+    }
+  },
+  "environment": null,
+  "core_hashes": {
+    "inference_v2.py": {
+      "sha256": "d11a317eaa3c4f6340f9c229fe067c0f32fc55e880f52b9793640195e5caa95e",
+      "bytes": 7194
+    },
+    "run.sh": {
+      "sha256": "80a8b06a116b3c92a08c29b96870686034c1fd5a31cf0cdbd10192eaa8d509da",
+      "bytes": 5039
+    },
+    "modules/v2/vc_wrapper.py": {
+      "sha256": "3e8e66510a21c186347aefc559abcfc713fd7eba74d8942935cd9d75beec7c07",
+      "bytes": 39483
+    },
+    "modules/v2/cfm.py": {
+      "sha256": "f7c61f10f6363b5335d2ef6ce5c48d84e4c30b5b058145544c8675484a43265e",
+      "bytes": 10681
+    },
+    "modules/bigvgan/bigvgan.py": {
+      "sha256": "426f78b61574337a20bb4d12d093acac8691885471e43aecb561906d001c6264",
+      "bytes": 18110
+    },
+    "modules/astral_quantization/default_model.py": {
+      "sha256": "77c5469e706ac5386319508e07e762d81ab0dd5938ab4d50e18421af03c63aea",
+      "bytes": 4048
+    }
+  }
+}
