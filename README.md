@@ -10,7 +10,7 @@
 | 选题名称 | A045 多路神经音频水印与自适应路由；A095 语音匿名化（Projected CFG）；A103 AudioShield 语音隐私保护复现 |
 | 成员 | 杨一诺（GitHub `qwq624428`）：A045 复现、实验与证据整理、推理服务、平台前端接入与华为云部署验证；A095 复现、formal30 实验与证据整理、推理服务、平台前端接入与华为云部署验证；A103 华为云部署、运行测试与集成核验。赵磊（GitHub `zlflly`）：A103 AudioShield 复现、48 万步重训、推理服务与平台接入。 |
 | 方法 ID | `audio_seal`、`perth`、`parallel_ap`、`masknet_at_p`、`patfm`（A045）；`a095_voice_anonymization`（A095）；`audioshield`（A103） |
-| 本组仓库与提交分支 | [zlflly/algorithm_research_frontend · submission](https://github.com/zlflly/algorithm_research_frontend/tree/submission)（fork 自 [lym-lab/algorithm_research_frontend](https://github.com/lym-lab/algorithm_research_frontend)，基线 `bc0f399`） |
+| 本组仓库与提交分支 | [qwq624428/algorithm_research_frontend · submission](https://github.com/qwq624428/algorithm_research_frontend/tree/submission)（fork 自 [lym-lab/algorithm_research_frontend](https://github.com/lym-lab/algorithm_research_frontend)，基线 `bc0f399`） |
 
 本组三个方法分别面向语音水印、语音匿名化与语音隐私保护，均只使用公开预训练权重（A103 另有本组 48 万步重训扰动权重），在 CPU 上完成推理接入，可返回可试听音频与检测/指标结果：
 
@@ -33,7 +33,7 @@
   - 基线：`WeifeiJin/AudioShield` @ `d4df96b`（<https://github.com/WeifeiJin/AudioShield/tree/d4df96bfc2f2a78bb2b8d8e1858b7406cb824e8e>，MIT，文本模块另有许可）；本组推理代码与预训练/重训扰动归档于 [algorithms/audioshield/](algorithms/audioshield/)。
 - **平台前端基线**：`lym-lab/algorithm_research_frontend` @ `bc0f399`（<https://github.com/lym-lab/algorithm_research_frontend>）。
 - **素材许可**：A045 样例输入为 LibriSpeech dev-clean（OpenSLR SLR12，CC BY 4.0；Panayotov et al., ICASSP 2015）utterance 7850-286674-0003 的 PCM_16 转码副本；A095 样例输入为 LibriSpeech dev-clean utterance 2277-149896-0034 的 PCM_16 转码副本；A103 样例输入为 eSpeak NG 合成短句。来源与 SHA-256 见各 `provenance.json`。
-- **权重不随仓库分发**：A045 用 [algorithms/a045/scripts/fetch_weights.py](algorithms/a045/scripts/fetch_weights.py) 下载并校验 7 个文件；A095 用 [algorithms/a095/work/scripts/fetch_weights.py](algorithms/a095/work/scripts/fetch_weights.py) 下载并校验 20 个权重/缓存文件（约 2.43 GiB）；A103 首次启动后端时从本仓库 [Release audioshield-weights-v1](https://github.com/zlflly/algorithm_research_frontend/releases/tag/audioshield-weights-v1) 自动下载并校验三份权重（约 152 MiB）。
+- **权重不随仓库分发**：A045 用 [algorithms/a045/scripts/fetch_weights.py](algorithms/a045/scripts/fetch_weights.py) 下载并校验 7 个文件；A095 用 [algorithms/a095/work/scripts/fetch_weights.py](algorithms/a095/work/scripts/fetch_weights.py) 下载并校验 20 个权重/缓存文件（约 2.43 GiB）；A103 首次启动后端时从同组公开 [Release audioshield-weights-v1](https://github.com/zlflly/algorithm_research_frontend/releases/tag/audioshield-weights-v1)（位于同组赵磊账号的 Fork `zlflly/algorithm_research_frontend`）自动下载并校验三份权重（约 152 MiB）。
 
 ## 3. 本组实现内容
 
@@ -103,6 +103,13 @@
 - **A095**：Python 3.10.12；torch 2.4.0+cpu、torchaudio 2.4.0+cpu、fastapi 0.115.6、uvicorn 0.34.0、python-multipart 0.0.20、numpy 1.26.4、soundfile 0.12.1、requests 2.34.2；系统需 `ffmpeg`；单 worker、线程数 2，4 s 输入 30 步在当前 8 vCPU 实例约 84–114 s，旧 3.6 GB 实例约 5–6 分钟。
 - **A103**：Python 3.10.12；torch 2.2.2+cpu、fastapi 0.115.12、uvicorn 0.33.0、numpy 1.24.4、scipy 1.10.1、python-multipart 0.0.20；建议预留 2 GB 可用内存，约 2.8 s 样例单次推理约 1–2 s。
 
+获取提交分支（已克隆可跳过）：
+
+```bash
+git clone -b submission https://github.com/qwq624428/algorithm_research_frontend.git
+cd algorithm_research_frontend
+```
+
 按顺序执行安装（在仓库根目录开始）：
 
 ```bash
@@ -139,7 +146,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-权重来源、大小与 SHA-256 见 [A045 归档 README](algorithms/a045/README.md)、[A095 归档 README](algorithms/a095/README.md) §3 与 [A103 本地演示指南](docs/audioshield/demo.md)（离线环境可手动下载 [AudioShield-demo-weights.zip](https://github.com/zlflly/algorithm_research_frontend/releases/download/audioshield-weights-v1/AudioShield-demo-weights.zip) 解压到 `algorithms/audioshield/weights/`；Python 和 npm 依赖需在断网前装好）。`.venv/`、权重、`platform/data/`、`outputs/` 等已被 `.gitignore` 忽略，不提交。
+权重来源、大小与 SHA-256 见 [A045 归档 README](algorithms/a045/README.md)、[A095 归档 README](algorithms/a095/README.md) §3 与 [A103 本地演示指南](docs/audioshield/demo.md)（离线环境可从同组 Release 手动下载 [AudioShield-demo-weights.zip](https://github.com/zlflly/algorithm_research_frontend/releases/download/audioshield-weights-v1/AudioShield-demo-weights.zip) 并解压到 `algorithms/audioshield/weights/`；Python 和 npm 依赖需在断网前装好）。`.venv/`、权重、`platform/data/`、`outputs/` 等已被 `.gitignore` 忽略，不提交。
 
 ## 6. 启动与运行
 

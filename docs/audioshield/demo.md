@@ -7,7 +7,7 @@
 准备 Git、Node.js 22 和 64 位 Python 3.10。已在 Ubuntu 20.04 和 Python 3.8.10 验证，Windows 命令供 PowerShell 使用，未在 Windows 实机测试。建议预留至少 4 GB 磁盘空间。先在终端 A 执行以下命令。如果拿到的是 ZIP，解压并进入包含 `package.json` 的文件夹，从 `npm install` 开始。
 
 ```bash
-git clone https://github.com/zlflly/algorithm_research_frontend.git
+git clone -b submission https://github.com/qwq624428/algorithm_research_frontend.git
 cd algorithm_research_frontend
 npm install
 npm run dev -- --port 5173 --strictPort
@@ -40,9 +40,9 @@ python3 -m venv .venv
 <a id="weights"></a>
 ## 3. 权重自动安装，无需额外操作
 
-**正常联网时直接执行第 4 步。** 后端第一次启动将从[本仓库的 Release](https://github.com/zlflly/algorithm_research_frontend/releases/tag/audioshield-weights-v1) 下载约 152 MiB，校验压缩包和模型文件的 SHA-256，再放入下方目录。文件齐全后，后续启动会直接使用本地缓存。请提前联网试跑一次，再去离线环境演示。
+**正常联网时直接执行第 4 步。** 后端第一次启动将从[同组公开 Release](https://github.com/zlflly/algorithm_research_frontend/releases/tag/audioshield-weights-v1)（位于同组赵磊账号的 Fork `zlflly/algorithm_research_frontend`）下载约 152 MiB，校验压缩包和模型文件的 SHA-256，再放入下方目录。文件齐全后，后续启动会直接使用本地缓存。请提前联网试跑一次，再去离线环境演示。
 
-如果演示电脑无法访问 GitHub，可在另一台电脑从同一仓库[下载权重包](https://github.com/zlflly/algorithm_research_frontend/releases/download/audioshield-weights-v1/AudioShield-demo-weights.zip)。将压缩包中整个 `weights` 文件夹解压到 `algorithms/audioshield/`，使它与 `server.py` 同级。GitHub 的 Code → Download ZIP 只包含源码，权重包位于 Releases。Python 和 npm 依赖也需在断网前装好。
+如果演示电脑无法访问 GitHub，可在另一台电脑从同组 Release [下载权重包](https://github.com/zlflly/algorithm_research_frontend/releases/download/audioshield-weights-v1/AudioShield-demo-weights.zip)。将压缩包中整个 `weights` 文件夹解压到 `algorithms/audioshield/`，使它与 `server.py` 同级。GitHub 的 Code → Download ZIP 只包含源码，权重包位于 Releases。Python 和 npm 依赖也需在断网前装好。
 
 ```text
 algorithms/audioshield/

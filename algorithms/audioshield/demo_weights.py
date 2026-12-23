@@ -1,4 +1,4 @@
-"""Install the pinned demo weights from this fork's public GitHub Release."""
+"""Install the pinned demo weights from the group's public GitHub Release."""
 import hashlib
 from http.client import HTTPException
 import logging
