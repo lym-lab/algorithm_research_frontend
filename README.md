@@ -1,68 +1,127 @@
-# 算法研究平台
+# 基于 SWT+DCT 相对能量量化的鲁棒音频水印系统复现
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+## 1. 小组与项目
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+| 选题名称 | 基于 SWT+DCT 相对能量量化的鲁棒音频水印系统复现 |
+| 成员 | 冯一萱（GitHub: Aurora-421）、张译月；分工：冯一萱负责前端系统、实验评估、报告统稿与材料整理；张译月负责核心算法复现、同步与纠错模块及云端部署 |
+| 方法 ID | audio_watermark |
+| 本组仓库与提交分支 | https://github.com/Aurora-421/AudioWatermark_Final ，分支 main |
 
-## 文档导航
+本组方法面向音频版权保护，将文字水印（如 `Hello_BIT`）盲嵌入 44.1kHz 单声道音频，并在压缩、加噪、重采样、裁剪等攻击后盲提取。适用于 WAV/FLAC/MP3 音频素材，目标是在 SNR > 20 dB 不可感知前提下，实现多种攻击下的稳定提取。
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+## 2. 论文与代码来源
 
-## 本地运行
+- 论文名称、作者、年份与链接：M. Yamni, H. Karmouni, M. Sayyouri, H. Qjidaa, *Robust audio watermarking scheme based on fractional Charlier moment transform and dual tree complex wavelet transform*, Expert Systems with Applications 203 (2022) 117325.
+- 使用的 baseline/开源项目及版本或提交链接：无，按论文方法自行工程复现。
+- 本组算法代码位置或源码仓库及版本链接：本仓库 `watermark_core.py`、`attacks.py`、`evaluate.py`、`app.py`；源码仓库 https://github.com/Aurora-421/AudioWatermark_Final
+- 第三方许可证与引用说明：使用 numpy、scipy、PyWavelets、soundfile、lameenc、matplotlib、streamlit，遵循各自开源许可证。
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+## 3. 本组实现内容
+
+| 功能 | 完成状态 | 实现位置与验证方式 |
+| --- | --- | --- |
+| 文字水印嵌入/盲提取 | 已完成 | `watermark_core.py` 的 `embed` / `extract` |
+| SWT+DCT+相对能量 QIM | 已完成 | `watermark_core.py` |
+| 31 项攻击模拟 | 已完成 | `attacks.py` |
+| 批量评估与图表 | 已完成 | `evaluate.py`，输出 `results/`、`figures/` |
+| Streamlit 前端 | 已完成 | `app.py`，本地运行 `python -m streamlit run app.py` |
+| 华为云部署 | 已完成 | http://123.249.8.47:8501 |
+
+## 4. 输入、输出与参数
+
+| 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
+| --- | --- | --- | --- |
+| input_file | WAV/FLAC/MP3 音频 | 是 | 44.1kHz 单声道，建议 ≥ 0.2s，5s 可承载约 21 字节水印 |
+| watermark_text | 字符串 | 是 | 如 `Hello_BIT` |
+
+| 参数字段 | 类型 | 默认值与范围 | 作用 |
+| --- | --- | --- | --- |
+| step | float | 0.08 | 相对能量 QIM 量化步长 |
+| max_offset | int | 2048 | 提取同步搜索时延上限 |
+
+| 输出 | 文件类型 | 含义 |
+| --- | --- | --- |
+| watermarked_audio | WAV | 带水印音频 |
+| extracted_text | 字符串/JSON | 提取出的文字水印及 CRC 校验状态 |
+
+## 5. 环境与安装
+
+- 已验证的操作系统：Windows 11 / Linux 均可
+- Python：3.10+
+- 主要依赖：numpy>=1.26、scipy>=1.11、PyWavelets>=1.5、soundfile>=0.12、lameenc>=1.6、matplotlib>=3.7、streamlit>=1.30
+- CPU/GPU：无需 GPU，CPU 即可；内存建议 ≥ 2GB
+- 依赖文件位置：`requirements.txt`
+- 权重下载来源：无（无需模型权重）
+- 安装命令：
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
+pip install -r requirements.txt
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+## 6. 启动与运行
+
+### 6.1 启动前端
 
 ```bash
-npm run build
-npm run preview
+python -m streamlit run app.py
 ```
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+预期：浏览器打开本地地址（如 `http://localhost:8501` 或 `8502`）。
 
-## 使用流程
+### 6.2 运行批量评估
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
-
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
-
-## 接入方法
-
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
-
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
-
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
+```bash
+python evaluate.py
 ```
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+预期输出：
+
+- `results/results.csv`
+- `results/summary.md`
+- `figures/fig_waveform.png`
+- `figures/fig_spectrum.png`
+- `figures/fig_success_bar.png`
+- `figures/fig_ber_curves.png`
+
+### 6.3 在线接口
+
+- 华为云访问地址：`http://123.249.8.47:8501`
+- 已验证：上传音频 → 输入 `Hello_BIT` → 嵌入成功回读校验 → 下载 → 提取成功且 CRC-16 通过。
+
+### 6.4 首次运行示例
+
+1. 选择“嵌入水印”模式；
+2. 上传 `data/male_speech.wav`；
+3. 输入 `Hello_BIT`；
+4. 点击“开始嵌入水印”，得到 SNR 约 26.73 dB、容量 428 bit、回读校验通过；
+5. 下载 `watermarked.wav`；
+6. 切换“提取水印”，上传 `watermarked.wav`，点击“开始提取”，应得到 `Hello_BIT` 且 CRC-16 通过。
+
+### 6.5 算法配置文件
+
+- 按平台要求位于 `public/methods/audio_watermark.json`（需在 Fork 仓库中补充）。
+
+## 7. 样例与实际结果
+
+| 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
+| --- | --- | --- | --- | --- |
+| male_speech | `data/male_speech.wav` | `results/results.csv`、`figures/` | 水印 `Hello_BIT`，step=0.08 | SNR 26.73dB，提取成功；31 项攻击统计见 summary.md |
+
+## 8. 验证与已知限制
+
+- 实际执行测试：4 个样本、31 项攻击；AWGN、重采样、重量化、低通、幅度缩放、平移≤50点、MP3 128kbps 等 100% 通过。
+- 部分通过：高通 200Hz 50%、回声 50ms 75%、平移 150 点 75%、MP3 112k 75%、64k 50%。
+- 失效：裁剪 10~30%、强回声 300ms/40%、MP3 32k、微信式二次压缩。
+- 接口状态：本地与华为云均已验证可用。
+- 已知限制：未实现 FrCMT 分数阶密钥与混沌加密；极低码率压缩和裁剪仍会失效。
+- 耗时：5 秒音频嵌入约 0.1 秒，提取约 1 秒。
+
+## 9. 附加文档
+
+- [课程项目说明 README](README.md)
+- [实验汇总表](results/summary.md)
+- [实验结果 CSV](results/results.csv)
+- [波形图](figures/fig_waveform.png)
+- [频谱图](figures/fig_spectrum.png)
+- [成功率柱状图](figures/fig_success_bar.png)
+- [误码率折线图](figures/fig_ber_curves.png)
