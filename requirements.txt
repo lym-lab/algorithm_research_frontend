@@ -1,0 +1,22 @@
+# 语音匿名化大作业（公开替代方案版）依赖清单
+
+# Praat 声学分析（Formant/F0 提取）
+praat-parselmouth
+
+# 基频/频谱包络重建与合成
+pyworld
+
+# 音频读写与预处理
+librosa
+numpy
+scipy
+soundfile
+
+# 深度学习运行时（可选声码器后处理增强）
+torch
+torchaudio
+
+# Web 服务
+fastapi
+uvicorn
+python-multipart

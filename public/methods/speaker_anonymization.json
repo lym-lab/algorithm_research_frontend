@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "speaker_anonymization",
+  "title": "说话人匿名化",
+  "english": "Speaker Anonymization",
+  "category": "主动防御",
+  "summary": "缩放语音的基频与共振峰，生成可区分的说话人匿名化语音。",
+  "description": "复现论文 Distinguishable Speaker Anonymization Based on Formant and Fundamental Frequency Scaling 的核心策略：用 Praat 提取 F0 与 F1–F5 共振峰，统一乘以缩放系数 α 后，用公开声码器重建语音。声学模型与声码器使用公开替代品（pyworld / librosa），Formant/F0 缩放策略为核心复现内容；未复现论文声学模型的完整网络结构。处理在服务端完成，输出 WAV。",
+  "team": "语音匿名化小组",
+  "version": "1.0.0",
+  "runtime": "服务端 · CPU",
+  "inputs": [
+    { "name": "audio", "label": "原始语音", "kind": "audio", "accept": ["audio/*"], "required": true, "max_mb": 25 }
+  ],
+  "parameters": [
+    { "name": "alpha", "label": "缩放系数 α", "type": "number", "default": 0.5, "min": 0.1, "max": 1.0, "step": 0.05, "required": true, "help": "采用 gender-independent 策略：F0 与 Formant 都直接乘以 α（F0' = α×F0，Formant' = α×Formant）。值越小，基频与共振峰下移越多，匿名化程度越强；α=1.0 表示不缩放。推荐 0.5。" },
+    { "name": "gender", "label": "说话人性别", "type": "select", "default": "male", "options": [{ "value": "male", "label": "男声" }, { "value": "female", "label": "女声" }], "required": true, "help": "用于设定 F0 提取范围（男 75–300 Hz，女 100–500 Hz）。" }
+  ],
+  "examples": [
+    {
+      "title": "原始语音与匿名化语音对比",
+      "description": "输入为一段语音样本，输出为 α=0.5 的匿名化结果。点击“用样例试一试”可载入输入并调整参数后重新处理。",
+      "input": { "src": "samples/speaker_anonymization/input.wav", "kind": "audio", "label": "原始语音" },
+      "output": { "src": "samples/speaker_anonymization/output_alpha05.wav", "kind": "audio", "label": "匿名化语音（α=0.5）" },
+      "parameters": { "alpha": 0.5, "gender": "male" }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8080/anonymize" }
+}

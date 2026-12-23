@@ -1,68 +1,106 @@
-# 算法研究平台
+# A114 语音匿名化（Speaker Anonymization）
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+## 1. 小组与项目
 
-## 文档导航
-
-| 你要做什么 | 阅读文档 |
+| 信息 | 本组填写 |
 | --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+| 选题名称 | 语音匿名化（Speaker Anonymization） |
+| 成员 | 王思源 1120241558 |
+| 方法 ID | `speaker_anonymization` |
+| 本组仓库与提交分支 | https://github.com/wsy060314/algorithm_research_frontend ，分支 `distinguishable-speaker-anonymization` |
 
-## 本地运行
+本方法对上传的语音进行说话人匿名化：同时缩放基频（F0）与共振峰（Formant），
+在不破坏可懂度的前提下改变说话人声学特征，输出 WAV 音频。
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+## 2. 论文与代码来源
+
+- 论文：*Distinguishable Speaker Anonymization Based on Formant and Fundamental Frequency Scaling*
+- 使用的声码器 baseline：WORLD（pyworld 0.3.5），librosa 作为备用后端
+- 本组算法代码位置：`anonymize.py`（核心算法）、`app.py`（HTTP 服务）
+- 第三方依赖：pyworld、parselmouth、librosa、soundfile、numpy、FastAPI、uvicorn
+
+## 3. 本组实现内容
+
+| 功能 | 完成状态 | 实现位置与验证方式 |
+| --- | --- | --- |
+| F0 提取、清音插值与 alpha 缩放 | 已完成 | `anonymize.py:_extract_f0 / _interp_f0_to_world` |
+| SP 频谱包络频率轴压缩（共振峰缩放） | 已完成 | `anonymize.py:_warp_spectral_envelope` |
+| WORLD 分析/合成主流程 | 已完成 | `anonymize.py:_reconstruct_with_pyworld` |
+| `/health`、`/anonymize` HTTP 接口 | 已完成 | `app.py`，实测返回 200 |
+| React 前端方法页接入 | 已完成 | `public/methods/speaker_anonymization.json` |
+| A/B/C 方案、反馈补偿、柔和高频滚降实验 | 已完成 | `phase2_diagnosis.py`、`phase3_experiment.py`、`phase4_experiment.py` |
+| 实验总结报告与图表 | 已完成 | `final_experiment_summary/` |
+
+## 4. 输入、输出与参数
+
+| 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
+| --- | --- | --- | --- |
+| `audio` | audio/*，WAV/FLAC 等 | 是 | 单文件最大 25 MB |
+
+| 参数字段 | 类型 | 默认值与范围 | 作用 |
+| --- | --- | --- | --- |
+| `alpha` | number | 0.5（0.1–1.0） | F0 与共振峰统一乘以 alpha；值越小匿名化越强 |
+| `gender` | select | male / female | 设定 F0 提取范围（male 75–300 Hz，female 100–500 Hz） |
+
+| 输出 | 文件类型 | 含义 |
+| --- | --- | --- |
+| `anonymized.wav` | WAV | 匿名化后的语音 |
+
+## 5. 环境与安装
+
+- 已验证环境：Windows，Python 3.13，Node.js 22+，npm
+- 主要 Python 依赖：pyworld 0.3.5、numpy、parselmouth、soundfile、fastapi、uvicorn
+- 依赖文件：`requirements.txt`
+- 权重：**本项目使用 WORLD 声码器，不含深度学习模型权重，无需下载或网盘链接**
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
+pip install -r requirements.txt
 npm install
-npm run dev
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+## 6. 启动与运行
 
-```bash
-npm run build
-npm run preview
-```
+1. 启动算法服务（后端监听 `127.0.0.1:8080`）：
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+   ```bash
+   python app.py
+   ```
 
-## 使用流程
+2. 启动前端（默认 `http://127.0.0.1:5173`）：
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+   ```bash
+   npm run dev
+   ```
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+3. 浏览器打开方法页：
 
-## 接入方法
+   ```text
+   http://127.0.0.1:5173/#/methods/speaker_anonymization
+   ```
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+4. 上传 `public/samples/speaker_anonymization/input.wav`，alpha 默认 0.5，点击“开始处理”，
+   结果音频会在页面预览并支持下载。健康检查：`http://127.0.0.1:8080/health` 返回 `{"status":"ok"}`。
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+> 提示：女声样例可用 alpha=0.5；男声建议 alpha=0.7，alpha=0.5 时低频男声可懂度明显下降。
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
+## 7. 样例与实际结果
 
-## 目录
+| 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
+| --- | --- | --- | --- | --- |
+| 女声样例 | `public/samples/speaker_anonymization/input.wav` | `public/samples/speaker_anonymization/output_alpha05.wav` | alpha=0.5, gender=male | F0 约减半、共振峰下移 |
 
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
+完整实验指标与频谱对比见 `final_experiment_summary/`。
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+## 8. 验证与已知限制
+
+- 已执行测试：`/health`、`/anonymize`、alpha=1.0/0.5/0.1 合成、A/B/C 与反馈补偿对比。
+- 当前接口在本地启动后可用（前端 5173，后端 8080）。
+- 已知限制：男声在 alpha=0.5 下可懂度差；未做主观听感（AB/MOS）测试；实验基于单个样本。
+
+## 9. 附加文档
+
+- [最终实验总结报告](final_experiment_summary/final_report.md)
+- [第二阶段诊断报告](phase2_diagnosis_results/diagnosis_report.md)
+- [第三阶段 A/B/C 对比报告](phase3_experiment_results/experiment_report.md)
+- [第四阶段反馈补偿报告](phase4_results/experiment_report.md)

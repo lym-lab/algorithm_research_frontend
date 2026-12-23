@@ -1,0 +1,15 @@
+盲听测试答案（仅实验者持有，请勿泄露给被试）
+
+X = alpha=1.0 透传
+    源文件: outputs/0cdc6705f9604d74a92ac1f5909c7abf.wav
+
+Y = 原始音频
+    源文件: public/samples/speaker_anonymization/input.wav
+
+Z = 第三阶段 A 方案（SP-only，alpha=0.5）
+    源文件: phase3_experiment_results/audio/A.wav
+
+说明：
+- 三段音频均已统一为 16 kHz / PCM_16 / 单声道，并按原始音频的 RMS 做音量归一。
+- 本实现中 alpha=1.0 是直接透传（不做 WORLD 重合成），因此 X 与 Y 的音频内容完全一致，
+  试听时二者为同一段音频，Z 才是经过匿名化处理的音频。
