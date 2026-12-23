@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "taintedpixels",
+  "title": "TaintedPixels：可见性约束下的人脸视频保护",
+  "english": "Can Tainted Pixels Expose Deepfake Videos?",
+  "category": "主动防御",
+  "summary": "通过受可见性约束的结构化扰动，对人脸视频进行主动保护。",
+  "description": "本方法复现论文 Can Tainted Pixels Expose Deepfake Videos? 的核心保护思路，通过空间高频先验、蓝色通道扰动、面部软掩码及可见性约束处理源视频，并尽可能保留原始画面质量与音频。适用于具有清晰人脸的短视频。当前实验尚未证明该方法能够稳定提升下游深度伪造检测效果。取消前端请求不保证停止后端任务，生成文件需定期清理。",
+  "team": "第T007组：王清香1084、薛学刚1085",
+  "version": "1.0.0",
+  "runtime": "Python / PyTorch / NVIDIA GPU / FastAPI",
+  "inputs": [
+    {
+      "name": "file",
+      "label": "原始人脸视频",
+      "kind": "video",
+      "accept": ["video/mp4"],
+      "required": true,
+      "max_mb": 100
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "人脸视频主动保护示例",
+      "description": "对比同一视频保护前后的视觉效果，观察扰动对画面质量的影响。",
+      "input": {
+        "src": "samples/taintedpixels/input.mp4",
+        "kind": "video",
+        "label": "原始视频"
+      },
+      "output": {
+        "src": "samples/taintedpixels/output.mp4",
+        "kind": "video",
+        "label": "保护后视频"
+      },
+      "parameters": {}
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8010/process"
+  }
+}
