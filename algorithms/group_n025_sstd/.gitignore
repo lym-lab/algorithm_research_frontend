@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+*.pyc
+/data/
+/demo_outputs/
+/demo_evidence/
+.pytest_cache/
+*.npz
+*.wav
+*.pem
+.env
+.streamlit/secrets.toml

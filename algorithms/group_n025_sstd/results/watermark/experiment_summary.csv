@@ -1,0 +1,2 @@
+﻿SampleRate,Duration,Alpha,k,n,EmbeddingTimeSeconds,ExtractionTimeSeconds,PeakAmplitude,PotentialClippedSamples,MetadataBytes,MemorySuccess,FloatSuccess,PCM16Success,AllCombinationsSuccess
+44100,10.0,1.0,2,4,0.05115669999941019,0.020416399998794077,0.8822432553521632,0,152650,True,True,True,True

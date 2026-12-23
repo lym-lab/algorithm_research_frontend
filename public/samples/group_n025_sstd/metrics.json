@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "alpha": 0.25,
+    "gain": 0.8
+  },
+  "estimated_gain": 0.7999995292689713,
+  "clipped_samples": 0,
+  "snr_db": 24.602912616936656,
+  "baseline": {
+    "ber": 0.0,
+    "nc": 1.0,
+    "pixel_accuracy": 1.0,
+    "invalid": 0
+  },
+  "direct": {
+    "ber": 0.3758544921875,
+    "nc": 0.8995909018842994,
+    "pixel_accuracy": 0.1005859375,
+    "invalid": 10
+  },
+  "corrected": {
+    "ber": 0.0,
+    "nc": 1.0,
+    "pixel_accuracy": 1.0,
+    "invalid": 0
+  }
+}

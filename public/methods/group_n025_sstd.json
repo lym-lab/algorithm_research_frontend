@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n025_sstd",
+  "title": "SS-TD 音频水印与 RMS 增益补偿",
+  "category": "内容水印",
+  "summary": "向 WAV 嵌入灰度图像，比较改变振幅后直接提取与 RMS 校正的水印。",
+  "description": "复现 Abbasi 等（2025，DOI 10.1007/s00034-024-02881-1）的 SS-TD 方法。上传 1–15 秒 44100 Hz 单声道 WAV 和 64×64 PNG，固定 (2,4) 门限和 PCM16。可信参考 RMS 只用于整体正增益校正，不能修复削波。请先启动本机算法服务。取消等待后计算可能继续，内存最多保留最近 8 组结果，每组 15 分钟。",
+  "team": "N025 · 葛嘉荣、马玥",
+  "version": "1.0.0",
+  "runtime": "本地 CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始 WAV（44100 Hz 单声道）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave"
+      ],
+      "required": true,
+      "max_mb": 3
+    },
+    {
+      "name": "watermark",
+      "label": "64×64 水印 PNG",
+      "kind": "image",
+      "accept": [
+        "image/png"
+      ],
+      "required": true,
+      "max_mb": 1
+    }
+  ],
+  "parameters": [
+    {
+      "name": "alpha",
+      "label": "嵌入强度 α",
+      "type": "number",
+      "min": 0.01,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.25,
+      "required": true,
+      "help": "增大强度通常会降低信噪比。"
+    },
+    {
+      "name": "gain",
+      "label": "全局振幅倍率",
+      "type": "number",
+      "min": 0.25,
+      "max": 1.5,
+      "step": 0.01,
+      "default": 0.8,
+      "required": true,
+      "help": "1 为不改变幅度，超过 1 可能削波。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "原始音频与带水印音频",
+      "description": "手动选择同目录 input.wav 与 watermark.png，α = 0.25，增益 0.8。对比直接提取的噪点和校正后恢复的棋盘格。",
+      "input": {
+        "kind": "audio",
+        "src": "samples/group_n025_sstd/input.wav",
+        "label": "input.wav"
+      },
+      "output": {
+        "kind": "audio",
+        "src": "samples/group_n025_sstd/marked.wav",
+        "label": "marked.wav"
+      },
+      "parameters": {
+        "alpha": 0.25,
+        "gain": 0.8
+      }
+    },
+    {
+      "title": "增益变化后直接提取",
+      "description": "手动选择同目录 input.wav 与 watermark.png，α = 0.25，增益 0.8。对比直接提取的噪点和校正后恢复的棋盘格。",
+      "input": {
+        "kind": "image",
+        "src": "samples/group_n025_sstd/watermark.png",
+        "label": "watermark.png"
+      },
+      "output": {
+        "kind": "image",
+        "src": "samples/group_n025_sstd/direct.png",
+        "label": "direct.png"
+      },
+      "parameters": {
+        "alpha": 0.25,
+        "gain": 0.8
+      }
+    },
+    {
+      "title": "RMS 补偿后提取",
+      "description": "手动选择同目录 input.wav 与 watermark.png，α = 0.25，增益 0.8。对比直接提取的噪点和校正后恢复的棋盘格。",
+      "input": {
+        "kind": "image",
+        "src": "samples/group_n025_sstd/watermark.png",
+        "label": "watermark.png"
+      },
+      "output": {
+        "kind": "image",
+        "src": "samples/group_n025_sstd/corrected.png",
+        "label": "corrected.png"
+      },
+      "parameters": {
+        "alpha": 0.25,
+        "gain": 0.8
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process"
+  }
+}
