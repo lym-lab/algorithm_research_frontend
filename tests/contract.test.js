@@ -1,19 +1,52 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { File } from 'node:buffer';
+globalThis.File ??= File; // Node 18 does not expose File globally; Node 20+ does.
 import { validateManifest, validateParameters, validateFile, normalizeParameters, safeUrl, defaultsFor } from '../src/lib/contract.js';
 import { runAlgorithm, encodeWav, addAudioMarker } from '../src/services/algorithms.js';
 
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const image = await readJson('../public/methods/image_watermark.json');
 const audio = await readJson('../public/methods/audio_marker.json');
+const speechshield = await readJson('../public/methods/speechshield.json');
 const video = await readJson('../public/templates/video_defense.json');
 
 test('内置方法、视频模板及参数默认值符合统一契约', () => {
-  for (const method of [image, audio, video]) {
+  for (const method of [image, audio, speechshield, video]) {
     assert.equal(validateManifest(method), method);
     assert.deepEqual(validateParameters(method, defaultsFor(method)), {});
   }
+});
+
+test('SpeechShield 流式接口把服务端的模型加载与转写进度实时反馈到工作区', async () => {
+  const originalFetch = globalThis.fetch;
+  const file = new File(['audio_data'], 'speech.flac', { type: 'audio/flac' });
+  const events = [
+    { type: 'log', line: '正在准备 Whisper checkpoint：whisper_models/tiny.pt' },
+    { type: 'log', line: '转写进度：50%（550/1100 帧）' },
+    { type: 'result', result: { message: 'ok', artifacts: [{ kind: 'text', label: '转写文本', filename: 'transcript.txt', url: '/results/run/transcript.txt', content: 'hello world' }] } },
+  ].map(event => `${JSON.stringify(event)}\n`).join('');
+  const progress = [];
+  try {
+    globalThis.fetch = async (url, options) => {
+      assert.equal(url, safeUrl('/speechshield/process_stream'));
+      assert.equal(await options.body.get('audio').text(), 'audio_data');
+      assert.deepEqual(JSON.parse(options.body.get('parameters')), defaultsFor(speechshield));
+      return new Response(new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode(events));
+          controller.close();
+        },
+      }));
+    };
+    const result = await runAlgorithm(speechshield, { audio: file }, defaultsFor(speechshield), new AbortController().signal, line => progress.push(line));
+    assert.deepEqual(progress, [
+      '正在准备 Whisper checkpoint：whisper_models/tiny.pt',
+      '转写进度：50%（550/1100 帧）',
+    ]);
+    assert.equal(result.artifacts[0].content, 'hello world');
+  } finally { globalThis.fetch = originalFetch; }
 });
 
 test('接入配置拒绝缺失样例、字段冲突、不安全地址和无效默认值', () => {

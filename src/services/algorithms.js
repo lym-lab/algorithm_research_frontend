@@ -83,18 +83,74 @@ async function markAudio(file, parameters, signal) {
   } finally { await context.close(); }
 }
 
-export async function runAlgorithm(method, files, values, signal) {
+function normalizeArtifacts(result, endpoint) {
+  if (!Array.isArray(result.artifacts) || !result.artifacts.length || result.artifacts.length > 20) throw new Error('接口需要返回 1–20 个 artifacts 结果文件。');
+  return result.artifacts.map(artifact => {
+    if (!['image', 'audio', 'video', 'json', 'text'].includes(artifact.kind)) throw new Error('接口返回了不支持的结果类型。');
+    return { ...artifact, url: safeUrl(artifact.url, endpoint), filename: typeof artifact.filename === 'string' ? artifact.filename.replace(/[\\/]/g, '_') : 'result', label: typeof artifact.label === 'string' ? artifact.label : '处理结果' };
+  });
+}
+
+function streamEndpoint(endpoint) {
+  return endpoint.replace(/\/process\/?$/, '/process_stream');
+}
+
+async function runProgressStream(endpoint, body, signal, onProgress, label) {
+  const streamUrl = streamEndpoint(endpoint);
+  let response;
+  try { response = await fetch(streamUrl, { method: 'POST', body, signal, credentials: 'omit' }); }
+  catch (error) {
+    if (error.name === 'AbortError') throw error;
+    throw new Error(`无法连接 ${label} 流式接口，请确认服务已启动、允许跨域，且接口协议与网页一致。`);
+  }
+  if (!response.ok) {
+    const detail = await response.json().catch(() => ({}));
+    throw new Error(typeof detail.error === 'string' ? detail.error.slice(0, 500) : `算法服务返回 HTTP ${response.status}。`);
+  }
+  if (!response.body) throw new Error(`${label} 服务没有返回可读取的进度流。`);
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let finalResult = null;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop() || '';
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const event = JSON.parse(line);
+      if (event.type === 'log' && typeof event.line === 'string') onProgress?.(event.line);
+      if (event.type === 'error') throw new Error(event.error || `${label} 处理失败。`);
+      if (event.type === 'result') finalResult = event.result;
+    }
+  }
+  buffer += decoder.decode();
+  if (buffer.trim()) {
+    const event = JSON.parse(buffer);
+    if (event.type === 'log' && typeof event.line === 'string') onProgress?.(event.line);
+    if (event.type === 'error') throw new Error(event.error || `${label} 处理失败。`);
+    if (event.type === 'result') finalResult = event.result;
+  }
+  if (!finalResult) throw new Error(`${label} 服务没有返回最终结果。`);
+  return { artifacts: normalizeArtifacts(finalResult, endpoint), message: typeof finalResult.message === 'string' ? finalResult.message : `${label} 处理完成。` };
+}
+
+export async function runAlgorithm(method, files, values, signal, onProgress) {
   const parameters = normalizeParameters(method, values);
   if (method.adapter.type === 'browser') {
     if (method.adapter.handler === 'image_watermark') return watermarkImage(files.image, parameters, signal);
     return markAudio(files.audio, parameters, signal);
   }
+  const endpoint = safeUrl(method.adapter.endpoint);
   const body = new FormData();
   Object.entries(files).forEach(([name, file]) => { if (file) body.append(name, file, file.name); });
   body.append('method_id', method.id);
   body.append('parameters', JSON.stringify(parameters));
+  if (method.id === 'speechshield') return runProgressStream(endpoint, body, signal, onProgress, 'SpeechShield');
   let response;
-  try { response = await fetch(method.adapter.endpoint, { method: 'POST', body, signal, credentials: 'omit' }); }
+  try { response = await fetch(endpoint, { method: 'POST', body, signal, credentials: 'omit' }); }
   catch (error) {
     if (error.name === 'AbortError') throw error;
     throw new Error('无法连接算法接口，请确认服务已启动、允许跨域，且接口协议与网页一致。');
@@ -104,10 +160,6 @@ export async function runAlgorithm(method, files, values, signal) {
     throw new Error(typeof detail.error === 'string' ? detail.error.slice(0, 500) : `算法服务返回 HTTP ${response.status}。`);
   }
   const result = await response.json();
-  if (!Array.isArray(result.artifacts) || !result.artifacts.length || result.artifacts.length > 20) throw new Error('接口需要返回 1–20 个 artifacts 结果文件。');
-  const artifacts = result.artifacts.map(artifact => {
-    if (!['image', 'audio', 'video', 'json', 'text'].includes(artifact.kind)) throw new Error('接口返回了不支持的结果类型。');
-    return { ...artifact, url: safeUrl(artifact.url, method.adapter.endpoint), filename: typeof artifact.filename === 'string' ? artifact.filename.replace(/[\\/]/g, '_') : 'result', label: typeof artifact.label === 'string' ? artifact.label : '处理结果' };
-  });
+  const artifacts = normalizeArtifacts(result, endpoint);
   return { artifacts, message: typeof result.message === 'string' ? result.message : '算法处理完成。' };
 }

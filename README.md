@@ -1,68 +1,95 @@
-# 算法研究平台
+# 第A125组-SpeechShield：基于端云协同的语音隐私保护
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+SpeechShield 在本地定位语音中的敏感实体，用白噪声掩码对应片段，再借助云端语音识别恢复完整转写。
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+## 小组与选题
 
-## 文档导航
+- 组号：A125
+- 选题名称：SpeechShield：基于端云协同的语音隐私保护
+- 成员与 GitHub 用户名：吴洵（学号 1120241149，睿信 2424 班，[@Alice-06241820](https://github.com/Alice-06241820)）
+- 分工：独立完成华为云服务器租用与部署、论文复现、算法服务与前端接入、实验分析和项目展示
+- 方法 ID：`speechshield`
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+## 成果入口
 
-## 本地运行
+- 成果仓库：<https://github.com/Alice-06241820/-A125--SpeechShield->
+- 当前提交分支：[`speechshield-submission-draft`](https://github.com/Alice-06241820/-A125--SpeechShield-/tree/speechshield-submission-draft)
+- 根目录运行说明：[`README.md`](https://github.com/Alice-06241820/-A125--SpeechShield-/blob/speechshield-submission-draft/README.md)
+- 方法配置：[`public/methods/speechshield.json`](public/methods/speechshield.json)，并已登记到 `public/methods/index.json`
+- 算法实现：[SpeechShield 核心代码](speechshield/speechshield.py)、[HTTP 服务](speechshield/server.py)、[训练与评估代码](speechshield/train.py)
+- 实验流程：[SLURP 复现说明](repro/README.md)
+- 附加文档：[平台使用说明](docs/使用说明.md)、[算法接入规范](docs/算法接入规范.md)、[提交指南](docs/算法提交指南.md)、[小组 README 模板](docs/小组README模板.md)、[接入自查清单](docs/接入自查清单.md)、[SpeechShield 说明](speechshield/README.md)
+- 样例音频：[输入原音](public/samples/speechshield_date_original.wav)、[掩码试听](public/samples/speechshield_date_masked.wav)
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+## 本组完成了什么
+
+基于论文 *Safeguarding Privacy in Edge Speech Understanding with Tiny Foundation Models*，完成 SpeechShield 核心流程复现：Whisper-Tiny 进行本地转写和词级时间定位，BiLSTM NER 识别敏感实体，按时间戳以白噪声掩码，并由 Whisper-Large-v3 识别掩码音频、恢复文本。实现了 Python 算法服务，并接入课程前端的音频上传、参数配置、结果预览与下载。使用 Large-v3 和 spaCy 为 1,000 条 SLURP 音频生成 NER 伪标签，训练集按 800/200 划分，并在另 1,000 条音频上进行端到端测试。实验脚本见 `repro/`。
+
+## 输入、输出和参数
+
+输入为单个英文音频文件，配置接受 `audio/*`，单文件上限 100 MB。处理结果包含最终恢复文本、过滤报告 JSON、本地 Tiny 转写、原音 Large-v3 对照转写及运行日志。
+
+| 参数 | 默认值 | 作用 |
+| --- | ---: | --- |
+| `edge_threshold` | 0.8 | 本地平均置信度达到阈值时采用本地转写；否则进入掩码后的云端流程 |
+| `ner_threshold` | 0.5 | BiLSTM 实体概率判定阈值 |
+| `mask_buffer_ms` | 100 | 在实体时间边界前后额外掩码的毫秒数 |
+| `noise_rms_factor` | 1.0 | 白噪声 RMS 相对原语音 RMS 的倍数 |
+| `beam_size` | 1 | Whisper 解码束宽，1 为贪心搜索 |
+
+## 环境与安装
+
+已验证环境为 Ubuntu 24.04、4 vCPU、8 GiB 内存、40 GiB 系统盘，无 GPU。Large-v3 使用 CPU 动态 INT8 量化。Windows、macOS 和 GPU 环境未单独验证。
+
+需要 Python 3.12、Node.js 22、npm 和 FFmpeg。在仓库根目录执行：
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
+sudo apt update
+sudo apt install -y git curl ffmpeg python3-venv
+npm ci
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r speechshield/requirements.txt
+bash ss.sh --download-models --model-dir whisper_models
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+NER 检查点需放在 `repro/spacy/ner_large_spacy.pt`。模型权重和 SLURP 数据集不包含在 Git 仓库中。
+
+## 启动与运行
 
 ```bash
-npm run build
-npm run preview
+bash launch.sh --checkpoint repro/spacy/ner_large_spacy.pt --model-dir whisper_models
 ```
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+打开 <http://127.0.0.1:5173/#/methods/speechshield>，点击“用样例试一试”或上传英文音频，再点击“开始处理”。处理完成后可预览并下载转写文本和过滤报告。按 `Ctrl+C` 关闭前后端服务。
 
-## 使用流程
+样例来自 SLURP 真人录音，语句为 “During the timeframe of February 1 and March 16, what meetings occurred?”。掩码试听按一次运行报告的区间重建，白噪声随机细节与在线运行不同。
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+## 实验复现
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+NER 训练标签由 Large-v3 转写后使用 spaCy `en_core_web_lg` 生成。1,000 条训练池按 800 条训练、200 条验证划分，端到端测试另用 1,000 条音频。Whisper-Tiny LoRA 使用 SLURP 参考文本训练。数据集按其[官方仓库](https://github.com/pswietojanski/slurp)和[Zenodo 记录](https://zenodo.org/records/4274930)准备，并遵守原数据集许可。
 
-## 接入方法
+准备好 SLURP 标注和录音后，在已激活的 Python 环境中运行：
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
-
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
-
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
+```bash
+python repro/prepare_slurp.py
+python repro/spacy/spacy_labels.py --split train --limit 1000
+python speechshield/train.py ner --jsonl repro/spacy/train_large_spacy.jsonl --out repro/spacy/ner_large_spacy.pt --epochs 10 --batch 4 --val-split 0.2
+python repro/train_lora_fixed.py
+python repro/spacy/spacy_labels.py --split test
+python repro/spacy/run_eval.py --variant zeroshot
+python repro/spacy/run_eval.py --variant finetuned --adapter repro/checkpoints/lora_tiny_slurp
+python repro/spacy/summarize.py
 ```
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+脚本完成后会在服务器的 `repro/spacy/` 目录生成实验输出文件。这些文件不纳入本仓库。
+
+## 提交自查
+
+- [x] 标题包含实际组号与明确选题，每组复用同一个成果 PR。
+- [x] 已重写本组提交分支根目录的 `README.md`，不是平台模板或 baseline README 的原样副本。
+- [x] README 写明本组实现内容、输入输出、参数、环境与可操作的运行步骤。
+- [x] 所有附加文档都在根目录 README 中有可点击入口。
+- [x] 方法 JSON、索引新增项、样例和代码/版本入口完整。
+- [x] 已说明真实完成情况、接口可用性、测试结果和已知限制。
+- [x] 未提交模型权重、环境压缩包、用户任务文件或服务凭据。

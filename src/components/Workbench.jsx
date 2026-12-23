@@ -34,7 +34,7 @@ function Artifact({ artifact }) {
     } catch { setError('下载失败，请检查结果文件地址与跨域设置。'); }
     finally { setBusy(false); }
   }
-  return <article className="artifact"><div className="field_heading"><strong>{artifact.label}</strong><span>{artifact.filename}</span></div><MediaPreview src={url} kind={artifact.kind} label={artifact.label} /><button className="button secondary" onClick={download} disabled={busy}>{busy ? <Loader2 className="spin" size={17} /> : <Download size={17} />}下载结果</button>{error && <p role="alert" className="field_error">{error}</p>}</article>;
+  return <article className="artifact"><div className="field_heading"><strong>{artifact.label}</strong><span>{artifact.filename}</span></div>{typeof artifact.content === 'string' ? <pre className="artifact_text">{artifact.content || 'No content.'}</pre> : <MediaPreview src={url} kind={artifact.kind} label={artifact.label} />}<button className="button secondary" onClick={download} disabled={busy}>{busy ? <Loader2 className="spin" size={17} /> : <Download size={17} />}下载结果</button>{error && <p role="alert" className="field_error">{error}</p>}</article>;
 }
 
 export default function Workbench({ method, example }) {
@@ -44,22 +44,32 @@ export default function Workbench({ method, example }) {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
+  const [progressLines, setProgressLines] = useState([]);
   const [elapsed, setElapsed] = useState(0);
   const [loadingSample, setLoadingSample] = useState(false);
   const controller = useRef(null);
   const sampleController = useRef(null);
   const started = useRef(0);
   const resultRef = useRef(null);
+  const outputRef = useRef(null);
   const processing = status === 'processing';
+  const outputArtifact = result?.artifacts.find(artifact => artifact.filename === 'ss_output.log');
+  const resultArtifacts = result ? result.artifacts.filter(artifact => artifact !== outputArtifact) : [];
+  const liveOutput = progressLines.join('\n');
+  const outputText = outputArtifact?.content || liveOutput;
+  const showOutput = processing || progressLines.length > 0 || Boolean(outputArtifact);
   useEffect(() => () => { controller.current?.abort(); sampleController.current?.abort(); }, []);
   useEffect(() => {
     if (!processing) return;
     const interval = setInterval(() => setElapsed((performance.now() - started.current) / 1000), 200);
     return () => clearInterval(interval);
   }, [processing]);
-  function clearResult() { setResult(null); setErrors({}); setError(''); setStatus('uploaded'); }
+  useEffect(() => {
+    if (processing && outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight;
+  }, [progressLines, processing]);
+  function clearResult() { setResult(null); setProgressLines([]); setErrors({}); setError(''); setStatus('uploaded'); }
   function chooseFile(name, file) { clearResult(); setFiles(previous => ({ ...previous, [name]: file })); }
-  function reset() { controller.current?.abort(); sampleController.current?.abort(); setFiles({}); setValues(defaultsFor(method)); setResult(null); setErrors({}); setError(''); setStatus('idle'); setElapsed(0); }
+  function reset() { controller.current?.abort(); sampleController.current?.abort(); setFiles({}); setValues(defaultsFor(method)); setResult(null); setProgressLines([]); setErrors({}); setError(''); setStatus('idle'); setElapsed(0); }
   async function useSample() {
     const active = new AbortController();
     sampleController.current?.abort(); sampleController.current = active;
@@ -99,9 +109,11 @@ export default function Workbench({ method, example }) {
     if (Object.keys(nextErrors).length) { setError('请检查素材和参数后再开始处理。'); return; }
     controller.current?.abort();
     const active = new AbortController(); controller.current = active;
-    started.current = performance.now(); setElapsed(0); setStatus('processing'); setResult(null);
+    started.current = performance.now(); setElapsed(0); setStatus('processing'); setResult(null); setProgressLines([]);
     try {
-      const next = await runAlgorithm(method, files, values, active.signal);
+      const next = await runAlgorithm(method, files, values, active.signal, line => {
+        setProgressLines(previous => [...previous.slice(-160), line]);
+      });
       active.signal.throwIfAborted();
       setElapsed((performance.now() - started.current) / 1000); setResult(next); setStatus('completed');
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
@@ -125,7 +137,8 @@ export default function Workbench({ method, example }) {
       <div className="run_bar"><div><strong>{processing ? '算法正在处理素材' : status === 'completed' ? '处理已完成，可下载结果' : '准备好后，即可开始'}</strong><span>{processing ? `已等待 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={processing || loadingSample}><RotateCcw size={17} />清空本页</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消等待</button> : <button key="submit" className="button primary" type="submit" disabled={loadingSample}>开始处理<ArrowUpRight size={18} /></button>}</div></div>
     </form>
     {error && <div className="notice error" role="alert">{error}</div>}
-    {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{method.adapter.type === 'browser' ? '正在读取并处理文件…' : '文件已提交请求，正在等待算法返回…'}</strong><p>此处显示真实等待状态，完成时间由素材和算法决定。</p><div className="indeterminate"><i /></div></div></div>}
-    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div><div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div><p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p></section>}
+    {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{progressLines.length ? progressLines[progressLines.length - 1] : method.adapter.type === 'browser' ? '正在读取并处理文件…' : '文件已提交请求，正在等待算法返回…'}</strong><p>{progressLines.length ? '下方是服务端实时返回的处理进度。' : '此处显示真实等待状态，完成时间由素材和算法决定。'}</p><div className="indeterminate"><i /></div></div></div>}
+    {showOutput && <section className="run_output_panel" aria-label="ss.sh output"><div className="field_heading"><strong>运行输出 · ss.sh output</strong><span>{processing ? '实时输出中…' : (outputArtifact?.filename || 'ss_output.log')}</span></div><pre className="progress_console run_output" ref={outputRef}>{outputText || '等待服务端输出…'}</pre>{!processing && outputArtifact && <button className="button secondary" type="button" onClick={() => downloadFile(new Blob([outputText], { type: 'text/plain;charset=utf-8' }), outputArtifact.filename)}><Download size={17} />下载输出</button>}</section>}
+    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div><div className="artifact_grid">{resultArtifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div><p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p></section>}
   </section>;
 }

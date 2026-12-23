@@ -52,7 +52,7 @@ export function validateManifest(method) {
     }
   }
   if (method.adapter?.type === 'http') {
-    if (!/^https?:\/\//.test(method.adapter.endpoint)) throw new Error('算法接口需要完整的 HTTP(S) 地址。');
+    if (!/^(https?:\/\/|\/)/.test(method.adapter.endpoint)) throw new Error('算法接口需要 HTTP(S) 地址或同源路径。');
     safeUrl(method.adapter.endpoint);
   } else if (method.adapter?.type !== 'browser' || !['image_watermark', 'audio_marker'].includes(method.adapter.handler)) {
     throw new Error('请选择 HTTP 接口或平台内置的浏览器示例。');
