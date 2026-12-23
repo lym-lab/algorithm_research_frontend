@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a073_maskmark",
+  "title": "MaskMark 音频鲁棒神经水印",
+  "english": "MaskMark: Robust Neural Watermarking for Real and Synthetic Speech",
+  "category": "内容水印",
+  "team": "第A073组（邸鹏睿）",
+  "version": "1.0.0",
+  "runtime": "本机推理 · 华为云 P100 训练",
+  "step_by_step": true,
+  "summary": "为真实或合成语音嵌入水印，检查指定密钥在音频变换后的匹配度。",
+  "description": "独立复现 O'Reilly 等人在 ICASSP 2024 发表的 MaskMark（非开源论文）。模型在 48 kHz 语音幅度谱上学习乘性掩码嵌入 512 位二进制密钥，7 层全卷积检测器按约 1 秒窗口输出逐位匹配率并取最大值判定。已在华为云 P100 上基于 VCTK 48 kHz 语料完成正式训练：未见真实语音与 24 kHz 神经 TTS 合成语音各测试 200 对样本。按组别和条件校准 1% 误报率时，无变换与 9 项训练外变换的检出率为 99%–100%，10 dB 加噪后仅为 35% 和 27%。分步演示固定阈值 0.73，结果仅表示与选定密钥的匹配程度。取消等待后服务端可能继续处理，结果默认保留一小时，到期后在后续请求时清理。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "语音文件",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/ogg", "audio/*"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "处理模式",
+      "type": "select",
+      "default": "embed_and_verify",
+      "required": true,
+      "options": [
+        { "value": "embed_and_verify", "label": "嵌入并验证" },
+        { "value": "embed", "label": "仅嵌入" },
+        { "value": "detect", "label": "仅检测" }
+      ]
+    },
+    {
+      "name": "key_id",
+      "label": "密钥编号",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 63,
+      "required": true,
+      "help": "验证时请选择嵌入时使用的编号。"
+    },
+    {
+      "name": "threshold",
+      "label": "检测阈值",
+      "type": "number",
+      "default": 0.73,
+      "min": 0.5,
+      "max": 1,
+      "step": 0.01,
+      "required": true,
+      "help": "最高匹配率达到该值时判定检出水印。"
+    },
+    {
+      "name": "attack_type",
+      "label": "音频变换",
+      "type": "select",
+      "default": "none",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "无变换" },
+        { "value": "lowpass", "label": "低通滤波" },
+        { "value": "highpass", "label": "高通滤波" },
+        { "value": "noise", "label": "添加噪声" },
+        { "value": "dropout", "label": "采样点丢失" },
+        { "value": "reverb", "label": "混响" },
+        { "value": "pitch", "label": "变调" },
+        { "value": "speed", "label": "变速" },
+        { "value": "gate", "label": "频谱门控" },
+        { "value": "mulaw", "label": "μ律量化" },
+        { "value": "clip", "label": "削波" },
+        { "value": "eq", "label": "均衡" },
+        { "value": "ogg", "label": "OGG压缩" },
+        { "value": "mp3", "label": "MP3压缩" }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "未见真实说话人语音嵌入与 512-bit 零误码验证（VCTK p225）",
+      "description": "这段 3.94 秒的语音来自未参与训练的说话人 p225。嵌入 0 号密钥后，嵌入信噪比为 34.31 dB，宽带语音质量评分为 4.64。无变换时三个窗口都匹配了全部 512 位。分步演示默认使用固定阈值 0.73，批量实验按条件另行校准。",
+      "input": { "src": "samples/group_a073_maskmark/input.wav", "kind": "audio", "label": "原始未见真实语音（VCTK p225）" },
+      "output": { "src": "samples/group_a073_maskmark/output.wav", "kind": "audio", "label": "MaskMark 加水印输出" },
+      "parameters": { "mode": "embed_and_verify", "key_id": 0, "threshold": 0.73, "attack_type": "none" }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/process" }
+}

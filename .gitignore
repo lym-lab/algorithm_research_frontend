@@ -13,3 +13,8 @@ models/
 *.pt
 *.pth
 *.safetensors
+*.ckpt
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc

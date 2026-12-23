@@ -1,0 +1,13 @@
+training:
+  synthetic: true
+  output: runs/smoke
+  micro_batch_size: 2
+  grad_accum_steps: 1
+  steps: 150
+  spec_weight_start: 0.01
+  spec_weight_end: 0.01
+  spec_warmup_steps: 200
+  spec_ramp_steps: 1
+  validate_every: 50
+  save_every: 50
+  val_samples: 128

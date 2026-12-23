@@ -1,0 +1,9 @@
+runs/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pt
+*.pth
+*.ckpt
+data/
+.env

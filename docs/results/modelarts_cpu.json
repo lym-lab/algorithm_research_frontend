@@ -1,0 +1,73 @@
+{
+  "start": "2026-12-23T16:21:10+08:00",
+  "finish": "2026-12-23T16:21:28+08:00",
+  "system": "Linux",
+  "cpu": "x86_64",
+  "python": "3.10.6",
+  "packages": {
+    "torch": "2.1.0+cu121",
+    "numpy": "1.26.4",
+    "soundfile": "0.14.0",
+    "matplotlib": "3.9.4",
+    "fastapi": "0.115.14",
+    "httpx": "0.28.1",
+    "uvicorn": "0.34.3"
+  },
+  "revision": "b5ceac45a96256fad4181412fb8f3a4fed5e58a2",
+  "weight_sha256": "f6d7574c5e58af62eaa846e97faf1287256e39c16d10bf53234f67249f346a31",
+  "service": {
+    "status": "ok",
+    "device": "cpu",
+    "checkpoint_loaded": true,
+    "method_id": "group_a073_maskmark",
+    "calibrated_threshold": 0.724609375
+  },
+  "frontend": [
+    "/",
+    "/methods/group_a073_maskmark.json",
+    "/samples/group_a073_maskmark/studio/index.html",
+    "assets/index-B1I-4mnk.js",
+    "assets/index-BwaIzHtO.css"
+  ],
+  "threshold": 0.73,
+  "key0_matches": {
+    "clean": 512,
+    "unmarked": 295,
+    "after_mp3": 512,
+    "after_highpass": 512
+  },
+  "downloads": [
+    "output.wav",
+    "analysis.png",
+    "report.json"
+  ],
+  "key54": 512,
+  "wav_conditions": [
+    "clean",
+    "lowpass",
+    "highpass",
+    "noise",
+    "dropout",
+    "reverb",
+    "pitch",
+    "speed",
+    "gate",
+    "mulaw",
+    "compression",
+    "phase",
+    "clip",
+    "eq",
+    "silence",
+    "stretch",
+    "ogg",
+    "mp3"
+  ],
+  "training_draw": {
+    "candidates": [
+      "highpass",
+      "reverb",
+      "pitch"
+    ],
+    "applied": []
+  }
+}
