@@ -1,0 +1,8 @@
+{
+  "manifest": "evidence/bench/masknet_phase1b/archive/phase01_files.sha256",
+  "tarball": "evidence/bench/masknet_phase1b/archive/phase01_evidence.tar.gz",
+  "tarball_sha256": "95e68d6487008b838895487dd946d4d872b1de75fe7ef9080bd3f72af6f30eb8",
+  "files_checked": 27,
+  "mismatches": [],
+  "passed": true
+}

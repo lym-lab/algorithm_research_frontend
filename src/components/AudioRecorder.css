@@ -1,0 +1,49 @@
+.audio_recorder {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8faf5;
+}
+
+.recorder_actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.recorder_actions .button {
+  padding: 9px 14px;
+  color: var(--green);
+}
+
+.recorder_actions .text_button {
+  margin-top: 0;
+  min-height: 38px;
+}
+
+.recorder_actions .recorder_stop {
+  color: #a65342;
+  border-color: #e4c6bc;
+}
+
+.recorder_time {
+  color: #a65342;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recorder_progress {
+  width: 100%;
+  height: 6px;
+  accent-color: #a65342;
+}
+
+.recorder_hint {
+  color: #667660;
+  font-size: 12px;
+  line-height: 1.65;
+}

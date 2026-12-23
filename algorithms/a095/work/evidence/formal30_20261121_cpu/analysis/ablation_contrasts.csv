@@ -1,0 +1,25 @@
+contrast,label_en,plus,minus,metric,n,mean,std,ci_low,ci_high,t,p,dz,positive,negative,zero
+RT 主效应（投影项关闭，rt_only - nort_cfg）,RT effect (proj off),rt_only,nort_cfg,cam_similarity,30,-0.001938,0.038284,-0.016234,0.012357,-0.2773,0.783514,-0.0506,15,15,0
+RT 主效应（投影项关闭，rt_only - nort_cfg）,RT effect (proj off),rt_only,nort_cfg,ecapa_similarity,30,-0.001675,0.044491,-0.018288,0.014939,-0.2061,0.838115,-0.0376,14,16,0
+RT 主效应（投影项关闭，rt_only - nort_cfg）,RT effect (proj off),rt_only,nort_cfg,wer,30,0.00709,0.051648,-0.012196,0.026376,0.7519,0.458165,0.1373,6,2,22
+RT 主效应（投影项关闭，rt_only - nort_cfg）,RT effect (proj off),rt_only,nort_cfg,corpus_wer,30,0.008592,,-0.008979,0.025425,,,,,,
+RT 主效应（投影项开启，rt_smooth21_fixed - nort_smooth21）,RT effect (proj on),rt_smooth21_fixed,nort_smooth21,cam_similarity,30,-0.005809,0.044139,-0.022291,0.010673,-0.7208,0.476776,-0.1316,16,14,0
+RT 主效应（投影项开启，rt_smooth21_fixed - nort_smooth21）,RT effect (proj on),rt_smooth21_fixed,nort_smooth21,ecapa_similarity,30,-0.002594,0.047803,-0.020444,0.015256,-0.2972,0.768401,-0.0543,12,18,0
+RT 主效应（投影项开启，rt_smooth21_fixed - nort_smooth21）,RT effect (proj on),rt_smooth21_fixed,nort_smooth21,wer,30,0.008932,0.059054,-0.013119,0.030984,0.8285,0.414171,0.1513,7,4,19
+RT 主效应（投影项开启，rt_smooth21_fixed - nort_smooth21）,RT effect (proj on),rt_smooth21_fixed,nort_smooth21,corpus_wer,30,0.010309,,-0.010071,0.030406,,,,,,
+投影项主效应（No-RT，nort_smooth21 - nort_cfg）,Projection effect @ No-RT,nort_smooth21,nort_cfg,cam_similarity,30,0.015222,0.013923,0.010023,0.020421,5.9883,2e-06,1.0933,25,5,0
+投影项主效应（No-RT，nort_smooth21 - nort_cfg）,Projection effect @ No-RT,nort_smooth21,nort_cfg,ecapa_similarity,30,0.002881,0.015892,-0.003053,0.008815,0.9929,0.328986,0.1813,16,14,0
+投影项主效应（No-RT，nort_smooth21 - nort_cfg）,Projection effect @ No-RT,nort_smooth21,nort_cfg,wer,30,0.001667,0.009129,-0.001742,0.005075,1.0,0.325582,0.1826,1,0,29
+投影项主效应（No-RT，nort_smooth21 - nort_cfg）,Projection effect @ No-RT,nort_smooth21,nort_cfg,corpus_wer,30,0.001719,,0.0,0.005405,,,,,,
+投影项主效应（RT，rt_smooth21_fixed - rt_only）,Projection effect @ RT,rt_smooth21_fixed,rt_only,cam_similarity,30,0.011351,0.018143,0.004577,0.018126,3.4269,0.001846,0.6257,23,7,0
+投影项主效应（RT，rt_smooth21_fixed - rt_only）,Projection effect @ RT,rt_smooth21_fixed,rt_only,ecapa_similarity,30,0.001961,0.013944,-0.003246,0.007168,0.7703,0.447368,0.1406,18,12,0
+投影项主效应（RT，rt_smooth21_fixed - rt_only）,Projection effect @ RT,rt_smooth21_fixed,rt_only,wer,30,0.003509,0.023672,-0.005331,0.012348,0.8118,0.423494,0.1482,2,1,27
+投影项主效应（RT，rt_smooth21_fixed - rt_only）,Projection effect @ RT,rt_smooth21_fixed,rt_only,corpus_wer,30,0.003436,,-0.003509,0.012942,,,,,,
+调优系数效应（smooth21 - rt_smooth21_fixed）,Tuned vs fixed coefficients,smooth21,rt_smooth21_fixed,cam_similarity,30,0.008147,0.014496,0.002734,0.01356,3.0781,0.004521,0.562,21,9,0
+调优系数效应（smooth21 - rt_smooth21_fixed）,Tuned vs fixed coefficients,smooth21,rt_smooth21_fixed,ecapa_similarity,30,0.001371,0.00777,-0.00153,0.004272,0.9665,0.341784,0.1765,16,14,0
+调优系数效应（smooth21 - rt_smooth21_fixed）,Tuned vs fixed coefficients,smooth21,rt_smooth21_fixed,wer,30,0.005263,0.028827,-0.005501,0.016027,1.0,0.325582,0.1826,1,0,29
+调优系数效应（smooth21 - rt_smooth21_fixed）,Tuned vs fixed coefficients,smooth21,rt_smooth21_fixed,corpus_wer,30,0.005155,,0.0,0.016394,,,,,,
+交互效应（RT×投影项）,Interaction (RT x projection),+1*rt_smooth21_fixed+-1*nort_smooth21+-1*rt_only++1*nort_cfg,,cam_similarity,30,-0.003871,0.017925,-0.010564,0.002823,-1.1828,0.246509,-0.2159,12,18,0
+交互效应（RT×投影项）,Interaction (RT x projection),+1*rt_smooth21_fixed+-1*nort_smooth21+-1*rt_only++1*nort_cfg,,ecapa_similarity,30,-0.00092,0.018264,-0.007739,0.0059,-0.2758,0.784655,-0.0504,16,14,0
+交互效应（RT×投影项）,Interaction (RT x projection),+1*rt_smooth21_fixed+-1*nort_smooth21+-1*rt_only++1*nort_cfg,,wer,30,0.001842,0.025609,-0.00772,0.011405,0.394,0.696471,0.0719,3,2,25
+交互效应（RT×投影项）,Interaction (RT x projection),+1*rt_smooth21_fixed+-1*nort_smooth21+-1*rt_only++1*nort_cfg,,corpus_wer,30,0.001717,,-0.006549,0.012175,,,,,,

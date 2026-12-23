@@ -1,0 +1,193 @@
+{
+  "schema": "a095.librispeech.manifest.v1",
+  "generated_at": "2026-11-20T09:06:10+00:00",
+  "license": {
+    "name": "CC BY 4.0",
+    "corpus": "LibriSpeech dev-clean (OpenSLR SLR12)",
+    "url": "https://www.openslr.org/12/",
+    "note": "评测与 AR 参考音频均截自 LibriSpeech；转写文本随语料发布。"
+  },
+  "source": {
+    "parquet": "/root/research/A095-reproduction/work/experiments/downloads/librispeech-validation-clean.parquet",
+    "parquet_sha256": "c816e936fed8b83d5e3de28795bff1bcd3b46b3f1a5815bad4395d20186a9770",
+    "speakers_txt": "/root/research/A095-reproduction/work/experiments/metadata/SPEAKERS.TXT",
+    "speakers_txt_sha256": "3350f093382f8baa1d589c9f5a5cee8ec3705e656f521d6eafbaa31a5fcd8f76",
+    "subset": "dev-clean"
+  },
+  "selection_rule": "每个性别取 dev-clean 中 speaker id 最小的 5 个说话人作为评测集；再取下一个（第 6 个）说话人作为 AR 参考，保证 AR 说话人不在评测集中。评测句从 2.0-5.0 秒候选中选最接近 3.5 秒者，AR 参考从 3.0-6.0 秒候选中选最接近 4.5 秒者；候选来自 parquet 顺序，按 utterance id 决平。",
+  "ar_pairing": {
+    "M": "female",
+    "F": "male",
+    "note": "男声评测样本使用女声 AR 参考，女声评测样本使用男声 AR 参考；同一 source 在所有方法中使用同一 AR 参考。"
+  },
+  "samples": [
+    {
+      "id": "ls_m174",
+      "speaker_id": "174",
+      "speaker_name": "Peter Eastman",
+      "gender": "M",
+      "transcript": "BUT NOW IT DOESN'T SEEM TO MATTER VERY MUCH",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/174-84280-0011.flac",
+      "utterance_id": "174-84280-0011",
+      "duration_sec": 3.355,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_m174.wav",
+      "relative_path": "data/librispeech_eval/ls_m174.wav",
+      "sha256": "2762252ed52269d4e34b6bc60cdba6cf9b7add812cbfed3f2494e2d1f8214d8d",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_m251",
+      "speaker_id": "251",
+      "speaker_name": "Mark Nelson",
+      "gender": "M",
+      "transcript": "FOR MINUTES NO ONE STIRRED AMONG THE WRECKAGE",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/251-137823-0007.flac",
+      "utterance_id": "251-137823-0007",
+      "duration_sec": 3.54,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_m251.wav",
+      "relative_path": "data/librispeech_eval/ls_m251.wav",
+      "sha256": "740068db80722278e1bc354750ec5a76dd004f769b2ce9a0607496f7eca5a29c",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_m422",
+      "speaker_id": "422",
+      "speaker_name": "President Lethe",
+      "gender": "M",
+      "transcript": "AND WHOEVER THOU ART WHAT IS IT THAT NOW PLEASES THEE",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/422-122949-0028.flac",
+      "utterance_id": "422-122949-0028",
+      "duration_sec": 3.665,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_m422.wav",
+      "relative_path": "data/librispeech_eval/ls_m422.wav",
+      "sha256": "94d2f0497a157df795a7466a6b5e83750ac5ddea41c74d1a4138b2387746a80f",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_m652",
+      "speaker_id": "652",
+      "speaker_name": "Scott Walter",
+      "gender": "M",
+      "transcript": "POUR MAYONNAISE OVER ALL CHILL AND SERVE",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/652-129742-0008.flac",
+      "utterance_id": "652-129742-0008",
+      "duration_sec": 3.43,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_m652.wav",
+      "relative_path": "data/librispeech_eval/ls_m652.wav",
+      "sha256": "60e297c2be5278f30a15e46c758bc2144b283af63e9720004b187852fbbe5a65",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_m777",
+      "speaker_id": "777",
+      "speaker_name": "fling93",
+      "gender": "M",
+      "transcript": "I DON'T SAY THAT PROTESTED MICHAELIS GENTLY",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/777-126732-0034.flac",
+      "utterance_id": "777-126732-0034",
+      "duration_sec": 3.48,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_m777.wav",
+      "relative_path": "data/librispeech_eval/ls_m777.wav",
+      "sha256": "d41ff38fab857bb3bf882f65c2aa5855435f7bf05cb07fb2510332d2cd6d09b9",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_f84",
+      "speaker_id": "84",
+      "speaker_name": "Christie Nowak",
+      "gender": "F",
+      "transcript": "MORREL SUFFERED AN EXCLAMATION OF HORROR AND SURPRISE TO ESCAPE HIM",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/84-121123-0018.flac",
+      "utterance_id": "84-121123-0018",
+      "duration_sec": 3.55,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_f84.wav",
+      "relative_path": "data/librispeech_eval/ls_f84.wav",
+      "sha256": "a22d1ed36141f8cba616fcb0a84470fe592086d4971e1db09234f7013b4dc517",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_f1462",
+      "speaker_id": "1462",
+      "speaker_name": "E. Tavano",
+      "gender": "F",
+      "transcript": "IF YOU'D SENT ME A NOTE OR TELEPHONED ME OR ANYTHING",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/1462-170145-0006.flac",
+      "utterance_id": "1462-170145-0006",
+      "duration_sec": 3.46,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_f1462.wav",
+      "relative_path": "data/librispeech_eval/ls_f1462.wav",
+      "sha256": "eb3587fe80f00159d4685c0bd588330259885066fd98def67c5e6cbcb27c5496",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_f1673",
+      "speaker_id": "1673",
+      "speaker_name": "Tonia",
+      "gender": "F",
+      "transcript": "BUT THE VATICAN RECEIVED WITH OPEN ARMS THE MESSENGERS OF EGYPT",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/1673-143397-0009.flac",
+      "utterance_id": "1673-143397-0009",
+      "duration_sec": 3.6,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_f1673.wav",
+      "relative_path": "data/librispeech_eval/ls_f1673.wav",
+      "sha256": "c303a8788e4e4169cca4daf03df5e5d50e23c8bcec040ef279f53bf1c070e775",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_f1919",
+      "speaker_id": "1919",
+      "speaker_name": "nprigoda",
+      "gender": "F",
+      "transcript": "SUFFICIENT TO SERVE WITH FIVE OR SIX MACKEREL",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/1919-142785-0035.flac",
+      "utterance_id": "1919-142785-0035",
+      "duration_sec": 3.61,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_f1919.wav",
+      "relative_path": "data/librispeech_eval/ls_f1919.wav",
+      "sha256": "dac481bdc06933218695086fb8d42293924b4fc7f723b5e938e932c5e91ce999",
+      "sample_rate": 16000
+    },
+    {
+      "id": "ls_f1988",
+      "speaker_id": "1988",
+      "speaker_name": "Ransom",
+      "gender": "F",
+      "transcript": "VERY GLAD VERY GLAD SHE EJACULATED",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/1988-147956-0005.flac",
+      "utterance_id": "1988-147956-0005",
+      "duration_sec": 3.47,
+      "path": "/root/research/A095-reproduction/work/experiments/data/librispeech_eval/ls_f1988.wav",
+      "relative_path": "data/librispeech_eval/ls_f1988.wav",
+      "sha256": "517f35fce9c6a4c5629ff624d53378a42c18b6ce8d7a55c1961fa181ee7d82e0",
+      "sample_rate": 16000
+    }
+  ],
+  "ar_refs": {
+    "male": {
+      "speaker_id": "1272",
+      "speaker_name": "John Rose",
+      "gender": "M",
+      "transcript": "HE WAS IN REVERIE SLIDING ALONG THE BORDERS OF CONSCIOUSNESS",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/1272-141231-0008.flac",
+      "utterance_id": "1272-141231-0008",
+      "duration_sec": 4.595,
+      "path": "/root/research/A095-reproduction/work/experiments/data/ar_refs/ar_ref_male.wav",
+      "relative_path": "data/ar_refs/ar_ref_male.wav",
+      "sha256": "c6af31f1c30c6b835cc763f6161bb395c36d3959eccfcf5dab8faebef7fac993",
+      "sample_rate": 16000
+    },
+    "female": {
+      "speaker_id": "1993",
+      "speaker_name": "Wendy Belcher",
+      "gender": "F",
+      "transcript": "GRANDFATHER CAME DOWN WEARING A WHITE SHIRT AND HIS SUNDAY COAT",
+      "source_path": "/home/albert/.cache/huggingface/datasets/downloads/extracted/234bf103726646f6948bab918be3a226316832f62b2ca6861100cff043922b4a/1993-147965-0000.flac",
+      "utterance_id": "1993-147965-0000",
+      "duration_sec": 4.37,
+      "path": "/root/research/A095-reproduction/work/experiments/data/ar_refs/ar_ref_female.wav",
+      "relative_path": "data/ar_refs/ar_ref_female.wav",
+      "sha256": "2655b6b8f797408b5be7e5a796d4e88d1e143b86983b4efa71b22d42180b97d2",
+      "sample_rate": 16000
+    }
+  }
+}

@@ -1,0 +1,12 @@
+INFO:     Started server process [26099]
+INFO:     Waiting for application startup.
+2026-11-18 17:10:50,280 INFO a095.service: starting A095 service: repo=/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization ar_ref=/root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav max_input=5.0s queue=1 workers=1
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40406 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40412 - "POST /process HTTP/1.1" 504 Gateway Timeout
+INFO:     127.0.0.1:40416 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [26099]

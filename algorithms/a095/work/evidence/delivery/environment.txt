@@ -1,0 +1,22 @@
+captured_at=2026-11-18T09:18:02+00:00
+os=Linux-5.15.0-186-generic-x86_64-with-glibc2.35
+Linux ecs-743c 5.15.0-186-generic #196-Ubuntu SMP Sat Jun 20 16:09:34 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+cpu=General Purpose Processor
+cpu_count=2
+memory_total=3808724 kB
+python=3.10.12 (/root/research/A095-reproduction/.venv/bin/python)
+torch=2.4.0+cpu
+torchaudio=2.4.0+cpu
+torch_cuda_available=False
+numpy=1.26.4
+soundfile=0.12.1
+fastapi=0.115.6
+uvicorn=0.34.0
+transformers=4.46.3
+huggingface_hub=0.36.2
+imageio-ffmpeg=0.8.1 (/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2)
+ffmpeg=ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+node=v22.23.0
+npm=10.9.8
+pip_check=No broken requirements found.
+git_repository=no (.git not found)

@@ -1,0 +1,3191 @@
+{
+  "schema": "a045.masknet_ap.split.v1",
+  "generated_at": "2026-11-27T13:00:32.621751+00:00",
+  "tag": "a045-masknet-phase01-split-v1",
+  "identity": "A045 independent reimplementation; not the authors' MaskNet",
+  "source_manifest": "data/bench/manifest.json",
+  "source_manifest_sha256": "38159a01519ceaead4b947f11ab2d0c38a71668eed633d1e51d30b9be25f5011",
+  "split_rule": "Within each gender, 15 calibration speakers are ranked by SHA256(tag|speaker|gender|speaker_id); first 10 -> train, next 2 -> validation, last 3 -> calibration.  Phase-1 batch: within train, rank by SHA256(tag|phase1-speaker|gender|speaker_id), take first 2 per gender; within each speaker take the lowest-ranked clip of at least 4 s.  Crops are fixed 4 s centre crops.",
+  "counts": {
+    "train_speakers": 20,
+    "train_clips": 200,
+    "validation_speakers": 4,
+    "validation_clips": 40,
+    "calibration_speakers": 6,
+    "calibration_clips": 60,
+    "test_speakers_sealed": 10,
+    "test_positives_sealed": 30,
+    "test_negatives_sealed": 100
+  },
+  "speakers": {
+    "train": [
+      174,
+      422,
+      652,
+      1272,
+      1673,
+      1988,
+      1993,
+      2035,
+      2078,
+      2277,
+      2412,
+      2803,
+      2902,
+      3000,
+      3081,
+      3536,
+      3752,
+      5338,
+      5536,
+      5895
+    ],
+    "validation": [
+      84,
+      251,
+      2428,
+      3576
+    ],
+    "calibration": [
+      777,
+      1462,
+      1919,
+      2086,
+      3170,
+      3853
+    ]
+  },
+  "splits": {
+    "train": [
+      {
+        "id": "calibration_negative:174-168635-0004",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0004",
+        "wav_relative_path": "calibration_negative/174-168635-0004.wav",
+        "wav_sha256": "ae013ba9b5db26ae60ca46ba550bdb2b0a2107337826692abbeb3382ffde6e9b",
+        "duration_sec": 12.77
+      },
+      {
+        "id": "calibration_negative:174-168635-0005",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0005",
+        "wav_relative_path": "calibration_negative/174-168635-0005.wav",
+        "wav_sha256": "f996266763faccd9f27a9ec179766355dbc7a060147d95b90a3ee076247b57b1",
+        "duration_sec": 7.93
+      },
+      {
+        "id": "calibration_negative:174-168635-0008",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0008",
+        "wav_relative_path": "calibration_negative/174-168635-0008.wav",
+        "wav_sha256": "3f74656fa71ea1907b7814f93b071e2ee8142106afdf8ed5bf2a76df45b345a1",
+        "duration_sec": 10.235
+      },
+      {
+        "id": "calibration_negative:174-168635-0010",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0010",
+        "wav_relative_path": "calibration_negative/174-168635-0010.wav",
+        "wav_sha256": "f02c85297afc375063d610f5b835f398a502634b6bb6de7785c787c6cf6fac9c",
+        "duration_sec": 10.06
+      },
+      {
+        "id": "calibration_negative:174-168635-0012",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0012",
+        "wav_relative_path": "calibration_negative/174-168635-0012.wav",
+        "wav_sha256": "110b2c63fcd83dec712a04a194e2dcc56cebad3de71a3544b878a930f964ada8",
+        "duration_sec": 8.36
+      },
+      {
+        "id": "calibration_negative:174-168635-0016",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0016",
+        "wav_relative_path": "calibration_negative/174-168635-0016.wav",
+        "wav_sha256": "49dfab00e3dc2c29c26afa08bb4a497fe846283fa441571f9ff660739a7bf200",
+        "duration_sec": 7.06
+      },
+      {
+        "id": "calibration_negative:174-168635-0019",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-168635-0019",
+        "wav_relative_path": "calibration_negative/174-168635-0019.wav",
+        "wav_sha256": "3356ea86dc1c3ec94784f4954460cfe4216661058139aaeb982829614fd822b5",
+        "duration_sec": 8.0
+      },
+      {
+        "id": "calibration_negative:174-50561-0010",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-50561-0010",
+        "wav_relative_path": "calibration_negative/174-50561-0010.wav",
+        "wav_sha256": "de39c2cf821d7ed368a110c86bb230b3cd108195aad88fc0352cfb77d315120d",
+        "duration_sec": 14.91
+      },
+      {
+        "id": "calibration_negative:174-84280-0003",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-84280-0003",
+        "wav_relative_path": "calibration_negative/174-84280-0003.wav",
+        "wav_sha256": "ddac9cf0c396ef6bf2992f22ed116533edd7f363b4e8d67a763c02c7372c2313",
+        "duration_sec": 7.445
+      },
+      {
+        "id": "calibration_negative:174-84280-0012",
+        "speaker_id": 174,
+        "gender": "M",
+        "utterance_id": "174-84280-0012",
+        "wav_relative_path": "calibration_negative/174-84280-0012.wav",
+        "wav_sha256": "47d5d423674757b3eaee64b146e162547d880e0e542928e39d7aaacfdcf2892f",
+        "duration_sec": 14.43
+      },
+      {
+        "id": "calibration_negative:422-122949-0001",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0001",
+        "wav_relative_path": "calibration_negative/422-122949-0001.wav",
+        "wav_sha256": "36d38d1a2973a74310d6116eea1cb92b1127876279ce587bba80f699b992425a",
+        "duration_sec": 12.455
+      },
+      {
+        "id": "calibration_negative:422-122949-0005",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0005",
+        "wav_relative_path": "calibration_negative/422-122949-0005.wav",
+        "wav_sha256": "869a61e56e059b1dbfa602989eb8ca654cfcf4501b4f0065de2c616c751700b2",
+        "duration_sec": 9.765
+      },
+      {
+        "id": "calibration_negative:422-122949-0007",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0007",
+        "wav_relative_path": "calibration_negative/422-122949-0007.wav",
+        "wav_sha256": "870afde536886cbe7bbd19f6f1fea3b951bb2ed23bd95e0b36c97f7efbf9e9fb",
+        "duration_sec": 14.93
+      },
+      {
+        "id": "calibration_negative:422-122949-0008",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0008",
+        "wav_relative_path": "calibration_negative/422-122949-0008.wav",
+        "wav_sha256": "28093fd37fc494a94ed99dd5f407edcd6d37a3332496a7f71f9ff27e21bbecf7",
+        "duration_sec": 9.3
+      },
+      {
+        "id": "calibration_negative:422-122949-0018",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0018",
+        "wav_relative_path": "calibration_negative/422-122949-0018.wav",
+        "wav_sha256": "b3b4b0ea93a52aa0c481163b8955db5b196b19944308f8ac16bafa9a665b71e9",
+        "duration_sec": 14.565
+      },
+      {
+        "id": "calibration_negative:422-122949-0021",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0021",
+        "wav_relative_path": "calibration_negative/422-122949-0021.wav",
+        "wav_sha256": "4ec1facb3f2c86dbabc3ac9c81e357b21c836f47a079675240759e45ed33ed55",
+        "duration_sec": 12.69
+      },
+      {
+        "id": "calibration_negative:422-122949-0023",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0023",
+        "wav_relative_path": "calibration_negative/422-122949-0023.wav",
+        "wav_sha256": "6faa245513a54755eb67e1128bdb4869cfc1586877933a7d370157ff67f25220",
+        "duration_sec": 14.94
+      },
+      {
+        "id": "calibration_negative:422-122949-0024",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0024",
+        "wav_relative_path": "calibration_negative/422-122949-0024.wav",
+        "wav_sha256": "948e9b8a9c87384b8a8dde8cb107e2a0c27fc2cc64da07586258293fed60e5af",
+        "duration_sec": 9.74
+      },
+      {
+        "id": "calibration_negative:422-122949-0032",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0032",
+        "wav_relative_path": "calibration_negative/422-122949-0032.wav",
+        "wav_sha256": "eed5f4e625d6dc118b7daeddf5e0adf56aa385c4efd01ca7f7c44be9a43cd0eb",
+        "duration_sec": 13.36
+      },
+      {
+        "id": "calibration_negative:422-122949-0034",
+        "speaker_id": 422,
+        "gender": "M",
+        "utterance_id": "422-122949-0034",
+        "wav_relative_path": "calibration_negative/422-122949-0034.wav",
+        "wav_sha256": "052404a5a9200767f78d272380761aed8d5bf04f7667f32d8860a13061f6f4f9",
+        "duration_sec": 14.985
+      },
+      {
+        "id": "calibration_negative:652-129742-0001",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-129742-0001",
+        "wav_relative_path": "calibration_negative/652-129742-0001.wav",
+        "wav_sha256": "8dc34b8df5611f0a3053421dfeb3fbe127116b257f4b97b0a1a0a75b4cf49d35",
+        "duration_sec": 8.66
+      },
+      {
+        "id": "calibration_negative:652-129742-0003",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-129742-0003",
+        "wav_relative_path": "calibration_negative/652-129742-0003.wav",
+        "wav_sha256": "48ef3da5172e4b0038edf4a0a480f52b515491ab4f4543b35a222f315dd6d4c2",
+        "duration_sec": 9.18
+      },
+      {
+        "id": "calibration_negative:652-130726-0000",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130726-0000",
+        "wav_relative_path": "calibration_negative/652-130726-0000.wav",
+        "wav_sha256": "c42afbe180de7072b54f3f81c332fd82b4b7b181aafd36bf6a79a1f1d3794dd9",
+        "duration_sec": 7.195
+      },
+      {
+        "id": "calibration_negative:652-130726-0001",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130726-0001",
+        "wav_relative_path": "calibration_negative/652-130726-0001.wav",
+        "wav_sha256": "d58b05a9c66ab36f4f448b9c84d196c9120ae3b738396d642ba52faa5291fbd0",
+        "duration_sec": 10.855
+      },
+      {
+        "id": "calibration_negative:652-130726-0005",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130726-0005",
+        "wav_relative_path": "calibration_negative/652-130726-0005.wav",
+        "wav_sha256": "ab5bdf92f2a9e4a5acf57bc71512faf0809f491ffd8c2a5549d96ef09dd9fa0b",
+        "duration_sec": 10.445
+      },
+      {
+        "id": "calibration_negative:652-130726-0006",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130726-0006",
+        "wav_relative_path": "calibration_negative/652-130726-0006.wav",
+        "wav_sha256": "0ea3c4a87f7ea9a945c7eb1d9e1ab8d7688f29e68f74720f40ca99addc126a3b",
+        "duration_sec": 7.405
+      },
+      {
+        "id": "calibration_negative:652-130726-0022",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130726-0022",
+        "wav_relative_path": "calibration_negative/652-130726-0022.wav",
+        "wav_sha256": "30e00164ffb8505b3c120da3c543b66679c3294952712379b1543f9e0733d89a",
+        "duration_sec": 12.365
+      },
+      {
+        "id": "calibration_negative:652-130726-0024",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130726-0024",
+        "wav_relative_path": "calibration_negative/652-130726-0024.wav",
+        "wav_sha256": "92582369de9ba6f6677a230ac1fc312a87a0881549a07786fe3cbb0101695975",
+        "duration_sec": 10.735
+      },
+      {
+        "id": "calibration_negative:652-130737-0001",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130737-0001",
+        "wav_relative_path": "calibration_negative/652-130737-0001.wav",
+        "wav_sha256": "9b140f78e3ac790c5e30b58642326e657e7f081f2293261d5894ed72f77494df",
+        "duration_sec": 6.24
+      },
+      {
+        "id": "calibration_negative:652-130737-0003",
+        "speaker_id": 652,
+        "gender": "M",
+        "utterance_id": "652-130737-0003",
+        "wav_relative_path": "calibration_negative/652-130737-0003.wav",
+        "wav_sha256": "a08b098598a74a56ba4b30ca8033554b3e8b92d809819755f07a59292354fefc",
+        "duration_sec": 7.97
+      },
+      {
+        "id": "calibration_negative:1272-135031-0001",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-135031-0001",
+        "wav_relative_path": "calibration_negative/1272-135031-0001.wav",
+        "wav_sha256": "e6e59dc8c5f6acae511a63a0088aaccebe97123e2f1eb835361f3a491e54f24a",
+        "duration_sec": 11.13
+      },
+      {
+        "id": "calibration_negative:1272-135031-0002",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-135031-0002",
+        "wav_relative_path": "calibration_negative/1272-135031-0002.wav",
+        "wav_sha256": "9d6b01cf876f4210dd240a18aaa36065c6e7a819878bf74f4bcbe5ab1697faa4",
+        "duration_sec": 11.475
+      },
+      {
+        "id": "calibration_negative:1272-135031-0010",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-135031-0010",
+        "wav_relative_path": "calibration_negative/1272-135031-0010.wav",
+        "wav_sha256": "915f1f4275037ddc6836ffcc7f6f3952095b56817a1b65397a6885467c7e5508",
+        "duration_sec": 8.995
+      },
+      {
+        "id": "calibration_negative:1272-135031-0017",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-135031-0017",
+        "wav_relative_path": "calibration_negative/1272-135031-0017.wav",
+        "wav_sha256": "1f9889b88edc91b9c5772a2bc87656b6817c24a13766db4335d6251b3fc722d6",
+        "duration_sec": 6.86
+      },
+      {
+        "id": "calibration_negative:1272-141231-0001",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-141231-0001",
+        "wav_relative_path": "calibration_negative/1272-141231-0001.wav",
+        "wav_sha256": "20c360eaa12760704456bdbbdc6b4c18f29ebf3eb86c9e5da7c48b8f4f3a6fe4",
+        "duration_sec": 6.535
+      },
+      {
+        "id": "calibration_negative:1272-141231-0010",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-141231-0010",
+        "wav_relative_path": "calibration_negative/1272-141231-0010.wav",
+        "wav_sha256": "4cdbb1af74151abe0651b5cccc766e3a73989b4d099ed849de4b9b951bed3b66",
+        "duration_sec": 10.76
+      },
+      {
+        "id": "calibration_negative:1272-141231-0012",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-141231-0012",
+        "wav_relative_path": "calibration_negative/1272-141231-0012.wav",
+        "wav_sha256": "87c7253370b9919202fb922edf3cbe464204f833114cc45323604a936c07489a",
+        "duration_sec": 7.74
+      },
+      {
+        "id": "calibration_negative:1272-141231-0022",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-141231-0022",
+        "wav_relative_path": "calibration_negative/1272-141231-0022.wav",
+        "wav_sha256": "cbee999c7d889afa7c51d4757cb0bbabe3628411b9c0ed8f6d227aef87ffe6a3",
+        "duration_sec": 8.35
+      },
+      {
+        "id": "calibration_negative:1272-141231-0025",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-141231-0025",
+        "wav_relative_path": "calibration_negative/1272-141231-0025.wav",
+        "wav_sha256": "7c90f112b22b7ce00edcf59efd05d58b190895d0a890606711827c3fc5839bfb",
+        "duration_sec": 8.725
+      },
+      {
+        "id": "calibration_negative:1272-141231-0026",
+        "speaker_id": 1272,
+        "gender": "M",
+        "utterance_id": "1272-141231-0026",
+        "wav_relative_path": "calibration_negative/1272-141231-0026.wav",
+        "wav_sha256": "3c2db065842b8238ed68d209f3bfe9e561ffd0d13d24c61e49b98c30be18698c",
+        "duration_sec": 6.635
+      },
+      {
+        "id": "calibration_negative:1673-143396-0000",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143396-0000",
+        "wav_relative_path": "calibration_negative/1673-143396-0000.wav",
+        "wav_sha256": "752499ff8a3f4577d2973f6157baa0637cd0162111d09a81cae6ca781b26d0ba",
+        "duration_sec": 14.675
+      },
+      {
+        "id": "calibration_negative:1673-143396-0001",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143396-0001",
+        "wav_relative_path": "calibration_negative/1673-143396-0001.wav",
+        "wav_sha256": "b131dc98b49a557699a90d337b7c077e142b9e56cd44efef0a59246854fd536b",
+        "duration_sec": 14.05
+      },
+      {
+        "id": "calibration_negative:1673-143396-0005",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143396-0005",
+        "wav_relative_path": "calibration_negative/1673-143396-0005.wav",
+        "wav_sha256": "4f9aef6b566e814d1ffe586433a974f9b6c791bd7cb8159d041614b4d6073296",
+        "duration_sec": 11.740063
+      },
+      {
+        "id": "calibration_negative:1673-143396-0007",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143396-0007",
+        "wav_relative_path": "calibration_negative/1673-143396-0007.wav",
+        "wav_sha256": "d06752637680f97675bd2014469f25ef2f7ea83c7b78ae6556ef7b3c35c70b6e",
+        "duration_sec": 7.095
+      },
+      {
+        "id": "calibration_negative:1673-143397-0000",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143397-0000",
+        "wav_relative_path": "calibration_negative/1673-143397-0000.wav",
+        "wav_sha256": "250e00c233328265c5b115ac92c0541b683572a3dfba113d9a76f923afb18d1f",
+        "duration_sec": 9.35
+      },
+      {
+        "id": "calibration_negative:1673-143397-0003",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143397-0003",
+        "wav_relative_path": "calibration_negative/1673-143397-0003.wav",
+        "wav_sha256": "428e5bc3141afc7b4b6b9c2f35ffd6f3b16d9cfafca83464989fc83b6df007a3",
+        "duration_sec": 11.18
+      },
+      {
+        "id": "calibration_negative:1673-143397-0004",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143397-0004",
+        "wav_relative_path": "calibration_negative/1673-143397-0004.wav",
+        "wav_sha256": "9c68b5d1644db42f12921232a02c61e80d0011d1c45de265ac7950ab72798db4",
+        "duration_sec": 12.07
+      },
+      {
+        "id": "calibration_negative:1673-143397-0005",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143397-0005",
+        "wav_relative_path": "calibration_negative/1673-143397-0005.wav",
+        "wav_sha256": "683876fa7af159095b845abd9843263d5a00ac917220f449b33c0118b3634670",
+        "duration_sec": 9.895
+      },
+      {
+        "id": "calibration_negative:1673-143397-0010",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143397-0010",
+        "wav_relative_path": "calibration_negative/1673-143397-0010.wav",
+        "wav_sha256": "c89fa76db5504e690642cf4d8c22e8f5ad5ef0a39b3d0eebafbcdee522002acc",
+        "duration_sec": 12.0
+      },
+      {
+        "id": "calibration_negative:1673-143397-0015",
+        "speaker_id": 1673,
+        "gender": "F",
+        "utterance_id": "1673-143397-0015",
+        "wav_relative_path": "calibration_negative/1673-143397-0015.wav",
+        "wav_sha256": "9f1d06acea2a9d39bceeb9a4d66ba7dce221f825ea81e87560a7f7917f1b4e48",
+        "duration_sec": 6.345
+      },
+      {
+        "id": "calibration_negative:1988-147956-0008",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-147956-0008",
+        "wav_relative_path": "calibration_negative/1988-147956-0008.wav",
+        "wav_sha256": "d4f44e741e078f67fd0f5cd822dd95a8e8d06a7da45b221a55e494b962966e55",
+        "duration_sec": 14.92
+      },
+      {
+        "id": "calibration_negative:1988-148538-0001",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-148538-0001",
+        "wav_relative_path": "calibration_negative/1988-148538-0001.wav",
+        "wav_sha256": "c76e21954736fe8b1a786ae21b2f5f8261f18087ccddafdf1eae39322d04f9b4",
+        "duration_sec": 11.02
+      },
+      {
+        "id": "calibration_negative:1988-148538-0009",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-148538-0009",
+        "wav_relative_path": "calibration_negative/1988-148538-0009.wav",
+        "wav_sha256": "b425a8f0ff274a82baab8242c9e2f0e0983a9778cb86cc4406a78f99aba0e036",
+        "duration_sec": 7.4
+      },
+      {
+        "id": "calibration_negative:1988-148538-0010",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-148538-0010",
+        "wav_relative_path": "calibration_negative/1988-148538-0010.wav",
+        "wav_sha256": "804e98f4d98bb1a91cd742a7c09a69bff18a36a8a5abb7d19187c65abb724c72",
+        "duration_sec": 8.685
+      },
+      {
+        "id": "calibration_negative:1988-148538-0011",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-148538-0011",
+        "wav_relative_path": "calibration_negative/1988-148538-0011.wav",
+        "wav_sha256": "6fc09fa983e3c327c90be9a6752e722e1f2f0a096edd2e82884893eef37b5137",
+        "duration_sec": 9.55
+      },
+      {
+        "id": "calibration_negative:1988-148538-0012",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-148538-0012",
+        "wav_relative_path": "calibration_negative/1988-148538-0012.wav",
+        "wav_sha256": "d70b2f548c0f3740df28aa4d186000d5d4328fa995be863bae3a09509436cd93",
+        "duration_sec": 13.655
+      },
+      {
+        "id": "calibration_negative:1988-148538-0014",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-148538-0014",
+        "wav_relative_path": "calibration_negative/1988-148538-0014.wav",
+        "wav_sha256": "6b2ed2bce9aae4fb382211f18e33f8d5288cfb92457135882bad04a0ba84e4f2",
+        "duration_sec": 10.615
+      },
+      {
+        "id": "calibration_negative:1988-24833-0005",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-24833-0005",
+        "wav_relative_path": "calibration_negative/1988-24833-0005.wav",
+        "wav_sha256": "8ce360c76be328ae269be4df846d8729689d0ca9d47cdc02f38b99cd52f24cd8",
+        "duration_sec": 6.455
+      },
+      {
+        "id": "calibration_negative:1988-24833-0011",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-24833-0011",
+        "wav_relative_path": "calibration_negative/1988-24833-0011.wav",
+        "wav_sha256": "bdab8794ec509af2e39c8757a040679bc65c4387fcec79a74e6bc1f7ac3f8b02",
+        "duration_sec": 9.69
+      },
+      {
+        "id": "calibration_negative:1988-24833-0020",
+        "speaker_id": 1988,
+        "gender": "F",
+        "utterance_id": "1988-24833-0020",
+        "wav_relative_path": "calibration_negative/1988-24833-0020.wav",
+        "wav_sha256": "297136aaa0a29bb064a4ca7cb38a8dda795204ab2a7bdb48ad954531ba782898",
+        "duration_sec": 6.4
+      },
+      {
+        "id": "calibration_negative:1993-147149-0000",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147149-0000",
+        "wav_relative_path": "calibration_negative/1993-147149-0000.wav",
+        "wav_sha256": "f950e299243e04feaa77972df51b9478a0f2185592951973227710fdcd6bdd30",
+        "duration_sec": 6.715
+      },
+      {
+        "id": "calibration_negative:1993-147149-0005",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147149-0005",
+        "wav_relative_path": "calibration_negative/1993-147149-0005.wav",
+        "wav_sha256": "bcb7d70ac036f6f32cf9be7b4b7b5042dce18e4f25a7291c2e6fd8c2ddacb37b",
+        "duration_sec": 7.98
+      },
+      {
+        "id": "calibration_negative:1993-147149-0018",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147149-0018",
+        "wav_relative_path": "calibration_negative/1993-147149-0018.wav",
+        "wav_sha256": "4cadb912e455db24bc9364486f8fc0a6f12bfa447326974c1e05f1931e8d921e",
+        "duration_sec": 13.29
+      },
+      {
+        "id": "calibration_negative:1993-147149-0023",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147149-0023",
+        "wav_relative_path": "calibration_negative/1993-147149-0023.wav",
+        "wav_sha256": "c9ae9f9d0fcc38fda09b55befd95de9b207eabe57d14f8c901cc4b46a3c506e5",
+        "duration_sec": 10.7
+      },
+      {
+        "id": "calibration_negative:1993-147964-0004",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147964-0004",
+        "wav_relative_path": "calibration_negative/1993-147964-0004.wav",
+        "wav_sha256": "d44e17f5a8f7515eb00ee49ea693b7a118a7238a1cc164f23b787f6937c45360",
+        "duration_sec": 7.3
+      },
+      {
+        "id": "calibration_negative:1993-147964-0007",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147964-0007",
+        "wav_relative_path": "calibration_negative/1993-147964-0007.wav",
+        "wav_sha256": "c4f6b840da7305d30eb134e648821c2fe78e183c87b0e4eeac77865e7bc31a27",
+        "duration_sec": 6.865
+      },
+      {
+        "id": "calibration_negative:1993-147965-0003",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147965-0003",
+        "wav_relative_path": "calibration_negative/1993-147965-0003.wav",
+        "wav_sha256": "fde5d289f9caa8131ddc16a2294e7122e9b46823ff5c1bef78bb5fe81ba8f45e",
+        "duration_sec": 7.375
+      },
+      {
+        "id": "calibration_negative:1993-147965-0006",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147965-0006",
+        "wav_relative_path": "calibration_negative/1993-147965-0006.wav",
+        "wav_sha256": "d1709c2bcdb90cc0a2ed1c755b000f21e630c2e3dd320d98a21b91b99967451c",
+        "duration_sec": 8.83
+      },
+      {
+        "id": "calibration_negative:1993-147966-0000",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147966-0000",
+        "wav_relative_path": "calibration_negative/1993-147966-0000.wav",
+        "wav_sha256": "64c87e6c239a9bdc7e3f46fc1cd5e5d5809ba9fd462e9aecd9b609c51d610004",
+        "duration_sec": 11.135
+      },
+      {
+        "id": "calibration_negative:1993-147966-0001",
+        "speaker_id": 1993,
+        "gender": "F",
+        "utterance_id": "1993-147966-0001",
+        "wav_relative_path": "calibration_negative/1993-147966-0001.wav",
+        "wav_sha256": "0c2e3ac730b87ca4df0fb74142a0be8dbdd70ce68de705c8814de87903b3d13e",
+        "duration_sec": 12.565
+      },
+      {
+        "id": "calibration_negative:2035-147960-0002",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-147960-0002",
+        "wav_relative_path": "calibration_negative/2035-147960-0002.wav",
+        "wav_sha256": "f7300db6a5ebfcdbef1ab3c73af3b68eb1ca68adc11b9c5b547d671f95c75480",
+        "duration_sec": 8.84
+      },
+      {
+        "id": "calibration_negative:2035-147960-0005",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-147960-0005",
+        "wav_relative_path": "calibration_negative/2035-147960-0005.wav",
+        "wav_sha256": "bdd1ff8865036f9c55beac39ecc074287f355a935cdc96e3d401d5ad1456910b",
+        "duration_sec": 6.585
+      },
+      {
+        "id": "calibration_negative:2035-147960-0010",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-147960-0010",
+        "wav_relative_path": "calibration_negative/2035-147960-0010.wav",
+        "wav_sha256": "d7617074cd7e561efa4fe2d50997e6b4e5c2f0959167001ad1af3465eafda49f",
+        "duration_sec": 9.585
+      },
+      {
+        "id": "calibration_negative:2035-147961-0021",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-147961-0021",
+        "wav_relative_path": "calibration_negative/2035-147961-0021.wav",
+        "wav_sha256": "908afae331703248bf2879e8f14cd7940671149f28c618c5a4a50ff5ccb3a208",
+        "duration_sec": 10.895
+      },
+      {
+        "id": "calibration_negative:2035-152373-0002",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-152373-0002",
+        "wav_relative_path": "calibration_negative/2035-152373-0002.wav",
+        "wav_sha256": "4e459b615fdfc6d10a3ee1f542c2e4caec855fcdd3dd4577dc59801be8b3ed82",
+        "duration_sec": 9.34
+      },
+      {
+        "id": "calibration_negative:2035-152373-0007",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-152373-0007",
+        "wav_relative_path": "calibration_negative/2035-152373-0007.wav",
+        "wav_sha256": "bc15db0bc9e19a7978c82c5edbeb88acde430fc0564aedd1020734d6b80df837",
+        "duration_sec": 12.94
+      },
+      {
+        "id": "calibration_negative:2035-152373-0010",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-152373-0010",
+        "wav_relative_path": "calibration_negative/2035-152373-0010.wav",
+        "wav_sha256": "2dccf69f0e362458fb179b7293ad94934f37d1128e9fe348a6ec9d5dbf3a0275",
+        "duration_sec": 7.6
+      },
+      {
+        "id": "calibration_negative:2035-152373-0014",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-152373-0014",
+        "wav_relative_path": "calibration_negative/2035-152373-0014.wav",
+        "wav_sha256": "f68fcfd1fa232c98385e775b3c461157e61693e27289e69c820f9a46c11068c8",
+        "duration_sec": 7.35
+      },
+      {
+        "id": "calibration_negative:2035-152373-0016",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-152373-0016",
+        "wav_relative_path": "calibration_negative/2035-152373-0016.wav",
+        "wav_sha256": "13c633ea33c4aa118df0b2347e10e7663f88b6d29438f34e7c54660c91bc2785",
+        "duration_sec": 6.59
+      },
+      {
+        "id": "calibration_negative:2035-152373-0017",
+        "speaker_id": 2035,
+        "gender": "F",
+        "utterance_id": "2035-152373-0017",
+        "wav_relative_path": "calibration_negative/2035-152373-0017.wav",
+        "wav_sha256": "86e089f82df92aaa9ad857d899b1e3b225eab2237a33849a2a3a8e3aed292406",
+        "duration_sec": 7.855
+      },
+      {
+        "id": "calibration_negative:2078-142845-0010",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0010",
+        "wav_relative_path": "calibration_negative/2078-142845-0010.wav",
+        "wav_sha256": "9a87ab1bc4d01f991ef1e924cd1455a568d5c1e0730e169d4800e444049b5b42",
+        "duration_sec": 14.41
+      },
+      {
+        "id": "calibration_negative:2078-142845-0012",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0012",
+        "wav_relative_path": "calibration_negative/2078-142845-0012.wav",
+        "wav_sha256": "215e382ceb8444f3876142c2e9dacdaa1ae9fd94f20e696b2f0f2c6c14039009",
+        "duration_sec": 13.24
+      },
+      {
+        "id": "calibration_negative:2078-142845-0015",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0015",
+        "wav_relative_path": "calibration_negative/2078-142845-0015.wav",
+        "wav_sha256": "ff36285ce46a8e5bec4fde59e888a7dcbf7149da17e8a0a38608e5394e530220",
+        "duration_sec": 9.84
+      },
+      {
+        "id": "calibration_negative:2078-142845-0019",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0019",
+        "wav_relative_path": "calibration_negative/2078-142845-0019.wav",
+        "wav_sha256": "a393048e20670998e027bca6e1f953f5dba69d0c29d8ad6074b1b3c1acc2df19",
+        "duration_sec": 9.405
+      },
+      {
+        "id": "calibration_negative:2078-142845-0027",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0027",
+        "wav_relative_path": "calibration_negative/2078-142845-0027.wav",
+        "wav_sha256": "8d1a4be2ae15af3ba099d362b0c4097b8f02eeedfac3c0a7e7be3708054c9fff",
+        "duration_sec": 8.73
+      },
+      {
+        "id": "calibration_negative:2078-142845-0030",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0030",
+        "wav_relative_path": "calibration_negative/2078-142845-0030.wav",
+        "wav_sha256": "7afcff350e37ead19f34010849a36d3334c1e88d2c7ef1215ded6f98a51668c3",
+        "duration_sec": 12.04
+      },
+      {
+        "id": "calibration_negative:2078-142845-0032",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0032",
+        "wav_relative_path": "calibration_negative/2078-142845-0032.wav",
+        "wav_sha256": "af4f2e5be61b54164a9992ca4ca86f307e1217fe17ad8d717ef898aff230b371",
+        "duration_sec": 12.94
+      },
+      {
+        "id": "calibration_negative:2078-142845-0033",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0033",
+        "wav_relative_path": "calibration_negative/2078-142845-0033.wav",
+        "wav_sha256": "8c0b99f8239296d1855635de04bb35fbc5603ac822ba7859b01205180f18550e",
+        "duration_sec": 11.385
+      },
+      {
+        "id": "calibration_negative:2078-142845-0047",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0047",
+        "wav_relative_path": "calibration_negative/2078-142845-0047.wav",
+        "wav_sha256": "14a8a234d824ec8fca330e86f9624968b2483721898a860f90e6f87fb3ecf3ff",
+        "duration_sec": 11.46
+      },
+      {
+        "id": "calibration_negative:2078-142845-0051",
+        "speaker_id": 2078,
+        "gender": "M",
+        "utterance_id": "2078-142845-0051",
+        "wav_relative_path": "calibration_negative/2078-142845-0051.wav",
+        "wav_sha256": "d5328ddc74649a6b0236f8f22689ddcc59a5f6308e46fe917a467140b2ea223a",
+        "duration_sec": 10.36
+      },
+      {
+        "id": "calibration_negative:2277-149874-0003",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149874-0003",
+        "wav_relative_path": "calibration_negative/2277-149874-0003.wav",
+        "wav_sha256": "5bd3da42e033f0edfa3ffbbebf58f602b760bf952f7031f34e5576729810e196",
+        "duration_sec": 7.7
+      },
+      {
+        "id": "calibration_negative:2277-149874-0005",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149874-0005",
+        "wav_relative_path": "calibration_negative/2277-149874-0005.wav",
+        "wav_sha256": "c1cc9a5c69d24dda772d361a706fd696c30b2facfdf9fa7d28220d5ea7818e32",
+        "duration_sec": 6.37
+      },
+      {
+        "id": "calibration_negative:2277-149874-0014",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149874-0014",
+        "wav_relative_path": "calibration_negative/2277-149874-0014.wav",
+        "wav_sha256": "f356aec55cace05287fd5e473d0fe3bd5a39135b8313e3c2125111553efb5826",
+        "duration_sec": 8.6
+      },
+      {
+        "id": "calibration_negative:2277-149874-0019",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149874-0019",
+        "wav_relative_path": "calibration_negative/2277-149874-0019.wav",
+        "wav_sha256": "69964ba99d64364b05b804b694e745300ba124f39f16ae3295683b9b2715e715",
+        "duration_sec": 8.45
+      },
+      {
+        "id": "calibration_negative:2277-149896-0001",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149896-0001",
+        "wav_relative_path": "calibration_negative/2277-149896-0001.wav",
+        "wav_sha256": "a76980b982c660ac828fdfd931ebe9f764312683b7c52193a0e8b89f1d794180",
+        "duration_sec": 7.145
+      },
+      {
+        "id": "calibration_negative:2277-149897-0007",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149897-0007",
+        "wav_relative_path": "calibration_negative/2277-149897-0007.wav",
+        "wav_sha256": "3a7d2f3d7c90e93bf1e48a6b350e15ab709a3cafd01a1add4d5730fecfee4306",
+        "duration_sec": 7.855
+      },
+      {
+        "id": "calibration_negative:2277-149897-0018",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149897-0018",
+        "wav_relative_path": "calibration_negative/2277-149897-0018.wav",
+        "wav_sha256": "b97899332c8b8e660672e9e9c6c7365d2286cd014f531cd6468c58a56ebf40df",
+        "duration_sec": 6.745
+      },
+      {
+        "id": "calibration_negative:2277-149897-0026",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149897-0026",
+        "wav_relative_path": "calibration_negative/2277-149897-0026.wav",
+        "wav_sha256": "ab60b05776e588114a849108cab36bd903cd5322684ba7e007fd6d3a152e92df",
+        "duration_sec": 6.815
+      },
+      {
+        "id": "calibration_negative:2277-149897-0032",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149897-0032",
+        "wav_relative_path": "calibration_negative/2277-149897-0032.wav",
+        "wav_sha256": "0434c83e3d77b69f4bab718e8604727229b474a89b4be73ee5477327b338444c",
+        "duration_sec": 8.69
+      },
+      {
+        "id": "calibration_negative:2277-149897-0034",
+        "speaker_id": 2277,
+        "gender": "F",
+        "utterance_id": "2277-149897-0034",
+        "wav_relative_path": "calibration_negative/2277-149897-0034.wav",
+        "wav_sha256": "310d397b5616a73b9bb0d866de21932b90ba71d64f59f9b30941ccca32940edf",
+        "duration_sec": 12.16
+      },
+      {
+        "id": "calibration_negative:2412-153947-0003",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153947-0003",
+        "wav_relative_path": "calibration_negative/2412-153947-0003.wav",
+        "wav_sha256": "c6140d7113c0cced36d0ff275842fe9acf3fc1d4329f6a731a16486ed4aa9669",
+        "duration_sec": 9.515
+      },
+      {
+        "id": "calibration_negative:2412-153947-0015",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153947-0015",
+        "wav_relative_path": "calibration_negative/2412-153947-0015.wav",
+        "wav_sha256": "e21ad9b7ef6bab29ae990bf63015eef8256619a5bc1d02647903aaca946f7c7c",
+        "duration_sec": 11.03
+      },
+      {
+        "id": "calibration_negative:2412-153948-0007",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153948-0007",
+        "wav_relative_path": "calibration_negative/2412-153948-0007.wav",
+        "wav_sha256": "07cb1ec17a4885fd3c20863f63350a74fa4a626b1540b528cd861e9de1db8973",
+        "duration_sec": 9.37
+      },
+      {
+        "id": "calibration_negative:2412-153948-0011",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153948-0011",
+        "wav_relative_path": "calibration_negative/2412-153948-0011.wav",
+        "wav_sha256": "fdde747efc4bdc318de3088b8f35cff18a841593eac6341ee1d5247b186b1622",
+        "duration_sec": 9.745062
+      },
+      {
+        "id": "calibration_negative:2412-153948-0013",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153948-0013",
+        "wav_relative_path": "calibration_negative/2412-153948-0013.wav",
+        "wav_sha256": "ab3a81e0f4d1065c11d700225a5d602ec665e15ec4505626c264151872453db8",
+        "duration_sec": 8.54
+      },
+      {
+        "id": "calibration_negative:2412-153954-0003",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153954-0003",
+        "wav_relative_path": "calibration_negative/2412-153954-0003.wav",
+        "wav_sha256": "5a33b9cd6850277975356fd0ab1e384e89efa2d1deb43db96f0d0c84ff233987",
+        "duration_sec": 8.15
+      },
+      {
+        "id": "calibration_negative:2412-153954-0007",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153954-0007",
+        "wav_relative_path": "calibration_negative/2412-153954-0007.wav",
+        "wav_sha256": "ef2faa3c538613442814d129307e22e00f492e38e04c96048d6ca3afcf603ebf",
+        "duration_sec": 8.43
+      },
+      {
+        "id": "calibration_negative:2412-153954-0012",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153954-0012",
+        "wav_relative_path": "calibration_negative/2412-153954-0012.wav",
+        "wav_sha256": "bc4901281474d0b00ce4b3ca660ddcaf5697c7a3c67333e426e423868b188ad1",
+        "duration_sec": 8.12
+      },
+      {
+        "id": "calibration_negative:2412-153954-0015",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153954-0015",
+        "wav_relative_path": "calibration_negative/2412-153954-0015.wav",
+        "wav_sha256": "701b2b5de98a38dedaebf80be93abf867811131f9820e8b0215b430b3543fbc8",
+        "duration_sec": 11.39
+      },
+      {
+        "id": "calibration_negative:2412-153954-0020",
+        "speaker_id": 2412,
+        "gender": "F",
+        "utterance_id": "2412-153954-0020",
+        "wav_relative_path": "calibration_negative/2412-153954-0020.wav",
+        "wav_sha256": "06a23fdc8a51b384063297c3c648e9216e2ff040ebec4b06375dc53805c46d3e",
+        "duration_sec": 7.975
+      },
+      {
+        "id": "calibration_negative:2803-154320-0004",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-154320-0004",
+        "wav_relative_path": "calibration_negative/2803-154320-0004.wav",
+        "wav_sha256": "aab3042af279654c814f8e824a35002d166fba5445e86640a02560bf9d1b7257",
+        "duration_sec": 12.005
+      },
+      {
+        "id": "calibration_negative:2803-154328-0000",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-154328-0000",
+        "wav_relative_path": "calibration_negative/2803-154328-0000.wav",
+        "wav_sha256": "12edfc86eac91e27eb61441455ea82549b2477b7e292ffb2a106b875ae50e411",
+        "duration_sec": 7.93
+      },
+      {
+        "id": "calibration_negative:2803-154328-0009",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-154328-0009",
+        "wav_relative_path": "calibration_negative/2803-154328-0009.wav",
+        "wav_sha256": "7164d8286e05276b5063e50ceb99b2e1ed22b2a538dc64f81a3a5397ed0c17e8",
+        "duration_sec": 8.3
+      },
+      {
+        "id": "calibration_negative:2803-154328-0017",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-154328-0017",
+        "wav_relative_path": "calibration_negative/2803-154328-0017.wav",
+        "wav_sha256": "2aaa93aaee55b49866f6fadda05ffb708cc1281f7214903ceed2a8668fbb1045",
+        "duration_sec": 7.435
+      },
+      {
+        "id": "calibration_negative:2803-154328-0019",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-154328-0019",
+        "wav_relative_path": "calibration_negative/2803-154328-0019.wav",
+        "wav_sha256": "ffb5a50525e6710f96ec15ea4f977d5af5d6aade8b3f2f2ef7914406d3c1bc5c",
+        "duration_sec": 10.18
+      },
+      {
+        "id": "calibration_negative:2803-161169-0003",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-161169-0003",
+        "wav_relative_path": "calibration_negative/2803-161169-0003.wav",
+        "wav_sha256": "a00a5d99f6e5e53ce5d5ff4099bde28b03202ae90547c41a229d6476aa6f4f9a",
+        "duration_sec": 10.14
+      },
+      {
+        "id": "calibration_negative:2803-161169-0004",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-161169-0004",
+        "wav_relative_path": "calibration_negative/2803-161169-0004.wav",
+        "wav_sha256": "42f4f68d91cf8899510facf238dee24ddd51ea9140437fd55f134738fee3b75b",
+        "duration_sec": 11.225
+      },
+      {
+        "id": "calibration_negative:2803-161169-0013",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-161169-0013",
+        "wav_relative_path": "calibration_negative/2803-161169-0013.wav",
+        "wav_sha256": "30cf3d02ad30de9cabeaae3bc23219f6b21daf4098f57fbf387042598912e200",
+        "duration_sec": 11.51
+      },
+      {
+        "id": "calibration_negative:2803-161169-0014",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-161169-0014",
+        "wav_relative_path": "calibration_negative/2803-161169-0014.wav",
+        "wav_sha256": "e6cc6112a8d20763a400f0e4e2866975bc44d2aba3936ab04596d4c8f26de3ae",
+        "duration_sec": 13.6
+      },
+      {
+        "id": "calibration_negative:2803-161169-0017",
+        "speaker_id": 2803,
+        "gender": "M",
+        "utterance_id": "2803-161169-0017",
+        "wav_relative_path": "calibration_negative/2803-161169-0017.wav",
+        "wav_sha256": "faf4edb00b04ba25b3837dca3269da1dfcb8c4a0d03023f9797e5e88e00a7753",
+        "duration_sec": 8.01
+      },
+      {
+        "id": "calibration_negative:2902-9006-0002",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9006-0002",
+        "wav_relative_path": "calibration_negative/2902-9006-0002.wav",
+        "wav_sha256": "f9676861cae41fe12c110c53de0508457d63b3bc68f0a2580e087f2daaafddb3",
+        "duration_sec": 11.875
+      },
+      {
+        "id": "calibration_negative:2902-9006-0003",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9006-0003",
+        "wav_relative_path": "calibration_negative/2902-9006-0003.wav",
+        "wav_sha256": "915e01a0e81c8c2af4c5f6383263cfbc936dfa701fc2ab5d77f16ff1324a9285",
+        "duration_sec": 14.8
+      },
+      {
+        "id": "calibration_negative:2902-9006-0008",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9006-0008",
+        "wav_relative_path": "calibration_negative/2902-9006-0008.wav",
+        "wav_sha256": "4c73d2287d687b84076169202788c7d1b5c632b69bfcbb4ff4a5d689fba06837",
+        "duration_sec": 11.08
+      },
+      {
+        "id": "calibration_negative:2902-9006-0012",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9006-0012",
+        "wav_relative_path": "calibration_negative/2902-9006-0012.wav",
+        "wav_sha256": "fb1a4ce3515c695554424e43aca2589ccb9d36cf78208e16cb4e43dbca6cb658",
+        "duration_sec": 6.42
+      },
+      {
+        "id": "calibration_negative:2902-9006-0019",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9006-0019",
+        "wav_relative_path": "calibration_negative/2902-9006-0019.wav",
+        "wav_sha256": "7ef5c79863678cce2ad6b25bf2633db62cbfd3af046e1b5acccaf1c35d57b845",
+        "duration_sec": 14.23
+      },
+      {
+        "id": "calibration_negative:2902-9008-0000",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9008-0000",
+        "wav_relative_path": "calibration_negative/2902-9008-0000.wav",
+        "wav_sha256": "b3442b61ac1fbc1b1b9c6eb0f7f13293430cc063310a3165fb222d7f576c2598",
+        "duration_sec": 11.72
+      },
+      {
+        "id": "calibration_negative:2902-9008-0010",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9008-0010",
+        "wav_relative_path": "calibration_negative/2902-9008-0010.wav",
+        "wav_sha256": "c28b2e69e26e374c8cf1917d4b5396f8f741f62b338db00800bfb3e71f7e90f0",
+        "duration_sec": 8.02
+      },
+      {
+        "id": "calibration_negative:2902-9008-0012",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9008-0012",
+        "wav_relative_path": "calibration_negative/2902-9008-0012.wav",
+        "wav_sha256": "bd0a727f9b2340298b1c0df27c185b5391d48ac1a01dfb7866bf19a52c2e1689",
+        "duration_sec": 6.825
+      },
+      {
+        "id": "calibration_negative:2902-9008-0013",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9008-0013",
+        "wav_relative_path": "calibration_negative/2902-9008-0013.wav",
+        "wav_sha256": "b43d7bec82af226d44a4dda73d16bff66d4ba411a2e50a97edfdeb87434655e2",
+        "duration_sec": 11.775
+      },
+      {
+        "id": "calibration_negative:2902-9008-0014",
+        "speaker_id": 2902,
+        "gender": "M",
+        "utterance_id": "2902-9008-0014",
+        "wav_relative_path": "calibration_negative/2902-9008-0014.wav",
+        "wav_sha256": "6c547c5bfe69cf250a43386553d3e9d7dfbfaff62edb02c178287688ca6c4e8a",
+        "duration_sec": 13.49
+      },
+      {
+        "id": "calibration_negative:3000-15664-0002",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0002",
+        "wav_relative_path": "calibration_negative/3000-15664-0002.wav",
+        "wav_sha256": "0eb47d36cdc970051c81106a08bbdba3b812609b3ba68d70da357b0194505204",
+        "duration_sec": 7.17
+      },
+      {
+        "id": "calibration_negative:3000-15664-0011",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0011",
+        "wav_relative_path": "calibration_negative/3000-15664-0011.wav",
+        "wav_sha256": "b52d242d66d909fb768c6b056c808e5e71c9407aae4c31455601d9c4a183af59",
+        "duration_sec": 10.73
+      },
+      {
+        "id": "calibration_negative:3000-15664-0014",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0014",
+        "wav_relative_path": "calibration_negative/3000-15664-0014.wav",
+        "wav_sha256": "75c7e62ca8cf233e2d236a2415c9f1410941a82f5b0c21dfad15575b9363afd3",
+        "duration_sec": 7.205
+      },
+      {
+        "id": "calibration_negative:3000-15664-0017",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0017",
+        "wav_relative_path": "calibration_negative/3000-15664-0017.wav",
+        "wav_sha256": "6543b5dbb6b1f9a930e4343c086f1c8741926ac9b98d46388a42f673b5820a3b",
+        "duration_sec": 14.085
+      },
+      {
+        "id": "calibration_negative:3000-15664-0028",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0028",
+        "wav_relative_path": "calibration_negative/3000-15664-0028.wav",
+        "wav_sha256": "d16fe901290fe6879b26e509b65ab21f5858d5f909e084a9b55003a2a4951caf",
+        "duration_sec": 6.48
+      },
+      {
+        "id": "calibration_negative:3000-15664-0032",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0032",
+        "wav_relative_path": "calibration_negative/3000-15664-0032.wav",
+        "wav_sha256": "098ac3087d6ae1b8a81c71f468a0d6d1d342d58f3f4d8be12cf16d803b6f9dda",
+        "duration_sec": 10.9
+      },
+      {
+        "id": "calibration_negative:3000-15664-0037",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0037",
+        "wav_relative_path": "calibration_negative/3000-15664-0037.wav",
+        "wav_sha256": "ec9c812ad46cb931da66e4b3dd376a9a54f9aef59c601713c8de89723b44a2c7",
+        "duration_sec": 10.07
+      },
+      {
+        "id": "calibration_negative:3000-15664-0040",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0040",
+        "wav_relative_path": "calibration_negative/3000-15664-0040.wav",
+        "wav_sha256": "9dfd23b0504e88b1ed289064dc5148b4bc9d1199c822346d00536e06cb874c78",
+        "duration_sec": 10.265
+      },
+      {
+        "id": "calibration_negative:3000-15664-0043",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0043",
+        "wav_relative_path": "calibration_negative/3000-15664-0043.wav",
+        "wav_sha256": "505304c11296f8578e62a53871472d6b6a32d6dd7632df2bea58c693cf07b3e2",
+        "duration_sec": 9.92
+      },
+      {
+        "id": "calibration_negative:3000-15664-0045",
+        "speaker_id": 3000,
+        "gender": "M",
+        "utterance_id": "3000-15664-0045",
+        "wav_relative_path": "calibration_negative/3000-15664-0045.wav",
+        "wav_sha256": "d981c04f0dce4cb4fcdb09208bcc69f0e68c96bd3ceb7f8669db5e18279c03e6",
+        "duration_sec": 12.84
+      },
+      {
+        "id": "calibration_negative:3081-166546-0011",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0011",
+        "wav_relative_path": "calibration_negative/3081-166546-0011.wav",
+        "wav_sha256": "9ace5b79319f9acd6ef0cd7e0b17e3b062c3b508b5499828170760f512f80499",
+        "duration_sec": 6.21
+      },
+      {
+        "id": "calibration_negative:3081-166546-0026",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0026",
+        "wav_relative_path": "calibration_negative/3081-166546-0026.wav",
+        "wav_sha256": "13efef530ddc9b55bf3d7c46c93c2a542d7b12e885099c06e896d66c4531068f",
+        "duration_sec": 9.81
+      },
+      {
+        "id": "calibration_negative:3081-166546-0030",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0030",
+        "wav_relative_path": "calibration_negative/3081-166546-0030.wav",
+        "wav_sha256": "4b251fbd9cbad1b0b4d00600e62e1b75a6cd03312e8654aa4143ce131a118d49",
+        "duration_sec": 13.985
+      },
+      {
+        "id": "calibration_negative:3081-166546-0067",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0067",
+        "wav_relative_path": "calibration_negative/3081-166546-0067.wav",
+        "wav_sha256": "e3977414ccaf0d06cd6f89afc14191034ac62fd5d427c4543f479889dd0ead44",
+        "duration_sec": 7.955
+      },
+      {
+        "id": "calibration_negative:3081-166546-0070",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0070",
+        "wav_relative_path": "calibration_negative/3081-166546-0070.wav",
+        "wav_sha256": "6a49f033696e230042a9d26b729c3f196795d6c58c8dc34ff43b967ea2d681a9",
+        "duration_sec": 11.735
+      },
+      {
+        "id": "calibration_negative:3081-166546-0071",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0071",
+        "wav_relative_path": "calibration_negative/3081-166546-0071.wav",
+        "wav_sha256": "8dc84884218691e98a90a06db8e1e4751902ffb4072c28babad52a957055452f",
+        "duration_sec": 6.345
+      },
+      {
+        "id": "calibration_negative:3081-166546-0074",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0074",
+        "wav_relative_path": "calibration_negative/3081-166546-0074.wav",
+        "wav_sha256": "4ebbc9b50a248b5d7749258fd5177d99cd32de45813d06520fe478c453c59ce2",
+        "duration_sec": 11.12
+      },
+      {
+        "id": "calibration_negative:3081-166546-0077",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0077",
+        "wav_relative_path": "calibration_negative/3081-166546-0077.wav",
+        "wav_sha256": "77316ec2ef98bc570e24473ed04ca4382c8852e44bf3005df91ae56fd9a0596e",
+        "duration_sec": 10.425
+      },
+      {
+        "id": "calibration_negative:3081-166546-0079",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0079",
+        "wav_relative_path": "calibration_negative/3081-166546-0079.wav",
+        "wav_sha256": "2baa6c97f6487745335c70db0e8538149865add4c46d15f7f65e27a65c588fe2",
+        "duration_sec": 8.255
+      },
+      {
+        "id": "calibration_negative:3081-166546-0082",
+        "speaker_id": 3081,
+        "gender": "F",
+        "utterance_id": "3081-166546-0082",
+        "wav_relative_path": "calibration_negative/3081-166546-0082.wav",
+        "wav_sha256": "46066436a342dbf21ef23af2ef7a7bce3f8984f5290685fef307eca814bca046",
+        "duration_sec": 7.66
+      },
+      {
+        "id": "calibration_negative:3536-23268-0016",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-23268-0016",
+        "wav_relative_path": "calibration_negative/3536-23268-0016.wav",
+        "wav_sha256": "3def8e09a7219ad7d4f24d4b6acdbd3ef25a3aa011526dc609c9a219171c1360",
+        "duration_sec": 11.32
+      },
+      {
+        "id": "calibration_negative:3536-23268-0020",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-23268-0020",
+        "wav_relative_path": "calibration_negative/3536-23268-0020.wav",
+        "wav_sha256": "7c2a267b5367919acc5a6702660efe8839e1c48d7f83ce5dbdc0d02ab58c8189",
+        "duration_sec": 10.27
+      },
+      {
+        "id": "calibration_negative:3536-23268-0028",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-23268-0028",
+        "wav_relative_path": "calibration_negative/3536-23268-0028.wav",
+        "wav_sha256": "fad2bde0dd2ac230b41172fbdd739011b1357afee7c5caebc4e2857b08201ef8",
+        "duration_sec": 8.345
+      },
+      {
+        "id": "calibration_negative:3536-23268-0029",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-23268-0029",
+        "wav_relative_path": "calibration_negative/3536-23268-0029.wav",
+        "wav_sha256": "99d7b745522f1624de4977fc66d2ed01140789217d5acda54c53d8edc39e662e",
+        "duration_sec": 7.455
+      },
+      {
+        "id": "calibration_negative:3536-23268-0030",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-23268-0030",
+        "wav_relative_path": "calibration_negative/3536-23268-0030.wav",
+        "wav_sha256": "8db49ae9fdce0c38f0c60176d0a652306efb5427beaf8d769d7fb8a9afff400e",
+        "duration_sec": 8.475
+      },
+      {
+        "id": "calibration_negative:3536-8226-0000",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-8226-0000",
+        "wav_relative_path": "calibration_negative/3536-8226-0000.wav",
+        "wav_sha256": "abebde5cbae62d6e1232da703763e6720c7bf92a8fd1832d7488460375756527",
+        "duration_sec": 10.755
+      },
+      {
+        "id": "calibration_negative:3536-8226-0002",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-8226-0002",
+        "wav_relative_path": "calibration_negative/3536-8226-0002.wav",
+        "wav_sha256": "22592b9abcb9d8775664c580edf8b955f836ca54177601042a88be8da1c7975b",
+        "duration_sec": 9.45
+      },
+      {
+        "id": "calibration_negative:3536-8226-0005",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-8226-0005",
+        "wav_relative_path": "calibration_negative/3536-8226-0005.wav",
+        "wav_sha256": "c3fd7f1d9a72f047bb1f44436e84aeab2b18c1fbf51a3c00f49bcdecc2124138",
+        "duration_sec": 12.115
+      },
+      {
+        "id": "calibration_negative:3536-8226-0020",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-8226-0020",
+        "wav_relative_path": "calibration_negative/3536-8226-0020.wav",
+        "wav_sha256": "f96d8b6617390c8404fe634ca3a0be5af2a8c4712a62cb2ade9a345d3db7d1e1",
+        "duration_sec": 6.615
+      },
+      {
+        "id": "calibration_negative:3536-8226-0024",
+        "speaker_id": 3536,
+        "gender": "F",
+        "utterance_id": "3536-8226-0024",
+        "wav_relative_path": "calibration_negative/3536-8226-0024.wav",
+        "wav_sha256": "d6d0b23ece4e40f7fa8c5c189a939ff6416a835a1137a4bde29a0841b2c6ef2c",
+        "duration_sec": 6.425
+      },
+      {
+        "id": "calibration_negative:3752-4943-0003",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4943-0003",
+        "wav_relative_path": "calibration_negative/3752-4943-0003.wav",
+        "wav_sha256": "3d10434438bedf5cf09e87431a8ce152cea814bfaaa83046c30964c691d6079b",
+        "duration_sec": 6.25
+      },
+      {
+        "id": "calibration_negative:3752-4944-0017",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0017",
+        "wav_relative_path": "calibration_negative/3752-4944-0017.wav",
+        "wav_sha256": "be1da490d5586ca8755429ef5ec20ff07d464027735a68b79eacce2abed40ac3",
+        "duration_sec": 7.045
+      },
+      {
+        "id": "calibration_negative:3752-4944-0018",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0018",
+        "wav_relative_path": "calibration_negative/3752-4944-0018.wav",
+        "wav_sha256": "20ec474998349c80c4cde33d712e54c96f5e5c4e6d1fcdbf4ced379bf00aecd9",
+        "duration_sec": 7.375
+      },
+      {
+        "id": "calibration_negative:3752-4944-0020",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0020",
+        "wav_relative_path": "calibration_negative/3752-4944-0020.wav",
+        "wav_sha256": "dde6e58adfa78cdd801d8363a3820759adaefb94407801f501df202338456bec",
+        "duration_sec": 13.485
+      },
+      {
+        "id": "calibration_negative:3752-4944-0031",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0031",
+        "wav_relative_path": "calibration_negative/3752-4944-0031.wav",
+        "wav_sha256": "3a9ba3f477e88d5e226a83be65c14a480717e78e6c640265db16530800de065d",
+        "duration_sec": 8.65
+      },
+      {
+        "id": "calibration_negative:3752-4944-0036",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0036",
+        "wav_relative_path": "calibration_negative/3752-4944-0036.wav",
+        "wav_sha256": "99b6699a833af9e263da9ae5cd64efc172cd16e669fb45d3a189b314a11341fd",
+        "duration_sec": 6.85
+      },
+      {
+        "id": "calibration_negative:3752-4944-0053",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0053",
+        "wav_relative_path": "calibration_negative/3752-4944-0053.wav",
+        "wav_sha256": "c01a5d0802e3a12c496002226c704c6e3c68fb5755c67bd5981be74595a3838b",
+        "duration_sec": 8.795
+      },
+      {
+        "id": "calibration_negative:3752-4944-0064",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0064",
+        "wav_relative_path": "calibration_negative/3752-4944-0064.wav",
+        "wav_sha256": "82ff5bc18d743dfa17eee7d97b45c773537138b16b4864c2c59e2fbef978bd50",
+        "duration_sec": 6.805
+      },
+      {
+        "id": "calibration_negative:3752-4944-0066",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0066",
+        "wav_relative_path": "calibration_negative/3752-4944-0066.wav",
+        "wav_sha256": "392120e509681327b9e42999663630dbbb7f0de2bc73e557ab14fa387fdf957d",
+        "duration_sec": 7.125
+      },
+      {
+        "id": "calibration_negative:3752-4944-0068",
+        "speaker_id": 3752,
+        "gender": "M",
+        "utterance_id": "3752-4944-0068",
+        "wav_relative_path": "calibration_negative/3752-4944-0068.wav",
+        "wav_sha256": "776c54386bc1a6c920dd46ccfac645103a2cde9bd16015c339b20293027f8364",
+        "duration_sec": 14.755
+      },
+      {
+        "id": "calibration_negative:5338-24615-0000",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-24615-0000",
+        "wav_relative_path": "calibration_negative/5338-24615-0000.wav",
+        "wav_sha256": "b66d1168502f38ab4839481d6ab5589525ff0569a258e637e3c568031eeb2985",
+        "duration_sec": 10.025
+      },
+      {
+        "id": "calibration_negative:5338-24615-0001",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-24615-0001",
+        "wav_relative_path": "calibration_negative/5338-24615-0001.wav",
+        "wav_sha256": "50ea7a89686c00e15c7df816e522671b55208e341c5c50e302d7d3f809c64c69",
+        "duration_sec": 7.605
+      },
+      {
+        "id": "calibration_negative:5338-24615-0014",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-24615-0014",
+        "wav_relative_path": "calibration_negative/5338-24615-0014.wav",
+        "wav_sha256": "b89c9c21eea64b9d357cc52438300acbc3e8925dfa5b8ae56bd284de98e5d254",
+        "duration_sec": 12.295
+      },
+      {
+        "id": "calibration_negative:5338-24640-0001",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-24640-0001",
+        "wav_relative_path": "calibration_negative/5338-24640-0001.wav",
+        "wav_sha256": "2b15b2b936ec809bf6b0a341357f1615a0554656f2ce8959366a303061784598",
+        "duration_sec": 11.26
+      },
+      {
+        "id": "calibration_negative:5338-24640-0009",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-24640-0009",
+        "wav_relative_path": "calibration_negative/5338-24640-0009.wav",
+        "wav_sha256": "c29a4f849af651fa3426581d05965fa8ca642d134d375cd469bb22dc9e04cb60",
+        "duration_sec": 12.125
+      },
+      {
+        "id": "calibration_negative:5338-284437-0001",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-284437-0001",
+        "wav_relative_path": "calibration_negative/5338-284437-0001.wav",
+        "wav_sha256": "4701fe392b3833d8265604ea26aef31b202aa79a32a2629486424e74755ca1cd",
+        "duration_sec": 9.05
+      },
+      {
+        "id": "calibration_negative:5338-284437-0018",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-284437-0018",
+        "wav_relative_path": "calibration_negative/5338-284437-0018.wav",
+        "wav_sha256": "b6074f0e707efe13619fddc4b4a6936fdb22dc4b1b331bfcce91caba0a9a4bd4",
+        "duration_sec": 7.96
+      },
+      {
+        "id": "calibration_negative:5338-284437-0029",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-284437-0029",
+        "wav_relative_path": "calibration_negative/5338-284437-0029.wav",
+        "wav_sha256": "3964541c85cf4460113903fb981619ec505713a278b1e1c0ea7ac184b1ee3a11",
+        "duration_sec": 7.58
+      },
+      {
+        "id": "calibration_negative:5338-284437-0031",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-284437-0031",
+        "wav_relative_path": "calibration_negative/5338-284437-0031.wav",
+        "wav_sha256": "3f7fadb46b304f916f7388b8befb96d63792925ee5a31bd585900745777ad85e",
+        "duration_sec": 7.75
+      },
+      {
+        "id": "calibration_negative:5338-284437-0032",
+        "speaker_id": 5338,
+        "gender": "F",
+        "utterance_id": "5338-284437-0032",
+        "wav_relative_path": "calibration_negative/5338-284437-0032.wav",
+        "wav_sha256": "72bef311940dfb7015fb3db7a265fe28cd3e12bdc81814e90df059fc3bb91afe",
+        "duration_sec": 9.275
+      },
+      {
+        "id": "calibration_negative:5536-43358-0005",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43358-0005",
+        "wav_relative_path": "calibration_negative/5536-43358-0005.wav",
+        "wav_sha256": "7edb1d49ae8ce2a2145e90b428a7aefeb2e1dc71e266fd8fb5681683ebcd5015",
+        "duration_sec": 14.065
+      },
+      {
+        "id": "calibration_negative:5536-43358-0009",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43358-0009",
+        "wav_relative_path": "calibration_negative/5536-43358-0009.wav",
+        "wav_sha256": "058272933e7ac7b0ded606662b76e0811d48303b82daf6e0d47e81f9d68e092f",
+        "duration_sec": 8.065
+      },
+      {
+        "id": "calibration_negative:5536-43358-0017",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43358-0017",
+        "wav_relative_path": "calibration_negative/5536-43358-0017.wav",
+        "wav_sha256": "73c5bd303a00c9a7b731837c2cbc028a1047f5a57ab0da0ccca4aa40d815c293",
+        "duration_sec": 13.805
+      },
+      {
+        "id": "calibration_negative:5536-43358-0018",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43358-0018",
+        "wav_relative_path": "calibration_negative/5536-43358-0018.wav",
+        "wav_sha256": "e4412614527e257b21b7ac4130c44adc9e394037405021fc0ab77cd92d1f5e24",
+        "duration_sec": 12.065
+      },
+      {
+        "id": "calibration_negative:5536-43359-0002",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43359-0002",
+        "wav_relative_path": "calibration_negative/5536-43359-0002.wav",
+        "wav_sha256": "ae55ae2b56aa0196dd21baab844112f82ccaa9a1f97704f67ffda3c982656b1e",
+        "duration_sec": 11.04
+      },
+      {
+        "id": "calibration_negative:5536-43359-0003",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43359-0003",
+        "wav_relative_path": "calibration_negative/5536-43359-0003.wav",
+        "wav_sha256": "070a85f0497b6c164dbc34fd08adff678bd96102b0fe50541cb5104cfcc21e99",
+        "duration_sec": 12.265
+      },
+      {
+        "id": "calibration_negative:5536-43363-0013",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43363-0013",
+        "wav_relative_path": "calibration_negative/5536-43363-0013.wav",
+        "wav_sha256": "f0137148563c498dff17afc0bf7da907ec568e6f05a523bd0b3c3b05a64bd429",
+        "duration_sec": 7.425
+      },
+      {
+        "id": "calibration_negative:5536-43363-0014",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43363-0014",
+        "wav_relative_path": "calibration_negative/5536-43363-0014.wav",
+        "wav_sha256": "85bf0822995205511cfddf26b12467ce3bf715f4f30bb4daa80d3500aeed98d7",
+        "duration_sec": 11.345
+      },
+      {
+        "id": "calibration_negative:5536-43363-0016",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43363-0016",
+        "wav_relative_path": "calibration_negative/5536-43363-0016.wav",
+        "wav_sha256": "7d3d4c1c4761c5368aa981be5a2f915e02994dc69f3d5b04a2fed8f175fb6b53",
+        "duration_sec": 6.825
+      },
+      {
+        "id": "calibration_negative:5536-43363-0017",
+        "speaker_id": 5536,
+        "gender": "M",
+        "utterance_id": "5536-43363-0017",
+        "wav_relative_path": "calibration_negative/5536-43363-0017.wav",
+        "wav_sha256": "29aa5c0594dc2419495449ebc664896c0c7b519836317f6cea2cb55009302885",
+        "duration_sec": 9.195
+      },
+      {
+        "id": "calibration_negative:5895-34615-0012",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34615-0012",
+        "wav_relative_path": "calibration_negative/5895-34615-0012.wav",
+        "wav_sha256": "968b5e535a621b1f11df1dbe3955c4964fbf87d90a101e2c87710f31e55d76d4",
+        "duration_sec": 10.335
+      },
+      {
+        "id": "calibration_negative:5895-34615-0015",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34615-0015",
+        "wav_relative_path": "calibration_negative/5895-34615-0015.wav",
+        "wav_sha256": "a4fcd2c71f55b9b524678e7bcd7b5e63394f4256523414b81d7c5f6e2cde6d66",
+        "duration_sec": 8.745
+      },
+      {
+        "id": "calibration_negative:5895-34615-0017",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34615-0017",
+        "wav_relative_path": "calibration_negative/5895-34615-0017.wav",
+        "wav_sha256": "ff1df60feb8968442f7813fa0503fda5af8ffc1749147e3ac4bd00abaca0fcc5",
+        "duration_sec": 7.36
+      },
+      {
+        "id": "calibration_negative:5895-34622-0013",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34622-0013",
+        "wav_relative_path": "calibration_negative/5895-34622-0013.wav",
+        "wav_sha256": "1e7e1d85147705282de99853585a86013164fff11ebac54a2441051e1f9822ee",
+        "duration_sec": 14.325
+      },
+      {
+        "id": "calibration_negative:5895-34622-0019",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34622-0019",
+        "wav_relative_path": "calibration_negative/5895-34622-0019.wav",
+        "wav_sha256": "9de159b29d0078ef7c39352e5743338d858f69eec71080537ea9abc272154e75",
+        "duration_sec": 8.455
+      },
+      {
+        "id": "calibration_negative:5895-34629-0007",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34629-0007",
+        "wav_relative_path": "calibration_negative/5895-34629-0007.wav",
+        "wav_sha256": "f89897ea1fcbdb91df32def33962d02c1bfb413370ee59789fe93c246a6e94b0",
+        "duration_sec": 8.195
+      },
+      {
+        "id": "calibration_negative:5895-34629-0021",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34629-0021",
+        "wav_relative_path": "calibration_negative/5895-34629-0021.wav",
+        "wav_sha256": "82c0344e442ff44862f017c03a3391e61e561c42cbcf8ab99d1a453bef413492",
+        "duration_sec": 8.37
+      },
+      {
+        "id": "calibration_negative:5895-34629-0022",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34629-0022",
+        "wav_relative_path": "calibration_negative/5895-34629-0022.wav",
+        "wav_sha256": "7b8f6f313be6db164e05d6e1d431561b01eef074ee0a84040f7b2067c1a1de2b",
+        "duration_sec": 6.04
+      },
+      {
+        "id": "calibration_negative:5895-34629-0027",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34629-0027",
+        "wav_relative_path": "calibration_negative/5895-34629-0027.wav",
+        "wav_sha256": "05bb7becfd9293d72e71a5c030be2c39a4f21cff15ca11e036adb07e3b4476a5",
+        "duration_sec": 7.1
+      },
+      {
+        "id": "calibration_negative:5895-34629-0033",
+        "speaker_id": 5895,
+        "gender": "F",
+        "utterance_id": "5895-34629-0033",
+        "wav_relative_path": "calibration_negative/5895-34629-0033.wav",
+        "wav_sha256": "11f623db15126b89305fe6717d92fe124e2e326cda2dbdc6bae60a86edfc15c2",
+        "duration_sec": 7.73
+      }
+    ],
+    "validation": [
+      {
+        "id": "calibration_negative:84-121123-0003",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121123-0003",
+        "wav_relative_path": "calibration_negative/84-121123-0003.wav",
+        "wav_sha256": "f1dc0a56465a186e5e71adb0284759f137a306f17c2a38c67e11107a4148a7a3",
+        "duration_sec": 6.8
+      },
+      {
+        "id": "calibration_negative:84-121123-0024",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121123-0024",
+        "wav_relative_path": "calibration_negative/84-121123-0024.wav",
+        "wav_sha256": "29fbd4c6c47a192079e69d592a0d2cf0ba3b9a2cd23a7501cc01de856c8add84",
+        "duration_sec": 10.38
+      },
+      {
+        "id": "calibration_negative:84-121550-0007",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0007",
+        "wav_relative_path": "calibration_negative/84-121550-0007.wav",
+        "wav_sha256": "a55e4c06a54fcf814c60ec4cf6774ddf622bbb3901209548dabf8f7b9ceb1499",
+        "duration_sec": 9.525
+      },
+      {
+        "id": "calibration_negative:84-121550-0008",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0008",
+        "wav_relative_path": "calibration_negative/84-121550-0008.wav",
+        "wav_sha256": "a276a4db64b00467559ae04a19af04bd1fe452f0ae886370e2f3ed9a444eb5c2",
+        "duration_sec": 8.445
+      },
+      {
+        "id": "calibration_negative:84-121550-0012",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0012",
+        "wav_relative_path": "calibration_negative/84-121550-0012.wav",
+        "wav_sha256": "4ff2d8cec1952b3289d924d9ac8e8cd3ba1d12af30b2b4df0c3f72f189f14db3",
+        "duration_sec": 9.24
+      },
+      {
+        "id": "calibration_negative:84-121550-0016",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0016",
+        "wav_relative_path": "calibration_negative/84-121550-0016.wav",
+        "wav_sha256": "0b738ed07fe88022bdec4087e6b4bfe313b3d4c949cb5a044c5c4e43f076d618",
+        "duration_sec": 8.955
+      },
+      {
+        "id": "calibration_negative:84-121550-0018",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0018",
+        "wav_relative_path": "calibration_negative/84-121550-0018.wav",
+        "wav_sha256": "45e6411b847874cdd7f0dbe15ff72b3db1fc29cb6bbd709bb65ccdf20e550186",
+        "duration_sec": 9.46
+      },
+      {
+        "id": "calibration_negative:84-121550-0021",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0021",
+        "wav_relative_path": "calibration_negative/84-121550-0021.wav",
+        "wav_sha256": "7904ef9a03ea2153a44e96fd3ba02db1f5427341eeae1d76f177c6f1d5ce0d81",
+        "duration_sec": 8.71
+      },
+      {
+        "id": "calibration_negative:84-121550-0022",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0022",
+        "wav_relative_path": "calibration_negative/84-121550-0022.wav",
+        "wav_sha256": "7c402bd528f7a61096f223abf09e7464515430cfd6326f5117f7ed4c9b2a032c",
+        "duration_sec": 7.65
+      },
+      {
+        "id": "calibration_negative:84-121550-0025",
+        "speaker_id": 84,
+        "gender": "F",
+        "utterance_id": "84-121550-0025",
+        "wav_relative_path": "calibration_negative/84-121550-0025.wav",
+        "wav_sha256": "97b2305cbb95f4a04d3c4930186437f2ec591f8e1b52f682ff85d44de24b33c9",
+        "duration_sec": 9.84
+      },
+      {
+        "id": "calibration_negative:251-118436-0008",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-118436-0008",
+        "wav_relative_path": "calibration_negative/251-118436-0008.wav",
+        "wav_sha256": "8d9dece6078ce2c175814b75bd1a6b354f18456e205842a709efa69f70834d36",
+        "duration_sec": 6.23
+      },
+      {
+        "id": "calibration_negative:251-118436-0009",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-118436-0009",
+        "wav_relative_path": "calibration_negative/251-118436-0009.wav",
+        "wav_sha256": "36f9a6d4da8ab766e1c3b468bd63c034978c6536d0ae1c64b13b4575d805ce21",
+        "duration_sec": 8.955
+      },
+      {
+        "id": "calibration_negative:251-118436-0012",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-118436-0012",
+        "wav_relative_path": "calibration_negative/251-118436-0012.wav",
+        "wav_sha256": "7679acd15709e9578dbce10ef435f4f3ca9f94a0ed354a11f35ae5608bbd92f1",
+        "duration_sec": 11.105
+      },
+      {
+        "id": "calibration_negative:251-118436-0013",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-118436-0013",
+        "wav_relative_path": "calibration_negative/251-118436-0013.wav",
+        "wav_sha256": "2370afd6d328ccd1bd3a897ef30a5171738f461c2ce0083a18a5c26a26caedcc",
+        "duration_sec": 8.225
+      },
+      {
+        "id": "calibration_negative:251-118436-0016",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-118436-0016",
+        "wav_relative_path": "calibration_negative/251-118436-0016.wav",
+        "wav_sha256": "5e07f419b5e7836389ddf84861f1c0324915718e32c4c62d5da6cbf553105439",
+        "duration_sec": 8.97
+      },
+      {
+        "id": "calibration_negative:251-136532-0000",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-136532-0000",
+        "wav_relative_path": "calibration_negative/251-136532-0000.wav",
+        "wav_sha256": "a42b44b8b9a78c553ec742cd1332a69ccbf93770522dbd1ea3b209a939f25d0b",
+        "duration_sec": 9.81
+      },
+      {
+        "id": "calibration_negative:251-136532-0016",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-136532-0016",
+        "wav_relative_path": "calibration_negative/251-136532-0016.wav",
+        "wav_sha256": "9c8f27844910c398db85e3ac072f0fe9b22fca194ecbdf6e482591b2e7e22d42",
+        "duration_sec": 9.255
+      },
+      {
+        "id": "calibration_negative:251-137823-0004",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-137823-0004",
+        "wav_relative_path": "calibration_negative/251-137823-0004.wav",
+        "wav_sha256": "193502190eb8782120a2c33c4ad625fb11a86c9b4a27c4b68b8b55ac3124e6fd",
+        "duration_sec": 10.985062
+      },
+      {
+        "id": "calibration_negative:251-137823-0010",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-137823-0010",
+        "wav_relative_path": "calibration_negative/251-137823-0010.wav",
+        "wav_sha256": "f345c3a16344f46f67d2d51c1eacd140f16f4f0056a6d47575308db48522b152",
+        "duration_sec": 7.955
+      },
+      {
+        "id": "calibration_negative:251-137823-0018",
+        "speaker_id": 251,
+        "gender": "M",
+        "utterance_id": "251-137823-0018",
+        "wav_relative_path": "calibration_negative/251-137823-0018.wav",
+        "wav_sha256": "fda623e896bc498e4dee5074b81d8170ad40c24289983f2b5084ebbb1387189b",
+        "duration_sec": 7.505
+      },
+      {
+        "id": "calibration_negative:2428-83699-0000",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83699-0000",
+        "wav_relative_path": "calibration_negative/2428-83699-0000.wav",
+        "wav_sha256": "506867feb7aa8c3540f1c557b2320e6cc3fde085228c240d89c4e4ba2ddd8e37",
+        "duration_sec": 13.305
+      },
+      {
+        "id": "calibration_negative:2428-83699-0008",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83699-0008",
+        "wav_relative_path": "calibration_negative/2428-83699-0008.wav",
+        "wav_sha256": "5a2fb6033545d61f88f9f7ea2ac3b5ba653972f7310b02fff83b363a8bfce634",
+        "duration_sec": 10.38
+      },
+      {
+        "id": "calibration_negative:2428-83699-0029",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83699-0029",
+        "wav_relative_path": "calibration_negative/2428-83699-0029.wav",
+        "wav_sha256": "1c6be1ac1d76a3f27fbb579f6c1cdaac0516dca098fa3d199d36fd49dffe78ba",
+        "duration_sec": 6.295
+      },
+      {
+        "id": "calibration_negative:2428-83705-0011",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0011",
+        "wav_relative_path": "calibration_negative/2428-83705-0011.wav",
+        "wav_sha256": "47547177789bec0e1ee90177f85608ad2ddecbc0b5f595e19b888e47c293cd29",
+        "duration_sec": 6.115
+      },
+      {
+        "id": "calibration_negative:2428-83705-0012",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0012",
+        "wav_relative_path": "calibration_negative/2428-83705-0012.wav",
+        "wav_sha256": "cd183c57f05d894cec9ca79713d0cc39b171e849a536a5ab1ec5c9ee6d0b5b90",
+        "duration_sec": 8.89
+      },
+      {
+        "id": "calibration_negative:2428-83705-0015",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0015",
+        "wav_relative_path": "calibration_negative/2428-83705-0015.wav",
+        "wav_sha256": "a0dfd69ccf8f17dc68be4875dc00fbc73fc51802d957edb5162b246e98fa79cf",
+        "duration_sec": 10.985
+      },
+      {
+        "id": "calibration_negative:2428-83705-0025",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0025",
+        "wav_relative_path": "calibration_negative/2428-83705-0025.wav",
+        "wav_sha256": "ef641596103063c9f71ae89d51e06724b439e89ede8417aeb130274306f32fbd",
+        "duration_sec": 9.845
+      },
+      {
+        "id": "calibration_negative:2428-83705-0030",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0030",
+        "wav_relative_path": "calibration_negative/2428-83705-0030.wav",
+        "wav_sha256": "300e2e99d84b5d5e9d66053d31827e0f9b1d35f46fbb644fcefe2fd431ac1735",
+        "duration_sec": 9.21
+      },
+      {
+        "id": "calibration_negative:2428-83705-0033",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0033",
+        "wav_relative_path": "calibration_negative/2428-83705-0033.wav",
+        "wav_sha256": "5572e517aba5e6252f96631f963074456a4f7cc6baa20e1d75adde6aae4b9162",
+        "duration_sec": 7.82
+      },
+      {
+        "id": "calibration_negative:2428-83705-0043",
+        "speaker_id": 2428,
+        "gender": "M",
+        "utterance_id": "2428-83705-0043",
+        "wav_relative_path": "calibration_negative/2428-83705-0043.wav",
+        "wav_sha256": "e0068337ceeaffb640ac78472f98802a1e0091ef120c89526f0a488dddd0dbf5",
+        "duration_sec": 6.01
+      },
+      {
+        "id": "calibration_negative:3576-138058-0001",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0001",
+        "wav_relative_path": "calibration_negative/3576-138058-0001.wav",
+        "wav_sha256": "6ffd5bd52a9515ea3c8f1da3dfa13b4df8ad4031ec0b9bd7d328a7fe74d4e333",
+        "duration_sec": 10.78
+      },
+      {
+        "id": "calibration_negative:3576-138058-0011",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0011",
+        "wav_relative_path": "calibration_negative/3576-138058-0011.wav",
+        "wav_sha256": "0442e5a3ffb45b6e72dc82fad2b8aecaae854ebd3d2afe751223d9845afb6398",
+        "duration_sec": 11.28
+      },
+      {
+        "id": "calibration_negative:3576-138058-0015",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0015",
+        "wav_relative_path": "calibration_negative/3576-138058-0015.wav",
+        "wav_sha256": "6e3c77adedda4d33291601b58ae5f1c8949bb68621d8f008d90a2cc682164f3d",
+        "duration_sec": 9.185
+      },
+      {
+        "id": "calibration_negative:3576-138058-0016",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0016",
+        "wav_relative_path": "calibration_negative/3576-138058-0016.wav",
+        "wav_sha256": "f52431fae00977e9ef8bbf6018933f1c801424786419951f248398f6263e6f26",
+        "duration_sec": 11.94
+      },
+      {
+        "id": "calibration_negative:3576-138058-0019",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0019",
+        "wav_relative_path": "calibration_negative/3576-138058-0019.wav",
+        "wav_sha256": "715f6bb64033cac078b99674cb22cee504d0e8689e12bd012010db6852b38e26",
+        "duration_sec": 9.935
+      },
+      {
+        "id": "calibration_negative:3576-138058-0027",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0027",
+        "wav_relative_path": "calibration_negative/3576-138058-0027.wav",
+        "wav_sha256": "6e733f3b8a42adaa11f494af6e903fbd8a340fe3c0c0fb90d8138f940590c077",
+        "duration_sec": 10.395
+      },
+      {
+        "id": "calibration_negative:3576-138058-0028",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0028",
+        "wav_relative_path": "calibration_negative/3576-138058-0028.wav",
+        "wav_sha256": "761d5534d057462cd9204faf52ca2a2719a09390402faa3d2fecb913edf80c87",
+        "duration_sec": 10.46
+      },
+      {
+        "id": "calibration_negative:3576-138058-0034",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0034",
+        "wav_relative_path": "calibration_negative/3576-138058-0034.wav",
+        "wav_sha256": "16e5ae696f877b29eb2fb5ecb1b985ba4282fafab853c7ce93a041bada804842",
+        "duration_sec": 8.065
+      },
+      {
+        "id": "calibration_negative:3576-138058-0038",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0038",
+        "wav_relative_path": "calibration_negative/3576-138058-0038.wav",
+        "wav_sha256": "536cbf460538a9d5b06f55dc50d030c7300ecea7b310132f73b4d6c4dff2b34f",
+        "duration_sec": 9.65
+      },
+      {
+        "id": "calibration_negative:3576-138058-0040",
+        "speaker_id": 3576,
+        "gender": "F",
+        "utterance_id": "3576-138058-0040",
+        "wav_relative_path": "calibration_negative/3576-138058-0040.wav",
+        "wav_sha256": "1adc0f1ae5797ae1325ff83e5604c75aef1905954e08b4b8a01a03c71d168fef",
+        "duration_sec": 6.69
+      }
+    ],
+    "calibration": [
+      {
+        "id": "calibration_negative:777-126732-0005",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0005",
+        "wav_relative_path": "calibration_negative/777-126732-0005.wav",
+        "wav_sha256": "3ee0336b2a3b8d01f9806dacf82ea17f84f8ddaa7e70127372ce15af0a14d305",
+        "duration_sec": 11.12
+      },
+      {
+        "id": "calibration_negative:777-126732-0007",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0007",
+        "wav_relative_path": "calibration_negative/777-126732-0007.wav",
+        "wav_sha256": "c6d53b4e81df8a9f98f2241bb9b5bbab7f30722c97bc0bd8936a148b9f8bf057",
+        "duration_sec": 12.255
+      },
+      {
+        "id": "calibration_negative:777-126732-0011",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0011",
+        "wav_relative_path": "calibration_negative/777-126732-0011.wav",
+        "wav_sha256": "edf41f27648e4b33d42a7a7fad0ec68428c319981791bce441bf578dd9949633",
+        "duration_sec": 7.45
+      },
+      {
+        "id": "calibration_negative:777-126732-0014",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0014",
+        "wav_relative_path": "calibration_negative/777-126732-0014.wav",
+        "wav_sha256": "e106b4aaea3c05b6df8c51b82fe7377382939f32ea9ebf72a54694b5a89ba954",
+        "duration_sec": 7.42
+      },
+      {
+        "id": "calibration_negative:777-126732-0041",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0041",
+        "wav_relative_path": "calibration_negative/777-126732-0041.wav",
+        "wav_sha256": "8b5f8cf490017ab26689c92cc936a4b78257aa9da3593d1b058f4adcbcc613eb",
+        "duration_sec": 10.09
+      },
+      {
+        "id": "calibration_negative:777-126732-0056",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0056",
+        "wav_relative_path": "calibration_negative/777-126732-0056.wav",
+        "wav_sha256": "bc5d0e0f726a1127b61f6f6a6c33f33684f6362dd38c9a523d5f5d1e47d7e1c4",
+        "duration_sec": 9.26
+      },
+      {
+        "id": "calibration_negative:777-126732-0059",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0059",
+        "wav_relative_path": "calibration_negative/777-126732-0059.wav",
+        "wav_sha256": "ac10e0cb0c56249e13437a734248adb40bd64a89000cc6f0942cfa690e6687d7",
+        "duration_sec": 6.16
+      },
+      {
+        "id": "calibration_negative:777-126732-0060",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0060",
+        "wav_relative_path": "calibration_negative/777-126732-0060.wav",
+        "wav_sha256": "19f2b6fcb611e351adf4c9f13b4d7fd157dcc8aad6392055d71be107d02057ec",
+        "duration_sec": 7.895
+      },
+      {
+        "id": "calibration_negative:777-126732-0070",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0070",
+        "wav_relative_path": "calibration_negative/777-126732-0070.wav",
+        "wav_sha256": "7676e6237a17ec9f674815e087c9e9b13f5d3a281223f233b94a6958340db776",
+        "duration_sec": 7.315
+      },
+      {
+        "id": "calibration_negative:777-126732-0079",
+        "speaker_id": 777,
+        "gender": "M",
+        "utterance_id": "777-126732-0079",
+        "wav_relative_path": "calibration_negative/777-126732-0079.wav",
+        "wav_sha256": "580f015eac2f3486b98406d5be9ceeee2a1712e4c275b70b07870ce9373c0c14",
+        "duration_sec": 10.04
+      },
+      {
+        "id": "calibration_negative:1462-170138-0010",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170138-0010",
+        "wav_relative_path": "calibration_negative/1462-170138-0010.wav",
+        "wav_sha256": "c80ee7b1e10046aea3876f71fd27b4cdd8a6ab0a9bb655eb281102205bd2da5f",
+        "duration_sec": 8.615
+      },
+      {
+        "id": "calibration_negative:1462-170138-0011",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170138-0011",
+        "wav_relative_path": "calibration_negative/1462-170138-0011.wav",
+        "wav_sha256": "9472d88061c63e2e855e459579cff63945fcc498d4b88d02a37afe96ff4c510b",
+        "duration_sec": 11.42
+      },
+      {
+        "id": "calibration_negative:1462-170138-0017",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170138-0017",
+        "wav_relative_path": "calibration_negative/1462-170138-0017.wav",
+        "wav_sha256": "2d2bb68c66aba96dc9367c62f959ec2d24db0e99c9fe0652e32dfec1282e6e2e",
+        "duration_sec": 6.21
+      },
+      {
+        "id": "calibration_negative:1462-170138-0021",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170138-0021",
+        "wav_relative_path": "calibration_negative/1462-170138-0021.wav",
+        "wav_sha256": "eff47338dc620ac45faf035fde9b02c8ea7f2526f9ac44d7c842683e9362a877",
+        "duration_sec": 9.645
+      },
+      {
+        "id": "calibration_negative:1462-170138-0023",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170138-0023",
+        "wav_relative_path": "calibration_negative/1462-170138-0023.wav",
+        "wav_sha256": "2ec80829f9ec418d8c776352b5b2d0ec95693335d38e8502cfc64564318bb76f",
+        "duration_sec": 9.5
+      },
+      {
+        "id": "calibration_negative:1462-170142-0004",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170142-0004",
+        "wav_relative_path": "calibration_negative/1462-170142-0004.wav",
+        "wav_sha256": "dc37383b4a3d346e046980b8bfd0c8124b51be61eb061efc66f4e9076c0ca5f8",
+        "duration_sec": 7.255
+      },
+      {
+        "id": "calibration_negative:1462-170142-0021",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170142-0021",
+        "wav_relative_path": "calibration_negative/1462-170142-0021.wav",
+        "wav_sha256": "25b3d92cb299ae5daf5645b760001668e20afe92a07e237148df74c3fbf3773d",
+        "duration_sec": 8.17
+      },
+      {
+        "id": "calibration_negative:1462-170145-0003",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170145-0003",
+        "wav_relative_path": "calibration_negative/1462-170145-0003.wav",
+        "wav_sha256": "db953cf26eb00174cd878484e05b6bc157d771c90e6644a6b3dbcebcb822041c",
+        "duration_sec": 8.735
+      },
+      {
+        "id": "calibration_negative:1462-170145-0007",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170145-0007",
+        "wav_relative_path": "calibration_negative/1462-170145-0007.wav",
+        "wav_sha256": "c8bccd04f4a1b8c699d7ca36ab49b8c0b71304975fa50a4b3464bad1cb1f1548",
+        "duration_sec": 6.32
+      },
+      {
+        "id": "calibration_negative:1462-170145-0015",
+        "speaker_id": 1462,
+        "gender": "F",
+        "utterance_id": "1462-170145-0015",
+        "wav_relative_path": "calibration_negative/1462-170145-0015.wav",
+        "wav_sha256": "1d67dc474b423786b01b8dcdab921067b83d4c3b607f2a004d69a60a12e5fb9d",
+        "duration_sec": 6.055
+      },
+      {
+        "id": "calibration_negative:1919-142785-0001",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0001",
+        "wav_relative_path": "calibration_negative/1919-142785-0001.wav",
+        "wav_sha256": "65826534510ed3a743f7089f944ca822d6b5db8af2b66cdd89288bde9f8188d3",
+        "duration_sec": 11.05
+      },
+      {
+        "id": "calibration_negative:1919-142785-0010",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0010",
+        "wav_relative_path": "calibration_negative/1919-142785-0010.wav",
+        "wav_sha256": "0b7a75de5a4629a1f6edf273ad0aa6af89392b565893079194eae022fcef2d81",
+        "duration_sec": 11.505
+      },
+      {
+        "id": "calibration_negative:1919-142785-0011",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0011",
+        "wav_relative_path": "calibration_negative/1919-142785-0011.wav",
+        "wav_sha256": "23d7e00385d001defb8de5d416a636ef9cc3e4242f502cd627216b35bbb8ca6d",
+        "duration_sec": 14.0
+      },
+      {
+        "id": "calibration_negative:1919-142785-0013",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0013",
+        "wav_relative_path": "calibration_negative/1919-142785-0013.wav",
+        "wav_sha256": "4edce3a06afe60f8810f6c32edb940287d61c26249250cbbaa468698e2bc5d75",
+        "duration_sec": 6.01
+      },
+      {
+        "id": "calibration_negative:1919-142785-0017",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0017",
+        "wav_relative_path": "calibration_negative/1919-142785-0017.wav",
+        "wav_sha256": "67453d637e1918be208abfe2083afc14c554945d3bc1b491e4ef0a26bb94a434",
+        "duration_sec": 7.105
+      },
+      {
+        "id": "calibration_negative:1919-142785-0019",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0019",
+        "wav_relative_path": "calibration_negative/1919-142785-0019.wav",
+        "wav_sha256": "fdc2168a05fe80cb75b77426702c98a35130f7041fcd1780653a9da68138c6d9",
+        "duration_sec": 8.38
+      },
+      {
+        "id": "calibration_negative:1919-142785-0022",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0022",
+        "wav_relative_path": "calibration_negative/1919-142785-0022.wav",
+        "wav_sha256": "fa73b4a29ea78286fed8d542b16995c0d8a65595d8b8c7c83d5c31b9d119f356",
+        "duration_sec": 6.77
+      },
+      {
+        "id": "calibration_negative:1919-142785-0030",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0030",
+        "wav_relative_path": "calibration_negative/1919-142785-0030.wav",
+        "wav_sha256": "d47181d4d2030efbebee844a5dac756bad6cebe15f7704c0b13640e3142d12e9",
+        "duration_sec": 9.37
+      },
+      {
+        "id": "calibration_negative:1919-142785-0036",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0036",
+        "wav_relative_path": "calibration_negative/1919-142785-0036.wav",
+        "wav_sha256": "616a00b41ad854e50c54b5aa942eb4970549cfda71896c3e43cadeb4a54690d1",
+        "duration_sec": 13.875
+      },
+      {
+        "id": "calibration_negative:1919-142785-0043",
+        "speaker_id": 1919,
+        "gender": "F",
+        "utterance_id": "1919-142785-0043",
+        "wav_relative_path": "calibration_negative/1919-142785-0043.wav",
+        "wav_sha256": "6942851f5c8c16019c7566ed4d9addcef59893369fef926c7d94ce92289775d7",
+        "duration_sec": 7.085
+      },
+      {
+        "id": "calibration_negative:2086-149220-0004",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0004",
+        "wav_relative_path": "calibration_negative/2086-149220-0004.wav",
+        "wav_sha256": "14f6cdf57439a73bbaed243edc6aff7b434cb2990878e761045ff3e491b8b5ab",
+        "duration_sec": 7.22
+      },
+      {
+        "id": "calibration_negative:2086-149220-0008",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0008",
+        "wav_relative_path": "calibration_negative/2086-149220-0008.wav",
+        "wav_sha256": "7f570ada65a8dde047362c64aed3521d5d2fec26360bd64b6b6344b86172c888",
+        "duration_sec": 8.89
+      },
+      {
+        "id": "calibration_negative:2086-149220-0009",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0009",
+        "wav_relative_path": "calibration_negative/2086-149220-0009.wav",
+        "wav_sha256": "4b4f2cb77aefd90c6df1a9f5134d7ed2efbd1978dd4990f776e86987fb34bba8",
+        "duration_sec": 10.6
+      },
+      {
+        "id": "calibration_negative:2086-149220-0012",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0012",
+        "wav_relative_path": "calibration_negative/2086-149220-0012.wav",
+        "wav_sha256": "9ac0330fb3e3287547735c584c68091e6473b3cc66d743fddca52823645229ea",
+        "duration_sec": 14.995
+      },
+      {
+        "id": "calibration_negative:2086-149220-0016",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0016",
+        "wav_relative_path": "calibration_negative/2086-149220-0016.wav",
+        "wav_sha256": "ef7f351383bf21741ad0eb049b83f11f2d3873cbd8e028c191f632b891ba4ab7",
+        "duration_sec": 7.52
+      },
+      {
+        "id": "calibration_negative:2086-149220-0025",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0025",
+        "wav_relative_path": "calibration_negative/2086-149220-0025.wav",
+        "wav_sha256": "379ccc5d8527a5f122dc5a678343815482826de2c33c2b3175f1d16181aa56bf",
+        "duration_sec": 10.255
+      },
+      {
+        "id": "calibration_negative:2086-149220-0031",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0031",
+        "wav_relative_path": "calibration_negative/2086-149220-0031.wav",
+        "wav_sha256": "271aa6bbf0aac28c1ef035fb6a5ffc43053112a52fc785d0d3277f00c22bf874",
+        "duration_sec": 8.58
+      },
+      {
+        "id": "calibration_negative:2086-149220-0035",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0035",
+        "wav_relative_path": "calibration_negative/2086-149220-0035.wav",
+        "wav_sha256": "544848b8eb3a2826bcfcd11f657236c2226e5f22d0845ec99c99b80691671d94",
+        "duration_sec": 10.549938
+      },
+      {
+        "id": "calibration_negative:2086-149220-0036",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0036",
+        "wav_relative_path": "calibration_negative/2086-149220-0036.wav",
+        "wav_sha256": "eaefc2d0319f263765132fa13a9020fe697172d1da18a21723a660788fddf8e3",
+        "duration_sec": 6.32
+      },
+      {
+        "id": "calibration_negative:2086-149220-0048",
+        "speaker_id": 2086,
+        "gender": "M",
+        "utterance_id": "2086-149220-0048",
+        "wav_relative_path": "calibration_negative/2086-149220-0048.wav",
+        "wav_sha256": "0aeb79339dd7afc39091845ed14954adc93da418ea8dfaa9be9ee317c48e5be0",
+        "duration_sec": 11.31
+      },
+      {
+        "id": "calibration_negative:3170-137482-0006",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0006",
+        "wav_relative_path": "calibration_negative/3170-137482-0006.wav",
+        "wav_sha256": "2b3859db7646bc14090457d9a4862023d7e1df06399a3265bcb04ac02d4ce648",
+        "duration_sec": 7.145
+      },
+      {
+        "id": "calibration_negative:3170-137482-0009",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0009",
+        "wav_relative_path": "calibration_negative/3170-137482-0009.wav",
+        "wav_sha256": "4724d6e98f84b5a5a20a284ae206f04be3ec83f0cf9e55f3bfafe72308ac943d",
+        "duration_sec": 7.62
+      },
+      {
+        "id": "calibration_negative:3170-137482-0017",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0017",
+        "wav_relative_path": "calibration_negative/3170-137482-0017.wav",
+        "wav_sha256": "296598834c38657bd281e18c3d65b1cfb759bab3bffbc6b1889a7ad1e039d366",
+        "duration_sec": 13.985
+      },
+      {
+        "id": "calibration_negative:3170-137482-0018",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0018",
+        "wav_relative_path": "calibration_negative/3170-137482-0018.wav",
+        "wav_sha256": "7955dbee924c423cb05297d32e111f469cf9adda64b98b5a139ec78147fade3e",
+        "duration_sec": 8.51
+      },
+      {
+        "id": "calibration_negative:3170-137482-0020",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0020",
+        "wav_relative_path": "calibration_negative/3170-137482-0020.wav",
+        "wav_sha256": "919f4d94afbbddb2976b398c8e5b09d8acd0f43c4171dd8352e3553744320898",
+        "duration_sec": 7.33
+      },
+      {
+        "id": "calibration_negative:3170-137482-0026",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0026",
+        "wav_relative_path": "calibration_negative/3170-137482-0026.wav",
+        "wav_sha256": "61374bde975b722eb27af09b8f9b992bb9e57a288c24aca66773548163910d8a",
+        "duration_sec": 9.07
+      },
+      {
+        "id": "calibration_negative:3170-137482-0030",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0030",
+        "wav_relative_path": "calibration_negative/3170-137482-0030.wav",
+        "wav_sha256": "e9d49b366e1e7448cf26e24198212ff423290087bdb6b46aef80535dd6527881",
+        "duration_sec": 6.375
+      },
+      {
+        "id": "calibration_negative:3170-137482-0034",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0034",
+        "wav_relative_path": "calibration_negative/3170-137482-0034.wav",
+        "wav_sha256": "2c963c304bad654f6e7aa39f53e4d8e6eeb31697422cadcd48b0ab7aeace94bc",
+        "duration_sec": 7.865
+      },
+      {
+        "id": "calibration_negative:3170-137482-0035",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0035",
+        "wav_relative_path": "calibration_negative/3170-137482-0035.wav",
+        "wav_sha256": "e91490716616a1e3f0cb66ded38490abb7d7c8d8338cfffecb931bfbfa696329",
+        "duration_sec": 9.9
+      },
+      {
+        "id": "calibration_negative:3170-137482-0048",
+        "speaker_id": 3170,
+        "gender": "M",
+        "utterance_id": "3170-137482-0048",
+        "wav_relative_path": "calibration_negative/3170-137482-0048.wav",
+        "wav_sha256": "eee10f3bb0b4eb350c69dfdf17b2ac75ce65ad5595836ecec525cc3c929f196c",
+        "duration_sec": 7.245
+      },
+      {
+        "id": "calibration_negative:3853-163249-0000",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0000",
+        "wav_relative_path": "calibration_negative/3853-163249-0000.wav",
+        "wav_sha256": "1693e630521399c49e9de4e608be6b479810e4fa16c8aba9852c45f838cc79e9",
+        "duration_sec": 9.48
+      },
+      {
+        "id": "calibration_negative:3853-163249-0010",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0010",
+        "wav_relative_path": "calibration_negative/3853-163249-0010.wav",
+        "wav_sha256": "c09cb408bf19ddcf58af1bf81465633fbd18f46b4c24e2a9c4425c98719dd41d",
+        "duration_sec": 10.18
+      },
+      {
+        "id": "calibration_negative:3853-163249-0012",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0012",
+        "wav_relative_path": "calibration_negative/3853-163249-0012.wav",
+        "wav_sha256": "0f094c798e5af036b8196eb93d0d0fb3274bca9357b848f510129d6d94680ade",
+        "duration_sec": 14.77
+      },
+      {
+        "id": "calibration_negative:3853-163249-0014",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0014",
+        "wav_relative_path": "calibration_negative/3853-163249-0014.wav",
+        "wav_sha256": "d8b5371095342171bffbdd507253e57a54aa4ebbcf274f803dc744ff199cd1c2",
+        "duration_sec": 10.94
+      },
+      {
+        "id": "calibration_negative:3853-163249-0018",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0018",
+        "wav_relative_path": "calibration_negative/3853-163249-0018.wav",
+        "wav_sha256": "06298dff9da94708683c5eb41d15d2e23016a2a92a663ed5355efc0d86b4faac",
+        "duration_sec": 10.305
+      },
+      {
+        "id": "calibration_negative:3853-163249-0027",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0027",
+        "wav_relative_path": "calibration_negative/3853-163249-0027.wav",
+        "wav_sha256": "55fb7d033ca8becf1e97626d9e1544a0b3002d3535647dc36b98a8f9ceaea4a8",
+        "duration_sec": 8.58
+      },
+      {
+        "id": "calibration_negative:3853-163249-0028",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0028",
+        "wav_relative_path": "calibration_negative/3853-163249-0028.wav",
+        "wav_sha256": "44625206eb91ea7fe73951dd811bca99cdf9c0a55bea4bea9935d7db90ee0d8f",
+        "duration_sec": 9.57
+      },
+      {
+        "id": "calibration_negative:3853-163249-0031",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0031",
+        "wav_relative_path": "calibration_negative/3853-163249-0031.wav",
+        "wav_sha256": "e73739cd52b3d8087e00bfe103bd548d91647cca79465fa0db129ee726f2846a",
+        "duration_sec": 8.83
+      },
+      {
+        "id": "calibration_negative:3853-163249-0037",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0037",
+        "wav_relative_path": "calibration_negative/3853-163249-0037.wav",
+        "wav_sha256": "73a018c7bbc805ad1795451dc9171fe4109d2976bec3840331ce7ba0db2ef5b0",
+        "duration_sec": 6.665
+      },
+      {
+        "id": "calibration_negative:3853-163249-0045",
+        "speaker_id": 3853,
+        "gender": "F",
+        "utterance_id": "3853-163249-0045",
+        "wav_relative_path": "calibration_negative/3853-163249-0045.wav",
+        "wav_sha256": "b68a46e0c0d947ba06a815ae1cddfe50242e851a7f9ceedccfe7d825cd9a6268",
+        "duration_sec": 7.29
+      }
+    ]
+  },
+  "phase1_batch": [
+    {
+      "id": "calibration_negative:1673-143397-0000",
+      "speaker_id": 1673,
+      "gender": "F",
+      "utterance_id": "1673-143397-0000",
+      "wav_relative_path": "calibration_negative/1673-143397-0000.wav",
+      "wav_sha256": "250e00c233328265c5b115ac92c0541b683572a3dfba113d9a76f923afb18d1f",
+      "duration_sec": 9.35
+    },
+    {
+      "id": "calibration_negative:2277-149874-0014",
+      "speaker_id": 2277,
+      "gender": "F",
+      "utterance_id": "2277-149874-0014",
+      "wav_relative_path": "calibration_negative/2277-149874-0014.wav",
+      "wav_sha256": "f356aec55cace05287fd5e473d0fe3bd5a39135b8313e3c2125111553efb5826",
+      "duration_sec": 8.6
+    },
+    {
+      "id": "calibration_negative:2803-161169-0013",
+      "speaker_id": 2803,
+      "gender": "M",
+      "utterance_id": "2803-161169-0013",
+      "wav_relative_path": "calibration_negative/2803-161169-0013.wav",
+      "wav_sha256": "30cf3d02ad30de9cabeaae3bc23219f6b21daf4098f57fbf387042598912e200",
+      "duration_sec": 11.51
+    },
+    {
+      "id": "calibration_negative:3752-4944-0066",
+      "speaker_id": 3752,
+      "gender": "M",
+      "utterance_id": "3752-4944-0066",
+      "wav_relative_path": "calibration_negative/3752-4944-0066.wav",
+      "wav_sha256": "392120e509681327b9e42999663630dbbb7f0de2bc73e557ab14fa387fdf957d",
+      "duration_sec": 7.125
+    }
+  ],
+  "phase1_validation": [
+    {
+      "id": "calibration_negative:84-121123-0003",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121123-0003",
+      "wav_relative_path": "calibration_negative/84-121123-0003.wav",
+      "wav_sha256": "f1dc0a56465a186e5e71adb0284759f137a306f17c2a38c67e11107a4148a7a3",
+      "duration_sec": 6.8
+    },
+    {
+      "id": "calibration_negative:84-121123-0024",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121123-0024",
+      "wav_relative_path": "calibration_negative/84-121123-0024.wav",
+      "wav_sha256": "29fbd4c6c47a192079e69d592a0d2cf0ba3b9a2cd23a7501cc01de856c8add84",
+      "duration_sec": 10.38
+    },
+    {
+      "id": "calibration_negative:84-121550-0007",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0007",
+      "wav_relative_path": "calibration_negative/84-121550-0007.wav",
+      "wav_sha256": "a55e4c06a54fcf814c60ec4cf6774ddf622bbb3901209548dabf8f7b9ceb1499",
+      "duration_sec": 9.525
+    },
+    {
+      "id": "calibration_negative:84-121550-0008",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0008",
+      "wav_relative_path": "calibration_negative/84-121550-0008.wav",
+      "wav_sha256": "a276a4db64b00467559ae04a19af04bd1fe452f0ae886370e2f3ed9a444eb5c2",
+      "duration_sec": 8.445
+    },
+    {
+      "id": "calibration_negative:84-121550-0012",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0012",
+      "wav_relative_path": "calibration_negative/84-121550-0012.wav",
+      "wav_sha256": "4ff2d8cec1952b3289d924d9ac8e8cd3ba1d12af30b2b4df0c3f72f189f14db3",
+      "duration_sec": 9.24
+    },
+    {
+      "id": "calibration_negative:84-121550-0016",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0016",
+      "wav_relative_path": "calibration_negative/84-121550-0016.wav",
+      "wav_sha256": "0b738ed07fe88022bdec4087e6b4bfe313b3d4c949cb5a044c5c4e43f076d618",
+      "duration_sec": 8.955
+    },
+    {
+      "id": "calibration_negative:84-121550-0018",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0018",
+      "wav_relative_path": "calibration_negative/84-121550-0018.wav",
+      "wav_sha256": "45e6411b847874cdd7f0dbe15ff72b3db1fc29cb6bbd709bb65ccdf20e550186",
+      "duration_sec": 9.46
+    },
+    {
+      "id": "calibration_negative:84-121550-0021",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0021",
+      "wav_relative_path": "calibration_negative/84-121550-0021.wav",
+      "wav_sha256": "7904ef9a03ea2153a44e96fd3ba02db1f5427341eeae1d76f177c6f1d5ce0d81",
+      "duration_sec": 8.71
+    },
+    {
+      "id": "calibration_negative:84-121550-0022",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0022",
+      "wav_relative_path": "calibration_negative/84-121550-0022.wav",
+      "wav_sha256": "7c402bd528f7a61096f223abf09e7464515430cfd6326f5117f7ed4c9b2a032c",
+      "duration_sec": 7.65
+    },
+    {
+      "id": "calibration_negative:84-121550-0025",
+      "speaker_id": 84,
+      "gender": "F",
+      "utterance_id": "84-121550-0025",
+      "wav_relative_path": "calibration_negative/84-121550-0025.wav",
+      "wav_sha256": "97b2305cbb95f4a04d3c4930186437f2ec591f8e1b52f682ff85d44de24b33c9",
+      "duration_sec": 9.84
+    },
+    {
+      "id": "calibration_negative:251-118436-0008",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-118436-0008",
+      "wav_relative_path": "calibration_negative/251-118436-0008.wav",
+      "wav_sha256": "8d9dece6078ce2c175814b75bd1a6b354f18456e205842a709efa69f70834d36",
+      "duration_sec": 6.23
+    },
+    {
+      "id": "calibration_negative:251-118436-0009",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-118436-0009",
+      "wav_relative_path": "calibration_negative/251-118436-0009.wav",
+      "wav_sha256": "36f9a6d4da8ab766e1c3b468bd63c034978c6536d0ae1c64b13b4575d805ce21",
+      "duration_sec": 8.955
+    },
+    {
+      "id": "calibration_negative:251-118436-0012",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-118436-0012",
+      "wav_relative_path": "calibration_negative/251-118436-0012.wav",
+      "wav_sha256": "7679acd15709e9578dbce10ef435f4f3ca9f94a0ed354a11f35ae5608bbd92f1",
+      "duration_sec": 11.105
+    },
+    {
+      "id": "calibration_negative:251-118436-0013",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-118436-0013",
+      "wav_relative_path": "calibration_negative/251-118436-0013.wav",
+      "wav_sha256": "2370afd6d328ccd1bd3a897ef30a5171738f461c2ce0083a18a5c26a26caedcc",
+      "duration_sec": 8.225
+    },
+    {
+      "id": "calibration_negative:251-118436-0016",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-118436-0016",
+      "wav_relative_path": "calibration_negative/251-118436-0016.wav",
+      "wav_sha256": "5e07f419b5e7836389ddf84861f1c0324915718e32c4c62d5da6cbf553105439",
+      "duration_sec": 8.97
+    },
+    {
+      "id": "calibration_negative:251-136532-0000",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-136532-0000",
+      "wav_relative_path": "calibration_negative/251-136532-0000.wav",
+      "wav_sha256": "a42b44b8b9a78c553ec742cd1332a69ccbf93770522dbd1ea3b209a939f25d0b",
+      "duration_sec": 9.81
+    },
+    {
+      "id": "calibration_negative:251-136532-0016",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-136532-0016",
+      "wav_relative_path": "calibration_negative/251-136532-0016.wav",
+      "wav_sha256": "9c8f27844910c398db85e3ac072f0fe9b22fca194ecbdf6e482591b2e7e22d42",
+      "duration_sec": 9.255
+    },
+    {
+      "id": "calibration_negative:251-137823-0004",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-137823-0004",
+      "wav_relative_path": "calibration_negative/251-137823-0004.wav",
+      "wav_sha256": "193502190eb8782120a2c33c4ad625fb11a86c9b4a27c4b68b8b55ac3124e6fd",
+      "duration_sec": 10.985062
+    },
+    {
+      "id": "calibration_negative:251-137823-0010",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-137823-0010",
+      "wav_relative_path": "calibration_negative/251-137823-0010.wav",
+      "wav_sha256": "f345c3a16344f46f67d2d51c1eacd140f16f4f0056a6d47575308db48522b152",
+      "duration_sec": 7.955
+    },
+    {
+      "id": "calibration_negative:251-137823-0018",
+      "speaker_id": 251,
+      "gender": "M",
+      "utterance_id": "251-137823-0018",
+      "wav_relative_path": "calibration_negative/251-137823-0018.wav",
+      "wav_sha256": "fda623e896bc498e4dee5074b81d8170ad40c24289983f2b5084ebbb1387189b",
+      "duration_sec": 7.505
+    },
+    {
+      "id": "calibration_negative:2428-83699-0000",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83699-0000",
+      "wav_relative_path": "calibration_negative/2428-83699-0000.wav",
+      "wav_sha256": "506867feb7aa8c3540f1c557b2320e6cc3fde085228c240d89c4e4ba2ddd8e37",
+      "duration_sec": 13.305
+    },
+    {
+      "id": "calibration_negative:2428-83699-0008",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83699-0008",
+      "wav_relative_path": "calibration_negative/2428-83699-0008.wav",
+      "wav_sha256": "5a2fb6033545d61f88f9f7ea2ac3b5ba653972f7310b02fff83b363a8bfce634",
+      "duration_sec": 10.38
+    },
+    {
+      "id": "calibration_negative:2428-83699-0029",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83699-0029",
+      "wav_relative_path": "calibration_negative/2428-83699-0029.wav",
+      "wav_sha256": "1c6be1ac1d76a3f27fbb579f6c1cdaac0516dca098fa3d199d36fd49dffe78ba",
+      "duration_sec": 6.295
+    },
+    {
+      "id": "calibration_negative:2428-83705-0011",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0011",
+      "wav_relative_path": "calibration_negative/2428-83705-0011.wav",
+      "wav_sha256": "47547177789bec0e1ee90177f85608ad2ddecbc0b5f595e19b888e47c293cd29",
+      "duration_sec": 6.115
+    },
+    {
+      "id": "calibration_negative:2428-83705-0012",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0012",
+      "wav_relative_path": "calibration_negative/2428-83705-0012.wav",
+      "wav_sha256": "cd183c57f05d894cec9ca79713d0cc39b171e849a536a5ab1ec5c9ee6d0b5b90",
+      "duration_sec": 8.89
+    },
+    {
+      "id": "calibration_negative:2428-83705-0015",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0015",
+      "wav_relative_path": "calibration_negative/2428-83705-0015.wav",
+      "wav_sha256": "a0dfd69ccf8f17dc68be4875dc00fbc73fc51802d957edb5162b246e98fa79cf",
+      "duration_sec": 10.985
+    },
+    {
+      "id": "calibration_negative:2428-83705-0025",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0025",
+      "wav_relative_path": "calibration_negative/2428-83705-0025.wav",
+      "wav_sha256": "ef641596103063c9f71ae89d51e06724b439e89ede8417aeb130274306f32fbd",
+      "duration_sec": 9.845
+    },
+    {
+      "id": "calibration_negative:2428-83705-0030",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0030",
+      "wav_relative_path": "calibration_negative/2428-83705-0030.wav",
+      "wav_sha256": "300e2e99d84b5d5e9d66053d31827e0f9b1d35f46fbb644fcefe2fd431ac1735",
+      "duration_sec": 9.21
+    },
+    {
+      "id": "calibration_negative:2428-83705-0033",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0033",
+      "wav_relative_path": "calibration_negative/2428-83705-0033.wav",
+      "wav_sha256": "5572e517aba5e6252f96631f963074456a4f7cc6baa20e1d75adde6aae4b9162",
+      "duration_sec": 7.82
+    },
+    {
+      "id": "calibration_negative:2428-83705-0043",
+      "speaker_id": 2428,
+      "gender": "M",
+      "utterance_id": "2428-83705-0043",
+      "wav_relative_path": "calibration_negative/2428-83705-0043.wav",
+      "wav_sha256": "e0068337ceeaffb640ac78472f98802a1e0091ef120c89526f0a488dddd0dbf5",
+      "duration_sec": 6.01
+    },
+    {
+      "id": "calibration_negative:3576-138058-0001",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0001",
+      "wav_relative_path": "calibration_negative/3576-138058-0001.wav",
+      "wav_sha256": "6ffd5bd52a9515ea3c8f1da3dfa13b4df8ad4031ec0b9bd7d328a7fe74d4e333",
+      "duration_sec": 10.78
+    },
+    {
+      "id": "calibration_negative:3576-138058-0011",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0011",
+      "wav_relative_path": "calibration_negative/3576-138058-0011.wav",
+      "wav_sha256": "0442e5a3ffb45b6e72dc82fad2b8aecaae854ebd3d2afe751223d9845afb6398",
+      "duration_sec": 11.28
+    },
+    {
+      "id": "calibration_negative:3576-138058-0015",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0015",
+      "wav_relative_path": "calibration_negative/3576-138058-0015.wav",
+      "wav_sha256": "6e3c77adedda4d33291601b58ae5f1c8949bb68621d8f008d90a2cc682164f3d",
+      "duration_sec": 9.185
+    },
+    {
+      "id": "calibration_negative:3576-138058-0016",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0016",
+      "wav_relative_path": "calibration_negative/3576-138058-0016.wav",
+      "wav_sha256": "f52431fae00977e9ef8bbf6018933f1c801424786419951f248398f6263e6f26",
+      "duration_sec": 11.94
+    },
+    {
+      "id": "calibration_negative:3576-138058-0019",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0019",
+      "wav_relative_path": "calibration_negative/3576-138058-0019.wav",
+      "wav_sha256": "715f6bb64033cac078b99674cb22cee504d0e8689e12bd012010db6852b38e26",
+      "duration_sec": 9.935
+    },
+    {
+      "id": "calibration_negative:3576-138058-0027",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0027",
+      "wav_relative_path": "calibration_negative/3576-138058-0027.wav",
+      "wav_sha256": "6e733f3b8a42adaa11f494af6e903fbd8a340fe3c0c0fb90d8138f940590c077",
+      "duration_sec": 10.395
+    },
+    {
+      "id": "calibration_negative:3576-138058-0028",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0028",
+      "wav_relative_path": "calibration_negative/3576-138058-0028.wav",
+      "wav_sha256": "761d5534d057462cd9204faf52ca2a2719a09390402faa3d2fecb913edf80c87",
+      "duration_sec": 10.46
+    },
+    {
+      "id": "calibration_negative:3576-138058-0034",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0034",
+      "wav_relative_path": "calibration_negative/3576-138058-0034.wav",
+      "wav_sha256": "16e5ae696f877b29eb2fb5ecb1b985ba4282fafab853c7ce93a041bada804842",
+      "duration_sec": 8.065
+    },
+    {
+      "id": "calibration_negative:3576-138058-0038",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0038",
+      "wav_relative_path": "calibration_negative/3576-138058-0038.wav",
+      "wav_sha256": "536cbf460538a9d5b06f55dc50d030c7300ecea7b310132f73b4d6c4dff2b34f",
+      "duration_sec": 9.65
+    },
+    {
+      "id": "calibration_negative:3576-138058-0040",
+      "speaker_id": 3576,
+      "gender": "F",
+      "utterance_id": "3576-138058-0040",
+      "wav_relative_path": "calibration_negative/3576-138058-0040.wav",
+      "wav_sha256": "1adc0f1ae5797ae1325ff83e5604c75aef1905954e08b4b8a01a03c71d168fef",
+      "duration_sec": 6.69
+    }
+  ],
+  "test_sealed": {
+    "used": false,
+    "speakers": [
+      5694,
+      6241,
+      6295,
+      6313,
+      6319,
+      6345,
+      7850,
+      7976,
+      8297,
+      8842
+    ],
+    "n_positives": 30,
+    "n_negatives": 100,
+    "ids_sha256": "e470948f6e30d5c5cf2474b9dede02f1ceebb38f904ed40d5a63a6e0e4e646ca"
+  },
+  "audit": {
+    "speaker_sets_disjoint": true,
+    "sample_ids_disjoint": true,
+    "test_used_in_train_val_calibration": false,
+    "calibration_used_in_phase1": false,
+    "wav_hashes_verified": 300
+  }
+}

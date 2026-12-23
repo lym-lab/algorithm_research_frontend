@@ -1,0 +1,74 @@
+{
+  "schema": "a095.methods.v1",
+  "defaults": {
+    "diffusion_steps": 30,
+    "seed": 1234,
+    "length_adjust": 1.0,
+    "top_p": 0.9,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "smooth_kernel": 21,
+    "anonymization_only": false
+  },
+  "methods": [
+    {
+      "id": "original",
+      "label": "Original",
+      "kind": "copy",
+      "convert_style": false,
+      "projection_mode": "global",
+      "scale1": 0.0,
+      "scale2": 0.0,
+      "description": "未处理输入语音；CAM++ 应为 1.0，WER 是 ASR 在原始语音上的基线。"
+    },
+    {
+      "id": "seedvc",
+      "label": "Seed-VC Baseline",
+      "kind": "infer",
+      "target": "ar_ref",
+      "ar_target": "ar_ref",
+      "convert_style": false,
+      "projection_mode": "global",
+      "scale1": 0.0,
+      "scale2": 0.7,
+      "description": "官方 Seed-VC V2 路径：convert_style=false，标准 CFG；scale1=0 关闭投影项，scale2=0.7 与标准 CFG 公式等价，target 为同一 AR 参考。"
+    },
+    {
+      "id": "global",
+      "label": "Global",
+      "kind": "infer",
+      "target": "source",
+      "ar_target": "ar_ref",
+      "convert_style": true,
+      "projection_mode": "global",
+      "scale1": 1.2,
+      "scale2": 2.9,
+      "description": "A095 官方 run.sh 的 Global 预设：整句级投影。"
+    },
+    {
+      "id": "token",
+      "label": "Token",
+      "kind": "infer",
+      "target": "source",
+      "ar_target": "ar_ref",
+      "convert_style": true,
+      "projection_mode": "token",
+      "scale1": 0.1,
+      "scale2": 1.3,
+      "description": "A095 官方 run.sh 的 Token 预设：帧/token 级投影。"
+    },
+    {
+      "id": "smooth21",
+      "label": "Smooth-21",
+      "kind": "infer",
+      "target": "source",
+      "ar_target": "ar_ref",
+      "convert_style": true,
+      "projection_mode": "smooth",
+      "smooth_kernel": 21,
+      "scale1": 1.1,
+      "scale2": 2.8,
+      "description": "A095 官方 run.sh 的 smooth21 预设：kernel=21 的平滑投影（论文推荐）。"
+    }
+  ]
+}

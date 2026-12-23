@@ -1,0 +1,50 @@
+
+> algorithm_research_frontend@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: 内置方法、视频模板及参数默认值符合统一契约
+ok 1 - 内置方法、视频模板及参数默认值符合统一契约
+  ---
+  duration_ms: 2.182675
+  type: 'test'
+  ...
+# Subtest: 接入配置拒绝缺失样例、字段冲突、不安全地址和无效默认值
+ok 2 - 接入配置拒绝缺失样例、字段冲突、不安全地址和无效默认值
+  ---
+  duration_ms: 1.041787
+  type: 'test'
+  ...
+# Subtest: 用户参数保留类型，并拒绝空白、越界和非法选项
+ok 3 - 用户参数保留类型，并拒绝空白、越界和非法选项
+  ---
+  duration_ms: 0.339453
+  type: 'test'
+  ...
+# Subtest: 上传类型、大小与可选素材独立校验
+ok 4 - 上传类型、大小与可选素材独立校验
+  ---
+  duration_ms: 0.5929
+  type: 'test'
+  ...
+# Subtest: 音频标记修改采样并导出合法双声道 PCM WAV，原始输入保持不变
+ok 5 - 音频标记修改采样并导出合法双声道 PCM WAV，原始输入保持不变
+  ---
+  duration_ms: 4.574712
+  type: 'test'
+  ...
+# Subtest: 外部算法收到实际文件和数值参数，页面使用实际返回文件
+ok 6 - 外部算法收到实际文件和数值参数，页面使用实际返回文件
+  ---
+  duration_ms: 23.215656
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.31146

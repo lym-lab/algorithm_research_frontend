@@ -1,0 +1,838 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-16T07:20:25.313Z",
+  "purpose": "A045 阶段 4 验收项⑤：在助教前端代码路径上完成一次真实的上传→调用→返回→预览→下载闭环。",
+  "app_url": "http://127.0.0.1:4173",
+  "process_url": "http://127.0.0.1:8100/process",
+  "method": "脚本 import 助教的 contract.js 与 algorithms.js，按 Workbench.jsx 的顺序调用；未复制一份平行实现。",
+  "not_covered": [
+    "React 界面渲染与人耳试听：本环境没有浏览器，未做人工点击验收。",
+    "HTTPS：本轮通过 SSH 端口转发访问 127.0.0.1，正式验收仍需 HTTPS。"
+  ],
+  "service_health": {
+    "status": "ok",
+    "pipeline_mode": "real",
+    "service_version": "0.4.0-stage4",
+    "methods": [
+      "audio_seal",
+      "perth",
+      "parallel_ap",
+      "masknet_at_p",
+      "patfm"
+    ],
+    "limits": {
+      "max_upload_mb": 25,
+      "max_seconds": 20,
+      "min_seconds": 0.5,
+      "job_timeout_s": 180,
+      "queue_wait_s": 10,
+      "artefact_ttl_s": 3600,
+      "artefact_max_tasks": 200,
+      "concurrent_jobs": 1,
+      "torch_threads": 2,
+      "accepted": "WAV / PCM, 8-48 kHz, 1-8 channels (downmixed to mono at 16 kHz)"
+    }
+  },
+  "catalog": {
+    "served_from": "http://127.0.0.1:4173/methods/index.json",
+    "entries": [
+      {
+        "file": "image_watermark.json",
+        "id": "image_watermark",
+        "adapter": "browser",
+        "valid": true,
+        "error": ""
+      },
+      {
+        "file": "audio_marker.json",
+        "id": "audio_marker",
+        "adapter": "browser",
+        "valid": true,
+        "error": ""
+      },
+      {
+        "file": "audio_seal.json",
+        "id": "audio_seal",
+        "adapter": "http",
+        "valid": true,
+        "error": ""
+      },
+      {
+        "file": "perth.json",
+        "id": "perth",
+        "adapter": "http",
+        "valid": true,
+        "error": ""
+      },
+      {
+        "file": "parallel_ap.json",
+        "id": "parallel_ap",
+        "adapter": "http",
+        "valid": true,
+        "error": ""
+      },
+      {
+        "file": "masknet_at_p.json",
+        "id": "masknet_at_p",
+        "adapter": "http",
+        "valid": true,
+        "error": ""
+      },
+      {
+        "file": "patfm.json",
+        "id": "patfm",
+        "adapter": "http",
+        "valid": true,
+        "error": ""
+      }
+    ]
+  },
+  "input_sample": {
+    "served_from": "http://127.0.0.1:4173/samples/a045/original.wav",
+    "http_status": 200,
+    "content_type": "audio/wav",
+    "bytes": 192044,
+    "sha256": "2af39c7fab61467fa82496548c518b2382a23b405be9096ecdd9fb0dc562b786",
+    "wav": {
+      "format": 1,
+      "channels": 1,
+      "sample_rate": 16000,
+      "bit_depth": 16,
+      "data_offset": 44,
+      "data_bytes": 192000,
+      "frames": 96000,
+      "seconds": 6
+    }
+  },
+  "failure_paths": [
+    {
+      "case": "未知方法 ID",
+      "http_status": 400,
+      "expected_status": 400,
+      "error": "未知的方法 ID：a045_ghost。可用：audio_seal、perth、parallel_ap、masknet_at_p、patfm"
+    },
+    {
+      "case": "参数不是 JSON",
+      "http_status": 400,
+      "expected_status": 400,
+      "error": "parameters 不是合法 JSON：Expecting value"
+    },
+    {
+      "case": "非 WAV 内容",
+      "http_status": 400,
+      "expected_status": 400,
+      "error": "无法读取音频文件（LibsndfileError）。请上传未压缩 WAV。"
+    },
+    {
+      "case": "越界参数",
+      "http_status": 400,
+      "expected_status": 400,
+      "error": "rho 需在 0-1 之间。"
+    }
+  ],
+  "service_after_run": {
+    "status": "ok",
+    "jobs_completed": 30,
+    "errors": 12,
+    "pipeline_mode": "real"
+  },
+  "runs": [
+    {
+      "method_id": "audio_seal",
+      "title": "AudioSeal 单路神经水印",
+      "version": "0.4.0",
+      "endpoint": "http://127.0.0.1:8100/process",
+      "values": {
+        "message_bits": "1010000001000101"
+      },
+      "result": {
+        "artifacts": [
+          {
+            "kind": "audio",
+            "label": "水印后音频：AudioSeal 单路水印（适配权重 A_T）",
+            "filename": "audio_seal_2f0050dc.wav",
+            "url": "http://127.0.0.1:8100/files/2f0050dc4098484cabedbebd6fe5df7c/audio_seal_2f0050dc.wav"
+          },
+          {
+            "kind": "json",
+            "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+            "filename": "report_2f0050dc.json",
+            "url": "http://127.0.0.1:8100/files/2f0050dc4098484cabedbebd6fe5df7c/report_2f0050dc.json"
+          }
+        ],
+        "message": "AudioSeal 单路水印（适配权重 A_T） 处理完成：SNR 32.2 dB、A=0.9445、P=0.0002（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.58 s。"
+      },
+      "wall_seconds": 2.59,
+      "request_check": {
+        "artifact_count": 2,
+        "kinds": [
+          "audio",
+          "json"
+        ],
+        "labels": [
+          "水印后音频：AudioSeal 单路水印（适配权重 A_T）",
+          "检测结果与运行记录（原始分数 + 对照列 + 溯源）"
+        ],
+        "urls": [
+          "http://127.0.0.1:8100/files/2f0050dc4098484cabedbebd6fe5df7c/audio_seal_2f0050dc.wav",
+          "http://127.0.0.1:8100/files/2f0050dc4098484cabedbebd6fe5df7c/report_2f0050dc.json"
+        ],
+        "message": "AudioSeal 单路水印（适配权重 A_T） 处理完成：SNR 32.2 dB、A=0.9445、P=0.0002（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.58 s。"
+      },
+      "downloads": [
+        {
+          "kind": "audio",
+          "label": "水印后音频：AudioSeal 单路水印（适配权重 A_T）",
+          "filename": "audio_seal_2f0050dc.wav",
+          "url": "http://127.0.0.1:8100/files/2f0050dc4098484cabedbebd6fe5df7c/audio_seal_2f0050dc.wav",
+          "http_status": 200,
+          "content_type": "audio/wav",
+          "content_disposition": "inline; filename=\"audio_seal_2f0050dc.wav\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 192044,
+          "sha256": "04db2513ecf52703761412805e47bba9b72b52ff8353942cb938182d2b77927d",
+          "wav": {
+            "format": 1,
+            "channels": 1,
+            "sample_rate": 16000,
+            "bit_depth": 16,
+            "data_offset": 44,
+            "data_bytes": 192000,
+            "frames": 96000,
+            "seconds": 6
+          },
+          "audio_matches_input": true,
+          "sha256_equals_public_sample": false,
+          "public_sample_comparison": {
+            "compatible": true,
+            "samples": 96000,
+            "differing_samples": 18,
+            "max_abs_diff": 1
+          },
+          "matches_public_sample_within_1lsb": true,
+          "differs_from_input": true
+        },
+        {
+          "kind": "json",
+          "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+          "filename": "report_2f0050dc.json",
+          "url": "http://127.0.0.1:8100/files/2f0050dc4098484cabedbebd6fe5df7c/report_2f0050dc.json",
+          "http_status": 200,
+          "content_type": "application/json",
+          "content_disposition": "inline; filename=\"report_2f0050dc.json\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 6785,
+          "sha256": "33cba58c7a8ef53d01792f6ad9f53129aaa093f2f4c83889cb2c0b609879d5d2",
+          "report_keys": [
+            "method",
+            "parameters_used",
+            "scores",
+            "deltas_vs_clean",
+            "objective",
+            "masks",
+            "timings_seconds",
+            "memory_mb",
+            "task_id",
+            "created_utc_iso",
+            "service_version",
+            "pipeline_mode",
+            "input",
+            "limits",
+            "caliber",
+            "provenance",
+            "artefacts_retention"
+          ],
+          "report_headline": {
+            "selected_column": "A_only",
+            "task_id": "2f0050dc4098484cabedbebd6fe5df7c",
+            "pipeline_mode": "real",
+            "scores": {
+              "A": 0.9444884657859802,
+              "P": 0.00020836014300584793
+            },
+            "controls_present": [
+              "A_only",
+              "P_only",
+              "Parallel",
+              "clean"
+            ],
+            "snr_db": 32.20227062813625,
+            "clip_fraction": 0,
+            "total_seconds": 2.5756,
+            "peak_mb": 802.6,
+            "weights": 5,
+            "caliber_thresholds_used": false
+          },
+          "report_objective_snr": 32.20227062813625
+        }
+      ],
+      "replay": {
+        "audio_sha256": "04db2513ecf52703761412805e47bba9b72b52ff8353942cb938182d2b77927d",
+        "task_id": "e924ef9222f84a68a0b9a21d29865ca0",
+        "deterministic": true
+      },
+      "service_message": "AudioSeal 单路水印（适配权重 A_T） 处理完成：SNR 32.2 dB、A=0.9445、P=0.0002（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.58 s。"
+    },
+    {
+      "method_id": "perth",
+      "title": "PerTh 隐式音频水印",
+      "version": "0.4.0",
+      "endpoint": "http://127.0.0.1:8100/process",
+      "values": {
+        "message_bits": "1010000001000101"
+      },
+      "result": {
+        "artifacts": [
+          {
+            "kind": "audio",
+            "label": "水印后音频：PerTh 单路水印",
+            "filename": "perth_1060ed4e.wav",
+            "url": "http://127.0.0.1:8100/files/1060ed4ee3a64e078c355ec71f7088cd/perth_1060ed4e.wav"
+          },
+          {
+            "kind": "json",
+            "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+            "filename": "report_1060ed4e.json",
+            "url": "http://127.0.0.1:8100/files/1060ed4ee3a64e078c355ec71f7088cd/report_1060ed4e.json"
+          }
+        ],
+        "message": "PerTh 单路水印 处理完成：SNR 13.08 dB、A=0.3373、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.56 s。"
+      },
+      "wall_seconds": 2.572,
+      "request_check": {
+        "artifact_count": 2,
+        "kinds": [
+          "audio",
+          "json"
+        ],
+        "labels": [
+          "水印后音频：PerTh 单路水印",
+          "检测结果与运行记录（原始分数 + 对照列 + 溯源）"
+        ],
+        "urls": [
+          "http://127.0.0.1:8100/files/1060ed4ee3a64e078c355ec71f7088cd/perth_1060ed4e.wav",
+          "http://127.0.0.1:8100/files/1060ed4ee3a64e078c355ec71f7088cd/report_1060ed4e.json"
+        ],
+        "message": "PerTh 单路水印 处理完成：SNR 13.08 dB、A=0.3373、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.56 s。"
+      },
+      "downloads": [
+        {
+          "kind": "audio",
+          "label": "水印后音频：PerTh 单路水印",
+          "filename": "perth_1060ed4e.wav",
+          "url": "http://127.0.0.1:8100/files/1060ed4ee3a64e078c355ec71f7088cd/perth_1060ed4e.wav",
+          "http_status": 200,
+          "content_type": "audio/wav",
+          "content_disposition": "inline; filename=\"perth_1060ed4e.wav\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 192044,
+          "sha256": "cdd36cba7976700ba739dcffdddf0955a2b80177748a074a73abc1a290b2e8f9",
+          "wav": {
+            "format": 1,
+            "channels": 1,
+            "sample_rate": 16000,
+            "bit_depth": 16,
+            "data_offset": 44,
+            "data_bytes": 192000,
+            "frames": 96000,
+            "seconds": 6
+          },
+          "audio_matches_input": true,
+          "sha256_equals_public_sample": false,
+          "public_sample_comparison": {
+            "compatible": true,
+            "samples": 96000,
+            "differing_samples": 250,
+            "max_abs_diff": 1
+          },
+          "matches_public_sample_within_1lsb": true,
+          "differs_from_input": true
+        },
+        {
+          "kind": "json",
+          "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+          "filename": "report_1060ed4e.json",
+          "url": "http://127.0.0.1:8100/files/1060ed4ee3a64e078c355ec71f7088cd/report_1060ed4e.json",
+          "http_status": 200,
+          "content_type": "application/json",
+          "content_disposition": "inline; filename=\"report_1060ed4e.json\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 6661,
+          "sha256": "40434ce3b52e905e32e54d8f79c39a8ddc74fabcb4d89bd7ccef62d3967dbc11",
+          "report_keys": [
+            "method",
+            "parameters_used",
+            "scores",
+            "deltas_vs_clean",
+            "objective",
+            "masks",
+            "timings_seconds",
+            "memory_mb",
+            "task_id",
+            "created_utc_iso",
+            "service_version",
+            "pipeline_mode",
+            "input",
+            "limits",
+            "caliber",
+            "provenance",
+            "artefacts_retention"
+          ],
+          "report_headline": {
+            "selected_column": "P_only",
+            "task_id": "1060ed4ee3a64e078c355ec71f7088cd",
+            "pipeline_mode": "real",
+            "scores": {
+              "A": 0.337258905172348,
+              "P": 1
+            },
+            "controls_present": [
+              "A_only",
+              "P_only",
+              "Parallel",
+              "clean"
+            ],
+            "snr_db": 13.076541980047336,
+            "clip_fraction": 0,
+            "total_seconds": 2.562,
+            "peak_mb": 802.6,
+            "weights": 5,
+            "caliber_thresholds_used": false
+          },
+          "report_objective_snr": 13.076541980047336
+        }
+      ],
+      "replay": {
+        "audio_sha256": "cdd36cba7976700ba739dcffdddf0955a2b80177748a074a73abc1a290b2e8f9",
+        "task_id": "a95ca4391d9049919c872f1234c601e0",
+        "deterministic": true
+      },
+      "service_message": "PerTh 单路水印 处理完成：SNR 13.08 dB、A=0.3373、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.56 s。"
+    },
+    {
+      "method_id": "parallel_ap",
+      "title": "Parallel A+P 直接叠加",
+      "version": "0.4.0",
+      "endpoint": "http://127.0.0.1:8100/process",
+      "values": {
+        "message_bits": "1010000001000101"
+      },
+      "result": {
+        "artifacts": [
+          {
+            "kind": "audio",
+            "label": "水印后音频：Parallel A+P 直接叠加（论文 Eq. 1）",
+            "filename": "parallel_ap_594132fc.wav",
+            "url": "http://127.0.0.1:8100/files/594132fc95a54fef96033b9819db7c2b/parallel_ap_594132fc.wav"
+          },
+          {
+            "kind": "json",
+            "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+            "filename": "report_594132fc.json",
+            "url": "http://127.0.0.1:8100/files/594132fc95a54fef96033b9819db7c2b/report_594132fc.json"
+          }
+        ],
+        "message": "Parallel A+P 直接叠加（论文 Eq. 1） 处理完成：SNR 13.03 dB、A=0.9324、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.58 s。"
+      },
+      "wall_seconds": 2.595,
+      "request_check": {
+        "artifact_count": 2,
+        "kinds": [
+          "audio",
+          "json"
+        ],
+        "labels": [
+          "水印后音频：Parallel A+P 直接叠加（论文 Eq. 1）",
+          "检测结果与运行记录（原始分数 + 对照列 + 溯源）"
+        ],
+        "urls": [
+          "http://127.0.0.1:8100/files/594132fc95a54fef96033b9819db7c2b/parallel_ap_594132fc.wav",
+          "http://127.0.0.1:8100/files/594132fc95a54fef96033b9819db7c2b/report_594132fc.json"
+        ],
+        "message": "Parallel A+P 直接叠加（论文 Eq. 1） 处理完成：SNR 13.03 dB、A=0.9324、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.58 s。"
+      },
+      "downloads": [
+        {
+          "kind": "audio",
+          "label": "水印后音频：Parallel A+P 直接叠加（论文 Eq. 1）",
+          "filename": "parallel_ap_594132fc.wav",
+          "url": "http://127.0.0.1:8100/files/594132fc95a54fef96033b9819db7c2b/parallel_ap_594132fc.wav",
+          "http_status": 200,
+          "content_type": "audio/wav",
+          "content_disposition": "inline; filename=\"parallel_ap_594132fc.wav\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 192044,
+          "sha256": "f3f8b3bb2a0e015b402c8f0094d80f7844618ec6bf46e2ae49f434a9c5b5b941",
+          "wav": {
+            "format": 1,
+            "channels": 1,
+            "sample_rate": 16000,
+            "bit_depth": 16,
+            "data_offset": 44,
+            "data_bytes": 192000,
+            "frames": 96000,
+            "seconds": 6
+          },
+          "audio_matches_input": true,
+          "sha256_equals_public_sample": false,
+          "public_sample_comparison": {
+            "compatible": true,
+            "samples": 96000,
+            "differing_samples": 247,
+            "max_abs_diff": 1
+          },
+          "matches_public_sample_within_1lsb": true,
+          "differs_from_input": true
+        },
+        {
+          "kind": "json",
+          "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+          "filename": "report_594132fc.json",
+          "url": "http://127.0.0.1:8100/files/594132fc95a54fef96033b9819db7c2b/report_594132fc.json",
+          "http_status": 200,
+          "content_type": "application/json",
+          "content_disposition": "inline; filename=\"report_594132fc.json\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 6425,
+          "sha256": "1c20b0c064fd0f63df7c204e3eac64698b1cd38113761501a6e5a3aedcf536ce",
+          "report_keys": [
+            "method",
+            "parameters_used",
+            "scores",
+            "deltas_vs_clean",
+            "objective",
+            "masks",
+            "timings_seconds",
+            "memory_mb",
+            "task_id",
+            "created_utc_iso",
+            "service_version",
+            "pipeline_mode",
+            "input",
+            "limits",
+            "caliber",
+            "provenance",
+            "artefacts_retention"
+          ],
+          "report_headline": {
+            "selected_column": "Parallel",
+            "task_id": "594132fc95a54fef96033b9819db7c2b",
+            "pipeline_mode": "real",
+            "scores": {
+              "A": 0.9324204325675964,
+              "P": 1
+            },
+            "controls_present": [
+              "A_only",
+              "P_only",
+              "Parallel",
+              "clean"
+            ],
+            "snr_db": 13.033696242831347,
+            "clip_fraction": 0,
+            "total_seconds": 2.5838,
+            "peak_mb": 802.6,
+            "weights": 5,
+            "caliber_thresholds_used": false
+          },
+          "report_objective_snr": 13.033696242831347
+        }
+      ],
+      "replay": {
+        "audio_sha256": "f3f8b3bb2a0e015b402c8f0094d80f7844618ec6bf46e2ae49f434a9c5b5b941",
+        "task_id": "93a1f827df7042ae8bdb1d4f20efeeea",
+        "deterministic": true
+      },
+      "service_message": "Parallel A+P 直接叠加（论文 Eq. 1） 处理完成：SNR 13.03 dB、A=0.9324、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.58 s。"
+    },
+    {
+      "method_id": "masknet_at_p",
+      "title": "历史 MaskNet 自适应路由",
+      "version": "0.4.0",
+      "endpoint": "http://127.0.0.1:8100/process",
+      "values": {
+        "message_bits": "1010000001000101"
+      },
+      "result": {
+        "artifacts": [
+          {
+            "kind": "audio",
+            "label": "水印后音频：历史 MaskNet 自适应路由（论文 Eq. 5 实现，历史权重）",
+            "filename": "masknet_at_p_2a483719.wav",
+            "url": "http://127.0.0.1:8100/files/2a483719fd9548eba0b00338599b46c8/masknet_at_p_2a483719.wav"
+          },
+          {
+            "kind": "json",
+            "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+            "filename": "report_2a483719.json",
+            "url": "http://127.0.0.1:8100/files/2a483719fd9548eba0b00338599b46c8/report_2a483719.json"
+          }
+        ],
+        "message": "历史 MaskNet 自适应路由（论文 Eq. 5 实现，历史权重） 处理完成：SNR 13.03 dB、A=0.9323、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 3.03 s。"
+      },
+      "wall_seconds": 3.041,
+      "request_check": {
+        "artifact_count": 2,
+        "kinds": [
+          "audio",
+          "json"
+        ],
+        "labels": [
+          "水印后音频：历史 MaskNet 自适应路由（论文 Eq. 5 实现，历史权重）",
+          "检测结果与运行记录（原始分数 + 对照列 + 溯源）"
+        ],
+        "urls": [
+          "http://127.0.0.1:8100/files/2a483719fd9548eba0b00338599b46c8/masknet_at_p_2a483719.wav",
+          "http://127.0.0.1:8100/files/2a483719fd9548eba0b00338599b46c8/report_2a483719.json"
+        ],
+        "message": "历史 MaskNet 自适应路由（论文 Eq. 5 实现，历史权重） 处理完成：SNR 13.03 dB、A=0.9323、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 3.03 s。"
+      },
+      "downloads": [
+        {
+          "kind": "audio",
+          "label": "水印后音频：历史 MaskNet 自适应路由（论文 Eq. 5 实现，历史权重）",
+          "filename": "masknet_at_p_2a483719.wav",
+          "url": "http://127.0.0.1:8100/files/2a483719fd9548eba0b00338599b46c8/masknet_at_p_2a483719.wav",
+          "http_status": 200,
+          "content_type": "audio/wav",
+          "content_disposition": "inline; filename=\"masknet_at_p_2a483719.wav\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 192044,
+          "sha256": "394e91bd1b6259b2f36559ae58d356f824fb46dc644d304e422c7352c90cd4b7",
+          "wav": {
+            "format": 1,
+            "channels": 1,
+            "sample_rate": 16000,
+            "bit_depth": 16,
+            "data_offset": 44,
+            "data_bytes": 192000,
+            "frames": 96000,
+            "seconds": 6
+          },
+          "audio_matches_input": true,
+          "sha256_equals_public_sample": false,
+          "public_sample_comparison": {
+            "compatible": true,
+            "samples": 96000,
+            "differing_samples": 244,
+            "max_abs_diff": 1
+          },
+          "matches_public_sample_within_1lsb": true,
+          "differs_from_input": true
+        },
+        {
+          "kind": "json",
+          "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+          "filename": "report_2a483719.json",
+          "url": "http://127.0.0.1:8100/files/2a483719fd9548eba0b00338599b46c8/report_2a483719.json",
+          "http_status": 200,
+          "content_type": "application/json",
+          "content_disposition": "inline; filename=\"report_2a483719.json\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 7636,
+          "sha256": "a44aa319af2a07556e101c2966f025aaa82e8c5087d87064ba6ea6f348888f8b",
+          "report_keys": [
+            "method",
+            "parameters_used",
+            "scores",
+            "deltas_vs_clean",
+            "objective",
+            "masks",
+            "timings_seconds",
+            "memory_mb",
+            "task_id",
+            "created_utc_iso",
+            "service_version",
+            "pipeline_mode",
+            "input",
+            "limits",
+            "caliber",
+            "provenance",
+            "artefacts_retention"
+          ],
+          "report_headline": {
+            "selected_column": "MaskNet_AT_P",
+            "task_id": "2a483719fd9548eba0b00338599b46c8",
+            "pipeline_mode": "real",
+            "scores": {
+              "A": 0.9323253631591797,
+              "P": 1
+            },
+            "controls_present": [
+              "A_only",
+              "P_only",
+              "Parallel",
+              "clean"
+            ],
+            "snr_db": 13.033752281097428,
+            "clip_fraction": 0,
+            "total_seconds": 3.0323,
+            "peak_mb": 802.6,
+            "weights": 5,
+            "caliber_thresholds_used": false
+          },
+          "report_objective_snr": 13.033752281097428
+        }
+      ],
+      "replay": {
+        "audio_sha256": "394e91bd1b6259b2f36559ae58d356f824fb46dc644d304e422c7352c90cd4b7",
+        "task_id": "a0bec156605f406bb125f834ceebc2c0",
+        "deterministic": true
+      },
+      "service_message": "历史 MaskNet 自适应路由（论文 Eq. 5 实现，历史权重） 处理完成：SNR 13.03 dB、A=0.9323、P=1.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 3.03 s。"
+    },
+    {
+      "method_id": "patfm",
+      "title": "PA-TFM 时频掩码复用（本项目实现）",
+      "version": "0.4.0",
+      "endpoint": "http://127.0.0.1:8100/process",
+      "values": {
+        "message_bits": "1010000001000101",
+        "rho": 0.5,
+        "tonal_offset": 0.5,
+        "smooth_kernel": 3,
+        "power_match_to_parallel": false
+      },
+      "result": {
+        "artifacts": [
+          {
+            "kind": "audio",
+            "label": "水印后音频：PA-TFM 时频复用（本项目实现，自设常数）",
+            "filename": "patfm_964e1c2f.wav",
+            "url": "http://127.0.0.1:8100/files/964e1c2f82f240b789549bd943831977/patfm_964e1c2f.wav"
+          },
+          {
+            "kind": "json",
+            "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+            "filename": "report_964e1c2f.json",
+            "url": "http://127.0.0.1:8100/files/964e1c2f82f240b789549bd943831977/report_964e1c2f.json"
+          }
+        ],
+        "message": "PA-TFM 时频复用（本项目实现，自设常数） 处理完成：SNR 29.08 dB、A=0.3064、P=0.026（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 3.07 s。"
+      },
+      "wall_seconds": 3.083,
+      "request_check": {
+        "artifact_count": 2,
+        "kinds": [
+          "audio",
+          "json"
+        ],
+        "labels": [
+          "水印后音频：PA-TFM 时频复用（本项目实现，自设常数）",
+          "检测结果与运行记录（原始分数 + 对照列 + 溯源）"
+        ],
+        "urls": [
+          "http://127.0.0.1:8100/files/964e1c2f82f240b789549bd943831977/patfm_964e1c2f.wav",
+          "http://127.0.0.1:8100/files/964e1c2f82f240b789549bd943831977/report_964e1c2f.json"
+        ],
+        "message": "PA-TFM 时频复用（本项目实现，自设常数） 处理完成：SNR 29.08 dB、A=0.3064、P=0.026（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 3.07 s。"
+      },
+      "downloads": [
+        {
+          "kind": "audio",
+          "label": "水印后音频：PA-TFM 时频复用（本项目实现，自设常数）",
+          "filename": "patfm_964e1c2f.wav",
+          "url": "http://127.0.0.1:8100/files/964e1c2f82f240b789549bd943831977/patfm_964e1c2f.wav",
+          "http_status": 200,
+          "content_type": "audio/wav",
+          "content_disposition": "inline; filename=\"patfm_964e1c2f.wav\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 192044,
+          "sha256": "c623f64fedc5e137b31100c458185d74267fe43994000d117fd2fb9263cb7514",
+          "wav": {
+            "format": 1,
+            "channels": 1,
+            "sample_rate": 16000,
+            "bit_depth": 16,
+            "data_offset": 44,
+            "data_bytes": 192000,
+            "frames": 96000,
+            "seconds": 6
+          },
+          "audio_matches_input": true,
+          "sha256_equals_public_sample": false,
+          "public_sample_comparison": {
+            "compatible": true,
+            "samples": 96000,
+            "differing_samples": 111,
+            "max_abs_diff": 1
+          },
+          "matches_public_sample_within_1lsb": true,
+          "differs_from_input": true
+        },
+        {
+          "kind": "json",
+          "label": "检测结果与运行记录（原始分数 + 对照列 + 溯源）",
+          "filename": "report_964e1c2f.json",
+          "url": "http://127.0.0.1:8100/files/964e1c2f82f240b789549bd943831977/report_964e1c2f.json",
+          "http_status": 200,
+          "content_type": "application/json",
+          "content_disposition": "inline; filename=\"report_964e1c2f.json\"",
+          "cross_origin_resource_policy": null,
+          "bytes": 8134,
+          "sha256": "2b53d35d307978b369dff00bad0f5360de6fe587606e1045a4273d1d8cdc9e95",
+          "report_keys": [
+            "method",
+            "parameters_used",
+            "scores",
+            "deltas_vs_clean",
+            "objective",
+            "masks",
+            "timings_seconds",
+            "memory_mb",
+            "task_id",
+            "created_utc_iso",
+            "service_version",
+            "pipeline_mode",
+            "input",
+            "limits",
+            "caliber",
+            "provenance",
+            "artefacts_retention"
+          ],
+          "report_headline": {
+            "selected_column": "PA-TFM",
+            "task_id": "964e1c2f82f240b789549bd943831977",
+            "pipeline_mode": "real",
+            "scores": {
+              "A": 0.3064476251602173,
+              "P": 0.025966938585042953
+            },
+            "controls_present": [
+              "A_only",
+              "P_only",
+              "Parallel",
+              "clean"
+            ],
+            "snr_db": 29.083930013035044,
+            "clip_fraction": 0,
+            "total_seconds": 3.0732,
+            "peak_mb": 802.6,
+            "weights": 5,
+            "caliber_thresholds_used": false
+          },
+          "report_objective_snr": 29.083930013035044
+        }
+      ],
+      "replay": {
+        "audio_sha256": "c623f64fedc5e137b31100c458185d74267fe43994000d117fd2fb9263cb7514",
+        "task_id": "8d41ea31b22f4f1fa27aba6d1e2ec6da",
+        "deterministic": true
+      },
+      "service_message": "PA-TFM 时频复用（本项目实现，自设常数） 处理完成：SNR 29.08 dB、A=0.3064、P=0.026（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 3.07 s。"
+    }
+  ],
+  "summary": {
+    "methods_verified": 5,
+    "checks_failed": 0,
+    "wall_seconds": [
+      2.59,
+      2.572,
+      2.595,
+      3.041,
+      3.083
+    ]
+  },
+  "caliber_note": "本页所有分数都是检测器/解码器的原始连续值，未使用任何阈值，也不构成检出率或 TPR@1%FPR；PerTh 一列为生成器自带解码器的代理分数，历史 MaskNet 权重不等于论文最终版本，PA-TFM 为本项目自设常数的实现。样例音频由本项目合成，不含第三方录音。",
+  "problems": []
+}

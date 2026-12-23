@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "purpose": "A095 前端方法目录的演示素材；输入为 LibriSpeech dev-clean 真实语音（CC BY 4.0）的 PCM_16 转码副本，输出由真实 CPU 推理服务产生。",
+  "source": {
+    "corpus": "LibriSpeech dev-clean (OpenSLR SLR12)",
+    "license": "CC BY 4.0",
+    "license_url": "https://www.openslr.org/12/",
+    "citation": "Panayotov, Chen, Povey, Khudanpur, LibriSpeech: An ASR corpus based on public domain audio books, ICASSP 2015",
+    "utterance_id": "2277-149896-0034",
+    "speaker_id": 2277,
+    "gender": "F",
+    "chapter_id": 149896,
+    "transcript": "HE RANG AGAIN THIS TIME HARDER STILL NO ANSWER",
+    "parquet_sha256": "c816e936fed8b83d5e3de28795bff1bcd3b46b3f1a5815bad4395d20186a9770",
+    "source_flac_bytes": 71183,
+    "source_flac_sha256": "aa063190b3125aa8400908460213bafb71226b4980bef44b81c7dd2658cebacb",
+    "source_format": "16 kHz 单声道 FLAC（LibriSpeech dev-clean FLAC 字节）",
+    "transcode": "经 libsndfile 解码后写为 16-bit PCM WAV；源样本位于 16-bit 量化格点，最大量化误差 0，峰值约 0.428，无削波",
+    "sample_rate": 16000,
+    "channels": 1,
+    "seconds": 4.005,
+    "frames": 64080,
+    "bytes": 128204,
+    "sha256": "8c89d56631d5460963f47dbf22045e9366611a7eb17e1f837d1f0d6c661ff13f"
+  },
+  "service": {
+    "url": "http://127.0.0.1:8000/process",
+    "method_id": "a095_voice_anonymization",
+    "job_id": "9d02acef0b67",
+    "generated_at": "2026-12-22T12:51:18+00:00",
+    "parameters": {
+      "projection_preset": "smooth21",
+      "diffusion_steps": 30
+    },
+    "effective_config": {
+      "preset": "smooth21",
+      "projection_mode": "smooth",
+      "smooth_kernel": 21,
+      "scale1": 1.1,
+      "scale2": 2.8,
+      "diffusion_steps": 30
+    },
+    "pipeline_mode": "real",
+    "timing": {
+      "queue_seconds": 0.0,
+      "inference_seconds": 109.9,
+      "metrics_seconds": 3.51,
+      "total_seconds": 113.41
+    }
+  },
+  "files": [
+    {
+      "role": "input",
+      "file": "input.wav",
+      "bytes": 128204,
+      "sha256": "8c89d56631d5460963f47dbf22045e9366611a7eb17e1f837d1f0d6c661ff13f"
+    },
+    {
+      "role": "output",
+      "file": "output.wav",
+      "bytes": 314412,
+      "sha256": "e7065b8d3e833d09782a5fe5d691fd0836d9cc24c8a066e6deb97880c9fd844d"
+    },
+    {
+      "role": "metrics",
+      "file": "metrics_smooth21.json",
+      "bytes": 1460,
+      "sha256": "3d950dfc3cdaf05c989670b49879cd0614ae5e38d32b377faeb4d6c4c022c6c6"
+    },
+    {
+      "role": "projection-check",
+      "file": "projection_math_check.json",
+      "bytes": 452,
+      "sha256": "7374c812b203d52edad6f97802ab62e9cf7b13d46bbfbb64bdd6396c49a8db36"
+    }
+  ]
+}

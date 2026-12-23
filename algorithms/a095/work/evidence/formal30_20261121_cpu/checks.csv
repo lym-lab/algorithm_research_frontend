@@ -1,0 +1,22 @@
+check,result,detail
+grid_complete,PASS,期望 270 对（9 方法 × 30 样本），指标成功 270 对；缺失 0，多余 0。
+inference_count,PASS,推理方法 8 个 × 30 样本 = 240 次；成功 240 次。
+original_count,PASS,Original 对照期望 30 条；成功 30 条。
+no_duplicate_metrics,PASS,"metrics.json 中重复 (method, sample) 记录：0 对。"
+no_duplicate_success,PASS,"runs.jsonl 中同一 (method, sample) 成功记录重复：0 对。"
+run_errors_resolved,PASS,runs.jsonl 错误记录 30 条：已由后续成功记录覆盖 30 条，未解决 0 条。
+metrics_errors,PASS,指标计算失败 0 条。
+output_files,PASS,缺失/空输出音频 0 条。
+raw_and_sidecars,PASS,推理方法缺失 raw npy 0 条、meta 0 条、log/resource 0 条。
+original_byte_copy,PASS,Original 输出与源文件 sha256 不一致 0 条。
+original_zero_cost,PASS,Original 的推理耗时/RSS 未记为 0 的记录 0 条。
+inference_not_copy,PASS,推理输出与源文件逐字节相同的记录 0 条（应为 0）。
+sample_rate_matches_metrics,PASS,解码采样率与指标记录不一致 0 条；推理输出应全部为 22050 Hz。
+duration_matches_metrics,PASS,解码时长与指标记录偏差 >0.02 s 的记录 0 条。
+no_24k_outputs,PASS,采样率 24000 Hz 的输出文件数：0。
+config_consistent,PASS,运行参数/方法配置与 run.json、methods_formal.json 不一致 0 项。
+random_target_consistent,PASS,随机目标池选择与 run.json 不一致 0 条。
+stage1_ar_behavior,PASS,AR 外部目标使用行为异常 0 条。
+stage2_zero_behavior,PASS,CFM 零条件行为异常 0 条。
+metrics_fresh,PASS,在 metrics.json 之后被修改的输出/raw 文件 0 个。
+clip_study,PASS,"{""rows"": 84, ""expected_rows"": 84, ""methods"": [""global"", ""smooth21""], ""samples"": [""ls_f1462"", ""ls_f1673"", ""ls_f84"", ""ls_m174"", ""ls_m251"", ""ls_m422""], ""controls"": [""raw"", ""clamp_full"", ""peak_norm"", ""limiter"", ""loudness_match"", ""loudness_peak"", ""loudness_limiter""]}"

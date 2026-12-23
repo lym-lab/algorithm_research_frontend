@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.1",
+  "purpose": "A045 前端 audio_seal 方法的演示素材；输入为 LibriSpeech dev-clean 真实语音（CC BY 4.0）的 PCM_16 转码副本，输出由真实模型推理产生。",
+  "created_utc_iso": "2026-12-22T01:53:38.155Z",
+  "service": {
+    "url": "http://127.0.0.1:8100/process",
+    "pipeline_mode": "real",
+    "service_version": "0.4.0-stage4"
+  },
+  "source": {
+    "corpus": "LibriSpeech dev-clean (OpenSLR SLR12)",
+    "license": "CC BY 4.0",
+    "license_url": "https://www.openslr.org/12/",
+    "citation": "Panayotov, Chen, Povey, Khudanpur, LibriSpeech: An ASR corpus based on public domain audio books, ICASSP 2015",
+    "utterance_id": "7850-286674-0003",
+    "speaker_id": 7850,
+    "speaker_name": "Jill Engle",
+    "gender": "F",
+    "transcript": "THEY ALWAYS ATE PLAIN FOOD AND PLENTY OF IT AND THEY NEVER ATE BETWEEN MEALS",
+    "source_wav": "A045-reproduction/data/bench/test/7850-286674-0003.wav",
+    "source_wav_sha256": "b622269d1bfbae831d51f38b8c2ab0955748721db43df8528846241f69745a2f",
+    "source_format": "16 kHz 单声道 float WAV（LibriSpeech FLAC 解码），6.22 s，398,160 B",
+    "transcode": "经 libsndfile 写为 PCM_16；源 float 样本位于 16-bit 量化格点，解码回 float 最大误差 0，无削波（峰值约 0.403）",
+    "sample_rate": 16000,
+    "channels": 1,
+    "seconds": 6.22,
+    "frames": 99520,
+    "bytes": 199084,
+    "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c"
+  },
+  "caliber": {
+    "thresholds_used": false,
+    "rates_reported": false,
+    "note": "本文件只记录检测器原始连续分数与同请求的对照列；未使用任何阈值，未给出“检出率”。PerTh 一列为生成器自带解码器的代理分数，历史 MaskNet 权重不等于论文最终版本，PA-TFM 为本项目实现。"
+  },
+  "files": [
+    {
+      "role": "input",
+      "file": "input.wav",
+      "bytes": 199084,
+      "sha256": "483b5583caf722f0b30de339a56c5e76f4ba0c3beac3dd444eccbdec558f2c9c"
+    },
+    {
+      "role": "output",
+      "file": "output.wav",
+      "bytes": 199084,
+      "sha256": "530b44534c1a0e22f1e778f4fecceac319ca7292a97544e50a87f6e6e3693eca"
+    }
+  ],
+  "result": {
+    "method": "audio_seal",
+    "title": "AudioSeal 单路水印",
+    "parameters": {},
+    "task_id": "65b7c5c059034f9a86744224189c890a",
+    "service_message": "AudioSeal 单路水印（适配权重 A_T） 处理完成：SNR 31.02 dB、A=0.9452、P=0.0（原始分数，判读须配同请求的 clean/A_only/P_only 对照列，不使用阈值），耗时 2.78 s。",
+    "selected_column": "A_only",
+    "scores": {
+      "clean": {
+        "A": 0.015620090998709202,
+        "P": 0
+      },
+      "selected": {
+        "A": 0.9451627731323242,
+        "P": 0
+      }
+    },
+    "objective": {
+      "snr_db": 31.02301905912337,
+      "clip_fraction": 0
+    },
+    "timings_seconds": {
+      "residuals": 0.8413,
+      "mix": 0.8415,
+      "score_clean": 1.332,
+      "score_A_only": 1.8161,
+      "score_P_only": 2.2984,
+      "score_Parallel": 2.781,
+      "objective": 2.7827,
+      "total": 2.7828
+    },
+    "memory_mb": {
+      "rss_before_job": 786.1,
+      "rss_after_job": 827.2,
+      "process_peak_since_start": 851.9
+    },
+    "weights_sha256": {
+      "weights/converted/generator_base.restricted.pt": "ad3ffcd495855b3f204b9aca17e4547c83ee85e6d591a0a70979492997aede66",
+      "weights/converted/detector_base.restricted.pt": "448045ea6024a1835998edba6065b0977b63cef15e8b23244410a5d44866d3de",
+      "weights/generator.pt": "5c23ee044b2c8c87896ab06c7d2d350375463679e999bddbc62283e91fd58933",
+      "weights/detector.pt": "b7b3df1beb4e4c10fae2bd77fb78c9fba2ef814db57067ee04f9af728e7d96c9",
+      "weights/masknet.pt": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991"
+    }
+  }
+}

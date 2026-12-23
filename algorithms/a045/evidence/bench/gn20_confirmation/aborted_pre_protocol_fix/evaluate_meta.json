@@ -1,0 +1,23 @@
+{
+  "schema": "a045.gn20_confirmation.evaluate.v1",
+  "methods": [
+    "P",
+    "Parallel_A_P"
+  ],
+  "conditions": [
+    "NA",
+    "GN20"
+  ],
+  "include_parallel": true,
+  "seed_policy": {
+    "positive_base": 20261121,
+    "positive": "20261121 + formal30 sample_index",
+    "negative": "20261121 + 1000 + manifest_index"
+  },
+  "frozen_thresholds_sha256": "75671b077d8e7543ab2ba201b2fe1d692e190544ecfbafce1f13fbf7b0261b7f",
+  "manifest_sha256": "38159a01519ceaead4b947f11ab2d0c38a71668eed633d1e51d30b9be25f5011",
+  "formal30_config_sha256": "73224f8c5f2cbe5930fd22b0a327e0d6fe4ec37609195d9542bf9869c4931478",
+  "design_sha256": "0473df48cfc88c19e599f297e867616cc40ecaff5f5b98a030a86d73778e68f9",
+  "test_used_for_fit": false,
+  "config_hash": "a15804f3f9c1add4cad817cb28234b9098731bfc8944da87848a65846bc0024c"
+}

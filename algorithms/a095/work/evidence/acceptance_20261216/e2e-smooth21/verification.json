@@ -1,0 +1,88 @@
+{
+  "endpoint": "http://127.0.0.1:8000/process",
+  "parameters": {
+    "projection_preset": "smooth21",
+    "diffusion_steps": 30
+  },
+  "http_status": 200,
+  "elapsed_seconds": 84.47,
+  "message": "A095 Smooth-21 Projected CFG 真实 CPU 推理完成。CAM++ 源-输出说话人相似度 0.3426（同一说话人自比为 1.0）。输出时长 4.49 秒。推理 79.3 秒，总耗时 82.5 秒。",
+  "artifacts": [
+    {
+      "artifact": {
+        "kind": "audio",
+        "label": "匿名化音频",
+        "filename": "anonymized.wav",
+        "url": "files/0d50cd3bcd8a/anonymized.wav"
+      },
+      "file": "/root/research/A095-reproduction/work/evidence/acceptance_20261216/e2e-smooth21/anonymized.wav",
+      "bytes": 198188
+    },
+    {
+      "artifact": {
+        "kind": "json",
+        "label": "本次实验指标（CAM++、音频统计、参数与耗时）",
+        "filename": "metrics.json",
+        "url": "files/0d50cd3bcd8a/metrics.json"
+      },
+      "file": "/root/research/A095-reproduction/work/evidence/acceptance_20261216/e2e-smooth21/metrics.json",
+      "bytes": 1866
+    }
+  ],
+  "metrics": {
+    "schema": "a095.metrics.v1",
+    "method_id": "a095_voice_anonymization",
+    "paper": {
+      "title": "Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance",
+      "official_code": "https://github.com/xs125-stack/voice_anon_simple",
+      "implementation": "官方 Seed-VC V2 管线 + 官方 A095 Projected CFG（CPU 适配版；具体预设见 effective_config）"
+    },
+    "job_id": "0d50cd3bcd8a",
+    "generated_at": "2026-12-16T07:14:36+00:00",
+    "source_filename": "source_male_4s.wav",
+    "parameters": {
+      "projection_preset": "smooth21",
+      "diffusion_steps": 30
+    },
+    "effective_config": {
+      "preset": "smooth21",
+      "projection_mode": "smooth",
+      "smooth_kernel": 21,
+      "scale1": 1.1,
+      "scale2": 2.8,
+      "diffusion_steps": 30
+    },
+    "speaker_similarity": {
+      "metric": "CAM++ speaker embedding cosine",
+      "source_output": 0.342597,
+      "self_baseline": 1.0,
+      "range": "约 -1 至 1；同一说话人自比为 1.0，数值越低表示输出与源说话人越不相似。",
+      "note": "该数值是客观说话人相似度指标，不等同于完整的主观匿名性评估。"
+    },
+    "audio": {
+      "source": {
+        "sample_rate": 16000,
+        "duration_sec": 4.0,
+        "rms_dbfs": -22.54,
+        "peak_dbfs": -7.49,
+        "clipped_ratio": 0.0,
+        "silent_ratio": 0.089531
+      },
+      "output": {
+        "sample_rate": 22050,
+        "duration_sec": 4.493,
+        "rms_dbfs": -6.88,
+        "peak_dbfs": 0.0,
+        "clipped_ratio": 0.070262,
+        "silent_ratio": 0.003543
+      }
+    },
+    "timing": {
+      "queue_seconds": 0.0,
+      "inference_seconds": 79.26,
+      "metrics_seconds": 3.28,
+      "total_seconds": 82.54
+    },
+    "reverse_proxy_note": "本结果由当前请求的输入音频真实推理产生。CPU 模式单任务顺序执行，单文件上限 5.0 秒，结果文件保留 24 小时。"
+  }
+}

@@ -1,0 +1,81 @@
+loaded PerthNet (Implicit) at step 250,000
+[phase1b] stage-11 gradient diagnostics
+[phase1b] fixed-coefficient scan
+[phase1b] scan selected point (0.75, 0.875) (max_snr_then_max_min_margin_then_closest_to_0.75)
+[phase1b] baseline evaluation
+[phase1b] variant control_300 init
+/root/research/A045-reproduction/masknet_ap/runtime.py:98: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if float(residual_power) < 1e-12 or float(clean_power) < 1e-12:
+[phase1b] variant control_300 evaluation
+[phase1b] control_300: passed=False failed=['S2', 'S3', 'S4', 'S6'] A=1.0000 P=0.0001
+[phase1b] variant det_norm init
+[phase1b] variant det_norm evaluation
+[phase1b] det_norm: passed=False failed=['S3'] A=0.9497 P=0.8288
+[phase1b] variant balance_p8 init
+[phase1b] variant balance_p8 evaluation
+[phase1b] balance_p8: passed=False failed=['S2', 'S3', 'S4'] A=0.9999 P=1.0000
+[phase1b] variant init_lr init
+[phase1b] variant init_lr evaluation
+[phase1b] init_lr: passed=False failed=['S2', 'S3', 'S4', 'S6'] A=0.9996 P=0.0135
+[phase1b] variant min_floor init
+[phase1b] variant min_floor evaluation
+[phase1b] min_floor: passed=False failed=['S3', 'S4', 'S6'] A=0.9997 P=0.0612
+{
+  "status": "PHASE1B_NEGATIVE_STOP",
+  "decision": "PHASE1B_NEGATIVE_STOP_MASKNET_TRAINING_RESEARCH",
+  "scan_point": {
+    "alpha": 0.75,
+    "beta": 0.875
+  },
+  "scan_reason": "max_snr_then_max_min_margin_then_closest_to_0.75",
+  "variants": {
+    "control_300": {
+      "passed": false,
+      "failed": [
+        "S2",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "skipped": false
+    },
+    "det_norm": {
+      "passed": false,
+      "failed": [
+        "S3"
+      ],
+      "skipped": false
+    },
+    "balance_p8": {
+      "passed": false,
+      "failed": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "skipped": false
+    },
+    "init_lr": {
+      "passed": false,
+      "failed": [
+        "S2",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "skipped": false
+    },
+    "min_floor": {
+      "passed": false,
+      "failed": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "skipped": false
+    }
+  },
+  "total_elapsed_sec": 1649.983,
+  "peak_rss_mb": 2356.9
+}

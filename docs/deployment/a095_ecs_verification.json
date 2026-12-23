@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "topic": "A095",
+  "purpose": "A095 华为云 ECS 部署复核：回环服务、前端预览、展示样例真实推理 job、归档校验与测试（2026-12-22）。",
+  "captured_at_utc": "2026-12-22T13:08:33Z",
+  "host": {
+    "hostname": "ecs-743c",
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "5.15.0-186-generic",
+    "arch": "x86_64",
+    "cpu_count": 8,
+    "cpu_model": "General Purpose Processor",
+    "memory_total_gib": 15.24,
+    "gpu": null
+  },
+  "access": "后端与预览仅监听 127.0.0.1；未开放公网端口、未修改安全组、无 TLS/鉴权；通过 SSH 隧道（4174、8000）访问。",
+  "services": {
+    "backend": {
+      "url": "http://127.0.0.1:8000/healthz",
+      "launch": "uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --timeout-keep-alive 75 --proxy-headers（ECS 部署工作区 platform/service 的 app/ 与 assets/ 与本仓库 algorithms/a095/platform/service 一致）",
+      "http_status": 200,
+      "body": {
+        "ok": true,
+        "problems": [],
+        "queue": {
+          "waiting": 0,
+          "running": 0,
+          "max_queue": 1,
+          "workers": 1
+        }
+      }
+    },
+    "frontend_preview": {
+      "url": "http://127.0.0.1:4174/",
+      "http_status": 200,
+      "build": "npm run build（2026-12-22 重新构建 dist；dist 不提交）"
+    },
+    "verify_e2e_health_only": {
+      "command": "python algorithms/a095/platform/scripts/verify_e2e.py --health-only",
+      "output": "health HTTP 200: {\"ok\":true,\"problems\":[],\"queue\":{\"waiting\":0,\"running\":0,\"max_queue\":1,\"workers\":1}}"
+    }
+  },
+  "listening_loopback_ports": {
+    "4174": {
+      "bind": "127.0.0.1",
+      "process": "node"
+    },
+    "8000": {
+      "bind": "127.0.0.1",
+      "process": "uvicorn"
+    }
+  },
+  "preview_samples": {
+    "input.wav": {
+      "bytes": 128204,
+      "sha256": "8c89d56631d5460963f47dbf22045e9366611a7eb17e1f837d1f0d6c661ff13f",
+      "public_sha256": "8c89d56631d5460963f47dbf22045e9366611a7eb17e1f837d1f0d6c661ff13f",
+      "served_equals_public": true
+    },
+    "output.wav": {
+      "bytes": 314412,
+      "sha256": "e7065b8d3e833d09782a5fe5d691fd0836d9cc24c8a066e6deb97880c9fd844d",
+      "public_sha256": "e7065b8d3e833d09782a5fe5d691fd0836d9cc24c8a066e6deb97880c9fd844d",
+      "served_equals_public": true
+    },
+    "metrics_smooth21.json": {
+      "bytes": 1460,
+      "sha256": "3d950dfc3cdaf05c989670b49879cd0614ae5e38d32b377faeb4d6c4c022c6c6",
+      "public_sha256": "3d950dfc3cdaf05c989670b49879cd0614ae5e38d32b377faeb4d6c4c022c6c6",
+      "served_equals_public": true
+    },
+    "provenance.json": {
+      "bytes": 2701,
+      "sha256": "70417422a30676852ff56b3cd4fd17a3eb30dd07260902f4fda589b9832444b1",
+      "public_sha256": "70417422a30676852ff56b3cd4fd17a3eb30dd07260902f4fda589b9832444b1",
+      "served_equals_public": true
+    },
+    "projection_math_check.json": {
+      "bytes": 452,
+      "sha256": "7374c812b203d52edad6f97802ab62e9cf7b13d46bbfbb64bdd6396c49a8db36",
+      "public_sha256": "7374c812b203d52edad6f97802ab62e9cf7b13d46bbfbb64bdd6396c49a8db36",
+      "served_equals_public": true
+    }
+  },
+  "sample_job": {
+    "job_id": "9d02acef0b67",
+    "generated_at": "2026-12-22T12:51:18+00:00",
+    "parameters": {
+      "projection_preset": "smooth21",
+      "diffusion_steps": 30
+    },
+    "effective_config": {
+      "preset": "smooth21",
+      "projection_mode": "smooth",
+      "smooth_kernel": 21,
+      "scale1": 1.1,
+      "scale2": 2.8,
+      "diffusion_steps": 30
+    },
+    "pipeline_mode": "real",
+    "timing": {
+      "queue_seconds": 0.0,
+      "inference_seconds": 109.9,
+      "metrics_seconds": 3.51,
+      "total_seconds": 113.41
+    },
+    "cosine_source_output": 0.129394,
+    "audio": {
+      "source": {
+        "sample_rate": 16000,
+        "duration_sec": 4.005,
+        "rms_dbfs": -26.07,
+        "peak_dbfs": -7.36,
+        "clipped_ratio": 0.0,
+        "silent_ratio": 0.021832
+      },
+      "output": {
+        "sample_rate": 22050,
+        "duration_sec": 7.129,
+        "rms_dbfs": -8.82,
+        "peak_dbfs": 0.0,
+        "clipped_ratio": 0.047518,
+        "silent_ratio": 0.004447
+      }
+    },
+    "references": {
+      "ar_target_female": {
+        "path": "algorithms/a095/platform/service/assets/ar_reference_female_4s.wav",
+        "cosine_source": 0.503659,
+        "cosine_output": 0.130958,
+        "audio": {
+          "sample_rate": 16000,
+          "duration_sec": 4.0,
+          "rms_dbfs": -24.66,
+          "peak_dbfs": -11.12,
+          "clipped_ratio": 0.0,
+          "silent_ratio": 0.038687
+        }
+      }
+    },
+    "files": [
+      {
+        "role": "input",
+        "file": "input.wav",
+        "bytes": 128204,
+        "sha256": "8c89d56631d5460963f47dbf22045e9366611a7eb17e1f837d1f0d6c661ff13f"
+      },
+      {
+        "role": "output",
+        "file": "output.wav",
+        "bytes": 314412,
+        "sha256": "e7065b8d3e833d09782a5fe5d691fd0836d9cc24c8a066e6deb97880c9fd844d"
+      },
+      {
+        "role": "metrics",
+        "file": "metrics_smooth21.json",
+        "bytes": 1460,
+        "sha256": "3d950dfc3cdaf05c989670b49879cd0614ae5e38d32b377faeb4d6c4c022c6c6"
+      },
+      {
+        "role": "projection-check",
+        "file": "projection_math_check.json",
+        "bytes": 452,
+        "sha256": "7374c812b203d52edad6f97802ab62e9cf7b13d46bbfbb64bdd6396c49a8db36"
+      }
+    ],
+    "input": {
+      "corpus": "LibriSpeech dev-clean (OpenSLR SLR12)",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.openslr.org/12/",
+      "citation": "Panayotov, Chen, Povey, Khudanpur, LibriSpeech: An ASR corpus based on public domain audio books, ICASSP 2015",
+      "utterance_id": "2277-149896-0034",
+      "speaker_id": 2277,
+      "gender": "F",
+      "chapter_id": 149896,
+      "transcript": "HE RANG AGAIN THIS TIME HARDER STILL NO ANSWER",
+      "parquet_sha256": "c816e936fed8b83d5e3de28795bff1bcd3b46b3f1a5815bad4395d20186a9770",
+      "source_flac_bytes": 71183,
+      "source_flac_sha256": "aa063190b3125aa8400908460213bafb71226b4980bef44b81c7dd2658cebacb",
+      "source_format": "16 kHz 单声道 FLAC（LibriSpeech dev-clean FLAC 字节）",
+      "transcode": "经 libsndfile 解码后写为 16-bit PCM WAV；源样本位于 16-bit 量化格点，最大量化误差 0，峰值约 0.428，无削波",
+      "sample_rate": 16000,
+      "channels": 1,
+      "seconds": 4.005,
+      "frames": 64080,
+      "bytes": 128204,
+      "sha256": "8c89d56631d5460963f47dbf22045e9366611a7eb17e1f837d1f0d6c661ff13f"
+    },
+    "ecs_result_files": {
+      "output_sha256": "e7065b8d3e833d09782a5fe5d691fd0836d9cc24c8a066e6deb97880c9fd844d",
+      "output_matches_public_sample": true,
+      "metrics_json_sha256": "fe7e588a85f0f9d258f8db4120ad18f99dd4d625488167f3cafb1f5dbe1a6933"
+    }
+  },
+  "archive_integrity": {
+    "manifest": "algorithms/a095/ARCHIVE_SHA256SUMS",
+    "command": "cd algorithms/a095 && sha256sum -c ARCHIVE_SHA256SUMS",
+    "files_checked": 361,
+    "ok": 361,
+    "failed": 0
+  },
+  "verification": {
+    "npm_test": {
+      "command": "npm test",
+      "passed": 6,
+      "failed": 0
+    },
+    "npm_build": {
+      "command": "npm run build",
+      "result": "ok"
+    }
+  },
+  "runtime": {
+    "algorithm_venv": {
+      "python": "3.10.12",
+      "torch": "2.4.0+cpu",
+      "torchaudio": "2.4.0+cpu",
+      "transformers": "4.46.3",
+      "huggingface-hub": "0.36.2",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "soundfile": "0.12.1",
+      "librosa": "0.10.2",
+      "pyarrow": "25.0.1",
+      "matplotlib": "3.10.9",
+      "safetensors": "0.8.0",
+      "speechbrain": "1.0.3",
+      "funasr": "1.1.5",
+      "modelscope": "1.18.1",
+      "hydra-core": "1.3.2",
+      "omegaconf": "2.3.1",
+      "einops": "0.8.0",
+      "pydub": "0.25.1",
+      "pyloudnorm": "0.1.1",
+      "imageio-ffmpeg": "0.8.1",
+      "fastapi": "0.115.6",
+      "uvicorn": "0.34.0",
+      "requests": "2.34.2",
+      "python-multipart": "0.0.20"
+    },
+    "node": {
+      "node": "v22.23.0",
+      "npm": "10.9.8"
+    }
+  },
+  "not_rerun": [
+    "2026-12-22 未在本实例重新执行一次 4 秒推理（已复用同日 20:51 的真实推理 job 9d02acef0b67 结果并在 4174 预览校验哈希）；重跑预计 85–115 s。",
+    "formal30 正式实验（270 次推理）来自旧实例封存证据，未在本实例复跑。",
+    "未重新训练模型、未修改权重；权重与 Hugging Face 缓存不随仓库分发（获取方式见 algorithms/a095/README.md §3）。",
+    "浏览器人工点击/试听验收仍待人工完成（见 algorithms/a095/BROWSER_ACCEPTANCE.md）。"
+  ]
+}

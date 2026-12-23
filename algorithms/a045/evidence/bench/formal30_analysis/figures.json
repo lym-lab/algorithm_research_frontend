@@ -1,0 +1,56 @@
+{
+  "schema": "a045.formal30.figures.v1",
+  "source_run": "evidence/bench/formal30",
+  "generated_at": "2026-11-21T15:37:52.894310+00:00",
+  "figures": [
+    {
+      "path": "evidence/bench/formal30_analysis/figures/quality_clean.png",
+      "sha256": "c968bceb5483ef8768d018efed09cffb2b58b3f666367f7e4f83848c45e8a9e7"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/quality_heatmaps.png",
+      "sha256": "f83008cee23f454fd683dc05c7523bdbcd4930eca4e1397648c7edcd86f4482e"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/detection_heatmaps.png",
+      "sha256": "081328a1c41c590653c083f5d2feed4421ced7d3c1e4bb4a6dd690c7eb12fec7"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/robustness_retention.png",
+      "sha256": "3f7c55875de1d4c9c6ff2100439fe245fe2580edda6c76e9f0513d664c2c97a2"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/pesq_vs_attacked_clean.png",
+      "sha256": "265323e80e6d00fab59a9950c5b30cdae577a9f5ab5f83bd306d5ccc087afd4c"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/success_failure_counts.png",
+      "sha256": "625e05c161826fec2397346eea814b2361fbaf7a0531d51af57da94db5a9fdd5"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/payload_accuracy.png",
+      "sha256": "20ec92242d7261b0327ea3d2f20f8f3ae895614f5c14a0664b25ca03e1903a58"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/paired_effects_NA.png",
+      "sha256": "937befb287ed7b2f31b9cd5a43986fa8cc70191bafde74ea398ad2c71b337bfb"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/masknet_saturation.png",
+      "sha256": "6fcabfd052079b71b80e8c381c2c640cebc04774ccb268d71c828ce51031bb50"
+    },
+    {
+      "path": "evidence/bench/formal30_analysis/figures/example_wave_spectrogram.png",
+      "sha256": "d934f50a7440c0f53e2719660d43875fb06fb0dcd9a9dbd74ec28251e8a88862"
+    }
+  ],
+  "caveats": [
+    "Descriptive only: no threshold is calibrated and no TPR/FPR is claimed.",
+    "Confidence intervals use a speaker-cluster bootstrap over 10 speakers.",
+    "Presence>=0.5 counts are uncalibrated descriptive counts, not FPR/TPR.",
+    "A_T payload is known near-random; A_T payload counts are diagnostic only.",
+    "PA-TFM default is an independent implementation with self-chosen constants and is detection-failed by construction.",
+    "MaskNet_AT_P is the historical router, not paper MaskNet.",
+    "MP3/Opus use libsndfile defaults; attack settings are not from the paper."
+  ]
+}

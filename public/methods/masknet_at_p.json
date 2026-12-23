@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "masknet_at_p",
+  "title": "历史 MaskNet 自适应路由",
+  "english": "Historical MaskNet Adaptive Routing",
+  "category": "内容水印",
+  "summary": "用作者历史发布件中的 MaskNet 路由器逐样本分配 A/P 两路残差，返回音频与两路掩码统计。",
+  "description": "对应论文《Multiplexing Neural Audio Watermarks with Adaptive Routing》(arXiv:2511.02278v3) 的自适应路由结构（Eq. 5）：y = x + m_A·d_A + m_P·d_P，两路残差与单路方法同源。加载作者历史发布件 v0.2.0-latent600（commit cebe3e6）自带的 masknet.pt（非论文最终 MaskNet 权重）。两通道各自过 sigmoid，JSON 的 masks 字段给出两路掩码分位数；输出为 16 kHz 单声道 PCM_16 WAV，附含检测分数、SNR、掩码统计、耗时、内存与权重哈希的 JSON 记录。支持未压缩 WAV，时长 0.5–20 s，采样率 8–48 kHz（统一为 16 kHz 单声道），上限 25 MB，处理超时 180 s；结果文件保留 60 分钟。",
+  "team": "第A045-095-103组 · 杨一诺、赵磊",
+  "version": "0.4.0",
+  "runtime": "算法服务 · CPU（华为云 8 vCPU / 16 GB）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始音频",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "message_bits",
+      "label": "16 位水印载荷",
+      "type": "text",
+      "default": "1010000001000101",
+      "required": true,
+      "max_length": 16,
+      "help": "16 个 0/1 组成的载荷；路由器只决定两路残差的权重，不改变载荷内容；默认值 0xA045 为项目自选。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "同一条 LibriSpeech 语音的路由叠加",
+      "description": "输入是 LibriSpeech dev-clean 真实英文语音（utterance 7850-286674-0003，OpenSLR SLR12，CC BY 4.0）的 PCM_16 转码副本，输出是服务端推理结果，SHA256、出处与掩码统计见 public/samples/masknet_at_p/provenance.json。实测：未加水印音频 A=0.0156、P=0.0000；路由后 A=0.9472、P=1.0000，SNR≈15.47 dB，与不做路由的 Parallel A+P（A=0.9473、SNR 15.47 dB）几乎一致；路由器两通道均值 0.99796 / 0.9999993。",
+      "input": {
+        "src": "samples/masknet_at_p/input.wav",
+        "kind": "audio",
+        "label": "原始语音（LibriSpeech）"
+      },
+      "output": {
+        "src": "samples/masknet_at_p/output.wav",
+        "kind": "audio",
+        "label": "历史 MaskNet 路由后"
+      },
+      "parameters": {
+        "message_bits": "1010000001000101"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8100/process"
+  }
+}

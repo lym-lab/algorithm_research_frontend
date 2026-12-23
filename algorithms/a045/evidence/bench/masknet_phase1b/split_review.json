@@ -1,0 +1,60 @@
+{
+  "schema": "a045.masknet_ap.phase1b.split_review.v1",
+  "generated_at": "2026-11-27T13:28:02.387287+00:00",
+  "counts": {
+    "train_speakers": 20,
+    "train_clips": 200,
+    "validation_speakers": 4,
+    "validation_clips": 40,
+    "calibration_speakers": 6,
+    "calibration_clips": 60,
+    "test_speakers_sealed": 10,
+    "test_positives_sealed": 30,
+    "test_negatives_sealed": 100
+  },
+  "train_total_audio_hours": 0.5415792013888892,
+  "train_total_audio_minutes": 32.49475208333335,
+  "phase1b_training_clips": 4,
+  "phase1b_training_crop_seconds": 4.0,
+  "validation_clips": 40,
+  "calibration_clips": 60,
+  "test_positive_clips_sealed": 30,
+  "test_negative_clips_sealed": 100,
+  "pairwise_overlaps": {
+    "train_vs_validation": {
+      "speaker_ids": [],
+      "sample_ids": [],
+      "wav_sha256": []
+    },
+    "train_vs_calibration": {
+      "speaker_ids": [],
+      "sample_ids": [],
+      "wav_sha256": []
+    },
+    "train_vs_test_sealed": {
+      "speaker_ids": [],
+      "sample_ids": [],
+      "wav_sha256": []
+    },
+    "validation_vs_calibration": {
+      "speaker_ids": [],
+      "sample_ids": [],
+      "wav_sha256": []
+    },
+    "validation_vs_test_sealed": {
+      "speaker_ids": [],
+      "sample_ids": [],
+      "wav_sha256": []
+    },
+    "calibration_vs_test_sealed": {
+      "speaker_ids": [],
+      "sample_ids": [],
+      "wav_sha256": []
+    }
+  },
+  "four_way_disjoint": true,
+  "calibration_reused_for_training_or_validation": false,
+  "test_audio_loaded": false,
+  "paper_scale_reference": "LibriSpeech train-clean-100 is commonly described as 251 speakers and about 100 hours; it is not present locally and was not downloaded.",
+  "conclusion": "The local 20-speaker / 200-clip (~32.5 min) train split is far below paper-scale Phase 2 training. Phase 2 is not feasible with the current data; adding train-clean-100 requires explicit approval."
+}

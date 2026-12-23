@@ -1,0 +1,139 @@
+{
+  "schema": "a045.masknet_ap.phase1b.config.v1",
+  "identity": "A045 independent reimplementation of the paper's MaskNet(A,P); Phase 1b diagnostic/fix pilot; not the authors' checkpoint",
+  "protocol": "docs/bench/MASKNET_PHASE1B_PROTOCOL.md",
+  "router": {
+    "channels": 24,
+    "layers": 4,
+    "kernel_size": 9,
+    "activation": "sigmoid"
+  },
+  "base_training": {
+    "steps": 300,
+    "batch_clips": 4,
+    "crop_seconds": 4.0,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "eta_min": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "seed": 123,
+    "threads": 4,
+    "snr_db": 20.0,
+    "noise_seed": 20261127,
+    "checkpoint_every": 100
+  },
+  "loss_weights": {
+    "lambda_a": 1.0,
+    "lambda_p": 1.0,
+    "lambda_w": 20.0,
+    "lambda_q": 2.0,
+    "lambda_r": 1.0
+  },
+  "scan": {
+    "levels": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+    "conditions": ["clean", "GN20"],
+    "feasibility": {
+      "a_presence_delta_min": -0.02,
+      "p_public_delta_min": -0.02,
+      "a_bit_acc_min": 0.995,
+      "snr_gain_db_min": 1.0
+    },
+    "fallback_point": [0.75, 0.75]
+  },
+  "variants": [
+    {
+      "name": "control_300",
+      "description": "Phase 1 loss/initialisation, 300 steps",
+      "origin": "paper-formula reimplementation",
+      "loss": {
+        "normalize_detection": false,
+        "lambda_a": 1.0,
+        "lambda_p": 1.0,
+        "lambda_w": 20.0,
+        "lambda_q": 2.0,
+        "lambda_r": 1.0
+      },
+      "init": {"final_weight_scale": 1.0, "from_scan": false},
+      "optimizer": {"learning_rate": 0.001, "eta_min": 0.0001}
+    },
+    {
+      "name": "det_norm",
+      "description": "Detection losses divided by their pre-training values",
+      "origin": "self-designed training technique",
+      "loss": {
+        "normalize_detection": true,
+        "lambda_a": 1.0,
+        "lambda_p": 1.0,
+        "lambda_w": 20.0,
+        "lambda_q": 2.0,
+        "lambda_r": 1.0
+      },
+      "init": {"final_weight_scale": 1.0, "from_scan": false},
+      "optimizer": {"learning_rate": 0.001, "eta_min": 0.0001}
+    },
+    {
+      "name": "balance_p8",
+      "description": "PerTh detection weight increased to 8 based on Phase 0 channel-gradient ratio",
+      "origin": "self-designed loss balance",
+      "loss": {
+        "normalize_detection": false,
+        "lambda_a": 1.0,
+        "lambda_p": 8.0,
+        "lambda_w": 20.0,
+        "lambda_q": 2.0,
+        "lambda_r": 1.0
+      },
+      "init": {"final_weight_scale": 1.0, "from_scan": false},
+      "optimizer": {"learning_rate": 0.001, "eta_min": 0.0001}
+    },
+    {
+      "name": "init_lr",
+      "description": "Final layer scaled 0.25, biases set from fixed-coefficient feasible point, lr 5e-4 to 5e-5",
+      "origin": "self-designed initialization/optimization",
+      "loss": {
+        "normalize_detection": false,
+        "lambda_a": 1.0,
+        "lambda_p": 1.0,
+        "lambda_w": 20.0,
+        "lambda_q": 2.0,
+        "lambda_r": 1.0
+      },
+      "init": {"final_weight_scale": 0.25, "from_scan": true, "fallback_point": [0.75, 0.75]},
+      "optimizer": {"learning_rate": 0.0005, "eta_min": 0.00005}
+    },
+    {
+      "name": "min_floor",
+      "description": "Control loss plus a 0.10 per-clip minimum-mean mask hinge on both channels",
+      "origin": "independent improvement variant, not paper formula",
+      "loss": {
+        "normalize_detection": false,
+        "lambda_a": 1.0,
+        "lambda_p": 1.0,
+        "lambda_w": 20.0,
+        "lambda_q": 2.0,
+        "lambda_r": 1.0,
+        "min_mask_mean": 0.10,
+        "lambda_min": 10.0
+      },
+      "init": {"final_weight_scale": 1.0, "from_scan": false},
+      "optimizer": {"learning_rate": 0.001, "eta_min": 0.0001}
+    }
+  ],
+  "validation_margins": {
+    "A_presence_mean_delta_min": -0.02,
+    "P_confidence_mean_delta_min": -0.02,
+    "A_bit_acc_delta_min": -0.005,
+    "snr_gain_db_min": 1.0,
+    "pesq_delta_min": -0.1,
+    "stoi_delta_min": -0.01
+  },
+  "screening": {
+    "mask_mean_min": 0.10,
+    "mask_mean_max": 0.90,
+    "mask_std_min": 0.001,
+    "final_channel_grad_min": 1e-08,
+    "p_minus_a_only_min": 0.5
+  },
+  "budget_sec": 3600
+}

@@ -1,0 +1,9 @@
+method_id,method_label,cam_delta,cam_ci_low,cam_ci_high,ecapa_delta,ecapa_ci_low,ecapa_ci_high,cam_significant,ecapa_significant,conclusion
+original,Original,0.691067,0.65937,0.722764,0.928449,0.891916,0.964982,True,True,consistent
+global,Global,-0.056767,-0.082866,-0.030668,0.002459,-0.020426,0.025344,True,False,direction_disagreement
+token,Token,-0.003901,-0.022474,0.014672,0.004887,-0.016791,0.026566,False,False,direction_disagreement
+smooth21,Smooth-21 (A095),-0.043991,-0.068822,-0.01916,0.003645,-0.017743,0.025032,True,False,direction_disagreement
+rt_smooth21_fixed,Ablation: RT + Projected CFG,-0.052138,-0.07774,-0.026536,0.002274,-0.020003,0.024551,True,False,direction_disagreement
+rt_only,Ablation: RT only,-0.063489,-0.089441,-0.037537,0.000313,-0.021593,0.022218,True,False,direction_disagreement
+nort_cfg,Ablation: No-RT + CFG,-0.061551,-0.08581,-0.037292,0.001987,-0.016553,0.020527,True,False,direction_disagreement
+nort_smooth21,Ablation: No-RT + Projected CFG,-0.046329,-0.070116,-0.022541,0.004868,-0.013334,0.02307,True,False,direction_disagreement

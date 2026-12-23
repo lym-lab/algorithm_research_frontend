@@ -1,0 +1,246 @@
+{
+  "status": "ok",
+  "started_at": "2026-11-21T16:00:51+0800",
+  "argv": [
+    "/root/research/A095-reproduction/experiments/a095_experiments/infer_entry.py",
+    "--repo",
+    "/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization",
+    "--source",
+    "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+    "--target",
+    "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+    "--out",
+    "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/audio/token/ls_m174.wav",
+    "--raw-out",
+    "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/raw/token/ls_m174.npy",
+    "--meta-out",
+    "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/meta/token__ls_m174.json",
+    "--projection",
+    "token",
+    "--smooth-kernel",
+    "21",
+    "--steps",
+    "30",
+    "--cfg1",
+    "0.1",
+    "--cfg2",
+    "1.3",
+    "--convert-style",
+    "true",
+    "--anonymization-only",
+    "false",
+    "--vocoder-clamp",
+    "true",
+    "--seed",
+    "1234",
+    "--device",
+    "auto",
+    "--length-adjust",
+    "1.0",
+    "--top-p",
+    "0.9",
+    "--temperature",
+    "1.0",
+    "--repetition-penalty",
+    "1.0",
+    "--ar-target",
+    "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f7850.wav"
+  ],
+  "seed": 1234,
+  "device_requested": "auto",
+  "cwd": "/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "HF_HOME": "/root/.cache/huggingface",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "torch": "2.4.0+cpu",
+  "cuda_available": false,
+  "cuda_device": null,
+  "output": "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/audio/token/ls_m174.wav",
+  "output_sha256": "f67cc0ee1a788e28f81e919517af250a29d6cf7486e5fffc2f5898b79962503d",
+  "raw_output": "/root/research/A095-reproduction/work/experiments/results/formal30_20261121_cpu/raw/token/ls_m174.npy",
+  "raw_sha256": "bab8c16f2a5ffa7fa4595244ffd958e61ba4501efb313e8102e589ccc9a421cd",
+  "sample_rate": 22050,
+  "duration_sec": 7.001,
+  "inference_seconds": 212.83,
+  "raw_stats": {
+    "samples": 154368,
+    "peak": 1.0,
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -11.286,
+    "abs_gt1_ratio": 0.0,
+    "abs_ge0999_ratio": 0.006543,
+    "abs_gt095_ratio": 0.010637
+  },
+  "pcm16_stats": {
+    "samples": 154368,
+    "peak": 1.0,
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -11.286,
+    "abs_gt1_ratio": 0.0,
+    "abs_ge0999_ratio": 0.006543,
+    "abs_gt095_ratio": 0.010637
+  },
+  "diagnostics": {
+    "ar_calls": [
+      {
+        "condition_tokens": 768,
+        "target_tokens": 218,
+        "uses_external_target": true
+      }
+    ],
+    "cfm_calls": [
+      {
+        "random_voice_requested": false,
+        "random_voice_effective": false,
+        "zero_condition_override": null,
+        "cfg": [
+          0.1,
+          1.3
+        ],
+        "projection_mode": "token",
+        "smooth_kernel": 21,
+        "mu_frames": 512,
+        "prompt_frames": 605,
+        "prompt_abs_mean": 5.777136,
+        "style_abs_mean": 0.864184,
+        "output_mel_stats": {
+          "shape": [
+            1,
+            80,
+            1208
+          ],
+          "samples": 96640,
+          "mean": -2.309351,
+          "std": 2.83359,
+          "peak": 9.478477,
+          "rms": 3.655452,
+          "abs_mean": 2.327081,
+          "abs_gt1_ratio": 0.465377,
+          "abs_gt095_ratio": 0.467446
+        }
+      }
+    ],
+    "mel_calls": [
+      {
+        "input_samples": 155012,
+        "mel_frames": 605,
+        "mel_stats": {
+          "shape": [
+            1,
+            80,
+            605
+          ],
+          "samples": 48400,
+          "mean": -5.776602,
+          "std": 2.726672,
+          "peak": 11.512925,
+          "rms": 6.387791,
+          "abs_mean": 5.777136,
+          "abs_gt1_ratio": 0.983719,
+          "abs_gt095_ratio": 0.985227
+        }
+      },
+      {
+        "input_samples": 155012,
+        "mel_frames": 605,
+        "mel_stats": {
+          "shape": [
+            1,
+            80,
+            605
+          ],
+          "samples": 48400,
+          "mean": -5.776602,
+          "std": 2.726672,
+          "peak": 11.512925,
+          "rms": 6.387791,
+          "abs_mean": 5.777136,
+          "abs_gt1_ratio": 0.983719,
+          "abs_gt095_ratio": 0.985227
+        }
+      }
+    ],
+    "vocoder_calls": [
+      {
+        "call_index": 0,
+        "mel_frames": 603,
+        "mel_stats": {
+          "shape": [
+            1,
+            80,
+            603
+          ],
+          "samples": 48240,
+          "mean": -4.626362,
+          "std": 2.316412,
+          "peak": 9.478477,
+          "rms": 5.173875,
+          "abs_mean": 4.66188,
+          "abs_gt1_ratio": 0.932297,
+          "abs_gt095_ratio": 0.936443
+        },
+        "preclamp_stats": {
+          "shape": [
+            1,
+            1,
+            154368
+          ],
+          "samples": 154368,
+          "mean": 0.000515,
+          "std": 0.274816,
+          "peak": 1.447369,
+          "rms": 0.274816,
+          "abs_mean": 0.163096,
+          "abs_gt1_ratio": 0.006504,
+          "abs_gt095_ratio": 0.010637
+        },
+        "output_stats": {
+          "shape": [
+            1,
+            1,
+            154368
+          ],
+          "samples": 154368,
+          "mean": 0.000743,
+          "std": 0.272718,
+          "peak": 1.0,
+          "rms": 0.272719,
+          "abs_mean": 0.162561,
+          "abs_gt1_ratio": 0.0,
+          "abs_gt095_ratio": 0.010637
+        },
+        "use_tanh_at_final": false,
+        "clamp_enabled": true
+      }
+    ],
+    "ar_generate_calls": 1,
+    "ar_target_used": true,
+    "cfm_call_count": 1,
+    "cfm_zero_condition_effective": false,
+    "vocoder_call_count": 1,
+    "vocoder_preclamp_peak_max": 1.447369,
+    "cfm_output_mel_peak_max": 9.478477,
+    "vocoder_clamp": true
+  },
+  "effective": {
+    "target": "/root/research/A095-reproduction/work/experiments/data_formal/librispeech_eval/ls_m174.wav",
+    "ar_target": "/root/research/A095-reproduction/work/experiments/data_formal/target_pool/tgt_f7850.wav",
+    "projection": "token",
+    "smooth_kernel": 21,
+    "steps": 30,
+    "cfg1": 0.1,
+    "cfg2": 1.3,
+    "convert_style": true,
+    "anonymization_only": false,
+    "stage2_zero_condition": null,
+    "vocoder_clamp": true
+  }
+}

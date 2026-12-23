@@ -1,0 +1,24 @@
+{
+  "source": "/root/research/A095-reproduction/platform/data/jobs/95b80a8baf39/input.wav",
+  "output": "/root/research/A095-reproduction/platform/data/results/95b80a8baf39/anonymized.wav",
+  "cosine_source_output": 0.276114,
+  "audio": {
+    "source": {
+      "sample_rate": 16000,
+      "duration_sec": 4.0,
+      "rms_dbfs": -22.54,
+      "peak_dbfs": -7.49,
+      "clipped_ratio": 0.0,
+      "silent_ratio": 0.089531
+    },
+    "output": {
+      "sample_rate": 22050,
+      "duration_sec": 4.667,
+      "rms_dbfs": -6.73,
+      "peak_dbfs": 0.0,
+      "clipped_ratio": 0.081351,
+      "silent_ratio": 0.005539
+    }
+  },
+  "references": {}
+}

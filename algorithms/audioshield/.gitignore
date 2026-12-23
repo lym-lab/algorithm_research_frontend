@@ -1,0 +1,6 @@
+weights/*
+!weights/LICENSE
+!weights/SOURCES.txt
+.venv/
+__pycache__/
+*.pyc

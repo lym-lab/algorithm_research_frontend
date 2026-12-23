@@ -1,0 +1,60 @@
+{
+  "schema": "a045.formal30.v1.run",
+  "generated_at": "2026-11-21T15:37:26.149557+00:00",
+  "config_signature": "6bf2381ac5cfc388946a71d3ead6401fcfa8c1919c4938d1a29dd6d9e023b7d5",
+  "config_path": "config.json",
+  "counts": {
+    "samples_requested": 30,
+    "samples_ok": 30,
+    "samples_missing_or_failed": 0,
+    "variants": 8,
+    "conditions": 6,
+    "rows": 1440
+  },
+  "complete_sample_ids": [
+    "test:5694-64029-0028",
+    "test:5694-64038-0010",
+    "test:5694-64025-0005",
+    "test:6241-66616-0010",
+    "test:6241-61946-0003",
+    "test:6241-61943-0000",
+    "test:6295-64301-0027",
+    "test:6295-64301-0011",
+    "test:6295-64301-0016",
+    "test:6313-76958-0021",
+    "test:6313-66129-0033",
+    "test:6313-66129-0029",
+    "test:6319-64726-0000",
+    "test:6319-57405-0000",
+    "test:6319-275224-0002",
+    "test:6345-93306-0023",
+    "test:6345-93306-0017",
+    "test:6345-64257-0000",
+    "test:7850-286674-0005",
+    "test:7850-286674-0003",
+    "test:7850-111771-0004",
+    "test:7976-105575-0003",
+    "test:7976-105575-0004",
+    "test:7976-110124-0001",
+    "test:8297-275155-0004",
+    "test:8297-275155-0015",
+    "test:8297-275155-0024",
+    "test:8842-302203-0005",
+    "test:8842-302196-0002",
+    "test:8842-302196-0003"
+  ],
+  "missing_sample_ids": [],
+  "failures": [],
+  "timing": {
+    "elapsed_seconds": 1269.0889,
+    "sample_seconds_total": 1265.4733,
+    "sample_seconds_mean": 42.1824
+  },
+  "final_success": true,
+  "notes": [
+    "No threshold is applied; no TPR/FPR is computed.",
+    "A_T payload is known near-random; see docs/bench/AT_PAYLOAD_DIAGNOSIS.md.",
+    "PA_TFM default is an independent implementation and is detection-failed; see docs/bench/PATFM_DIAGNOSIS.md.",
+    "MaskNet_AT_P is the historical router, not paper MaskNet."
+  ]
+}

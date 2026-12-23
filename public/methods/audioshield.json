@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "id": "audioshield",
+  "title": "AudioShield 语音隐私保护",
+  "english": "AudioShield",
+  "team": "第A045-095-103组 · 杨一诺、赵磊",
+  "version": "1.0.0",
+  "category": "主动防御",
+  "runtime": "本机服务 · CPU",
+  "summary": "录制或上传一段 1–5 秒的英文语音，试听加入潜空间扰动后的声音。可切换官方权重和本组重训权重。",
+  "description": "复现 Jin 等人的 Whispering Under the Eaves（USENIX Security 2025）。通过 VITS 在语音的潜空间加入通用扰动，降低自动转写的准确性。仅验证过短英文语音和 Whisper-large-v3 迁移评估。上传文件使用固定说话人条件，音色可能变化。试听可比较音质，识别错误率需另外测量。本地服务每次处理一个请求，浏览器取消等待后已开始的计算可能继续。结果在内存保留最多 10 分钟或最近 64 份，重启清空。",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始语音（1–5 秒，16 位 PCM WAV）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 2
+    }
+  ],
+  "parameters": [
+    {
+      "name": "weights",
+      "label": "扰动权重",
+      "type": "select",
+      "required": true,
+      "default": "official",
+      "options": [
+        {
+          "value": "official",
+          "label": "官方预训练"
+        },
+        {
+          "value": "retrained",
+          "label": "本组重训 · 48 万步"
+        }
+      ],
+      "help": "首次启动本机服务时自动下载两套权重，之后可离线使用。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "官方预训练",
+      "description": "用 eSpeak NG 合成短句。对照输入与输出，听句尾 window 的清晰度和背景噪声变化。",
+      "input": {
+        "src": "samples/audioshield/input.wav",
+        "kind": "audio",
+        "label": "英文合成语音"
+      },
+      "output": {
+        "src": "samples/audioshield/official.wav",
+        "kind": "audio",
+        "label": "官方权重输出"
+      },
+      "parameters": {
+        "weights": "official"
+      }
+    },
+    {
+      "title": "本组重训 · 48 万步",
+      "description": "对同一段合成语音应用三轮重训得到的扰动。切换样例，比较两种权重下的音色与可懂度。",
+      "input": {
+        "src": "samples/audioshield/input.wav",
+        "kind": "audio",
+        "label": "英文合成语音"
+      },
+      "output": {
+        "src": "samples/audioshield/retrained.wav",
+        "kind": "audio",
+        "label": "重训权重输出"
+      },
+      "parameters": {
+        "weights": "retrained"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:18793/process"
+  }
+}

@@ -1,0 +1,27 @@
+============================================================
+Projected Seed-VC V2 one-audio anonymization
+============================================================
+SOURCE_AUDIO        : /tmp/a095_audit_c/jobs/d34e777ae44a/input.wav
+CFM_TARGET_AUDIO    : /tmp/a095_audit_c/jobs/d34e777ae44a/input.wav
+AR_TARGET_AUDIO     : /root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav
+OUTPUT_DIR          : /tmp/a095_audit_c/jobs/d34e777ae44a/output
+PROJECTION_PRESET   : smooth21
+PROJECTION_MODE     : smooth
+SMOOTH_KERNEL       : 21
+SCALE1              : 1.1
+SCALE2              : 2.8
+DIFFUSION_STEPS     : 30
+LENGTH_ADJUST       : 1.0
+TOP_P               : 0.9
+TEMPERATURE         : 1.0
+REPETITION_PENALTY  : 1.0
+COMPILE             : false
+CUDA_VISIBLE_DEVICES: not set
+============================================================
+
+Running command:
+ python3 inference_v2.py --source /tmp/a095_audit_c/jobs/d34e777ae44a/input.wav --target /tmp/a095_audit_c/jobs/d34e777ae44a/input.wav --ar-target-audio-path /root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav --output /tmp/a095_audit_c/jobs/d34e777ae44a/output --diffusion-steps 30 --length-adjust 1.0 --intelligibility-cfg-rate 1.1 --similarity-cfg-rate 2.8 --projection-mode smooth --smooth-kernel 21 --top-p 0.9 --temperature 1.0 --repetition-penalty 1.0 --convert-style true --anonymization-only false --compile false
+
+enter main
+/root/research/A095-reproduction/.venv/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:134: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)

@@ -1,0 +1,70 @@
+{
+  "schema": "a045.masknet_ap.config.v1",
+  "identity": "A045 independent reimplementation of the paper's MaskNet(A,P); random initialisation, not the authors' checkpoint",
+  "router": {
+    "channels": 24,
+    "layers": 4,
+    "kernel_size": 9,
+    "activation": "sigmoid"
+  },
+  "training": {
+    "phase": "Phase 1 single-batch overfit",
+    "steps": 400,
+    "batch_clips": 4,
+    "crop_seconds": 4.0,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "eta_min": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "seed": 123,
+    "threads": 4,
+    "snr_db": 20.0,
+    "noise_seed": 20261127,
+    "max_seconds": 3300,
+    "checkpoint_every": 100
+  },
+  "loss_weights": {
+    "lambda_a": 1.0,
+    "lambda_p": 1.0,
+    "lambda_w": 20.0,
+    "lambda_q": 2.0,
+    "lambda_r": 1.0
+  },
+  "waveform_mse_normalized": true,
+  "phase0_tolerances": {
+    "internal_vs_public_mean_abs_max": 0.002,
+    "internal_vs_public_max_abs_max": 0.01,
+    "internal_vs_public_pearson_min": 0.999,
+    "librosa_control_vs_public_max_abs_max": 1e-05
+  },
+  "validation_margins": {
+    "A_presence_mean_delta_min": -0.02,
+    "P_confidence_mean_delta_min": -0.02,
+    "A_bit_acc_delta_min": -0.005,
+    "snr_gain_db_min": 1.0,
+    "pesq_delta_min": -0.1,
+    "stoi_delta_min": -0.01
+  },
+  "public_paper_details": [
+    "Eq.5 sample-wise two-channel routing with frozen A/P embedders and detectors",
+    "Eq.6 total loss = detection + lambda_w*waveform + lambda_q*quiet + lambda_r*reg",
+    "Eq.7 513-sample box envelope and 0.01 quiet threshold",
+    "Eq.8 reg = 0.001*E[m_A] + 0.1*E[m_P]",
+    "Eq.9 detection after additive Gaussian noise; AudioSeal BCE and PerTh confidence",
+    "LibriSpeech train-clean training set in the paper",
+    "TPR@1%FPR evaluation over 14 conditions in the paper"
+  ],
+  "self_designed_details": [
+    "Router width/depth/kernel/activation 24/4/9/sigmoid (paper does not disclose); deliberately different from this project's historical 32/3/15 diagnostic config",
+    "lambda_A=lambda_P=1, lambda_w=20, lambda_q=2; paper does not disclose lambdas",
+    "Waveform MSE normalised by carrier power for numerical conditioning; raw MSE logged",
+    "Fixed 20 dB Gaussian training SNR for Phase 1; paper does not disclose distribution",
+    "AdamW, lr 1e-3, cosine to 1e-4, no weight decay, grad clip 1.0",
+    "400 steps, batch 4 fixed clips, 4 s centre crops, seed 123",
+    "Random initialisation; final Conv bias zero",
+    "PerTh differentiable path via torchaudio resampling and internal decoder confidence",
+    "AudioSeal positive-only BCE; paper does not disclose its negative sampling",
+    "Phase-1 dev-clean speaker split and all reported scores are project-specific"
+  ]
+}

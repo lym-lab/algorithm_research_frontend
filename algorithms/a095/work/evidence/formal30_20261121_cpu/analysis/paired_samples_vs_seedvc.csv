@@ -1,0 +1,1441 @@
+method_id,method_label,sample_id,reference,metric,metric_label,value,reference_value,delta
+global,Global,ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.343548,0.381934,-0.038386
+global,Global,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,0.074982,0.104139,-0.029157
+global,Global,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_m174,seedvc,duration_ratio,时长比,0.9959,0.9892,0.0067
+global,Global,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.1537,0.0039,4.1498
+global,Global,ls_m174,seedvc,output_lufs,输出 LUFS,-7.125,-14.904,7.779
+global,Global,ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.305016,0.427837,-0.122821
+global,Global,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.134875,0.088514,0.046361
+global,Global,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+global,Global,ls_m422,seedvc,duration_ratio,时长比,1.0039,0.9807,0.0232
+global,Global,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.5693,0.1827,7.3866
+global,Global,ls_m422,seedvc,output_lufs,输出 LUFS,-5.826,-11.718,5.892
+global,Global,ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.296256,0.409424,-0.113168
+global,Global,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,0.051226,0.002748,0.048478
+global,Global,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_m251,seedvc,duration_ratio,时长比,1.0385,1.0468,-0.0083
+global,Global,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.5297,0.4615,7.0682
+global,Global,ls_m251,seedvc,output_lufs,输出 LUFS,-6.861,-12.626,5.765
+global,Global,ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.387884,0.433621,-0.045737
+global,Global,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.067739,0.110009,-0.04227
+global,Global,ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+global,Global,ls_m652,seedvc,duration_ratio,时长比,1.0126,1.0881,-0.0755
+global,Global,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.6757,0.2919,5.3838
+global,Global,ls_m652,seedvc,output_lufs,输出 LUFS,-6.597,-11.417,4.82
+global,Global,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.205443,0.151016,0.054427
+global,Global,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.178346,0.119497,0.058849
+global,Global,ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+global,Global,ls_m1272,seedvc,duration_ratio,时长比,1.0089,1.0123,-0.0034
+global,Global,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.2931,0.0063,6.2868
+global,Global,ls_m1272,seedvc,output_lufs,输出 LUFS,-6.659,-14.259,7.6
+global,Global,ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.238025,0.33348,-0.095455
+global,Global,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.154919,0.144959,0.00996
+global,Global,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_m777,seedvc,duration_ratio,时长比,1.0519,1.0155,0.0364
+global,Global,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.8986,0.1088,6.7898
+global,Global,ls_m777,seedvc,output_lufs,输出 LUFS,-6.286,-12.734,6.448
+global,Global,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.328213,0.391303,-0.06309
+global,Global,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.09584,0.239348,-0.143508
+global,Global,ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+global,Global,ls_m2078,seedvc,duration_ratio,时长比,0.9682,0.9963,-0.0281
+global,Global,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.0358,0.0603,3.9755
+global,Global,ls_m2078,seedvc,output_lufs,输出 LUFS,-7.256,-13.895,6.639
+global,Global,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.283537,0.340166,-0.056629
+global,Global,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.219243,0.168205,0.051038
+global,Global,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_m2086,seedvc,duration_ratio,时长比,1.0528,1.0395,0.0133
+global,Global,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.7178,0.0394,5.6784
+global,Global,ls_m2086,seedvc,output_lufs,输出 LUFS,-6.734,-13.448,6.714
+global,Global,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.370349,0.352709,0.01764
+global,Global,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.059636,0.046341,0.013295
+global,Global,ls_m2428,seedvc,wer,逐句 WER,0.045455,0.090909,-0.045454
+global,Global,ls_m2428,seedvc,duration_ratio,时长比,1.0415,1.1245,-0.083
+global,Global,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.2149,0.1826,5.0323
+global,Global,ls_m2428,seedvc,output_lufs,输出 LUFS,-7.213,-11.093,3.88
+global,Global,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.16287,0.15678,0.00609
+global,Global,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,0.024052,0.013873,0.010179
+global,Global,ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+global,Global,ls_m2803,seedvc,duration_ratio,时长比,1.0134,0.9843,0.0291
+global,Global,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.9215,0.8901,4.0314
+global,Global,ls_m2803,seedvc,output_lufs,输出 LUFS,-6.905,-10.064,3.159
+global,Global,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.286048,0.373457,-0.087409
+global,Global,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,0.004038,0.105995,-0.101957
+global,Global,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_m2902,seedvc,duration_ratio,时长比,1.0014,0.9677,0.0337
+global,Global,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.8286,0.0183,5.8103
+global,Global,ls_m2902,seedvc,output_lufs,输出 LUFS,-7.13,-14.067,6.937
+global,Global,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.206673,0.281918,-0.075245
+global,Global,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.084041,-0.132495,0.048454
+global,Global,ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+global,Global,ls_m3000,seedvc,duration_ratio,时长比,0.9918,1.0034,-0.0116
+global,Global,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.1581,0.2096,5.9485
+global,Global,ls_m3000,seedvc,output_lufs,输出 LUFS,-6.591,-13.424,6.833
+global,Global,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.267129,0.237714,0.029415
+global,Global,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.30711,0.271745,0.035365
+global,Global,ls_m3170,seedvc,wer,逐句 WER,0.105263,0.157895,-0.052632
+global,Global,ls_m3170,seedvc,duration_ratio,时长比,0.9966,1.0396,-0.043
+global,Global,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.9736,0.1248,9.8488
+global,Global,ls_m3170,seedvc,output_lufs,输出 LUFS,-6.209,-11.386,5.177
+global,Global,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.317743,0.394995,-0.077252
+global,Global,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,-0.013836,-0.09477,0.080934
+global,Global,ls_m3752,seedvc,wer,逐句 WER,0.125,0.125,0.0
+global,Global,ls_m3752,seedvc,duration_ratio,时长比,1.0395,1.0077,0.0318
+global,Global,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.7722,0.1369,8.6353
+global,Global,ls_m3752,seedvc,output_lufs,输出 LUFS,-5.757,-13.513,7.756
+global,Global,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.337454,0.272125,0.065329
+global,Global,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.062285,-0.140875,0.07859
+global,Global,ls_m5536,seedvc,wer,逐句 WER,0.045455,0.0,0.045455
+global,Global,ls_m5536,seedvc,duration_ratio,时长比,1.0321,0.9956,0.0365
+global,Global,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.3736,0.0253,5.3483
+global,Global,ls_m5536,seedvc,output_lufs,输出 LUFS,-6.977,-13.929,6.952
+global,Global,ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.2979,0.331823,-0.033923
+global,Global,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,-0.016466,0.016995,-0.033461
+global,Global,ls_f84,seedvc,wer,逐句 WER,0.2,0.25,-0.05
+global,Global,ls_f84,seedvc,duration_ratio,时长比,1.0013,0.978,0.0233
+global,Global,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.9331,0.1163,6.8168
+global,Global,ls_f84,seedvc,output_lufs,输出 LUFS,-6.754,-13.74,6.986
+global,Global,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.264634,0.237486,0.027148
+global,Global,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.132948,0.052603,0.080345
+global,Global,ls_f1462,seedvc,wer,逐句 WER,0.210526,0.105263,0.105263
+global,Global,ls_f1462,seedvc,duration_ratio,时长比,1.1131,1.0701,0.043
+global,Global,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.9078,0.0085,8.8993
+global,Global,ls_f1462,seedvc,output_lufs,输出 LUFS,-5.962,-14.754,8.792
+global,Global,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.161573,0.269032,-0.107459
+global,Global,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.11688,0.102628,0.014252
+global,Global,ls_f1673,seedvc,wer,逐句 WER,0.090909,0.0,0.090909
+global,Global,ls_f1673,seedvc,duration_ratio,时长比,1.0434,1.0187,0.0247
+global,Global,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.5457,0.0353,7.5104
+global,Global,ls_f1673,seedvc,output_lufs,输出 LUFS,-6.111,-12.817,6.706
+global,Global,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.029908,0.322243,-0.292335
+global,Global,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.035403,0.107803,-0.0724
+global,Global,ls_f1919,seedvc,wer,逐句 WER,0.2,0.05,0.15
+global,Global,ls_f1919,seedvc,duration_ratio,时长比,1.0623,1.0591,0.0032
+global,Global,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.296,0.0977,6.1983
+global,Global,ls_f1919,seedvc,output_lufs,输出 LUFS,-6.423,-12.122,5.699
+global,Global,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.415279,0.477075,-0.061796
+global,Global,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.142711,0.098292,0.044419
+global,Global,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+global,Global,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.3075,0.1533,6.1542
+global,Global,ls_f1988,seedvc,output_lufs,输出 LUFS,-6.535,-12.031,5.496
+global,Global,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.175902,0.254688,-0.078786
+global,Global,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.029711,0.007719,-0.03743
+global,Global,ls_f1993,seedvc,wer,逐句 WER,0.052632,0.105263,-0.052631
+global,Global,ls_f1993,seedvc,duration_ratio,时长比,0.9875,1.0193,-0.0318
+global,Global,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.252,0.0588,6.1932
+global,Global,ls_f1993,seedvc,output_lufs,输出 LUFS,-6.759,-13.138,6.379
+global,Global,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.191132,0.250628,-0.059496
+global,Global,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,0.017375,0.087988,-0.070613
+global,Global,ls_f2035,seedvc,wer,逐句 WER,0.04,0.04,0.0
+global,Global,ls_f2035,seedvc,duration_ratio,时长比,1.0124,0.9808,0.0316
+global,Global,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.7112,0.0476,4.6636
+global,Global,ls_f2035,seedvc,output_lufs,输出 LUFS,-6.744,-13.735,6.991
+global,Global,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.236676,0.235959,0.000717
+global,Global,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,0.011939,-0.057513,0.069452
+global,Global,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+global,Global,ls_f2412,seedvc,duration_ratio,时长比,1.0365,1.0049,0.0316
+global,Global,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,3.6997,0.0258,3.6739
+global,Global,ls_f2412,seedvc,output_lufs,输出 LUFS,-7.225,-12.773,5.548
+global,Global,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.098818,0.239991,-0.141173
+global,Global,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,-0.0014,0.121035,-0.122435
+global,Global,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_f2277,seedvc,duration_ratio,时长比,1.0523,1.0187,0.0336
+global,Global,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.7238,0.0693,6.6545
+global,Global,ls_f2277,seedvc,output_lufs,输出 LUFS,-6.036,-13.5,7.464
+global,Global,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.141759,0.171305,-0.029546
+global,Global,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,0.038214,0.007246,0.030968
+global,Global,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_f3081,seedvc,duration_ratio,时长比,1.0168,1.0016,0.0152
+global,Global,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.5238,0.6353,4.8885
+global,Global,ls_f3081,seedvc,output_lufs,输出 LUFS,-6.325,-11.172,4.847
+global,Global,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.262619,0.303653,-0.041034
+global,Global,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.059578,0.026175,0.033403
+global,Global,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+global,Global,ls_f3536,seedvc,duration_ratio,时长比,0.9986,1.0146,-0.016
+global,Global,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.3266,0.093,5.2336
+global,Global,ls_f3536,seedvc,output_lufs,输出 LUFS,-6.805,-11.783,4.978
+global,Global,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.302189,0.309992,-0.007803
+global,Global,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.161729,0.120504,0.041225
+global,Global,ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+global,Global,ls_f3853,seedvc,duration_ratio,时长比,1.031,0.987,0.044
+global,Global,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.4606,0.0425,9.4181
+global,Global,ls_f3853,seedvc,output_lufs,输出 LUFS,-6.477,-14.319,7.842
+global,Global,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.230612,0.357082,-0.12647
+global,Global,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.168486,0.224219,-0.055733
+global,Global,ls_f3576,seedvc,wer,逐句 WER,0.133333,0.066667,0.066666
+global,Global,ls_f3576,seedvc,duration_ratio,时长比,0.9315,1.0071,-0.0756
+global,Global,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.8675,0.0424,7.8251
+global,Global,ls_f3576,seedvc,output_lufs,输出 LUFS,-5.989,-12.566,6.577
+global,Global,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.152038,0.206283,-0.054245
+global,Global,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.127285,0.128498,-0.001213
+global,Global,ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+global,Global,ls_f5338,seedvc,duration_ratio,时长比,1.0085,0.9768,0.0317
+global,Global,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.8413,0.1353,4.706
+global,Global,ls_f5338,seedvc,output_lufs,输出 LUFS,-7.194,-12.68,5.486
+token,Token,ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.35856,0.381934,-0.023374
+token,Token,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,0.129973,0.104139,0.025834
+token,Token,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_m174,seedvc,duration_ratio,时长比,0.9959,0.9892,0.0067
+token,Token,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.6543,0.0039,0.6504
+token,Token,ls_m174,seedvc,output_lufs,输出 LUFS,-10.772,-14.904,4.132
+global,Global,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.267757,0.362269,-0.094512
+global,Global,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.043463,0.055093,-0.01163
+global,Global,ls_f5895,seedvc,wer,逐句 WER,0.0,0.0,0.0
+global,Global,ls_f5895,seedvc,duration_ratio,时长比,1.0153,1.0287,-0.0134
+global,Global,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.0332,0.0681,6.9651
+global,Global,ls_f5895,seedvc,output_lufs,输出 LUFS,-6.548,-12.891,6.343
+token,Token,ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.384118,0.409424,-0.025306
+token,Token,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,0.064246,0.002748,0.061498
+token,Token,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_m251,seedvc,duration_ratio,时长比,1.0385,1.0468,-0.0083
+token,Token,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.2007,0.4615,0.7392
+token,Token,ls_m251,seedvc,output_lufs,输出 LUFS,-9.977,-12.626,2.649
+token,Token,ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.395374,0.427837,-0.032463
+token,Token,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.137515,0.088514,0.049001
+token,Token,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+token,Token,ls_m422,seedvc,duration_ratio,时长比,1.0039,0.9807,0.0232
+token,Token,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,2.1653,0.1827,1.9826
+token,Token,ls_m422,seedvc,output_lufs,输出 LUFS,-8.323,-11.718,3.395
+token,Token,ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.385295,0.433621,-0.048326
+token,Token,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.066197,0.110009,-0.043812
+token,Token,ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+token,Token,ls_m652,seedvc,duration_ratio,时长比,1.0126,1.0881,-0.0755
+token,Token,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.188,0.2919,0.8961
+token,Token,ls_m652,seedvc,output_lufs,输出 LUFS,-8.979,-11.417,2.438
+token,Token,ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.265597,0.33348,-0.067883
+token,Token,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.163988,0.144959,0.019029
+token,Token,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_m777,seedvc,duration_ratio,时长比,1.0519,1.0155,0.0364
+token,Token,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.6165,0.1088,1.5077
+token,Token,ls_m777,seedvc,output_lufs,输出 LUFS,-8.632,-12.734,4.102
+token,Token,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.316086,0.391303,-0.075217
+token,Token,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.104783,0.239348,-0.134565
+token,Token,ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+token,Token,ls_m2078,seedvc,duration_ratio,时长比,0.9682,0.9963,-0.0281
+token,Token,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.047,0.0603,0.9867
+token,Token,ls_m2078,seedvc,output_lufs,输出 LUFS,-9.834,-13.895,4.061
+token,Token,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.161914,0.151016,0.010898
+token,Token,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.153725,0.119497,0.034228
+token,Token,ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+token,Token,ls_m1272,seedvc,duration_ratio,时长比,1.0089,1.0123,-0.0034
+token,Token,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.723,0.0063,0.7167
+token,Token,ls_m1272,seedvc,output_lufs,输出 LUFS,-9.689,-14.259,4.57
+token,Token,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.354677,0.340166,0.014511
+token,Token,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.257983,0.168205,0.089778
+token,Token,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_m2086,seedvc,duration_ratio,时长比,1.0528,1.0395,0.0133
+token,Token,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.1818,0.0394,1.1424
+token,Token,ls_m2086,seedvc,output_lufs,输出 LUFS,-9.159,-13.448,4.289
+token,Token,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.210889,0.15678,0.054109
+token,Token,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,-0.024396,0.013873,-0.038269
+token,Token,ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+token,Token,ls_m2803,seedvc,duration_ratio,时长比,1.0134,0.9843,0.0291
+token,Token,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.0635,0.8901,0.1734
+token,Token,ls_m2803,seedvc,output_lufs,输出 LUFS,-9.048,-10.064,1.016
+token,Token,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.380877,0.352709,0.028168
+token,Token,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.061689,0.046341,0.015348
+token,Token,ls_m2428,seedvc,wer,逐句 WER,0.045455,0.090909,-0.045454
+token,Token,ls_m2428,seedvc,duration_ratio,时长比,1.0415,1.1245,-0.083
+token,Token,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.2406,0.1826,1.058
+token,Token,ls_m2428,seedvc,output_lufs,输出 LUFS,-10.648,-11.093,0.445
+token,Token,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.320162,0.373457,-0.053295
+token,Token,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,0.051789,0.105995,-0.054206
+token,Token,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_m2902,seedvc,duration_ratio,时长比,1.0014,0.9677,0.0337
+token,Token,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.4183,0.0183,1.4
+token,Token,ls_m2902,seedvc,output_lufs,输出 LUFS,-9.718,-14.067,4.349
+token,Token,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.262606,0.281918,-0.019312
+token,Token,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.117051,-0.132495,0.015444
+token,Token,ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+token,Token,ls_m3000,seedvc,duration_ratio,时长比,0.9918,1.0034,-0.0116
+token,Token,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.5146,0.2096,1.305
+token,Token,ls_m3000,seedvc,output_lufs,输出 LUFS,-8.801,-13.424,4.623
+token,Token,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.25191,0.237714,0.014196
+token,Token,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.28772,0.271745,0.015975
+token,Token,ls_m3170,seedvc,wer,逐句 WER,0.0,0.157895,-0.157895
+token,Token,ls_m3170,seedvc,duration_ratio,时长比,0.9966,1.0396,-0.043
+token,Token,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.9479,0.1248,1.8231
+token,Token,ls_m3170,seedvc,output_lufs,输出 LUFS,-8.55,-11.386,2.836
+token,Token,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.391872,0.394995,-0.003123
+token,Token,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,-0.049281,-0.09477,0.045489
+token,Token,ls_m3752,seedvc,wer,逐句 WER,0.0625,0.125,-0.0625
+token,Token,ls_m3752,seedvc,duration_ratio,时长比,1.0395,1.0077,0.0318
+token,Token,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,2.6987,0.1369,2.5618
+token,Token,ls_m3752,seedvc,output_lufs,输出 LUFS,-8.479,-13.513,5.034
+token,Token,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.357128,0.272125,0.085003
+token,Token,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.091732,-0.140875,0.049143
+token,Token,ls_m5536,seedvc,wer,逐句 WER,0.045455,0.0,0.045455
+token,Token,ls_m5536,seedvc,duration_ratio,时长比,1.0321,0.9956,0.0365
+token,Token,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.641,0.0253,0.6157
+token,Token,ls_m5536,seedvc,output_lufs,输出 LUFS,-10.347,-13.929,3.582
+token,Token,ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.374663,0.331823,0.04284
+token,Token,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,-0.054068,0.016995,-0.071063
+token,Token,ls_f84,seedvc,wer,逐句 WER,0.2,0.25,-0.05
+token,Token,ls_f84,seedvc,duration_ratio,时长比,1.0013,0.978,0.0233
+token,Token,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.9491,0.1163,0.8328
+token,Token,ls_f84,seedvc,output_lufs,输出 LUFS,-10.079,-13.74,3.661
+token,Token,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.334806,0.237486,0.09732
+token,Token,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.094498,0.052603,0.041895
+token,Token,ls_f1462,seedvc,wer,逐句 WER,0.210526,0.105263,0.105263
+token,Token,ls_f1462,seedvc,duration_ratio,时长比,1.1131,1.0701,0.043
+token,Token,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.66,0.0085,1.6515
+token,Token,ls_f1462,seedvc,output_lufs,输出 LUFS,-8.371,-14.754,6.383
+token,Token,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.266088,0.269032,-0.002944
+token,Token,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.120597,0.102628,0.017969
+token,Token,ls_f1673,seedvc,wer,逐句 WER,0.090909,0.0,0.090909
+token,Token,ls_f1673,seedvc,duration_ratio,时长比,1.0434,1.0187,0.0247
+token,Token,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.7369,0.0353,1.7016
+token,Token,ls_f1673,seedvc,output_lufs,输出 LUFS,-8.796,-12.817,4.021
+token,Token,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.195418,0.322243,-0.126825
+token,Token,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.04005,0.107803,-0.067753
+token,Token,ls_f1919,seedvc,wer,逐句 WER,0.2,0.05,0.15
+token,Token,ls_f1919,seedvc,duration_ratio,时长比,1.0623,1.0591,0.0032
+token,Token,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.3769,0.0977,1.2792
+token,Token,ls_f1919,seedvc,output_lufs,输出 LUFS,-9.365,-12.122,2.757
+token,Token,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.465485,0.477075,-0.01159
+token,Token,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.133071,0.098292,0.034779
+token,Token,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+token,Token,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.7099,0.1533,1.5566
+token,Token,ls_f1988,seedvc,output_lufs,输出 LUFS,-8.958,-12.031,3.073
+token,Token,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.216245,0.254688,-0.038443
+token,Token,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.040426,0.007719,-0.048145
+token,Token,ls_f1993,seedvc,wer,逐句 WER,0.052632,0.105263,-0.052631
+token,Token,ls_f1993,seedvc,duration_ratio,时长比,0.9875,1.0193,-0.0318
+token,Token,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.745,0.0588,0.6862
+token,Token,ls_f1993,seedvc,output_lufs,输出 LUFS,-9.812,-13.138,3.326
+token,Token,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.26039,0.250628,0.009762
+token,Token,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,-0.002461,0.087988,-0.090449
+token,Token,ls_f2035,seedvc,wer,逐句 WER,0.04,0.04,0.0
+token,Token,ls_f2035,seedvc,duration_ratio,时长比,1.0124,0.9808,0.0316
+token,Token,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.876,0.0476,0.8284
+token,Token,ls_f2035,seedvc,output_lufs,输出 LUFS,-9.463,-13.735,4.272
+token,Token,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.191714,0.239991,-0.048277
+token,Token,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,0.033042,0.121035,-0.087993
+token,Token,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_f2277,seedvc,duration_ratio,时长比,1.0523,1.0187,0.0336
+token,Token,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.1421,0.0693,1.0728
+token,Token,ls_f2277,seedvc,output_lufs,输出 LUFS,-9.318,-13.5,4.182
+token,Token,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.281852,0.235959,0.045893
+token,Token,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,-0.010901,-0.057513,0.046612
+token,Token,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+token,Token,ls_f2412,seedvc,duration_ratio,时长比,1.0365,1.0049,0.0316
+token,Token,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.472,0.0258,0.4462
+token,Token,ls_f2412,seedvc,output_lufs,输出 LUFS,-10.647,-12.773,2.126
+token,Token,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.191154,0.171305,0.019849
+token,Token,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,0.06372,0.007246,0.056474
+token,Token,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_f3081,seedvc,duration_ratio,时长比,1.0168,1.0016,0.0152
+token,Token,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.6536,0.6353,0.0183
+token,Token,ls_f3081,seedvc,output_lufs,输出 LUFS,-9.382,-11.172,1.79
+token,Token,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.338599,0.303653,0.034946
+token,Token,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.090969,0.026175,0.064794
+token,Token,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+token,Token,ls_f3536,seedvc,duration_ratio,时长比,0.9986,1.0146,-0.016
+token,Token,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.7437,0.093,0.6507
+token,Token,ls_f3536,seedvc,output_lufs,输出 LUFS,-10.238,-11.783,1.545
+token,Token,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.305104,0.357082,-0.051978
+token,Token,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.190332,0.224219,-0.033887
+token,Token,ls_f3576,seedvc,wer,逐句 WER,0.133333,0.066667,0.066666
+token,Token,ls_f3576,seedvc,duration_ratio,时长比,0.9315,1.0071,-0.0756
+token,Token,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.8031,0.0424,0.7607
+token,Token,ls_f3576,seedvc,output_lufs,输出 LUFS,-9.231,-12.566,3.335
+token,Token,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.350288,0.309992,0.040296
+token,Token,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.217162,0.120504,0.096658
+token,Token,ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+token,Token,ls_f3853,seedvc,duration_ratio,时长比,1.031,0.987,0.044
+token,Token,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.9162,0.0425,1.8737
+token,Token,ls_f3853,seedvc,output_lufs,输出 LUFS,-9.287,-14.319,5.032
+token,Token,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.252319,0.206283,0.046036
+token,Token,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.162301,0.128498,0.033803
+token,Token,ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+token,Token,ls_f5338,seedvc,duration_ratio,时长比,1.0085,0.9768,0.0317
+token,Token,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.4821,0.1353,0.3468
+token,Token,ls_f5338,seedvc,output_lufs,输出 LUFS,-10.722,-12.68,1.958
+token,Token,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.32977,0.362269,-0.032499
+token,Token,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.0581,0.055093,0.003007
+token,Token,ls_f5895,seedvc,wer,逐句 WER,0.0,0.0,0.0
+token,Token,ls_f5895,seedvc,duration_ratio,时长比,1.0153,1.0287,-0.0134
+token,Token,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,1.0778,0.0681,1.0097
+token,Token,ls_f5895,seedvc,output_lufs,输出 LUFS,-9.239,-12.891,3.652
+smooth21,Smooth-21 (A095),ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.347111,0.381934,-0.034823
+smooth21,Smooth-21 (A095),ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,0.080017,0.104139,-0.024122
+smooth21,Smooth-21 (A095),ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_m174,seedvc,duration_ratio,时长比,0.9959,0.9892,0.0067
+smooth21,Smooth-21 (A095),ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.0669,0.0039,4.063
+smooth21,Smooth-21 (A095),ls_m174,seedvc,output_lufs,输出 LUFS,-7.176,-14.904,7.728
+smooth21,Smooth-21 (A095),ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.316703,0.409424,-0.092721
+smooth21,Smooth-21 (A095),ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,0.021496,0.002748,0.018748
+smooth21,Smooth-21 (A095),ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_m251,seedvc,duration_ratio,时长比,1.0385,1.0468,-0.0083
+smooth21,Smooth-21 (A095),ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4388,0.4615,6.9773
+smooth21,Smooth-21 (A095),ls_m251,seedvc,output_lufs,输出 LUFS,-6.88,-12.626,5.746
+smooth21,Smooth-21 (A095),ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.321774,0.427837,-0.106063
+smooth21,Smooth-21 (A095),ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.135135,0.088514,0.046621
+smooth21,Smooth-21 (A095),ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+smooth21,Smooth-21 (A095),ls_m422,seedvc,duration_ratio,时长比,1.0039,0.9807,0.0232
+smooth21,Smooth-21 (A095),ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.127,0.1827,6.9443
+smooth21,Smooth-21 (A095),ls_m422,seedvc,output_lufs,输出 LUFS,-5.916,-11.718,5.802
+smooth21,Smooth-21 (A095),ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.415255,0.433621,-0.018366
+smooth21,Smooth-21 (A095),ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.071899,0.110009,-0.03811
+smooth21,Smooth-21 (A095),ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+smooth21,Smooth-21 (A095),ls_m652,seedvc,duration_ratio,时长比,1.0126,1.0881,-0.0755
+smooth21,Smooth-21 (A095),ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.4778,0.2919,5.1859
+smooth21,Smooth-21 (A095),ls_m652,seedvc,output_lufs,输出 LUFS,-6.615,-11.417,4.802
+smooth21,Smooth-21 (A095),ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.245323,0.33348,-0.088157
+smooth21,Smooth-21 (A095),ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.156528,0.144959,0.011569
+smooth21,Smooth-21 (A095),ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_m777,seedvc,duration_ratio,时长比,1.0519,1.0155,0.0364
+smooth21,Smooth-21 (A095),ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.8838,0.1088,6.775
+smooth21,Smooth-21 (A095),ls_m777,seedvc,output_lufs,输出 LUFS,-6.283,-12.734,6.451
+smooth21,Smooth-21 (A095),ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.20848,0.151016,0.057464
+smooth21,Smooth-21 (A095),ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.189782,0.119497,0.070285
+smooth21,Smooth-21 (A095),ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+smooth21,Smooth-21 (A095),ls_m1272,seedvc,duration_ratio,时长比,1.0089,1.0123,-0.0034
+smooth21,Smooth-21 (A095),ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.3988,0.0063,6.3925
+smooth21,Smooth-21 (A095),ls_m1272,seedvc,output_lufs,输出 LUFS,-6.646,-14.259,7.613
+smooth21,Smooth-21 (A095),ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.338879,0.391303,-0.052424
+smooth21,Smooth-21 (A095),ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.12167,0.239348,-0.117678
+smooth21,Smooth-21 (A095),ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+smooth21,Smooth-21 (A095),ls_m2078,seedvc,duration_ratio,时长比,0.9682,0.9963,-0.0281
+smooth21,Smooth-21 (A095),ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,3.9657,0.0603,3.9054
+smooth21,Smooth-21 (A095),ls_m2078,seedvc,output_lufs,输出 LUFS,-7.264,-13.895,6.631
+smooth21,Smooth-21 (A095),ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.295956,0.340166,-0.04421
+smooth21,Smooth-21 (A095),ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.245777,0.168205,0.077572
+smooth21,Smooth-21 (A095),ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_m2086,seedvc,duration_ratio,时长比,1.0528,1.0395,0.0133
+smooth21,Smooth-21 (A095),ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.784,0.0394,5.7446
+smooth21,Smooth-21 (A095),ls_m2086,seedvc,output_lufs,输出 LUFS,-6.694,-13.448,6.754
+smooth21,Smooth-21 (A095),ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.183919,0.15678,0.027139
+smooth21,Smooth-21 (A095),ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,0.023067,0.013873,0.009194
+smooth21,Smooth-21 (A095),ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+smooth21,Smooth-21 (A095),ls_m2803,seedvc,duration_ratio,时长比,1.0134,0.9843,0.0291
+smooth21,Smooth-21 (A095),ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.0021,0.8901,4.112
+smooth21,Smooth-21 (A095),ls_m2803,seedvc,output_lufs,输出 LUFS,-6.864,-10.064,3.2
+smooth21,Smooth-21 (A095),ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.370501,0.352709,0.017792
+smooth21,Smooth-21 (A095),ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.064551,0.046341,0.01821
+smooth21,Smooth-21 (A095),ls_m2428,seedvc,wer,逐句 WER,0.045455,0.090909,-0.045454
+smooth21,Smooth-21 (A095),ls_m2428,seedvc,duration_ratio,时长比,1.0415,1.1245,-0.083
+smooth21,Smooth-21 (A095),ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.129,0.1826,4.9464
+smooth21,Smooth-21 (A095),ls_m2428,seedvc,output_lufs,输出 LUFS,-7.213,-11.093,3.88
+smooth21,Smooth-21 (A095),ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.294192,0.373457,-0.079265
+smooth21,Smooth-21 (A095),ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,0.00425,0.105995,-0.101745
+smooth21,Smooth-21 (A095),ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_m2902,seedvc,duration_ratio,时长比,1.0014,0.9677,0.0337
+smooth21,Smooth-21 (A095),ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.7073,0.0183,5.689
+smooth21,Smooth-21 (A095),ls_m2902,seedvc,output_lufs,输出 LUFS,-7.256,-14.067,6.811
+smooth21,Smooth-21 (A095),ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.224709,0.281918,-0.057209
+smooth21,Smooth-21 (A095),ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.095463,-0.132495,0.037032
+smooth21,Smooth-21 (A095),ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+smooth21,Smooth-21 (A095),ls_m3000,seedvc,duration_ratio,时长比,0.9918,1.0034,-0.0116
+smooth21,Smooth-21 (A095),ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.317,0.2096,6.1074
+smooth21,Smooth-21 (A095),ls_m3000,seedvc,output_lufs,输出 LUFS,-6.537,-13.424,6.887
+smooth21,Smooth-21 (A095),ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.286495,0.237714,0.048781
+smooth21,Smooth-21 (A095),ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.298296,0.271745,0.026551
+smooth21,Smooth-21 (A095),ls_m3170,seedvc,wer,逐句 WER,0.105263,0.157895,-0.052632
+smooth21,Smooth-21 (A095),ls_m3170,seedvc,duration_ratio,时长比,0.9966,1.0396,-0.043
+smooth21,Smooth-21 (A095),ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.9554,0.1248,9.8306
+smooth21,Smooth-21 (A095),ls_m3170,seedvc,output_lufs,输出 LUFS,-6.194,-11.386,5.192
+smooth21,Smooth-21 (A095),ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.334131,0.394995,-0.060864
+smooth21,Smooth-21 (A095),ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,-0.005406,-0.09477,0.089364
+smooth21,Smooth-21 (A095),ls_m3752,seedvc,wer,逐句 WER,0.125,0.125,0.0
+smooth21,Smooth-21 (A095),ls_m3752,seedvc,duration_ratio,时长比,1.0395,1.0077,0.0318
+smooth21,Smooth-21 (A095),ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.9837,0.1369,8.8468
+smooth21,Smooth-21 (A095),ls_m3752,seedvc,output_lufs,输出 LUFS,-5.755,-13.513,7.758
+smooth21,Smooth-21 (A095),ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.309773,0.331823,-0.02205
+smooth21,Smooth-21 (A095),ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,0.009144,0.016995,-0.007851
+smooth21,Smooth-21 (A095),ls_f84,seedvc,wer,逐句 WER,0.2,0.25,-0.05
+smooth21,Smooth-21 (A095),ls_f84,seedvc,duration_ratio,时长比,1.0013,0.978,0.0233
+smooth21,Smooth-21 (A095),ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.6309,0.1163,6.5146
+smooth21,Smooth-21 (A095),ls_f84,seedvc,output_lufs,输出 LUFS,-6.838,-13.74,6.902
+smooth21,Smooth-21 (A095),ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.346891,0.272125,0.074766
+smooth21,Smooth-21 (A095),ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.070282,-0.140875,0.070593
+smooth21,Smooth-21 (A095),ls_m5536,seedvc,wer,逐句 WER,0.045455,0.0,0.045455
+smooth21,Smooth-21 (A095),ls_m5536,seedvc,duration_ratio,时长比,1.0321,0.9956,0.0365
+smooth21,Smooth-21 (A095),ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.2315,0.0253,5.2062
+smooth21,Smooth-21 (A095),ls_m5536,seedvc,output_lufs,输出 LUFS,-7.01,-13.929,6.919
+smooth21,Smooth-21 (A095),ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.269492,0.237486,0.032006
+smooth21,Smooth-21 (A095),ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.1144,0.052603,0.061797
+smooth21,Smooth-21 (A095),ls_f1462,seedvc,wer,逐句 WER,0.210526,0.105263,0.105263
+smooth21,Smooth-21 (A095),ls_f1462,seedvc,duration_ratio,时长比,1.1131,1.0701,0.043
+smooth21,Smooth-21 (A095),ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.0285,0.0085,9.02
+smooth21,Smooth-21 (A095),ls_f1462,seedvc,output_lufs,输出 LUFS,-5.916,-14.754,8.838
+smooth21,Smooth-21 (A095),ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.050575,0.322243,-0.271668
+smooth21,Smooth-21 (A095),ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.036013,0.107803,-0.07179
+smooth21,Smooth-21 (A095),ls_f1919,seedvc,wer,逐句 WER,0.2,0.05,0.15
+smooth21,Smooth-21 (A095),ls_f1919,seedvc,duration_ratio,时长比,1.0623,1.0591,0.0032
+smooth21,Smooth-21 (A095),ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.8376,0.0977,5.7399
+smooth21,Smooth-21 (A095),ls_f1919,seedvc,output_lufs,输出 LUFS,-6.604,-12.122,5.518
+smooth21,Smooth-21 (A095),ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.176858,0.269032,-0.092174
+smooth21,Smooth-21 (A095),ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.107219,0.102628,0.004591
+smooth21,Smooth-21 (A095),ls_f1673,seedvc,wer,逐句 WER,0.090909,0.0,0.090909
+smooth21,Smooth-21 (A095),ls_f1673,seedvc,duration_ratio,时长比,1.0434,1.0187,0.0247
+smooth21,Smooth-21 (A095),ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.9622,0.0353,6.9269
+smooth21,Smooth-21 (A095),ls_f1673,seedvc,output_lufs,输出 LUFS,-6.215,-12.817,6.602
+smooth21,Smooth-21 (A095),ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.416136,0.477075,-0.060939
+smooth21,Smooth-21 (A095),ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.12672,0.098292,0.028428
+smooth21,Smooth-21 (A095),ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+smooth21,Smooth-21 (A095),ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.8455,0.1533,5.6922
+smooth21,Smooth-21 (A095),ls_f1988,seedvc,output_lufs,输出 LUFS,-6.648,-12.031,5.383
+smooth21,Smooth-21 (A095),ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.18236,0.254688,-0.072328
+smooth21,Smooth-21 (A095),ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.034763,0.007719,-0.042482
+smooth21,Smooth-21 (A095),ls_f1993,seedvc,wer,逐句 WER,0.210526,0.105263,0.105263
+smooth21,Smooth-21 (A095),ls_f1993,seedvc,duration_ratio,时长比,0.9875,1.0193,-0.0318
+smooth21,Smooth-21 (A095),ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.0514,0.0588,5.9926
+smooth21,Smooth-21 (A095),ls_f1993,seedvc,output_lufs,输出 LUFS,-6.801,-13.138,6.337
+smooth21,Smooth-21 (A095),ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.207394,0.250628,-0.043234
+smooth21,Smooth-21 (A095),ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,0.019919,0.087988,-0.068069
+smooth21,Smooth-21 (A095),ls_f2035,seedvc,wer,逐句 WER,0.04,0.04,0.0
+smooth21,Smooth-21 (A095),ls_f2035,seedvc,duration_ratio,时长比,1.0124,0.9808,0.0316
+smooth21,Smooth-21 (A095),ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.2578,0.0476,4.2102
+smooth21,Smooth-21 (A095),ls_f2035,seedvc,output_lufs,输出 LUFS,-6.831,-13.735,6.904
+smooth21,Smooth-21 (A095),ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.129166,0.239991,-0.110825
+smooth21,Smooth-21 (A095),ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,0.011986,0.121035,-0.109049
+smooth21,Smooth-21 (A095),ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_f2277,seedvc,duration_ratio,时长比,1.0523,1.0187,0.0336
+smooth21,Smooth-21 (A095),ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.9339,0.0693,5.8646
+smooth21,Smooth-21 (A095),ls_f2277,seedvc,output_lufs,输出 LUFS,-6.303,-13.5,7.197
+smooth21,Smooth-21 (A095),ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.232996,0.235959,-0.002963
+smooth21,Smooth-21 (A095),ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,0.01006,-0.057513,0.067573
+smooth21,Smooth-21 (A095),ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+smooth21,Smooth-21 (A095),ls_f2412,seedvc,duration_ratio,时长比,1.0365,1.0049,0.0316
+smooth21,Smooth-21 (A095),ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.3401,0.0258,4.3143
+smooth21,Smooth-21 (A095),ls_f2412,seedvc,output_lufs,输出 LUFS,-6.984,-12.773,5.789
+smooth21,Smooth-21 (A095),ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.161478,0.171305,-0.009827
+smooth21,Smooth-21 (A095),ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,0.042454,0.007246,0.035208
+smooth21,Smooth-21 (A095),ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_f3081,seedvc,duration_ratio,时长比,1.0168,1.0016,0.0152
+smooth21,Smooth-21 (A095),ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.8941,0.6353,4.2588
+smooth21,Smooth-21 (A095),ls_f3081,seedvc,output_lufs,输出 LUFS,-6.495,-11.172,4.677
+smooth21,Smooth-21 (A095),ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.266646,0.303653,-0.037007
+smooth21,Smooth-21 (A095),ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.057212,0.026175,0.031037
+smooth21,Smooth-21 (A095),ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+smooth21,Smooth-21 (A095),ls_f3536,seedvc,duration_ratio,时长比,0.9986,1.0146,-0.016
+smooth21,Smooth-21 (A095),ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.8227,0.093,4.7297
+smooth21,Smooth-21 (A095),ls_f3536,seedvc,output_lufs,输出 LUFS,-6.954,-11.783,4.829
+smooth21,Smooth-21 (A095),ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.264024,0.357082,-0.093058
+smooth21,Smooth-21 (A095),ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.164683,0.224219,-0.059536
+smooth21,Smooth-21 (A095),ls_f3576,seedvc,wer,逐句 WER,0.133333,0.066667,0.066666
+smooth21,Smooth-21 (A095),ls_f3576,seedvc,duration_ratio,时长比,0.9315,1.0071,-0.0756
+smooth21,Smooth-21 (A095),ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4183,0.0424,7.3759
+smooth21,Smooth-21 (A095),ls_f3576,seedvc,output_lufs,输出 LUFS,-6.047,-12.566,6.519
+smooth21,Smooth-21 (A095),ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.313469,0.309992,0.003477
+smooth21,Smooth-21 (A095),ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.161038,0.120504,0.040534
+smooth21,Smooth-21 (A095),ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+smooth21,Smooth-21 (A095),ls_f3853,seedvc,duration_ratio,时长比,1.031,0.987,0.044
+smooth21,Smooth-21 (A095),ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.6591,0.0425,8.6166
+smooth21,Smooth-21 (A095),ls_f3853,seedvc,output_lufs,输出 LUFS,-6.679,-14.319,7.64
+smooth21,Smooth-21 (A095),ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.165371,0.206283,-0.040912
+smooth21,Smooth-21 (A095),ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.136576,0.128498,0.008078
+smooth21,Smooth-21 (A095),ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+smooth21,Smooth-21 (A095),ls_f5338,seedvc,duration_ratio,时长比,1.0085,0.9768,0.0317
+smooth21,Smooth-21 (A095),ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.6674,0.1353,4.5321
+smooth21,Smooth-21 (A095),ls_f5338,seedvc,output_lufs,输出 LUFS,-7.267,-12.68,5.413
+smooth21,Smooth-21 (A095),ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.272197,0.362269,-0.090072
+smooth21,Smooth-21 (A095),ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.051885,0.055093,-0.003208
+smooth21,Smooth-21 (A095),ls_f5895,seedvc,wer,逐句 WER,0.0,0.0,0.0
+smooth21,Smooth-21 (A095),ls_f5895,seedvc,duration_ratio,时长比,1.0153,1.0287,-0.0134
+smooth21,Smooth-21 (A095),ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.8353,0.0681,6.7672
+smooth21,Smooth-21 (A095),ls_f5895,seedvc,output_lufs,输出 LUFS,-6.61,-12.891,6.281
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.338463,0.381934,-0.043471
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,0.071982,0.104139,-0.032157
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m174,seedvc,duration_ratio,时长比,0.9959,0.9892,0.0067
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.7328,0.0039,4.7289
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m174,seedvc,output_lufs,输出 LUFS,-6.927,-14.904,7.977
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.318212,0.409424,-0.091212
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,0.019797,0.002748,0.017049
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m251,seedvc,duration_ratio,时长比,1.0385,1.0468,-0.0083
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.3599,0.4615,7.8984
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m251,seedvc,output_lufs,输出 LUFS,-6.673,-12.626,5.953
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.338309,0.427837,-0.089528
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.140424,0.088514,0.05191
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m422,seedvc,duration_ratio,时长比,1.0039,0.9807,0.0232
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.733,0.1827,7.5503
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m422,seedvc,output_lufs,输出 LUFS,-5.793,-11.718,5.925
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.403705,0.433621,-0.029916
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.076247,0.110009,-0.033762
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m652,seedvc,duration_ratio,时长比,1.0126,1.0881,-0.0755
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.0495,0.2919,5.7576
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m652,seedvc,output_lufs,输出 LUFS,-6.442,-11.417,4.975
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.220043,0.33348,-0.113437
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.157258,0.144959,0.012299
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m777,seedvc,duration_ratio,时长比,1.0519,1.0155,0.0364
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.8107,0.1088,7.7019
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m777,seedvc,output_lufs,输出 LUFS,-6.079,-12.734,6.655
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.219799,0.151016,0.068783
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.189051,0.119497,0.069554
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m1272,seedvc,duration_ratio,时长比,1.0089,1.0123,-0.0034
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.325,0.0063,7.3187
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m1272,seedvc,output_lufs,输出 LUFS,-6.524,-14.259,7.735
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.327949,0.391303,-0.063354
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.109247,0.239348,-0.130101
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2078,seedvc,duration_ratio,时长比,0.9682,0.9963,-0.0281
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.4558,0.0603,4.3955
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2078,seedvc,output_lufs,输出 LUFS,-7.057,-13.895,6.838
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.304982,0.340166,-0.035184
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.244933,0.168205,0.076728
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2086,seedvc,duration_ratio,时长比,1.0528,1.0395,0.0133
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.784,0.0394,6.7446
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2086,seedvc,output_lufs,输出 LUFS,-6.486,-13.448,6.962
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.378475,0.352709,0.025766
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.056151,0.046341,0.00981
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2428,seedvc,wer,逐句 WER,0.045455,0.090909,-0.045454
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2428,seedvc,duration_ratio,时长比,1.0415,1.1245,-0.083
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.9739,0.1826,5.7913
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2428,seedvc,output_lufs,输出 LUFS,-6.883,-11.093,4.21
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.185574,0.15678,0.028794
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,0.037143,0.013873,0.02327
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2803,seedvc,duration_ratio,时长比,1.0134,0.9843,0.0291
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.4106,0.8901,4.5205
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2803,seedvc,output_lufs,输出 LUFS,-6.711,-10.064,3.353
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.291179,0.373457,-0.082278
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,0.000199,0.105995,-0.105796
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2902,seedvc,duration_ratio,时长比,1.0014,0.9677,0.0337
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.4918,0.0183,6.4735
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m2902,seedvc,output_lufs,输出 LUFS,-6.919,-14.067,7.148
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.261335,0.237714,0.023621
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.293526,0.271745,0.021781
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3170,seedvc,wer,逐句 WER,0.105263,0.157895,-0.052632
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3170,seedvc,duration_ratio,时长比,0.9966,1.0396,-0.043
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,10.6952,0.1248,10.5704
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3170,seedvc,output_lufs,输出 LUFS,-6.046,-11.386,5.34
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.220049,0.281918,-0.061869
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.093674,-0.132495,0.038821
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3000,seedvc,duration_ratio,时长比,0.9918,1.0034,-0.0116
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.8612,0.2096,6.6516
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3000,seedvc,output_lufs,输出 LUFS,-6.377,-13.424,7.047
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.340146,0.394995,-0.054849
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,-0.015134,-0.09477,0.079636
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3752,seedvc,wer,逐句 WER,0.125,0.125,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3752,seedvc,duration_ratio,时长比,1.0395,1.0077,0.0318
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.837,0.1369,9.7001
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m3752,seedvc,output_lufs,输出 LUFS,-5.58,-13.513,7.933
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.301896,0.331823,-0.029927
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,0.002856,0.016995,-0.014139
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f84,seedvc,wer,逐句 WER,0.2,0.25,-0.05
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f84,seedvc,duration_ratio,时长比,1.0013,0.978,0.0233
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.409,0.1163,7.2927
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f84,seedvc,output_lufs,输出 LUFS,-6.6,-13.74,7.14
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.328873,0.272125,0.056748
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.078972,-0.140875,0.061903
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m5536,seedvc,wer,逐句 WER,0.045455,0.0,0.045455
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m5536,seedvc,duration_ratio,时长比,1.0321,0.9956,0.0365
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.9339,0.0253,5.9086
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_m5536,seedvc,output_lufs,输出 LUFS,-6.779,-13.929,7.15
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.223856,0.237486,-0.01363
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.116356,0.052603,0.063753
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1462,seedvc,wer,逐句 WER,0.210526,0.105263,0.105263
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1462,seedvc,duration_ratio,时长比,1.1131,1.0701,0.043
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.9804,0.0085,9.9719
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1462,seedvc,output_lufs,输出 LUFS,-5.714,-14.754,9.04
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.169047,0.269032,-0.099985
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.123609,0.102628,0.020981
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1673,seedvc,wer,逐句 WER,0.090909,0.0,0.090909
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1673,seedvc,duration_ratio,时长比,1.0434,1.0187,0.0247
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.9098,0.0353,7.8745
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1673,seedvc,output_lufs,输出 LUFS,-6.026,-12.817,6.791
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.038057,0.322243,-0.284186
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.037956,0.107803,-0.069847
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1919,seedvc,wer,逐句 WER,0.2,0.05,0.15
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1919,seedvc,duration_ratio,时长比,1.0623,1.0591,0.0032
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.5971,0.0977,6.4994
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1919,seedvc,output_lufs,输出 LUFS,-6.347,-12.122,5.775
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.408921,0.477075,-0.068154
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.143207,0.098292,0.044915
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.9407,0.1533,6.7874
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1988,seedvc,output_lufs,输出 LUFS,-6.391,-12.031,5.64
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.166191,0.254688,-0.088497
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.041373,0.007719,-0.049092
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1993,seedvc,wer,逐句 WER,0.052632,0.105263,-0.052631
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1993,seedvc,duration_ratio,时长比,0.9875,1.0193,-0.0318
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4799,0.0588,7.4211
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f1993,seedvc,output_lufs,输出 LUFS,-6.435,-13.138,6.703
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.201449,0.250628,-0.049179
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,0.010394,0.087988,-0.077594
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2035,seedvc,wer,逐句 WER,0.04,0.04,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2035,seedvc,duration_ratio,时长比,1.0124,0.9808,0.0316
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.269,0.0476,5.2214
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2035,seedvc,output_lufs,输出 LUFS,-6.577,-13.735,7.158
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.114745,0.239991,-0.125246
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,-0.00244,0.121035,-0.123475
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2277,seedvc,duration_ratio,时长比,1.0523,1.0187,0.0336
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.8238,0.0693,6.7545
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2277,seedvc,output_lufs,输出 LUFS,-6.04,-13.5,7.46
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.222081,0.235959,-0.013878
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,0.005657,-0.057513,0.06317
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2412,seedvc,duration_ratio,时长比,1.0365,1.0049,0.0316
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.075,0.0258,5.0492
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f2412,seedvc,output_lufs,输出 LUFS,-6.655,-12.773,6.118
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.156882,0.171305,-0.014423
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,0.042825,0.007246,0.035579
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3081,seedvc,duration_ratio,时长比,1.0168,1.0016,0.0152
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.011,0.6353,5.3757
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3081,seedvc,output_lufs,输出 LUFS,-6.209,-11.172,4.963
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.259566,0.303653,-0.044087
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.047569,0.026175,0.021394
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3536,seedvc,duration_ratio,时长比,0.9986,1.0146,-0.016
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.8012,0.093,5.7082
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3536,seedvc,output_lufs,输出 LUFS,-6.67,-11.783,5.113
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.219096,0.357082,-0.137986
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.164968,0.224219,-0.059251
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3576,seedvc,wer,逐句 WER,0.133333,0.066667,0.066666
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3576,seedvc,duration_ratio,时长比,0.9315,1.0071,-0.0756
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.7912,0.0424,8.7488
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3576,seedvc,output_lufs,输出 LUFS,-5.851,-12.566,6.715
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.321632,0.309992,0.01164
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.162843,0.120504,0.042339
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3853,seedvc,duration_ratio,时长比,1.031,0.987,0.044
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.5642,0.0425,9.5217
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f3853,seedvc,output_lufs,输出 LUFS,-6.469,-14.319,7.85
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.169354,0.206283,-0.036929
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.139617,0.128498,0.011119
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5338,seedvc,duration_ratio,时长比,1.0085,0.9768,0.0317
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.241,0.1353,5.1057
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5338,seedvc,output_lufs,输出 LUFS,-7.02,-12.68,5.66
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.25399,0.362269,-0.108279
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.052508,0.055093,-0.002585
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5895,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5895,seedvc,duration_ratio,时长比,1.0153,1.0287,-0.0134
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.5411,0.0681,7.473
+rt_smooth21_fixed,Ablation: RT + Projected CFG,ls_f5895,seedvc,output_lufs,输出 LUFS,-6.404,-12.891,6.487
+rt_only,Ablation: RT only,ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.295262,0.381934,-0.086672
+rt_only,Ablation: RT only,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,0.069288,0.104139,-0.034851
+rt_only,Ablation: RT only,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_m174,seedvc,duration_ratio,时长比,0.9959,0.9892,0.0067
+rt_only,Ablation: RT only,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.2038,0.0039,5.1999
+rt_only,Ablation: RT only,ls_m174,seedvc,output_lufs,输出 LUFS,-6.835,-14.904,8.069
+rt_only,Ablation: RT only,ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.29126,0.409424,-0.118164
+rt_only,Ablation: RT only,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,0.003738,0.002748,0.00099
+rt_only,Ablation: RT only,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_m251,seedvc,duration_ratio,时长比,1.0385,1.0468,-0.0083
+rt_only,Ablation: RT only,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.4916,0.4615,9.0301
+rt_only,Ablation: RT only,ls_m251,seedvc,output_lufs,输出 LUFS,-6.529,-12.626,6.097
+rt_only,Ablation: RT only,ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.305799,0.427837,-0.122038
+rt_only,Ablation: RT only,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.133974,0.088514,0.04546
+rt_only,Ablation: RT only,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+rt_only,Ablation: RT only,ls_m422,seedvc,duration_ratio,时长比,1.0039,0.9807,0.0232
+rt_only,Ablation: RT only,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.1022,0.1827,7.9195
+rt_only,Ablation: RT only,ls_m422,seedvc,output_lufs,输出 LUFS,-5.776,-11.718,5.942
+rt_only,Ablation: RT only,ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.20938,0.33348,-0.1241
+rt_only,Ablation: RT only,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.138848,0.144959,-0.006111
+rt_only,Ablation: RT only,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_m777,seedvc,duration_ratio,时长比,1.0519,1.0155,0.0364
+rt_only,Ablation: RT only,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.8947,0.1088,8.7859
+rt_only,Ablation: RT only,ls_m777,seedvc,output_lufs,输出 LUFS,-5.904,-12.734,6.83
+rt_only,Ablation: RT only,ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.393716,0.433621,-0.039905
+rt_only,Ablation: RT only,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.072883,0.110009,-0.037126
+rt_only,Ablation: RT only,ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+rt_only,Ablation: RT only,ls_m652,seedvc,duration_ratio,时长比,1.0126,1.0881,-0.0755
+rt_only,Ablation: RT only,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.2759,0.2919,5.984
+rt_only,Ablation: RT only,ls_m652,seedvc,output_lufs,输出 LUFS,-6.331,-11.417,5.086
+rt_only,Ablation: RT only,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.219884,0.151016,0.068868
+rt_only,Ablation: RT only,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.196054,0.119497,0.076557
+rt_only,Ablation: RT only,ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+rt_only,Ablation: RT only,ls_m1272,seedvc,duration_ratio,时长比,1.0089,1.0123,-0.0034
+rt_only,Ablation: RT only,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.3608,0.0063,8.3545
+rt_only,Ablation: RT only,ls_m1272,seedvc,output_lufs,输出 LUFS,-6.175,-14.259,8.084
+rt_only,Ablation: RT only,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.334813,0.391303,-0.05649
+rt_only,Ablation: RT only,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.118324,0.239348,-0.121024
+rt_only,Ablation: RT only,ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+rt_only,Ablation: RT only,ls_m2078,seedvc,duration_ratio,时长比,0.9682,0.9963,-0.0281
+rt_only,Ablation: RT only,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.6394,0.0603,4.5791
+rt_only,Ablation: RT only,ls_m2078,seedvc,output_lufs,输出 LUFS,-7.011,-13.895,6.884
+rt_only,Ablation: RT only,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.294359,0.340166,-0.045807
+rt_only,Ablation: RT only,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.245577,0.168205,0.077372
+rt_only,Ablation: RT only,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_m2086,seedvc,duration_ratio,时长比,1.0528,1.0395,0.0133
+rt_only,Ablation: RT only,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.6339,0.0394,7.5945
+rt_only,Ablation: RT only,ls_m2086,seedvc,output_lufs,输出 LUFS,-6.36,-13.448,7.088
+rt_only,Ablation: RT only,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.401851,0.352709,0.049142
+rt_only,Ablation: RT only,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.07918,0.046341,0.032839
+rt_only,Ablation: RT only,ls_m2428,seedvc,wer,逐句 WER,0.045455,0.090909,-0.045454
+rt_only,Ablation: RT only,ls_m2428,seedvc,duration_ratio,时长比,1.0415,1.1245,-0.083
+rt_only,Ablation: RT only,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.6056,0.1826,6.423
+rt_only,Ablation: RT only,ls_m2428,seedvc,output_lufs,输出 LUFS,-6.669,-11.093,4.424
+rt_only,Ablation: RT only,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.280722,0.373457,-0.092735
+rt_only,Ablation: RT only,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,-0.010994,0.105995,-0.116989
+rt_only,Ablation: RT only,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_m2902,seedvc,duration_ratio,时长比,1.0014,0.9677,0.0337
+rt_only,Ablation: RT only,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.3767,0.0183,7.3584
+rt_only,Ablation: RT only,ls_m2902,seedvc,output_lufs,输出 LUFS,-6.54,-14.067,7.527
+rt_only,Ablation: RT only,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.143014,0.15678,-0.013766
+rt_only,Ablation: RT only,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,0.029466,0.013873,0.015593
+rt_only,Ablation: RT only,ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+rt_only,Ablation: RT only,ls_m2803,seedvc,duration_ratio,时长比,1.0134,0.9843,0.0291
+rt_only,Ablation: RT only,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.9889,0.8901,5.0988
+rt_only,Ablation: RT only,ls_m2803,seedvc,output_lufs,输出 LUFS,-6.466,-10.064,3.598
+rt_only,Ablation: RT only,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.210125,0.281918,-0.071793
+rt_only,Ablation: RT only,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.070624,-0.132495,0.061871
+rt_only,Ablation: RT only,ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+rt_only,Ablation: RT only,ls_m3000,seedvc,duration_ratio,时长比,0.9918,1.0034,-0.0116
+rt_only,Ablation: RT only,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.2715,0.2096,7.0619
+rt_only,Ablation: RT only,ls_m3000,seedvc,output_lufs,输出 LUFS,-6.296,-13.424,7.128
+rt_only,Ablation: RT only,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.229921,0.237714,-0.007793
+rt_only,Ablation: RT only,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.271605,0.271745,-0.00014
+rt_only,Ablation: RT only,ls_m3170,seedvc,wer,逐句 WER,0.0,0.157895,-0.157895
+rt_only,Ablation: RT only,ls_m3170,seedvc,duration_ratio,时长比,0.9966,1.0396,-0.043
+rt_only,Ablation: RT only,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.2608,0.1248,11.136
+rt_only,Ablation: RT only,ls_m3170,seedvc,output_lufs,输出 LUFS,-5.952,-11.386,5.434
+rt_only,Ablation: RT only,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.338465,0.394995,-0.05653
+rt_only,Ablation: RT only,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,-0.012714,-0.09477,0.082056
+rt_only,Ablation: RT only,ls_m3752,seedvc,wer,逐句 WER,0.125,0.125,0.0
+rt_only,Ablation: RT only,ls_m3752,seedvc,duration_ratio,时长比,1.0395,1.0077,0.0318
+rt_only,Ablation: RT only,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.2867,0.1369,9.1498
+rt_only,Ablation: RT only,ls_m3752,seedvc,output_lufs,输出 LUFS,-5.672,-13.513,7.841
+rt_only,Ablation: RT only,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.312349,0.272125,0.040224
+rt_only,Ablation: RT only,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.085309,-0.140875,0.055566
+rt_only,Ablation: RT only,ls_m5536,seedvc,wer,逐句 WER,0.045455,0.0,0.045455
+rt_only,Ablation: RT only,ls_m5536,seedvc,duration_ratio,时长比,1.0321,0.9956,0.0365
+rt_only,Ablation: RT only,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.0641,0.0253,6.0388
+rt_only,Ablation: RT only,ls_m5536,seedvc,output_lufs,输出 LUFS,-6.661,-13.929,7.268
+rt_only,Ablation: RT only,ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.29413,0.331823,-0.037693
+rt_only,Ablation: RT only,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,-0.000219,0.016995,-0.017214
+rt_only,Ablation: RT only,ls_f84,seedvc,wer,逐句 WER,0.2,0.25,-0.05
+rt_only,Ablation: RT only,ls_f84,seedvc,duration_ratio,时长比,1.0013,0.978,0.0233
+rt_only,Ablation: RT only,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.1457,0.1163,8.0294
+rt_only,Ablation: RT only,ls_f84,seedvc,output_lufs,输出 LUFS,-6.483,-13.74,7.257
+rt_only,Ablation: RT only,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.240056,0.237486,0.00257
+rt_only,Ablation: RT only,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.102908,0.052603,0.050305
+rt_only,Ablation: RT only,ls_f1462,seedvc,wer,逐句 WER,0.157895,0.105263,0.052632
+rt_only,Ablation: RT only,ls_f1462,seedvc,duration_ratio,时长比,1.1131,1.0701,0.043
+rt_only,Ablation: RT only,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.2852,0.0085,11.2767
+rt_only,Ablation: RT only,ls_f1462,seedvc,output_lufs,输出 LUFS,-5.479,-14.754,9.275
+rt_only,Ablation: RT only,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.139889,0.269032,-0.129143
+rt_only,Ablation: RT only,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.112531,0.102628,0.009903
+rt_only,Ablation: RT only,ls_f1673,seedvc,wer,逐句 WER,0.090909,0.0,0.090909
+rt_only,Ablation: RT only,ls_f1673,seedvc,duration_ratio,时长比,1.0434,1.0187,0.0247
+rt_only,Ablation: RT only,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.3867,0.0353,9.3514
+rt_only,Ablation: RT only,ls_f1673,seedvc,output_lufs,输出 LUFS,-5.781,-12.817,7.036
+rt_only,Ablation: RT only,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.019931,0.322243,-0.302312
+rt_only,Ablation: RT only,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.026225,0.107803,-0.081578
+rt_only,Ablation: RT only,ls_f1919,seedvc,wer,逐句 WER,0.2,0.05,0.15
+rt_only,Ablation: RT only,ls_f1919,seedvc,duration_ratio,时长比,1.0623,1.0591,0.0032
+rt_only,Ablation: RT only,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4049,0.0977,7.3072
+rt_only,Ablation: RT only,ls_f1919,seedvc,output_lufs,输出 LUFS,-6.143,-12.122,5.979
+rt_only,Ablation: RT only,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.403455,0.477075,-0.07362
+rt_only,Ablation: RT only,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.126384,0.098292,0.028092
+rt_only,Ablation: RT only,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+rt_only,Ablation: RT only,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.6473,0.1533,7.494
+rt_only,Ablation: RT only,ls_f1988,seedvc,output_lufs,输出 LUFS,-6.18,-12.031,5.851
+rt_only,Ablation: RT only,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.164126,0.254688,-0.090562
+rt_only,Ablation: RT only,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.03183,0.007719,-0.039549
+rt_only,Ablation: RT only,ls_f1993,seedvc,wer,逐句 WER,0.105263,0.105263,0.0
+rt_only,Ablation: RT only,ls_f1993,seedvc,duration_ratio,时长比,0.9875,1.0193,-0.0318
+rt_only,Ablation: RT only,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.6508,0.0588,9.592
+rt_only,Ablation: RT only,ls_f1993,seedvc,output_lufs,输出 LUFS,-5.967,-13.138,7.171
+rt_only,Ablation: RT only,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.181284,0.250628,-0.069344
+rt_only,Ablation: RT only,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,0.011389,0.087988,-0.076599
+rt_only,Ablation: RT only,ls_f2035,seedvc,wer,逐句 WER,0.04,0.04,0.0
+rt_only,Ablation: RT only,ls_f2035,seedvc,duration_ratio,时长比,1.0124,0.9808,0.0316
+rt_only,Ablation: RT only,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.9896,0.0476,6.942
+rt_only,Ablation: RT only,ls_f2035,seedvc,output_lufs,输出 LUFS,-6.139,-13.735,7.596
+rt_only,Ablation: RT only,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.128189,0.239991,-0.111802
+rt_only,Ablation: RT only,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,0.017315,0.121035,-0.10372
+rt_only,Ablation: RT only,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_f2277,seedvc,duration_ratio,时长比,1.0523,1.0187,0.0336
+rt_only,Ablation: RT only,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.7249,0.0693,7.6556
+rt_only,Ablation: RT only,ls_f2277,seedvc,output_lufs,输出 LUFS,-5.85,-13.5,7.65
+rt_only,Ablation: RT only,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.203044,0.235959,-0.032915
+rt_only,Ablation: RT only,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,-0.01305,-0.057513,0.044463
+rt_only,Ablation: RT only,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+rt_only,Ablation: RT only,ls_f2412,seedvc,duration_ratio,时长比,1.0365,1.0049,0.0316
+rt_only,Ablation: RT only,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.7139,0.0258,6.6881
+rt_only,Ablation: RT only,ls_f2412,seedvc,output_lufs,输出 LUFS,-6.225,-12.773,6.548
+rt_only,Ablation: RT only,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.116467,0.171305,-0.054838
+rt_only,Ablation: RT only,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,0.050518,0.007246,0.043272
+rt_only,Ablation: RT only,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_f3081,seedvc,duration_ratio,时长比,1.0168,1.0016,0.0152
+rt_only,Ablation: RT only,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.1381,0.6353,6.5028
+rt_only,Ablation: RT only,ls_f3081,seedvc,output_lufs,输出 LUFS,-5.947,-11.172,5.225
+rt_only,Ablation: RT only,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.256695,0.303653,-0.046958
+rt_only,Ablation: RT only,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.038155,0.026175,0.01198
+rt_only,Ablation: RT only,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+rt_only,Ablation: RT only,ls_f3536,seedvc,duration_ratio,时长比,0.9986,1.0146,-0.016
+rt_only,Ablation: RT only,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.44,0.093,7.347
+rt_only,Ablation: RT only,ls_f3536,seedvc,output_lufs,输出 LUFS,-6.367,-11.783,5.416
+rt_only,Ablation: RT only,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.239066,0.357082,-0.118016
+rt_only,Ablation: RT only,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.157901,0.224219,-0.066318
+rt_only,Ablation: RT only,ls_f3576,seedvc,wer,逐句 WER,0.133333,0.066667,0.066666
+rt_only,Ablation: RT only,ls_f3576,seedvc,duration_ratio,时长比,0.9315,1.0071,-0.0756
+rt_only,Ablation: RT only,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.466,0.0424,9.4236
+rt_only,Ablation: RT only,ls_f3576,seedvc,output_lufs,输出 LUFS,-5.826,-12.566,6.74
+rt_only,Ablation: RT only,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.320641,0.309992,0.010649
+rt_only,Ablation: RT only,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.16443,0.120504,0.043926
+rt_only,Ablation: RT only,ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+rt_only,Ablation: RT only,ls_f3853,seedvc,duration_ratio,时长比,1.031,0.987,0.044
+rt_only,Ablation: RT only,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.7632,0.0425,9.7207
+rt_only,Ablation: RT only,ls_f3853,seedvc,output_lufs,输出 LUFS,-6.403,-14.319,7.916
+rt_only,Ablation: RT only,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.137465,0.206283,-0.068818
+rt_only,Ablation: RT only,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.126147,0.128498,-0.002351
+rt_only,Ablation: RT only,ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+rt_only,Ablation: RT only,ls_f5338,seedvc,duration_ratio,时长比,1.0085,0.9768,0.0317
+rt_only,Ablation: RT only,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.6549,0.1353,6.5196
+rt_only,Ablation: RT only,ls_f5338,seedvc,output_lufs,输出 LUFS,-6.65,-12.68,6.03
+rt_only,Ablation: RT only,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.257965,0.362269,-0.104304
+rt_only,Ablation: RT only,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.087799,0.055093,0.032706
+rt_only,Ablation: RT only,ls_f5895,seedvc,wer,逐句 WER,0.0,0.0,0.0
+rt_only,Ablation: RT only,ls_f5895,seedvc,duration_ratio,时长比,1.0153,1.0287,-0.0134
+rt_only,Ablation: RT only,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.1548,0.0681,8.0867
+rt_only,Ablation: RT only,ls_f5895,seedvc,output_lufs,输出 LUFS,-6.252,-12.891,6.639
+nort_cfg,Ablation: No-RT + CFG,ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.295242,0.381934,-0.086692
+nort_cfg,Ablation: No-RT + CFG,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,0.009879,0.104139,-0.09426
+nort_cfg,Ablation: No-RT + CFG,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m174,seedvc,duration_ratio,时长比,0.9892,0.9892,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.3045,0.0039,7.3006
+nort_cfg,Ablation: No-RT + CFG,ls_m174,seedvc,output_lufs,输出 LUFS,-5.959,-14.904,8.945
+nort_cfg,Ablation: No-RT + CFG,ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.317641,0.409424,-0.091783
+nort_cfg,Ablation: No-RT + CFG,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,-0.041436,0.002748,-0.044184
+nort_cfg,Ablation: No-RT + CFG,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m251,seedvc,duration_ratio,时长比,1.0468,1.0468,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4623,0.4615,7.0008
+nort_cfg,Ablation: No-RT + CFG,ls_m251,seedvc,output_lufs,输出 LUFS,-6.868,-12.626,5.758
+nort_cfg,Ablation: No-RT + CFG,ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.236214,0.427837,-0.191623
+nort_cfg,Ablation: No-RT + CFG,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.061237,0.088514,-0.027277
+nort_cfg,Ablation: No-RT + CFG,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m422,seedvc,duration_ratio,时长比,0.9807,0.9807,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.6854,0.1827,7.5027
+nort_cfg,Ablation: No-RT + CFG,ls_m422,seedvc,output_lufs,输出 LUFS,-5.945,-11.718,5.773
+nort_cfg,Ablation: No-RT + CFG,ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.273873,0.33348,-0.059607
+nort_cfg,Ablation: No-RT + CFG,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.171159,0.144959,0.0262
+nort_cfg,Ablation: No-RT + CFG,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m777,seedvc,duration_ratio,时长比,1.0155,1.0155,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.3443,0.1088,7.2355
+nort_cfg,Ablation: No-RT + CFG,ls_m777,seedvc,output_lufs,输出 LUFS,-6.203,-12.734,6.531
+nort_cfg,Ablation: No-RT + CFG,ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.433236,0.433621,-0.000385
+nort_cfg,Ablation: No-RT + CFG,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.094714,0.110009,-0.015295
+nort_cfg,Ablation: No-RT + CFG,ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m652,seedvc,duration_ratio,时长比,1.0881,1.0881,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.7358,0.2919,8.4439
+nort_cfg,Ablation: No-RT + CFG,ls_m652,seedvc,output_lufs,输出 LUFS,-6.084,-11.417,5.333
+nort_cfg,Ablation: No-RT + CFG,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.221656,0.151016,0.07064
+nort_cfg,Ablation: No-RT + CFG,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.157845,0.119497,0.038348
+nort_cfg,Ablation: No-RT + CFG,ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+nort_cfg,Ablation: No-RT + CFG,ls_m1272,seedvc,duration_ratio,时长比,1.0123,1.0123,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.3121,0.0063,7.3058
+nort_cfg,Ablation: No-RT + CFG,ls_m1272,seedvc,output_lufs,输出 LUFS,-6.599,-14.259,7.66
+nort_cfg,Ablation: No-RT + CFG,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.396561,0.391303,0.005258
+nort_cfg,Ablation: No-RT + CFG,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.197673,0.239348,-0.041675
+nort_cfg,Ablation: No-RT + CFG,ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+nort_cfg,Ablation: No-RT + CFG,ls_m2078,seedvc,duration_ratio,时长比,0.9963,0.9963,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.6609,0.0603,4.6006
+nort_cfg,Ablation: No-RT + CFG,ls_m2078,seedvc,output_lufs,输出 LUFS,-7.117,-13.895,6.778
+nort_cfg,Ablation: No-RT + CFG,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.263199,0.340166,-0.076967
+nort_cfg,Ablation: No-RT + CFG,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.196113,0.168205,0.027908
+nort_cfg,Ablation: No-RT + CFG,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2086,seedvc,duration_ratio,时长比,1.0395,1.0395,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.7123,0.0394,7.6729
+nort_cfg,Ablation: No-RT + CFG,ls_m2086,seedvc,output_lufs,输出 LUFS,-6.443,-13.448,7.005
+nort_cfg,Ablation: No-RT + CFG,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.349607,0.352709,-0.003102
+nort_cfg,Ablation: No-RT + CFG,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.121843,0.046341,0.075502
+nort_cfg,Ablation: No-RT + CFG,ls_m2428,seedvc,wer,逐句 WER,0.090909,0.090909,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2428,seedvc,duration_ratio,时长比,1.1245,1.1245,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,12.4735,0.1826,12.2909
+nort_cfg,Ablation: No-RT + CFG,ls_m2428,seedvc,output_lufs,输出 LUFS,-5.119,-11.093,5.974
+nort_cfg,Ablation: No-RT + CFG,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.141178,0.15678,-0.015602
+nort_cfg,Ablation: No-RT + CFG,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,0.068271,0.013873,0.054398
+nort_cfg,Ablation: No-RT + CFG,ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2803,seedvc,duration_ratio,时长比,0.9843,0.9843,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.244,0.8901,7.3539
+nort_cfg,Ablation: No-RT + CFG,ls_m2803,seedvc,output_lufs,输出 LUFS,-5.993,-10.064,4.071
+nort_cfg,Ablation: No-RT + CFG,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.277601,0.373457,-0.095856
+nort_cfg,Ablation: No-RT + CFG,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,0.025619,0.105995,-0.080376
+nort_cfg,Ablation: No-RT + CFG,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2902,seedvc,duration_ratio,时长比,0.9677,0.9677,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.512,0.0183,9.4937
+nort_cfg,Ablation: No-RT + CFG,ls_m2902,seedvc,output_lufs,输出 LUFS,-6.126,-14.067,7.941
+nort_cfg,Ablation: No-RT + CFG,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.222907,0.281918,-0.059011
+nort_cfg,Ablation: No-RT + CFG,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.083643,-0.132495,0.048852
+nort_cfg,Ablation: No-RT + CFG,ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m3000,seedvc,duration_ratio,时长比,1.0034,1.0034,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.2189,0.2096,6.0093
+nort_cfg,Ablation: No-RT + CFG,ls_m3000,seedvc,output_lufs,输出 LUFS,-6.495,-13.424,6.929
+nort_cfg,Ablation: No-RT + CFG,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.260328,0.237714,0.022614
+nort_cfg,Ablation: No-RT + CFG,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.270396,0.271745,-0.001349
+nort_cfg,Ablation: No-RT + CFG,ls_m3170,seedvc,wer,逐句 WER,0.0,0.157895,-0.157895
+nort_cfg,Ablation: No-RT + CFG,ls_m3170,seedvc,duration_ratio,时长比,1.0396,1.0396,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,10.65,0.1248,10.5252
+nort_cfg,Ablation: No-RT + CFG,ls_m3170,seedvc,output_lufs,输出 LUFS,-5.992,-11.386,5.394
+nort_cfg,Ablation: No-RT + CFG,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.344321,0.394995,-0.050674
+nort_cfg,Ablation: No-RT + CFG,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,0.016062,-0.09477,0.110832
+nort_cfg,Ablation: No-RT + CFG,ls_m3752,seedvc,wer,逐句 WER,0.125,0.125,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m3752,seedvc,duration_ratio,时长比,1.0077,1.0077,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.4026,0.1369,8.2657
+nort_cfg,Ablation: No-RT + CFG,ls_m3752,seedvc,output_lufs,输出 LUFS,-5.939,-13.513,7.574
+nort_cfg,Ablation: No-RT + CFG,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.31857,0.272125,0.046445
+nort_cfg,Ablation: No-RT + CFG,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.13855,-0.140875,0.002325
+nort_cfg,Ablation: No-RT + CFG,ls_m5536,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m5536,seedvc,duration_ratio,时长比,0.9956,0.9956,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.1992,0.0253,8.1739
+nort_cfg,Ablation: No-RT + CFG,ls_m5536,seedvc,output_lufs,输出 LUFS,-5.935,-13.929,7.994
+nort_cfg,Ablation: No-RT + CFG,ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.249657,0.331823,-0.082166
+nort_cfg,Ablation: No-RT + CFG,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,0.020008,0.016995,0.003013
+nort_cfg,Ablation: No-RT + CFG,ls_f84,seedvc,wer,逐句 WER,0.2,0.25,-0.05
+nort_cfg,Ablation: No-RT + CFG,ls_f84,seedvc,duration_ratio,时长比,0.978,0.978,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.6936,0.1163,8.5773
+nort_cfg,Ablation: No-RT + CFG,ls_f84,seedvc,output_lufs,输出 LUFS,-6.264,-13.74,7.476
+nort_cfg,Ablation: No-RT + CFG,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.238937,0.237486,0.001451
+nort_cfg,Ablation: No-RT + CFG,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.160028,0.052603,0.107425
+nort_cfg,Ablation: No-RT + CFG,ls_f1462,seedvc,wer,逐句 WER,0.105263,0.105263,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1462,seedvc,duration_ratio,时长比,1.0701,1.0701,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4539,0.0085,7.4454
+nort_cfg,Ablation: No-RT + CFG,ls_f1462,seedvc,output_lufs,输出 LUFS,-5.998,-14.754,8.756
+nort_cfg,Ablation: No-RT + CFG,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.171,0.269032,-0.098032
+nort_cfg,Ablation: No-RT + CFG,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.135486,0.102628,0.032858
+nort_cfg,Ablation: No-RT + CFG,ls_f1673,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1673,seedvc,duration_ratio,时长比,1.0187,1.0187,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4484,0.0353,7.4131
+nort_cfg,Ablation: No-RT + CFG,ls_f1673,seedvc,output_lufs,输出 LUFS,-6.11,-12.817,6.707
+nort_cfg,Ablation: No-RT + CFG,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.104199,0.322243,-0.218044
+nort_cfg,Ablation: No-RT + CFG,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.039215,0.107803,-0.068588
+nort_cfg,Ablation: No-RT + CFG,ls_f1919,seedvc,wer,逐句 WER,0.05,0.05,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1919,seedvc,duration_ratio,时长比,1.0591,1.0591,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.114,0.0977,8.0163
+nort_cfg,Ablation: No-RT + CFG,ls_f1919,seedvc,output_lufs,输出 LUFS,-6.053,-12.122,6.069
+nort_cfg,Ablation: No-RT + CFG,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.36381,0.477075,-0.113265
+nort_cfg,Ablation: No-RT + CFG,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.072322,0.098292,-0.02597
+nort_cfg,Ablation: No-RT + CFG,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.2329,0.1533,9.0796
+nort_cfg,Ablation: No-RT + CFG,ls_f1988,seedvc,output_lufs,输出 LUFS,-6.065,-12.031,5.966
+nort_cfg,Ablation: No-RT + CFG,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.213444,0.254688,-0.041244
+nort_cfg,Ablation: No-RT + CFG,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.035604,0.007719,-0.043323
+nort_cfg,Ablation: No-RT + CFG,ls_f1993,seedvc,wer,逐句 WER,0.105263,0.105263,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1993,seedvc,duration_ratio,时长比,1.0193,1.0193,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.1728,0.0588,11.114
+nort_cfg,Ablation: No-RT + CFG,ls_f1993,seedvc,output_lufs,输出 LUFS,-5.601,-13.138,7.537
+nort_cfg,Ablation: No-RT + CFG,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.175919,0.250628,-0.074709
+nort_cfg,Ablation: No-RT + CFG,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,0.060726,0.087988,-0.027262
+nort_cfg,Ablation: No-RT + CFG,ls_f2035,seedvc,wer,逐句 WER,0.0,0.04,-0.04
+nort_cfg,Ablation: No-RT + CFG,ls_f2035,seedvc,duration_ratio,时长比,0.9808,0.9808,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.3511,0.0476,6.3035
+nort_cfg,Ablation: No-RT + CFG,ls_f2035,seedvc,output_lufs,输出 LUFS,-6.438,-13.735,7.297
+nort_cfg,Ablation: No-RT + CFG,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.13061,0.239991,-0.109381
+nort_cfg,Ablation: No-RT + CFG,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,0.108923,0.121035,-0.012112
+nort_cfg,Ablation: No-RT + CFG,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f2277,seedvc,duration_ratio,时长比,1.0187,1.0187,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.6161,0.0693,11.5468
+nort_cfg,Ablation: No-RT + CFG,ls_f2277,seedvc,output_lufs,输出 LUFS,-5.217,-13.5,8.283
+nort_cfg,Ablation: No-RT + CFG,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.17994,0.235959,-0.056019
+nort_cfg,Ablation: No-RT + CFG,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,-0.022534,-0.057513,0.034979
+nort_cfg,Ablation: No-RT + CFG,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f2412,seedvc,duration_ratio,时长比,1.0049,1.0049,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,9.7514,0.0258,9.7256
+nort_cfg,Ablation: No-RT + CFG,ls_f2412,seedvc,output_lufs,输出 LUFS,-5.756,-12.773,7.017
+nort_cfg,Ablation: No-RT + CFG,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.136083,0.171305,-0.035222
+nort_cfg,Ablation: No-RT + CFG,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,0.00584,0.007246,-0.001406
+nort_cfg,Ablation: No-RT + CFG,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3081,seedvc,duration_ratio,时长比,1.0016,1.0016,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.2016,0.6353,6.5663
+nort_cfg,Ablation: No-RT + CFG,ls_f3081,seedvc,output_lufs,输出 LUFS,-6.171,-11.172,5.001
+nort_cfg,Ablation: No-RT + CFG,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.215758,0.303653,-0.087895
+nort_cfg,Ablation: No-RT + CFG,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.007177,0.026175,-0.018998
+nort_cfg,Ablation: No-RT + CFG,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3536,seedvc,duration_ratio,时长比,1.0146,1.0146,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.6776,0.093,7.5846
+nort_cfg,Ablation: No-RT + CFG,ls_f3536,seedvc,output_lufs,输出 LUFS,-6.153,-11.783,5.63
+nort_cfg,Ablation: No-RT + CFG,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.223275,0.357082,-0.133807
+nort_cfg,Ablation: No-RT + CFG,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.190462,0.224219,-0.033757
+nort_cfg,Ablation: No-RT + CFG,ls_f3576,seedvc,wer,逐句 WER,0.066667,0.066667,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3576,seedvc,duration_ratio,时长比,1.0071,1.0071,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.4129,0.0424,11.3705
+nort_cfg,Ablation: No-RT + CFG,ls_f3576,seedvc,output_lufs,输出 LUFS,-5.456,-12.566,7.11
+nort_cfg,Ablation: No-RT + CFG,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.311536,0.309992,0.001544
+nort_cfg,Ablation: No-RT + CFG,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.102423,0.120504,-0.018081
+nort_cfg,Ablation: No-RT + CFG,ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3853,seedvc,duration_ratio,时长比,0.987,0.987,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.5958,0.0425,11.5533
+nort_cfg,Ablation: No-RT + CFG,ls_f3853,seedvc,output_lufs,输出 LUFS,-5.922,-14.319,8.397
+nort_cfg,Ablation: No-RT + CFG,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.068123,0.206283,-0.13816
+nort_cfg,Ablation: No-RT + CFG,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.143885,0.128498,0.015387
+nort_cfg,Ablation: No-RT + CFG,ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f5338,seedvc,duration_ratio,时长比,0.9768,0.9768,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.5756,0.1353,6.4403
+nort_cfg,Ablation: No-RT + CFG,ls_f5338,seedvc,output_lufs,输出 LUFS,-6.649,-12.68,6.031
+nort_cfg,Ablation: No-RT + CFG,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.287046,0.362269,-0.075223
+nort_cfg,Ablation: No-RT + CFG,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.090596,0.055093,0.035503
+nort_cfg,Ablation: No-RT + CFG,ls_f5895,seedvc,wer,逐句 WER,0.1875,0.0,0.1875
+nort_cfg,Ablation: No-RT + CFG,ls_f5895,seedvc,duration_ratio,时长比,1.0287,1.0287,0.0
+nort_cfg,Ablation: No-RT + CFG,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.8233,0.0681,7.7552
+nort_cfg,Ablation: No-RT + CFG,ls_f5895,seedvc,output_lufs,输出 LUFS,-6.31,-12.891,6.581
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m174,seedvc,cam_similarity,CAM++ 相似度,0.298311,0.381934,-0.083623
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,-0.000532,0.104139,-0.104671
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m174,seedvc,duration_ratio,时长比,0.9892,0.9892,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.6902,0.0039,6.6863
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m174,seedvc,output_lufs,输出 LUFS,-6.031,-14.904,8.873
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m251,seedvc,cam_similarity,CAM++ 相似度,0.345699,0.409424,-0.063725
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,0.015502,0.002748,0.012754
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m251,seedvc,duration_ratio,时长比,1.0468,1.0468,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.9653,0.4615,6.5038
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m251,seedvc,output_lufs,输出 LUFS,-6.897,-12.626,5.729
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m422,seedvc,cam_similarity,CAM++ 相似度,0.262507,0.427837,-0.16533
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,0.075216,0.088514,-0.013298
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m422,seedvc,duration_ratio,时长比,0.9807,0.9807,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.3385,0.1827,7.1558
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m422,seedvc,output_lufs,输出 LUFS,-5.967,-11.718,5.751
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m652,seedvc,cam_similarity,CAM++ 相似度,0.450955,0.433621,0.017334
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,0.092141,0.110009,-0.017868
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m652,seedvc,wer,逐句 WER,0.142857,0.142857,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m652,seedvc,duration_ratio,时长比,1.0881,1.0881,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.0677,0.2919,7.7758
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m652,seedvc,output_lufs,输出 LUFS,-6.225,-11.417,5.192
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,0.232373,0.151016,0.081357
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,0.160158,0.119497,0.040661
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m1272,seedvc,wer,逐句 WER,0.055556,0.111111,-0.055555
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m1272,seedvc,duration_ratio,时长比,1.0123,1.0123,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.6943,0.0063,6.688
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m1272,seedvc,output_lufs,输出 LUFS,-6.727,-14.259,7.532
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m777,seedvc,cam_similarity,CAM++ 相似度,0.30675,0.33348,-0.02673
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,0.181101,0.144959,0.036142
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m777,seedvc,duration_ratio,时长比,1.0155,1.0155,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.4059,0.1088,6.2971
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m777,seedvc,output_lufs,输出 LUFS,-6.514,-12.734,6.22
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,0.399984,0.391303,0.008681
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,0.203625,0.239348,-0.035723
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2078,seedvc,wer,逐句 WER,0.272727,0.0,0.272727
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2078,seedvc,duration_ratio,时长比,0.9963,0.9963,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.4241,0.0603,4.3638
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2078,seedvc,output_lufs,输出 LUFS,-7.165,-13.895,6.73
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,0.279565,0.340166,-0.060601
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,0.203761,0.168205,0.035556
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2086,seedvc,duration_ratio,时长比,1.0395,1.0395,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.02,0.0394,6.9806
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2086,seedvc,output_lufs,输出 LUFS,-6.554,-13.448,6.894
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,0.353921,0.352709,0.001212
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,0.114885,0.046341,0.068544
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2428,seedvc,wer,逐句 WER,0.090909,0.090909,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2428,seedvc,duration_ratio,时长比,1.1245,1.1245,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.4519,0.1826,11.2693
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2428,seedvc,output_lufs,输出 LUFS,-5.284,-11.093,5.809
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,0.166824,0.15678,0.010044
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,0.049785,0.013873,0.035912
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2803,seedvc,wer,逐句 WER,0.071429,0.071429,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2803,seedvc,duration_ratio,时长比,0.9843,0.9843,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.1721,0.8901,6.282
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2803,seedvc,output_lufs,输出 LUFS,-6.212,-10.064,3.852
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,0.279349,0.373457,-0.094108
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,0.005143,0.105995,-0.100852
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2902,seedvc,duration_ratio,时长比,0.9677,0.9677,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.3703,0.0183,7.352
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m2902,seedvc,output_lufs,输出 LUFS,-6.594,-14.067,7.473
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,0.258062,0.281918,-0.023856
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,-0.091662,-0.132495,0.040833
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3000,seedvc,wer,逐句 WER,0.058824,0.058824,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3000,seedvc,duration_ratio,时长比,1.0034,1.0034,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.6349,0.2096,5.4253
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3000,seedvc,output_lufs,输出 LUFS,-6.6,-13.424,6.824
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,0.305019,0.237714,0.067305
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,0.284846,0.271745,0.013101
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3170,seedvc,wer,逐句 WER,0.0,0.157895,-0.157895
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3170,seedvc,duration_ratio,时长比,1.0396,1.0396,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,10.0848,0.1248,9.96
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3170,seedvc,output_lufs,输出 LUFS,-6.057,-11.386,5.329
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,0.337133,0.394995,-0.057862
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,0.02507,-0.09477,0.11984
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3752,seedvc,wer,逐句 WER,0.125,0.125,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3752,seedvc,duration_ratio,时长比,1.0077,1.0077,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.6543,0.1369,7.5174
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m3752,seedvc,output_lufs,输出 LUFS,-6.05,-13.513,7.463
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,0.317983,0.272125,0.045858
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,-0.152737,-0.140875,-0.011862
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m5536,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m5536,seedvc,duration_ratio,时长比,0.9956,0.9956,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.7398,0.0253,7.7145
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_m5536,seedvc,output_lufs,输出 LUFS,-6.042,-13.929,7.887
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f84,seedvc,cam_similarity,CAM++ 相似度,0.269254,0.331823,-0.062569
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,0.034159,0.016995,0.017164
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f84,seedvc,wer,逐句 WER,0.25,0.25,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f84,seedvc,duration_ratio,时长比,0.978,0.978,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.8032,0.1163,7.6869
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f84,seedvc,output_lufs,输出 LUFS,-6.418,-13.74,7.322
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,0.25563,0.237486,0.018144
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,0.148556,0.052603,0.095953
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1462,seedvc,wer,逐句 WER,0.105263,0.105263,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1462,seedvc,duration_ratio,时长比,1.0701,1.0701,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.4921,0.0085,6.4836
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1462,seedvc,output_lufs,输出 LUFS,-6.204,-14.754,8.55
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,0.189835,0.269032,-0.079197
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,0.130917,0.102628,0.028289
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1673,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1673,seedvc,duration_ratio,时长比,1.0187,1.0187,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.6242,0.0353,6.5889
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1673,seedvc,output_lufs,输出 LUFS,-6.298,-12.817,6.519
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,0.131243,0.322243,-0.191
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,0.06397,0.107803,-0.043833
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1919,seedvc,wer,逐句 WER,0.05,0.05,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1919,seedvc,duration_ratio,时长比,1.0591,1.0591,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.4031,0.0977,7.3054
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1919,seedvc,output_lufs,输出 LUFS,-6.197,-12.122,5.925
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,0.38254,0.477075,-0.094535
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,0.082679,0.098292,-0.015613
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1988,seedvc,duration_ratio,时长比,0.9922,0.9922,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.1932,0.1533,8.0399
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1988,seedvc,output_lufs,输出 LUFS,-6.223,-12.031,5.808
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,0.22321,0.254688,-0.031478
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,-0.008474,0.007719,-0.016193
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1993,seedvc,wer,逐句 WER,0.105263,0.105263,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1993,seedvc,duration_ratio,时长比,1.0193,1.0193,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,8.4365,0.0588,8.3777
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f1993,seedvc,output_lufs,输出 LUFS,-6.148,-13.138,6.99
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,0.143945,0.239991,-0.096046
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,0.109848,0.121035,-0.011187
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2277,seedvc,duration_ratio,时长比,1.0187,1.0187,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,10.3346,0.0693,10.2653
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2277,seedvc,output_lufs,输出 LUFS,-5.417,-13.5,8.083
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,0.20513,0.250628,-0.045498
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,0.060658,0.087988,-0.02733
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2035,seedvc,wer,逐句 WER,0.0,0.04,-0.04
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2035,seedvc,duration_ratio,时长比,0.9808,0.9808,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,4.9572,0.0476,4.9096
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2035,seedvc,output_lufs,输出 LUFS,-6.783,-13.735,6.952
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,0.190596,0.235959,-0.045363
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,-0.013224,-0.057513,0.044289
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2412,seedvc,duration_ratio,时长比,1.0049,1.0049,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,7.6459,0.0258,7.6201
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f2412,seedvc,output_lufs,输出 LUFS,-6.112,-12.773,6.661
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,0.14631,0.171305,-0.024995
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,-0.013298,0.007246,-0.020544
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3081,seedvc,duration_ratio,时长比,1.0016,1.0016,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.0422,0.6353,5.4069
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3081,seedvc,output_lufs,输出 LUFS,-6.4,-11.172,4.772
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,0.214785,0.303653,-0.088868
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,0.012957,0.026175,-0.013218
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3536,seedvc,duration_ratio,时长比,1.0146,1.0146,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.1687,0.093,6.0757
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3536,seedvc,output_lufs,输出 LUFS,-6.461,-11.783,5.322
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,0.216563,0.357082,-0.140519
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,0.184995,0.224219,-0.039224
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3576,seedvc,wer,逐句 WER,0.066667,0.066667,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3576,seedvc,duration_ratio,时长比,1.0071,1.0071,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,10.8579,0.0424,10.8155
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3576,seedvc,output_lufs,输出 LUFS,-5.552,-12.566,7.014
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,0.300829,0.309992,-0.009163
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,0.093638,0.120504,-0.026866
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3853,seedvc,wer,逐句 WER,0.190476,0.190476,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3853,seedvc,duration_ratio,时长比,0.987,0.987,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,11.3481,0.0425,11.3056
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f3853,seedvc,output_lufs,输出 LUFS,-5.917,-14.319,8.402
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,0.095741,0.206283,-0.110542
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,0.150798,0.128498,0.0223
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5338,seedvc,wer,逐句 WER,0.095238,0.095238,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5338,seedvc,duration_ratio,时长比,0.9768,0.9768,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,5.6751,0.1353,5.5398
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5338,seedvc,output_lufs,输出 LUFS,-6.973,-12.68,5.707
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,0.31808,0.362269,-0.044189
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,0.088075,0.055093,0.032982
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5895,seedvc,wer,逐句 WER,0.1875,0.0,0.1875
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5895,seedvc,duration_ratio,时长比,1.0287,1.0287,0.0
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,6.7189,0.0681,6.6508
+nort_smooth21,Ablation: No-RT + Projected CFG,ls_f5895,seedvc,output_lufs,输出 LUFS,-6.559,-12.891,6.332
+original,Original,ls_m174,seedvc,cam_similarity,CAM++ 相似度,1.0,0.381934,0.618066
+original,Original,ls_m174,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.104139,0.895861
+original,Original,ls_m174,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_m174,seedvc,duration_ratio,时长比,1.0,0.9892,0.0108
+original,Original,ls_m174,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0039,-0.0039
+original,Original,ls_m174,seedvc,output_lufs,输出 LUFS,-22.289,-14.904,-7.385
+original,Original,ls_m251,seedvc,cam_similarity,CAM++ 相似度,1.0,0.409424,0.590576
+original,Original,ls_m251,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.002748,0.997252
+original,Original,ls_m251,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_m251,seedvc,duration_ratio,时长比,1.0,1.0468,-0.0468
+original,Original,ls_m251,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.4615,-0.4615
+original,Original,ls_m251,seedvc,output_lufs,输出 LUFS,-22.493,-12.626,-9.867
+original,Original,ls_m422,seedvc,cam_similarity,CAM++ 相似度,1.0,0.427837,0.572163
+original,Original,ls_m422,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.088514,0.911486
+original,Original,ls_m422,seedvc,wer,逐句 WER,0.083333,0.083333,0.0
+original,Original,ls_m422,seedvc,duration_ratio,时长比,1.0,0.9807,0.0193
+original,Original,ls_m422,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1827,-0.1827
+original,Original,ls_m422,seedvc,output_lufs,输出 LUFS,-22.585,-11.718,-10.867
+original,Original,ls_m652,seedvc,cam_similarity,CAM++ 相似度,1.0,0.433621,0.566379
+original,Original,ls_m652,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.110009,0.889991
+original,Original,ls_m652,seedvc,wer,逐句 WER,0.071429,0.142857,-0.071428
+original,Original,ls_m652,seedvc,duration_ratio,时长比,1.0,1.0881,-0.0881
+original,Original,ls_m652,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.2919,-0.2919
+original,Original,ls_m652,seedvc,output_lufs,输出 LUFS,-24.356,-11.417,-12.939
+original,Original,ls_m777,seedvc,cam_similarity,CAM++ 相似度,1.0,0.33348,0.66652
+original,Original,ls_m777,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.144959,0.855041
+original,Original,ls_m777,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_m777,seedvc,duration_ratio,时长比,1.0,1.0155,-0.0155
+original,Original,ls_m777,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1088,-0.1088
+original,Original,ls_m777,seedvc,output_lufs,输出 LUFS,-31.455,-12.734,-18.721
+original,Original,ls_m1272,seedvc,cam_similarity,CAM++ 相似度,1.0,0.151016,0.848984
+original,Original,ls_m1272,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.119497,0.880503
+original,Original,ls_m1272,seedvc,wer,逐句 WER,0.111111,0.111111,0.0
+original,Original,ls_m1272,seedvc,duration_ratio,时长比,1.0,1.0123,-0.0123
+original,Original,ls_m1272,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0063,-0.0063
+original,Original,ls_m1272,seedvc,output_lufs,输出 LUFS,-24.01,-14.259,-9.751
+original,Original,ls_m2078,seedvc,cam_similarity,CAM++ 相似度,1.0,0.391303,0.608697
+original,Original,ls_m2078,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.239348,0.760652
+original,Original,ls_m2078,seedvc,wer,逐句 WER,0.090909,0.0,0.090909
+original,Original,ls_m2078,seedvc,duration_ratio,时长比,1.0,0.9963,0.0037
+original,Original,ls_m2078,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0603,-0.0603
+original,Original,ls_m2078,seedvc,output_lufs,输出 LUFS,-22.943,-13.895,-9.048
+original,Original,ls_m2086,seedvc,cam_similarity,CAM++ 相似度,1.0,0.340166,0.659834
+original,Original,ls_m2086,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.168205,0.831795
+original,Original,ls_m2086,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_m2086,seedvc,duration_ratio,时长比,1.0,1.0395,-0.0395
+original,Original,ls_m2086,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0394,-0.0394
+original,Original,ls_m2086,seedvc,output_lufs,输出 LUFS,-24.599,-13.448,-11.151
+original,Original,ls_m2428,seedvc,cam_similarity,CAM++ 相似度,1.0,0.352709,0.647291
+original,Original,ls_m2428,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.046341,0.953659
+original,Original,ls_m2428,seedvc,wer,逐句 WER,0.0,0.090909,-0.090909
+original,Original,ls_m2428,seedvc,duration_ratio,时长比,1.0,1.1245,-0.1245
+original,Original,ls_m2428,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1826,-0.1826
+original,Original,ls_m2428,seedvc,output_lufs,输出 LUFS,-24.298,-11.093,-13.205
+original,Original,ls_m2803,seedvc,cam_similarity,CAM++ 相似度,1.0,0.15678,0.84322
+original,Original,ls_m2803,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.013873,0.986127
+original,Original,ls_m2803,seedvc,wer,逐句 WER,0.0,0.071429,-0.071429
+original,Original,ls_m2803,seedvc,duration_ratio,时长比,1.0,0.9843,0.0157
+original,Original,ls_m2803,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.8901,-0.8901
+original,Original,ls_m2803,seedvc,output_lufs,输出 LUFS,-26.666,-10.064,-16.602
+original,Original,ls_m2902,seedvc,cam_similarity,CAM++ 相似度,1.0,0.373457,0.626543
+original,Original,ls_m2902,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.105995,0.894005
+original,Original,ls_m2902,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_m2902,seedvc,duration_ratio,时长比,1.0,0.9677,0.0323
+original,Original,ls_m2902,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0183,-0.0183
+original,Original,ls_m2902,seedvc,output_lufs,输出 LUFS,-31.999,-14.067,-17.932
+original,Original,ls_m3000,seedvc,cam_similarity,CAM++ 相似度,1.0,0.281918,0.718082
+original,Original,ls_m3000,seedvc,ecapa_similarity,ECAPA 相似度,1.0,-0.132495,1.132495
+original,Original,ls_m3000,seedvc,wer,逐句 WER,0.0,0.058824,-0.058824
+original,Original,ls_m3000,seedvc,duration_ratio,时长比,1.0,1.0034,-0.0034
+original,Original,ls_m3000,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.2096,-0.2096
+original,Original,ls_m3000,seedvc,output_lufs,输出 LUFS,-24.545,-13.424,-11.121
+original,Original,ls_m3170,seedvc,cam_similarity,CAM++ 相似度,1.0,0.237714,0.762286
+original,Original,ls_m3170,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.271745,0.728255
+original,Original,ls_m3170,seedvc,wer,逐句 WER,0.0,0.157895,-0.157895
+original,Original,ls_m3170,seedvc,duration_ratio,时长比,1.0,1.0396,-0.0396
+original,Original,ls_m3170,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1248,-0.1248
+original,Original,ls_m3170,seedvc,output_lufs,输出 LUFS,-22.909,-11.386,-11.523
+original,Original,ls_m3752,seedvc,cam_similarity,CAM++ 相似度,1.0,0.394995,0.605005
+original,Original,ls_m3752,seedvc,ecapa_similarity,ECAPA 相似度,1.0,-0.09477,1.09477
+original,Original,ls_m3752,seedvc,wer,逐句 WER,0.0625,0.125,-0.0625
+original,Original,ls_m3752,seedvc,duration_ratio,时长比,1.0,1.0077,-0.0077
+original,Original,ls_m3752,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1369,-0.1369
+original,Original,ls_m3752,seedvc,output_lufs,输出 LUFS,-20.404,-13.513,-6.891
+original,Original,ls_m5536,seedvc,cam_similarity,CAM++ 相似度,1.0,0.272125,0.727875
+original,Original,ls_m5536,seedvc,ecapa_similarity,ECAPA 相似度,1.0,-0.140875,1.140875
+original,Original,ls_m5536,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_m5536,seedvc,duration_ratio,时长比,1.0,0.9956,0.0044
+original,Original,ls_m5536,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0253,-0.0253
+original,Original,ls_m5536,seedvc,output_lufs,输出 LUFS,-22.905,-13.929,-8.976
+original,Original,ls_f84,seedvc,cam_similarity,CAM++ 相似度,1.0,0.331823,0.668177
+original,Original,ls_f84,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.016995,0.983005
+original,Original,ls_f84,seedvc,wer,逐句 WER,0.05,0.25,-0.2
+original,Original,ls_f84,seedvc,duration_ratio,时长比,1.0,0.978,0.022
+original,Original,ls_f84,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1163,-0.1163
+original,Original,ls_f84,seedvc,output_lufs,输出 LUFS,-21.211,-13.74,-7.471
+original,Original,ls_f1462,seedvc,cam_similarity,CAM++ 相似度,1.0,0.237486,0.762514
+original,Original,ls_f1462,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.052603,0.947397
+original,Original,ls_f1462,seedvc,wer,逐句 WER,0.0,0.105263,-0.105263
+original,Original,ls_f1462,seedvc,duration_ratio,时长比,1.0,1.0701,-0.0701
+original,Original,ls_f1462,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0085,-0.0085
+original,Original,ls_f1462,seedvc,output_lufs,输出 LUFS,-23.598,-14.754,-8.844
+original,Original,ls_f1673,seedvc,cam_similarity,CAM++ 相似度,1.0,0.269032,0.730968
+original,Original,ls_f1673,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.102628,0.897372
+original,Original,ls_f1673,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_f1673,seedvc,duration_ratio,时长比,1.0,1.0187,-0.0187
+original,Original,ls_f1673,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0353,-0.0353
+original,Original,ls_f1673,seedvc,output_lufs,输出 LUFS,-21.353,-12.817,-8.536
+original,Original,ls_f1919,seedvc,cam_similarity,CAM++ 相似度,1.0,0.322243,0.677757
+original,Original,ls_f1919,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.107803,0.892197
+original,Original,ls_f1919,seedvc,wer,逐句 WER,0.05,0.05,0.0
+original,Original,ls_f1919,seedvc,duration_ratio,时长比,1.0,1.0591,-0.0591
+original,Original,ls_f1919,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0977,-0.0977
+original,Original,ls_f1919,seedvc,output_lufs,输出 LUFS,-24.952,-12.122,-12.83
+original,Original,ls_f1988,seedvc,cam_similarity,CAM++ 相似度,1.0,0.477075,0.522925
+original,Original,ls_f1988,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.098292,0.901708
+original,Original,ls_f1988,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_f1988,seedvc,duration_ratio,时长比,1.0,0.9922,0.0078
+original,Original,ls_f1988,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1533,-0.1533
+original,Original,ls_f1988,seedvc,output_lufs,输出 LUFS,-25.05,-12.031,-13.019
+original,Original,ls_f1993,seedvc,cam_similarity,CAM++ 相似度,1.0,0.254688,0.745312
+original,Original,ls_f1993,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.007719,0.992281
+original,Original,ls_f1993,seedvc,wer,逐句 WER,0.0,0.105263,-0.105263
+original,Original,ls_f1993,seedvc,duration_ratio,时长比,1.0,1.0193,-0.0193
+original,Original,ls_f1993,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0588,-0.0588
+original,Original,ls_f1993,seedvc,output_lufs,输出 LUFS,-41.587,-13.138,-28.449
+original,Original,ls_f2035,seedvc,cam_similarity,CAM++ 相似度,1.0,0.250628,0.749372
+original,Original,ls_f2035,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.087988,0.912012
+original,Original,ls_f2035,seedvc,wer,逐句 WER,0.04,0.04,0.0
+original,Original,ls_f2035,seedvc,duration_ratio,时长比,1.0,0.9808,0.0192
+original,Original,ls_f2035,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0476,-0.0476
+original,Original,ls_f2035,seedvc,output_lufs,输出 LUFS,-24.467,-13.735,-10.732
+original,Original,ls_f2277,seedvc,cam_similarity,CAM++ 相似度,1.0,0.239991,0.760009
+original,Original,ls_f2277,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.121035,0.878965
+original,Original,ls_f2277,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_f2277,seedvc,duration_ratio,时长比,1.0,1.0187,-0.0187
+original,Original,ls_f2277,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0693,-0.0693
+original,Original,ls_f2277,seedvc,output_lufs,输出 LUFS,-25.581,-13.5,-12.081
+original,Original,ls_f2412,seedvc,cam_similarity,CAM++ 相似度,1.0,0.235959,0.764041
+original,Original,ls_f2412,seedvc,ecapa_similarity,ECAPA 相似度,1.0,-0.057513,1.057513
+original,Original,ls_f2412,seedvc,wer,逐句 WER,0.041667,0.041667,0.0
+original,Original,ls_f2412,seedvc,duration_ratio,时长比,1.0,1.0049,-0.0049
+original,Original,ls_f2412,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0258,-0.0258
+original,Original,ls_f2412,seedvc,output_lufs,输出 LUFS,-25.984,-12.773,-13.211
+original,Original,ls_f3081,seedvc,cam_similarity,CAM++ 相似度,1.0,0.171305,0.828695
+original,Original,ls_f3081,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.007246,0.992754
+original,Original,ls_f3081,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_f3081,seedvc,duration_ratio,时长比,1.0,1.0016,-0.0016
+original,Original,ls_f3081,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.6353,-0.6353
+original,Original,ls_f3081,seedvc,output_lufs,输出 LUFS,-34.137,-11.172,-22.965
+original,Original,ls_f3536,seedvc,cam_similarity,CAM++ 相似度,1.0,0.303653,0.696347
+original,Original,ls_f3536,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.026175,0.973825
+original,Original,ls_f3536,seedvc,wer,逐句 WER,0.08,0.08,0.0
+original,Original,ls_f3536,seedvc,duration_ratio,时长比,1.0,1.0146,-0.0146
+original,Original,ls_f3536,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.093,-0.093
+original,Original,ls_f3536,seedvc,output_lufs,输出 LUFS,-25.836,-11.783,-14.053
+original,Original,ls_f3576,seedvc,cam_similarity,CAM++ 相似度,1.0,0.357082,0.642918
+original,Original,ls_f3576,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.224219,0.775781
+original,Original,ls_f3576,seedvc,wer,逐句 WER,0.066667,0.066667,0.0
+original,Original,ls_f3576,seedvc,duration_ratio,时长比,1.0,1.0071,-0.0071
+original,Original,ls_f3576,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0424,-0.0424
+original,Original,ls_f3576,seedvc,output_lufs,输出 LUFS,-22.765,-12.566,-10.199
+original,Original,ls_f3853,seedvc,cam_similarity,CAM++ 相似度,1.0,0.309992,0.690008
+original,Original,ls_f3853,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.120504,0.879496
+original,Original,ls_f3853,seedvc,wer,逐句 WER,0.047619,0.190476,-0.142857
+original,Original,ls_f3853,seedvc,duration_ratio,时长比,1.0,0.987,0.013
+original,Original,ls_f3853,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0425,-0.0425
+original,Original,ls_f3853,seedvc,output_lufs,输出 LUFS,-14.471,-14.319,-0.152
+original,Original,ls_f5338,seedvc,cam_similarity,CAM++ 相似度,1.0,0.206283,0.793717
+original,Original,ls_f5338,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.128498,0.871502
+original,Original,ls_f5338,seedvc,wer,逐句 WER,0.047619,0.095238,-0.047619
+original,Original,ls_f5338,seedvc,duration_ratio,时长比,1.0,0.9768,0.0232
+original,Original,ls_f5338,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.1353,-0.1353
+original,Original,ls_f5338,seedvc,output_lufs,输出 LUFS,-25.015,-12.68,-12.335
+original,Original,ls_f5895,seedvc,cam_similarity,CAM++ 相似度,1.0,0.362269,0.637731
+original,Original,ls_f5895,seedvc,ecapa_similarity,ECAPA 相似度,1.0,0.055093,0.944907
+original,Original,ls_f5895,seedvc,wer,逐句 WER,0.0,0.0,0.0
+original,Original,ls_f5895,seedvc,duration_ratio,时长比,1.0,1.0287,-0.0287
+original,Original,ls_f5895,seedvc,clipped_ratio_pct,PCM16 削波率 %,0.0,0.0681,-0.0681
+original,Original,ls_f5895,seedvc,output_lufs,输出 LUFS,-24.55,-12.891,-11.659

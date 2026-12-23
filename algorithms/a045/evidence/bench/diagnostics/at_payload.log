@@ -1,0 +1,29 @@
+[load] models on 2 clips
+loaded PerthNet (Implicit) at step 250,000
+[load] 1.7135s
+[clip 1/2] test:5694-64029-0028
+/root/research/A045-reproduction/scripts/bench/diagnose_at_payload.py:259: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  "residual_rms": round(float(residual.square().mean().sqrt()), 8),
+    [msg] message        1010000001000101  7.4s
+    [msg] reverse        1010001000000101  6.6s
+    [msg] inverted       0101111110111010  6.7s
+    [msg] all_zero       0000000000000000  6.7s
+    [msg] all_one        1111111111111111  6.7s
+    [msg] alt_01         0101010101010101  6.6s
+    [msg] alt_10         1010101010101010  6.7s
+    [msg] fixed_random   1100101011010010  6.7s
+[checkpoint] /root/research/A045-reproduction/evidence/bench/diagnostics/at_payload.json
+[clip 2/2] test:6241-66616-0010
+    [msg] message        1010000001000101  10.7s
+    [msg] reverse        1010001000000101  10.6s
+    [msg] inverted       0101111110111010  10.7s
+    [msg] all_zero       0000000000000000  10.7s
+    [msg] all_one        1111111111111111  10.6s
+    [msg] alt_01         0101010101010101  10.6s
+    [msg] alt_10         1010101010101010  10.5s
+    [msg] fixed_random   1100101011010010  10.4s
+[checkpoint] /root/research/A045-reproduction/evidence/bench/diagnostics/at_payload.json
+[out] /root/research/A045-reproduction/evidence/bench/diagnostics/at_payload.json
+[out] /root/research/A045-reproduction/evidence/bench/diagnostics/at_payload.md
+[time] 141.4s

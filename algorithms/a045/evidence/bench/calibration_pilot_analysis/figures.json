@@ -1,0 +1,28 @@
+{
+  "schema": "a045.calibration_pilot.figures.v1",
+  "source_run": "evidence/bench/calibration_pilot",
+  "generated_at": "2026-11-21T15:54:50.725566+00:00",
+  "figures": [
+    {
+      "path": "evidence/bench/calibration_pilot_analysis/figures/fpr_fixed.png",
+      "sha256": "dd5966350411080117b42d9eeb7847cb760a0f33efb11f73f31ccfd907f752ad"
+    },
+    {
+      "path": "evidence/bench/calibration_pilot_analysis/figures/tpr_fixed_vs_oracle.png",
+      "sha256": "334904e2c0e1986e609116bda5d99dc8a4ddf19e8ec70dd085d8d0d54defd95d"
+    },
+    {
+      "path": "evidence/bench/calibration_pilot_analysis/figures/negative_score_ecdf.png",
+      "sha256": "5fdc48dd56c99b69cdb9803bdfd7d64ccdc8b8bd004daa35cd9da0fc38809704"
+    }
+  ],
+  "caveats": [
+    "Pilot only: calibration and test sets are deliberately small.",
+    "Thresholds are fitted on calibration speakers only; test is evaluation-only.",
+    "No TPR@1%FPR claim: 20 test negatives cannot resolve a 1% FPR.",
+    "P is PerTh decoder confidence, not an independent detector.",
+    "A_T payload is known broken (0/180); its payload TPR is not a usable metric.",
+    "MP3/Opus use libsndfile defaults, not the paper's attack settings.",
+    "H3/H4 use descriptive KS statistics and are not multiplicity-corrected."
+  ]
+}

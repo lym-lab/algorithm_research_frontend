@@ -1,0 +1,191 @@
+{
+  "schema": "a045.gn20_confirmation.audit.v1",
+  "experiment_id": "A045-GN20-CONF-1",
+  "generated_at": "2026-11-21T16:07:56.716636+00:00",
+  "design": "docs/bench/GN20_CONFIRMATION_DESIGN.md",
+  "design_sha256": "0473df48cfc88c19e599f297e867616cc40ecaff5f5b98a030a86d73778e68f9",
+  "manifest_sha256": "38159a01519ceaead4b947f11ab2d0c38a71668eed633d1e51d30b9be25f5011",
+  "pilot_records_sha256": "a1edb00c20acc643e9cfaf0a79cb0522e9fbdf0eaa8670708a70edd04b076d66",
+  "pilot_thresholds_sha256": "b5a756ec61904fe6a77dc61f7f911b5d492370b4baf3c1419fbbeb11854c0b19",
+  "pilot_meta_sha256": "c0247f6708261c46c08ff97cf30fb1f55d6bccffc5448710c01ceaeb73580795",
+  "formal30_config_sha256": "73224f8c5f2cbe5930fd22b0a327e0d6fe4ec37609195d9542bf9869c4931478",
+  "counts": {
+    "test_positives": 30,
+    "test_negatives": 100,
+    "calibration_negatives": 300
+  },
+  "speakers": {
+    "test": [
+      5694,
+      6241,
+      6295,
+      6313,
+      6319,
+      6345,
+      7850,
+      7976,
+      8297,
+      8842
+    ],
+    "test_negative": [
+      5694,
+      6241,
+      6295,
+      6313,
+      6319,
+      6345,
+      7850,
+      7976,
+      8297,
+      8842
+    ],
+    "calibration": [
+      84,
+      174,
+      251,
+      422,
+      652,
+      777,
+      1272,
+      1462,
+      1673,
+      1919,
+      1988,
+      1993,
+      2035,
+      2078,
+      2086,
+      2277,
+      2412,
+      2428,
+      2803,
+      2902,
+      3000,
+      3081,
+      3170,
+      3536,
+      3576,
+      3752,
+      3853,
+      5338,
+      5536,
+      5895
+    ]
+  },
+  "utterance_overlap": {
+    "test_pos_vs_neg": 0,
+    "test_pos_vs_cal": 0,
+    "test_neg_vs_cal": 0
+  },
+  "speaker_overlap": {
+    "test_vs_cal": 0
+  },
+  "source_audio_hash_overlap": {
+    "test_pos_vs_neg": 0,
+    "test_pos_vs_cal": 0,
+    "test_neg_vs_cal": 0
+  },
+  "pilot_overlap": {
+    "calibration_ids": [
+      "calibration_negative:1272-141231-0010",
+      "calibration_negative:1462-170145-0015",
+      "calibration_negative:1673-143396-0000",
+      "calibration_negative:174-84280-0003",
+      "calibration_negative:1919-142785-0011",
+      "calibration_negative:1988-148538-0009",
+      "calibration_negative:1993-147149-0018",
+      "calibration_negative:2035-152373-0002",
+      "calibration_negative:2078-142845-0033",
+      "calibration_negative:2086-149220-0004",
+      "calibration_negative:2277-149897-0026",
+      "calibration_negative:2412-153954-0015",
+      "calibration_negative:2428-83699-0000",
+      "calibration_negative:251-137823-0004",
+      "calibration_negative:2803-154328-0019",
+      "calibration_negative:2902-9006-0003",
+      "calibration_negative:3000-15664-0032",
+      "calibration_negative:3081-166546-0071",
+      "calibration_negative:3170-137482-0009",
+      "calibration_negative:3536-8226-0002",
+      "calibration_negative:3576-138058-0034",
+      "calibration_negative:3752-4944-0018",
+      "calibration_negative:3853-163249-0000",
+      "calibration_negative:422-122949-0007",
+      "calibration_negative:5338-284437-0031",
+      "calibration_negative:5536-43358-0009",
+      "calibration_negative:5895-34629-0027",
+      "calibration_negative:652-130726-0022",
+      "calibration_negative:777-126732-0070",
+      "calibration_negative:84-121123-0003"
+    ],
+    "test_positive_ids": [
+      "test:5694-64029-0028",
+      "test:6241-66616-0010",
+      "test:6295-64301-0027",
+      "test:6313-76958-0021",
+      "test:6319-64726-0000",
+      "test:6345-93306-0023",
+      "test:7850-286674-0005",
+      "test:7976-105575-0003",
+      "test:8297-275155-0004",
+      "test:8842-302203-0005"
+    ],
+    "test_negative_ids": [
+      "test_negative:5694-64025-0021",
+      "test_negative:5694-64038-0019",
+      "test_negative:6241-61946-0007",
+      "test_negative:6241-66616-0018",
+      "test_negative:6295-244435-0033",
+      "test_negative:6295-64301-0005",
+      "test_negative:6313-66125-0016",
+      "test_negative:6313-76958-0013",
+      "test_negative:6319-275224-0014",
+      "test_negative:6319-57405-0002",
+      "test_negative:6345-93302-0015",
+      "test_negative:6345-93306-0013",
+      "test_negative:7850-111771-0002",
+      "test_negative:7850-286674-0016",
+      "test_negative:7976-105575-0011",
+      "test_negative:7976-110124-0018",
+      "test_negative:8297-275155-0011",
+      "test_negative:8297-275155-0014",
+      "test_negative:8842-302196-0010",
+      "test_negative:8842-304647-0013"
+    ],
+    "test_pos_seen": 10,
+    "test_neg_seen": 20,
+    "test_pos_unseen": 20,
+    "test_neg_unseen": 80
+  },
+  "pilot_threshold_provenance": {
+    "test_used_for_thresholds": false,
+    "values": {
+      "P": {
+        "clean": 0.6453455090522767,
+        "gn20": 0.08866347372531892
+      },
+      "Parallel_A_P": {
+        "clean": [
+          0.03156895190477372,
+          0.6453455090522767
+        ],
+        "gn20": [
+          0.012509759515523912,
+          0.08866347372531892
+        ]
+      }
+    }
+  },
+  "formal30_positive_audio": {
+    "ids_checked": 30,
+    "all_present_and_hash_ok": true,
+    "gn20_seed_policy": "20261121 + formal30 sample_index",
+    "failures": []
+  },
+  "all_checks_passed": true,
+  "notes": [
+    "The 10 pilot test positives and 20 pilot test negatives are included in the full 30/100 confirmation set but were never used for threshold fitting.",
+    "Pilot-unseen subset (20 positives / 80 negatives) is reported as a sensitivity analysis.",
+    "No test audio or test score was used to fit thresholds."
+  ]
+}

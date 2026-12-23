@@ -1,0 +1,33 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Model weights and download caches (never commit)
+pretrained/
+checkpoints/
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.onnx
+.cache/
+hf_cache/
+
+# Runtime data and outputs
+platform/data/
+outputs_single/
+.a095_*.log
+
+# Node tooling
+node_modules/
+dist/
+
+# Local environment / secrets
+.env
+**/.env
+!**/.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

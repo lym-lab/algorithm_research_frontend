@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "id": "a095_voice_anonymization",
+  "title": "A095 语音匿名化（Projected CFG）",
+  "english": "Training-Free Voice Anonymization with Projected CFG",
+  "category": "主动防御",
+  "summary": "使用官方 Smooth-21 Projected CFG 对单段语音做免训练匿名化，返回匿名化音频和本次实测的 CAM++、音频统计与耗时指标。",
+  "description": "论文：Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance（A095，官方代码 https://github.com/xs125-stack/voice_anon_simple）。方法基于 Seed-VC V2：先由 AR 生成内容，再在 CFM 的三支条件中构造说话人方向与内容方向，用 Smooth-21 投影从扩散更新中移除源说话人方向；不做模型训练，也不使用普通变声替代。服务端固定使用一段 4 秒参考音频作为 AR context（不参与 CFM 音色克隆），CFM 的 prompt/style 与官方 run.sh 一致地使用输入本身。适用范围：1–5 秒、可被 ffmpeg 解码的语音；CPU 单任务顺序处理，4 秒样例约 6 分钟，输出时长可能被拉长。指标中的 CAM++ 余弦相似度是客观说话人相似度，不等同于完整的主观匿名性评估；上传前请确保你有权处理该语音。服务会在取消请求时终止本次推理，任务文件默认保留 24 小时后清理。",
+  "team": "A095 复现小组",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CPU（单任务顺序处理）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "待匿名化语音",
+      "kind": "audio",
+      "accept": ["audio/*"],
+      "required": true,
+      "max_mb": 10
+    }
+  ],
+  "parameters": [
+    {
+      "name": "projection_preset",
+      "label": "投影预设",
+      "type": "select",
+      "default": "smooth21",
+      "required": true,
+      "options": [
+        { "value": "smooth21", "label": "Smooth-21（论文推荐，scale1=1.1 / scale2=2.8）" },
+        { "value": "smooth", "label": "Smooth（与 Smooth-21 官方预设相同）" },
+        { "value": "global", "label": "Global 投影（整句级别）" },
+        { "value": "token", "label": "Token 投影（帧级别）" }
+      ],
+      "help": "默认使用作者 run.sh 的 Smooth-21 预设；修改预设会改变投影粒度与默认 CFG 系数。"
+    },
+    {
+      "name": "diffusion_steps",
+      "label": "扩散步数",
+      "type": "integer",
+      "default": 30,
+      "min": 10,
+      "max": 50,
+      "required": true,
+      "help": "官方预设为 30。降低步数可缩短 CPU 等待时间，但可能影响音质。"
+    },
+    {
+      "name": "intelligibility_cfg_rate",
+      "label": "可懂度 CFG 系数（可选）",
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 0.05,
+      "required": false,
+      "help": "留空使用预设值（Smooth-21 为 1.1）。"
+    },
+    {
+      "name": "similarity_cfg_rate",
+      "label": "相似度 CFG 系数（可选）",
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 0.05,
+      "required": false,
+      "help": "留空使用预设值（Smooth-21 为 2.8）。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "4 秒男声的真实 Smooth-21 匿名化",
+      "description": "样例来自本项目在无 GPU 服务器上的真实 CPU 推理（4 秒输入，30 步，Smooth-21，CAM++ 源-输出余弦相似度约 0.276）。试听时注意输出与源说话人的音色差异；输出时长可能长于输入。",
+      "input": { "src": "samples/a095_voice_anonymization/input.wav", "kind": "audio", "label": "原始男声（4 秒）" },
+      "output": { "src": "samples/a095_voice_anonymization/output.wav", "kind": "audio", "label": "匿名化输出（真实推理）" },
+      "parameters": { "projection_preset": "smooth21", "diffusion_steps": 30 }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/process" }
+}

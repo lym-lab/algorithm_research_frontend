@@ -1,0 +1,29 @@
+# A095 experiment harness dependencies.
+# Python 3.10 (the repository .venv was created with 3.10).
+#
+# torch/torchaudio must be installed first with the wheel that matches the host:
+#   CPU : pip install torch==2.4.0 torchaudio==2.4.0 \
+#           --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: pip install torch==2.4.0 torchaudio==2.4.0 \
+#           --index-url https://download.pytorch.org/whl/cu121
+# They are intentionally not pinned here because the wheel index differs by host.
+#
+# The official A095 repository additionally needs its own requirements
+# (see ../voice-anon-simple/Projected CFG Anonymization/requirements.txt).
+
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.12.1
+librosa==0.10.2
+pyarrow==25.0.1
+matplotlib==3.10.9
+transformers==4.46.3
+safetensors==0.8.0
+huggingface-hub>=0.26
+hydra-core==1.3.2
+omegaconf==2.3.1
+einops==0.8.0
+pydub==0.25.1
+imageio-ffmpeg==0.8.1
+pyloudnorm==0.1.1
+speechbrain==1.0.3

@@ -1,0 +1,27 @@
+INFO:     Started server process [26003]
+INFO:     Waiting for application startup.
+2026-11-18 17:10:34,502 INFO a095.service: starting A095 service: repo=/root/research/A095-reproduction/voice-anon-simple/Projected CFG Anonymization ar_ref=/root/research/A095-reproduction/platform/service/assets/ar_reference_female_4s.wav max_input=5.0s queue=1 workers=1
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49552 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49558 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "POST /process HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:49578 - "POST /process HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:49582 - "POST /process HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:49590 - "POST /process HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:49604 - "POST /process HTTP/1.1" 415 Unsupported Media Type
+INFO:     127.0.0.1:49610 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:49624 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:49640 - "POST /process HTTP/1.1" 413 Request Entity Too Large
+INFO:     127.0.0.1:49656 - "POST /process HTTP/1.1" 413 Request Entity Too Large
+INFO:     127.0.0.1:49664 - "GET /api/jobs/nope HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49672 - "OPTIONS /process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "POST /process HTTP/1.1" 429 Too Many Requests
+2026-11-18 17:10:40,813 INFO a095.service: client disconnected, cancelling job e179bee05c94
+INFO:     127.0.0.1:52346 - "GET /api/jobs HTTP/1.1" 200 OK
+2026-11-18 17:10:48,806 INFO a095.service: client disconnected, cancelling job 5eabf51be92a
+INFO:     127.0.0.1:46632 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [26003]

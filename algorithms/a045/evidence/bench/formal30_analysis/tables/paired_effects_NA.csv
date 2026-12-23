@@ -1,0 +1,25 @@
+comparison,metric,mean_difference,ci95_low,ci95_high,n_clips,n_speakers
+A − P,snr_db,11.360146,9.609163,12.936692,30,10
+A − P,pesq_wb,0.062759,0.034992,0.089766,30,10
+A − P,stoi,0.005306,0.00466,0.006025,30,10
+A − P,primary,0.001097,-5.1e-05,0.003383,30,10
+Parallel − A,snr_db,-11.719654,-13.180734,-10.129636,30,10
+Parallel − A,pesq_wb,-0.145453,-0.1731,-0.116203,30,10
+Parallel − A,stoi,-0.00659,-0.007332,-0.005952,30,10
+Parallel − A,primary,3.7e-05,1.9e-05,5.2e-05,30,10
+Parallel − P,snr_db,-0.359508,-0.504467,-0.245595,30,10
+Parallel − P,pesq_wb,-0.082693,-0.097623,-0.068076,30,10
+Parallel − P,stoi,-0.001284,-0.001537,-0.001035,30,10
+Parallel − P,primary,0.001134,0.0,0.003402,30,10
+A − A_T,snr_db,-2.123935,-3.264791,-1.196056,30,10
+A − A_T,pesq_wb,0.44567,0.306656,0.598431,30,10
+A − A_T,stoi,0.002414,0.001528,0.003283,30,10
+A − A_T,primary,0.047032,0.039207,0.054683,30,10
+PA-TFM − Parallel,snr_db,19.438438,19.102612,19.738854,30,10
+PA-TFM − Parallel,pesq_wb,0.329584,0.28937,0.371517,30,10
+PA-TFM − Parallel,stoi,0.007851,0.00709,0.00864,30,10
+PA-TFM − Parallel,primary,-0.960819,-0.981404,-0.936235,30,10
+MaskNet − Parallel(A_T+P),snr_db,0.000709,0.0006,0.000829,30,10
+MaskNet − Parallel(A_T+P),pesq_wb,0.001524,0.001232,0.001791,30,10
+MaskNet − Parallel(A_T+P),stoi,1.1e-05,8e-06,1.4e-05,30,10
+MaskNet − Parallel(A_T+P),primary,2e-06,0.0,5e-06,30,10

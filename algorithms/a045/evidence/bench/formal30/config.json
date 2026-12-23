@@ -1,0 +1,169 @@
+{
+  "schema": "a045.formal30.v1",
+  "ids": [
+    "test:5694-64029-0028",
+    "test:5694-64038-0010",
+    "test:5694-64025-0005",
+    "test:6241-66616-0010",
+    "test:6241-61946-0003",
+    "test:6241-61943-0000",
+    "test:6295-64301-0027",
+    "test:6295-64301-0011",
+    "test:6295-64301-0016",
+    "test:6313-76958-0021",
+    "test:6313-66129-0033",
+    "test:6313-66129-0029",
+    "test:6319-64726-0000",
+    "test:6319-57405-0000",
+    "test:6319-275224-0002",
+    "test:6345-93306-0023",
+    "test:6345-93306-0017",
+    "test:6345-64257-0000",
+    "test:7850-286674-0005",
+    "test:7850-286674-0003",
+    "test:7850-111771-0004",
+    "test:7976-105575-0003",
+    "test:7976-105575-0004",
+    "test:7976-110124-0001",
+    "test:8297-275155-0004",
+    "test:8297-275155-0015",
+    "test:8297-275155-0024",
+    "test:8842-302203-0005",
+    "test:8842-302196-0002",
+    "test:8842-302196-0003"
+  ],
+  "variants": [
+    "clean",
+    "A",
+    "A_T",
+    "P",
+    "Parallel_A_P",
+    "Parallel_AT_P",
+    "PA_TFM",
+    "MaskNet_AT_P"
+  ],
+  "conditions": [
+    "NA",
+    "MP3",
+    "OPUS",
+    "GN20",
+    "RS8",
+    "LP3400"
+  ],
+  "message": "1010000001000101",
+  "sample_rate_hz": 16000,
+  "threads": 4,
+  "save_audio": "all",
+  "attack_seed_policy": "GN20: 20261121 + sample_index; other attacks deterministic",
+  "code_sha256": "93371996a20f2e4abd572d7b0edd7a1d338ebc0a9dc8e7a118dd79355708630a",
+  "manifest_sha256": "38159a01519ceaead4b947f11ab2d0c38a71668eed633d1e51d30b9be25f5011",
+  "weights": {
+    "weights/generator.pt": {
+      "bytes": 58770103,
+      "sha256": "5c23ee044b2c8c87896ab06c7d2d350375463679e999bddbc62283e91fd58933"
+    },
+    "weights/detector.pt": {
+      "bytes": 34623725,
+      "sha256": "b7b3df1beb4e4c10fae2bd77fb78c9fba2ef814db57067ee04f9af728e7d96c9"
+    },
+    "weights/masknet.pt": {
+      "bytes": 70749,
+      "sha256": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991"
+    },
+    "weights/converted/generator_base.restricted.pt": {
+      "bytes": 58751848,
+      "sha256": "ad3ffcd495855b3f204b9aca17e4547c83ee85e6d591a0a70979492997aede66"
+    },
+    "weights/converted/detector_base.restricted.pt": {
+      "bytes": 34614683,
+      "sha256": "448045ea6024a1835998edba6065b0977b63cef15e8b23244410a5d44866d3de"
+    }
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "soundfile": "0.12.1",
+    "torch": "2.10.0+cpu",
+    "torchaudio": "2.10.0+cpu",
+    "pesq": "0.0.4",
+    "pystoi": "0.4.1",
+    "matplotlib": "3.10.9"
+  },
+  "history_worktree_head": "cebe3e65262795be0e392a993b3eda501b0b4718",
+  "config_signature": "6bf2381ac5cfc388946a71d3ead6401fcfa8c1919c4938d1a29dd6d9e023b7d5",
+  "generated_at": "2026-11-21T15:16:17.229738+00:00",
+  "command": "/root/research/A045-reproduction/.venv/bin/python scripts/bench/run_formal.py --out evidence/bench/formal30 --threads 4",
+  "environment": {
+    "hostname": "ecs-743c",
+    "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpu_count": 8,
+    "torch_threads": 4,
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "soundfile": "0.12.1",
+      "torch": "2.10.0+cpu",
+      "torchaudio": "2.10.0+cpu",
+      "pesq": "0.0.4",
+      "pystoi": "0.4.1",
+      "matplotlib": "3.10.9"
+    },
+    "cuda": null,
+    "git_head": "6c4a5bc0d13ac5ea4b2d236b0cfedeeee0db45a1",
+    "git_dirty": true,
+    "git_dirty_paths": [
+      "ROGRESS.md",
+      "docs/",
+      "evidence/bench/",
+      "scripts/bench/"
+    ],
+    "history_worktree_head": "cebe3e65262795be0e392a993b3eda501b0b4718",
+    "weights": {
+      "weights/generator.pt": {
+        "bytes": 58770103,
+        "sha256": "5c23ee044b2c8c87896ab06c7d2d350375463679e999bddbc62283e91fd58933"
+      },
+      "weights/detector.pt": {
+        "bytes": 34623725,
+        "sha256": "b7b3df1beb4e4c10fae2bd77fb78c9fba2ef814db57067ee04f9af728e7d96c9"
+      },
+      "weights/masknet.pt": {
+        "bytes": 70749,
+        "sha256": "58e35d1840029f306b6534134d75352f6c06b4765a3c167a2b4db72bc7867991"
+      },
+      "weights/converted/generator_base.restricted.pt": {
+        "bytes": 58751848,
+        "sha256": "ad3ffcd495855b3f204b9aca17e4547c83ee85e6d591a0a70979492997aede66"
+      },
+      "weights/converted/detector_base.restricted.pt": {
+        "bytes": 34614683,
+        "sha256": "448045ea6024a1835998edba6065b0977b63cef15e8b23244410a5d44866d3de"
+      }
+    },
+    "manifest_sha256": "38159a01519ceaead4b947f11ab2d0c38a71668eed633d1e51d30b9be25f5011"
+  },
+  "identity_notes": {
+    "A": "official AudioSeal base generator/detector",
+    "A_T": "released step-600 adapted AudioSeal, historical constraints; payload known broken",
+    "P": "PerTh generator/decoder confidence, not an independent detector",
+    "Parallel_A_P": "direct A+P addition, alpha=1",
+    "Parallel_AT_P": "diagnostic A_T+P addition, not a paper main-table row",
+    "PA_TFM": "independent Eq.4 implementation with self-chosen constants; default is detection-failed",
+    "MaskNet_AT_P": "historical v0.2.0-latent600 router, saturation diagnostic only",
+    "clean": "no-watermark control"
+  },
+  "caveats": [
+    "Thirty LibriSpeech dev-clean clips from ten independent test speakers; not the paper corpus.",
+    "No threshold is applied; no TPR/FPR is computed in this runner.",
+    "P is PerTh decoder confidence; PerTh has no independent detector.",
+    "A_T payload is known to be near-random; A_T is presence-only diagnostic.",
+    "PA-TFM uses self-chosen constants and the default operating point fails detection; tuned variants are excluded from this run.",
+    "MaskNet_AT_P uses the historical release router; masks are near-identity and this is not paper MaskNet.",
+    "MP3/Opus use libsndfile defaults, not the paper's unspecified attack settings.",
+    "End-to-end quality compares against the original clean clip; vs_attacked_clean compares against attacked clean.",
+    "GN20 uses one deterministic noise tensor per sample, shared across variants.",
+    "Audio is saved for every variant/condition as float WAV; hashes are recorded."
+  ],
+  "payload_note": "A_bit_acc is the official detector's exact 16-bit message accuracy and is meaningful only for variants carrying the official A watermark. A_T_bit_acc is diagnostic only: the released step-600 adapted decoder is known to ignore the requested message (see docs/bench/AT_PAYLOAD_DIAGNOSIS.md); it must not be reported as a successful payload reproduction."
+}

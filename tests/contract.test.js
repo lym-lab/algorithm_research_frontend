@@ -74,3 +74,29 @@ test('外部算法收到实际文件和数值参数，页面使用实际返回�
     await assert.rejects(runAlgorithm(video, { input_file: file }, defaultsFor(video), new AbortController().signal), /输入解码失败/);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test('AudioShield 的目录、两套参数和可试听的 WAV 样例一致', async () => {
+  const index = await readJson('../public/methods/index.json');
+  const method = validateManifest(await readJson('../public/methods/audioshield.json'));
+  assert.equal(index.filter(name => name === method.id + '.json').length, 1);
+  assert.deepEqual(defaultsFor(method), { weights: 'official' });
+  assert.ok(validateParameters(method, { weights: 'unknown' }).weights);
+  assert.deepEqual(method.examples.map(e => e.parameters.weights), ['official', 'retrained']);
+  const outputs = [];
+  for (const example of method.examples) {
+    assert.deepEqual(validateParameters(method, example.parameters), {});
+    for (const media of [example.input, example.output]) {
+      const wav = await readFile(new URL('../public/' + media.src, import.meta.url));
+      assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+      assert.equal(wav.readUInt16LE(34), 16);
+      if (media === example.output) {
+        assert.equal(wav.readUInt16LE(22), 1);
+        assert.equal(wav.readUInt32LE(24), 16000);
+        assert.ok(wav.subarray(44).some(byte => byte !== 0));
+        outputs.push(wav);
+      }
+    }
+  }
+  assert.ok(!outputs[0].equals(outputs[1]));
+});
