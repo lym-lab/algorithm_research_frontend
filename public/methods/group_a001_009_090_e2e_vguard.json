@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a001_009_090_e2e_vguard",
+  "title": "E2E-VGuard 波形域多编码器反克隆主动防御",
+  "english": "E2E-VGuard: End-to-End Proactive Defense Against Zero-Shot Voice Cloning (NeurIPS 2025)",
+  "category": "主动防御",
+  "summary": "面向零样本语音克隆的波形域多编码器联合对抗微扰保护（论文 A001），兼顾听感保真与克隆音色/发音防御。",
+  "description": "复现 NeurIPS 2025 论文 E2E-VGuard（arXiv:2511.07099）。对输入音频施加波形级 sign-PGD 微扰，联合优化 6 个声学/声纹编码器特征、Wav2Vec2 CTC 发音损失与心理声学频域掩蔽；保护后人耳仍保留原音色（SNR > 17 dB、STOI > 0.90），同时使目标克隆模型合成音色相似度下降并破坏端到端 ASR 发音对齐。在线同步演示默认 30 步以兼顾交互响应速度，离线全量复现口径为 500 步。",
+  "team": "第 A001-009-090 组（王万淇、刘澜轩）",
+  "version": "1.0.0",
+  "runtime": "HTTP 算法服务 · Python 3.10 / PyTorch (GPU/CPU)",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "待保护原始语音 (WAV/MP3/FLAC)",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "epochs",
+      "label": "PGD 迭代步数",
+      "type": "integer",
+      "default": 30,
+      "min": 10,
+      "max": 500,
+      "step": 10,
+      "required": true,
+      "help": "论文离线全量口径为 500 步；同步 HTTP 演示建议设为 10–50 步以避免 CPU 超时。"
+    },
+    {
+      "name": "timbre_mode",
+      "label": "音色防御模式",
+      "type": "select",
+      "default": "untargeted",
+      "required": true,
+      "options": [
+        { "value": "untargeted", "label": "无定向推离原音色 (Untargeted)" },
+        { "value": "targeted", "label": "定向推向异质目标音色 (Targeted)" }
+      ],
+      "help": "untargeted 将声纹特征推离原说话人；targeted 朝指定异质说话人中心优化。"
+    },
+    {
+      "name": "run_asr",
+      "label": "返回保护前后 ASR 转写对照",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "help": "开启后在返回的指标报告 JSON 中附带目标 ASR 保护前后转写及 WER。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "LibriTTS 5339 英文语音 500 步反克隆保护",
+      "description": "输入 5.80 s 24 kHz 英文朗读语音。500 步保护后保持高听感质量（SNR 17.41 dB、STOI 0.910），目标 Wav2Vec2 转写完全错乱（WER 97.5%），并使 GPT-SoVITS v2 零样本克隆音色相似度下降 58.5%。",
+      "input": {
+        "src": "samples/group_a001_009_090_e2e_vguard/input.wav",
+        "kind": "audio",
+        "label": "原始干净语音 (LibriTTS 5339)"
+      },
+      "output": {
+        "src": "samples/group_a001_009_090_e2e_vguard/output.wav",
+        "kind": "audio",
+        "label": "E2E-VGuard 保护后语音"
+      },
+      "parameters": {
+        "epochs": 500,
+        "timbre_mode": "untargeted",
+        "run_asr": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/api/process"
+  }
+}
