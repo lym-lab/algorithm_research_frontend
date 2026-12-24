@@ -1,0 +1,89 @@
+{
+  "method_id": "a120_voice",
+  "source": "LibriSpeech dev-clean 6295-64301-0009",
+  "input_sha256": "e727b1e39f487d85789a5f16983cf98d0806e3e83ca951c32e20148c3ac5adb4",
+  "platform": "Huawei Cloud ECS, Tesla T4, GPU 0, FP32",
+  "tests": [
+    {
+      "settings": {
+        "model": "diffhiervc",
+        "space": "secondary",
+        "dimensions": 170,
+        "clip_pitch": true
+      },
+      "message": "Diff-HierVC · 次子空间 · K = 170 · 3.00 秒 · 音高限制已开启。请在 10 分钟内下载。",
+      "request_seconds": 15.939,
+      "artifacts": [
+        {
+          "name": "reconstruction.wav",
+          "bytes": 96204,
+          "sha256": "8a3d45ec3cba9c2a54f1f96c03e24275b24fa40773ab447e855c6e482ac00e1a"
+        },
+        {
+          "name": "diffhiervc_secondary_170.wav",
+          "bytes": 96204,
+          "sha256": "977d111a5261a9a9d3aae4d86e100466ae7002601fde96cfedd0c5b6ef396a5e"
+        },
+        {
+          "name": "comparison.png",
+          "bytes": 24039,
+          "sha256": "5c97399af1d8e9758b79f4ba17354659c2e9483290768f0bdc2d78ebcaaff085"
+        }
+      ]
+    },
+    {
+      "settings": {
+        "model": "facodec",
+        "space": "secondary",
+        "dimensions": 45,
+        "clip_pitch": false
+      },
+      "message": "FACodec · 次子空间 · K = 45 · 3.00 秒。请在 10 分钟内下载。",
+      "request_seconds": 3.792,
+      "artifacts": [
+        {
+          "name": "reconstruction.wav",
+          "bytes": 96204,
+          "sha256": "24efe9ddff51ce7b051074130ced3824d13526ddebf015b084943c2861cc4dad"
+        },
+        {
+          "name": "facodec_secondary_45.wav",
+          "bytes": 96204,
+          "sha256": "eefe2e78a83d85a781ef78a8cd3f023e4f8fe877f352f288f49db5252a06e2f5"
+        },
+        {
+          "name": "comparison.png",
+          "bytes": 23634,
+          "sha256": "6808d6ba8e5d8f8e51ee3ec19332b5fddefd0988f7e267496280c47dd66482ba"
+        }
+      ]
+    },
+    {
+      "settings": {
+        "model": "diffhiervc",
+        "space": "residual",
+        "dimensions": 20,
+        "clip_pitch": true
+      },
+      "message": "Diff-HierVC · 残差子空间 · K = 20 · 3.00 秒 · 音高限制已开启。请在 10 分钟内下载。",
+      "request_seconds": 1.537,
+      "artifacts": [
+        {
+          "name": "reconstruction.wav",
+          "bytes": 96204,
+          "sha256": "908338602bdd97cc113940ccd8fa455d799428f8a696af026b4b7adbc77392fb"
+        },
+        {
+          "name": "diffhiervc_residual_20.wav",
+          "bytes": 96204,
+          "sha256": "77a89a4b48b550d4aa389a5b3730f28c0033d55ffebbcaf9c5dde4f3050525b3"
+        },
+        {
+          "name": "comparison.png",
+          "bytes": 24137,
+          "sha256": "9b7c71cefbf2eed6a0c54d9d0639c0b553598fe1fa31281976732994b420cbcc"
+        }
+      ]
+    }
+  ]
+}

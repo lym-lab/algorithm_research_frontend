@@ -1,0 +1,4 @@
+model,scale,family,condition,K,wer_percent,hpr_percent,sb_ecapa_eer_percent,sb_resnet_eer_percent,regen_eer_percent
+diffhiervc,pilot,residual,residual_20,20,1.183431952662722,,9.43738656987296,9.195402298850574,14.942528735632187
+diffhiervc,pilot,residual,residual_40,40,1.7751479289940828,,9.618874773139746,9.316394434361767,14.942528735632187
+diffhiervc,pilot,residual,residual_80,80,2.366863905325444,,10.58681185722928,12.341197822141561,14.942528735632187

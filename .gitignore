@@ -13,3 +13,14 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# Local runtime and untracked model pack
+.venv/
+__pycache__/
+*.py[cod]
+algorithms/a120_voice/assets/
+*.pem
+*.bin
+*.npz
+*.zip
+/algorithms/a120_voice/results/hpr.csv
