@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "dual_encoder_unet_watermark",
+  "title": "双编码器 U-Net 音频水印",
+  "english": "Dual-Encoder U-Net Audio Watermarking",
+  "category": "内容水印",
+  "summary": "在 48 kHz 音频的 STFT 低频幅度谱中嵌入不可感知的 100 bit（或 20 bit）盲水印，并支持从带水印音频中盲提取与比特校验。",
+  "description": "复现题名 A robust audio watermarking method based on dual-encoder U-Net and short-time Fourier transform（Wen, Tan, Li, Hu；Cyber Security and Applications 4 (2026) 100129）的音频水印方法。输入 10 s / 48 kHz 单声道音频，前端做 STFT（960 窗 / 480 步 / Hann，1001 帧），取 0–8 kHz 的 160 个频点；双分支 U-Net + 多尺度融合（Mass）编码器在幅度谱上生成相对扰动并写入 100 bit；解码器从幅度谱逐比特盲读。针对无公开代码的论文，本项目完成同构重建并做了残差参数化、全局相对地板、交错比特映射、bin 能量可靠度加权与噪声难度训练等改进，在 FMA / GTZAN / LibriSpeech 三域 n=200、25 项攻击下达到 99.80 / 99.92 / 99.58，FMA 嵌入 SNR 32.50 dB（论文 32.41）。本平台页面演示的是干净信道下的嵌入与盲读；25 项攻击鲁棒性为离线评测结果。服务部署在 http://124.70.99.251:8000（HTTP，无登录），前端需以 HTTP 本地运行或允许跨域；若前端为 HTTPS 需自行加 HTTPS 反向代理。",
+  "team": "蒋宇宣（学号 1120241933）",
+  "version": "1.0.0",
+  "runtime": "算法服务 · PyTorch · CPU/GPU 均可（8 GB 显存可跑）",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始音频（WAV）",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/wave"],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "watermark_mode",
+      "label": "水印模式",
+      "type": "select",
+      "default": "100bit",
+      "required": true,
+      "options": [
+        { "value": "100bit", "label": "100 bit / 10 s（论文协议，推荐）" },
+        { "value": "20bit", "label": "20 bit / 2 s（短音频演示）" }
+      ],
+      "help": "100 bit 对应论文 10 s 协议；20 bit 为 2 s 演示槽位。输入会自动重采样到 48 kHz 单声道，并按模式时长截断或循环补齐。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "原创合成音乐嵌入 100 bit 水印（SNR 32.65 dB，读回 100%）",
+      "description": "输入为原创合成的 10 s 音乐（非受版权录音），输出为调用本方法真实处理得到的含水印音频。两段音频听感几乎一致；实际处理返回的 JSON 报告显示嵌入 SNR 32.65 dB、比特准确率 100%、100 bit 全部读回。观察重点：原始与含水印音频对比无明显差异；如用页面下方“开始处理”，会返回同样的含水印 WAV 与新的 JSON 报告。",
+      "input": {
+        "src": "samples/dual_encoder_unet_watermark/input.wav",
+        "kind": "audio",
+        "label": "原始音频（10 s / 48 kHz / 单声道 / 16-bit PCM）"
+      },
+      "output": {
+        "src": "samples/dual_encoder_unet_watermark/output.wav",
+        "kind": "audio",
+        "label": "含水印音频（100 bit，嵌入 SNR 32.65 dB）"
+      },
+      "parameters": {
+        "watermark_mode": "100bit"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://124.70.99.251:8000/platform/process"
+  }
+}
