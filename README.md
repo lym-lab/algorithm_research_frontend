@@ -1,14 +1,14 @@
 # A015、A034、A112：语音生成内容保护平台（MelShield / POP / AWARE）
 
-> 组号为 A015、A034、A112；选题名称与成员 GitHub 用户名为占位信息，提交前请替换为实际值；PR 标题可随时在 GitHub PR 页面 Edit 修改。
+> 组号为 A015、A034、A112；模型权重下载见第 5 节（百度网盘）；PR 标题可在 GitHub PR 页面随时 Edit。
 
 ## 1. 小组与项目
 
 | 信息 | 本组填写 |
 | --- | --- |
 | 组号 | A015、A034、A112 |
-| 选题名称 | 语音生成内容保护平台：MelShield / POP / AWARE 三篇论文的复现与统一接入（占位，提交前可替换） |
-| 成员 | 黄蔚超（GitHub：[@wei12651](https://github.com/wei12651)）——统一平台 + MelShield；邵永冉（GitHub 用户名待补）——POP + AWARE |
+| 选题名称 | 语音生成内容保护平台：MelShield / POP / AWARE 三篇论文的复现与统一接入 |
+| 成员 | 黄蔚超（GitHub：[@wei12651](https://github.com/wei12651)）——统一平台 + MelShield；邵永冉（GitHub：[@syr1120241278](https://github.com/syr1120241278)）——POP + AWARE |
 | 方法 ID | `group_xx_melshield`、`group_xx_pop`、`group_xx_aware` |
 | 本组仓库与提交分支 | [wei12651/algorithm_research_frontend](https://github.com/wei12651/algorithm_research_frontend) · 分支 [`group_XX_submission`](https://github.com/wei12651/algorithm_research_frontend/tree/group_XX_submission) |
 
@@ -95,11 +95,35 @@ pip install -r algorithms\app\requirements.txt
 pip install -e algorithms\aware
 ```
 
-模型权重不入库，需按 [docs/环境与权重说明.md](docs/环境与权重说明.md) 放置并校验：
+模型权重不入库，已统一打包上传百度网盘，下载后放到固定位置即可；完整说明和校验值见 [docs/环境与权重说明.md](docs/环境与权重说明.md)。
 
-- MelShield：`algorithms/Mel_Shield/Mel_shield1.0/MelShield/models/diffwave-ljspeech-22kHz-1000578.pt`（31,688,569 字节，SHA256 `d415d2117bb0bba3999afabdd67ed11d9e43400af26193a451d112e2560821a8`；原 lmnt.com 链接已失效，可用 `speech-archives/diffwave` 仓库同名文件）。
-- POP：`algorithms/POP/checkpoints/pretrained_ljs.pth`（145,599,717 字节，SHA256 `c94fb49d08ba90c598de16e7d5dec8d26bf225c1cf193a4fba05eb2dbda5a561`；Google Drive 单文件 ID `1q86w74Ygw2hNzYP9cWkeClGT5X25PvBT`，可用 `gdown` 下载）。
+**权重下载（百度网盘）**：[voice-protection-weights-A015-A034-A112.zip](https://pan.baidu.com/s/1pN5BnYnUj-1DnLmqMXADDw?pwd=6yv3)，提取码：`6yv3`。
+
+压缩包内包含：
+
+| 文件 | 用途 / 放置位置（相对仓库根目录） | 大小 | SHA256 |
+| --- | --- | --- | --- |
+| `diffwave-ljspeech-22kHz-1000578.pt` | MelShield 的 DiffWave 22.05 kHz 声码器权重 → `algorithms/Mel_Shield/Mel_shield1.0/MelShield/models/diffwave-ljspeech-22kHz-1000578.pt` | 31,688,569 字节 | `d415d2117bb0bba3999afabdd67ed11d9e43400af26193a451d112e2560821a8` |
+| `pretrained_ljs.pth` | POP 的 VITS LJSpeech 官方代理权重 → `algorithms/POP/checkpoints/pretrained_ljs.pth` | 145,599,717 字节 | `c94fb49d08ba90c598de16e7d5dec8d26bf225c1cf193a4fba05eb2dbda5a561` |
+
+下载并解压后，在仓库根目录执行（目录不存在会自动创建）：
+
+```powershell
+New-Item -ItemType Directory -Force algorithms\Mel_Shield\Mel_shield1.0\MelShield\models | Out-Null
+New-Item -ItemType Directory -Force algorithms\POP\checkpoints | Out-Null
+Copy-Item .\diffwave-ljspeech-22kHz-1000578.pt algorithms\Mel_Shield\Mel_shield1.0\MelShield\models
+Copy-Item .\pretrained_ljs.pth algorithms\POP\checkpoints
+```
+
+校验 SHA256（应与上表一致）：
+
+```powershell
+Get-FileHash -Algorithm SHA256 algorithms\Mel_Shield\Mel_shield1.0\MelShield\models\diffwave-ljspeech-22kHz-1000578.pt
+Get-FileHash -Algorithm SHA256 algorithms\POP\checkpoints\pretrained_ljs.pth
+```
+
 - AWARE：无预训练权重；每次保护任务在服务端任务目录保存约 7 MB 的 `detector.pt`。
+- 备用来源：DiffWave 可用 `speech-archives/diffwave` 仓库同名文件；POP 权重原始 Google Drive 单文件 ID 为 `1q86w74Ygw2hNzYP9cWkeClGT5X25PvBT`（国内访问可能不稳定，优先使用上面的网盘打包）。
 
 前端依赖：在仓库根目录执行 `npm install`（Node.js 22+ LTS）。
 
