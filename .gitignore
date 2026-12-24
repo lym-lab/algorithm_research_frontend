@@ -13,3 +13,18 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# course submission excludes
+data/
+corpora/
+results/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.flac
+*.mp3
+__pycache__/
+*.pyc
+*.bak
+*.bak_*
