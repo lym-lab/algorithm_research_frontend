@@ -1,0 +1,19 @@
+# VoiceTect 算法服务依赖
+# 在 GPU 机上安装：/opt/voicetect/venv/bin/pip install -r requirements.txt
+#
+# 关键约束：
+#   * numpy 必须 < 2：torch 2.3.1 的 wheel 是针对 NumPy 1.x ABI 编译的，
+#     装成 numpy 2.x 会在 import torch 时报 "A module compiled with NumPy 1.x cannot run with NumPy 2.x"。
+#   * torch / torchaudio 锁 2.3.1：官方 wheel 内置 CUDA 12.1 runtime，与驱动 535.161.08（CUDA 12.2）匹配。
+#   * torchcrepe 0.0.24 的 assets/full.pth（84.9 MB）随包分发，无需联网下载权重。
+
+fastapi>=0.115,<0.120
+uvicorn[standard]>=0.30,<0.40
+python-multipart>=0.0.9
+
+numpy==1.26.4
+soundfile>=0.12
+
+torch==2.3.1
+torchaudio==2.3.1
+torchcrepe==0.0.24

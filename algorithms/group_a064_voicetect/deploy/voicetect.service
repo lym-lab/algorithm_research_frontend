@@ -1,0 +1,31 @@
+[Unit]
+Description=VoiceTect algorithm service (FastAPI + Torch, GPU)
+# 换成你们小组的仓库地址
+Documentation=https://github.com/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/voicetect/app
+EnvironmentFile=/opt/voicetect/app/.env
+Environment=PYTHONUNBUFFERED=1
+
+# 必须单 worker：GPU 单卡 + 启动时要预热 CREPE，多 worker 会重复占显存
+ExecStart=/opt/voicetect/venv/bin/uvicorn main:app \
+    --host 0.0.0.0 --port 8000 --workers 1 \
+    --timeout-keep-alive 75 --log-level info
+
+Restart=always
+RestartSec=5
+
+# 进程起来后要先加载 torch + CREPE 再预热，给足启动时间
+TimeoutStartSec=600
+TimeoutStopSec=60
+KillSignal=SIGINT
+
+LimitNOFILE=65535
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target
