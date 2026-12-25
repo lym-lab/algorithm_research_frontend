@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "a120_voice",
+  "title": "异步语音匿名化",
+  "english": "Asynchronous Voice Anonymization",
+  "category": "主动防御",
+  "team": "吴孟晨 · A120",
+  "version": "1.0.0",
+  "runtime": "PyTorch · NVIDIA GPU / CPU",
+  "summary": "保留说话内容，改变声纹线索。用同一句话对比原声、重合成与匿名语音。",
+  "description": "复现 Rui Wang 等（APSIPA ASC 2025）关于说话人嵌入中人机感知差异的研究。对一段清晰的单人语音，沿指定方向移除说话人向量的部分信息。默认使用 Diff-HierVC 次子空间 170 维。实验基于英语朗读，个别声音仍可识别，过强处理会损伤内容。需先启动本组推理服务；取消等待后已开始的计算会继续。结果暂存内存，最多保留 10 分钟。",
+  "inputs": [
+    {"name":"audio","kind":"audio","label":"单人语音（WAV 或 FLAC，1–15 秒）","accept":["audio/wav","audio/x-wav","audio/wave","audio/vnd.wave","audio/flac","audio/x-flac"],"required":true,"max_mb":12}
+  ],
+  "parameters": [
+    {"name":"model","label":"语音生成器","type":"select","required":true,"default":"diffhiervc","options":[{"value":"diffhiervc","label":"Diff-HierVC · 扩散模型"},{"value":"facodec","label":"FACodec · 神经编解码器"}]},
+    {"name":"space","label":"修改方向","type":"select","required":true,"default":"secondary","options":[{"value":"secondary","label":"次子空间 · 推荐"},{"value":"primary","label":"主子空间 · 听感对照"},{"value":"residual","label":"残差子空间 · 内容损失对照"}]},
+    {"name":"dimensions","label":"移除方向数 K（留空自动选取）","type":"integer","min":0,"max":200,"step":1,"required":false,"help":"次子空间默认 Diff-HierVC 170、FACodec 45；主子空间默认 20，残差默认 5。主、残差最多 80。填 0 可检查原样重合成。"},
+    {"name":"clip_pitch","label":"限制异常音高","type":"boolean","default":true,"help":"只影响 Diff-HierVC。将有声帧的非零预测基频限制在 20–1000 Hz，降低残差组生成失败的概率。"}
+  ],
+  "examples": [
+    {
+      "title":"Diff-HierVC · 次子空间 170 维",
+      "description":"LibriSpeech 1993-147149-0011。听听 “Then the mother lifted up her voice and wept.” 中的词句和音色。样例沿用先导实验的原推理设置。",
+      "input":{"src":"samples/a120_voice/original.wav","kind":"audio","label":"原始录音"},
+      "output":{"src":"samples/a120_voice/diffhiervc_170.wav","kind":"audio","label":"Diff-HierVC 处理后"},
+      "parameters":{"model":"diffhiervc","space":"secondary","dimensions":170,"clip_pitch":false}
+    },
+    {
+      "title":"FACodec · 次子空间 45 维",
+      "description":"同一句录音，换用神经编解码器。先听词句，再比较说话人的音色和语调。",
+      "input":{"src":"samples/a120_voice/original.wav","kind":"audio","label":"原始录音"},
+      "output":{"src":"samples/a120_voice/facodec_45.wav","kind":"audio","label":"FACodec 处理后"},
+      "parameters":{"model":"facodec","space":"secondary","dimensions":45,"clip_pitch":false}
+    }
+  ],
+  "adapter":{"type":"http","endpoint":"http://127.0.0.1:8120/process"}
+}
