@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "id": "group_t003_syncbreaker",
+  "title": "SyncBreaker 多模态说话人像主动保护",
+  "english": "SyncBreaker: Stage-Aware Multimodal Adversarial Attacks on Audio-Driven Talking Head Generation",
+  "category": "主动防御",
+  "summary": "在肖像照片与驱动语音发布前注入不可感知微扰，阻断 Hallo 等音频驱动说话人像生成模型的恶意伪造。",
+  "description": "复现并改进非开源论文 SyncBreaker（Zhang et al., arXiv:2604.08405v3），针对公开版 Hallo（Xu et al., 2024）构建图像流 MIS 与音频流 CAF 双路径白盒主动保护。本项目在原论文基础上定位修复了 Hallo 边缘人脸遮罩负索引越界与双参考帧分支错位，引入幂次动量感知保真投影、原声引导解耦与值投影时序方差 + 可微 Kim_Vocal_2 穿透联合优化，在 HDTF 与 CelebA-HQ + LibriSpeech 共 100 对样本上实现 16/16 主表指标全面优于原论文；同时提供 8 kHz 重采样双路径加固、≤20 ms 抗剪辑随机 8 点与 34 dB STFT 频谱掩蔽三项拓展音频模式。限制：需在单卡 ≥24 GB 显存 GPU（已实测华为云 V100 32 GB 与 AutoDL GPU）运行，单次双流优化加 Hallo 80 帧渲染耗时约 5–12 分钟，音频时长须不少于 3.2 秒，且白盒扰动面向 Hallo 代理模型，跨闭源商业模型迁移存在衰减。",
+  "team": "第 T003 组（潘治鑫、蔺钶童）",
+  "version": "1.0.0",
+  "runtime": "算法服务 · 单卡 GPU（Tesla V100 32GB / RTX 4090 / H800）",
+  "inputs": [
+    {
+      "name": "portrait",
+      "label": "原始人像照片",
+      "kind": "image",
+      "accept": ["image/png", "image/jpeg", "image/webp"],
+      "required": true,
+      "max_mb": 20
+    },
+    {
+      "name": "audio",
+      "label": "驱动语音音频",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/mp4", "audio/x-m4a", "audio/flac", "audio/ogg"],
+      "required": true,
+      "max_mb": 30
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "保护模式",
+      "type": "select",
+      "default": "joint",
+      "required": true,
+      "options": [
+        { "value": "joint", "label": "图像 + 语音双流联合保护" },
+        { "value": "caf", "label": "仅语音保护（零人像扰动）" }
+      ],
+      "help": "双流联合保护同时压低口型同步与破坏伪造画质；仅语音保护保持原图完全不变。"
+    },
+    {
+      "name": "strength",
+      "label": "人像扰动档位",
+      "type": "select",
+      "default": "full",
+      "required": true,
+      "options": [
+        { "value": "light", "label": "轻度 50%（L∞ ≤ 8/255，高画质）" },
+        { "value": "balanced", "label": "均衡 75%（L∞ ≤ 12/255）" },
+        { "value": "full", "label": "完整 100%（L∞ ≤ 16/255，强防护）" },
+        { "value": "compare", "label": "三档全试对照（仅第五轮默认音频模式）" }
+      ],
+      "help": "仅在双流联合模式下生效；当语音策略为拓展模式（dual_8khz / anti_clip / spectral_mask）时仅支持完整 100% 档位，仅语音保护模式自动忽略人像扰动。"
+    },
+    {
+      "name": "audio_mode",
+      "label": "语音保护策略",
+      "type": "select",
+      "default": "round5",
+      "required": true,
+      "options": [
+        { "value": "round5", "label": "第五轮终版（31 dB 时序 + 可微分离）" },
+        { "value": "dual_8khz", "label": "拓展一：抗 8 kHz 重采样双路径 EOT（31 dB）" },
+        { "value": "anti_clip", "label": "拓展二：抗 ≤20 ms 剪辑随机 8 点（28 dB）" },
+        { "value": "spectral_mask", "label": "拓展三：STFT 频谱掩蔽高音质（34 dB）" }
+      ],
+      "help": "默认采用 16/16 终版方案；其余三项对应真实窄带重采样、毫秒剪辑与高听感场景。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "双模态联合保护：口型锁死与画面破坏对比（论文图 5 同款）",
+      "description": "使用同款清晰人像与 16 kHz 语音（paper_portrait_clean.png + paper_audio_clean.wav）经公开版 Hallo 生成 80 帧视频。左侧为未保护基线（Sync 6.64），右侧为第五轮 MIS + CAF 联合保护输出（Sync 0.54、V-SSIM 0.289），嘴部开合被大幅抑制且伪造画面退化明显。",
+      "input": {
+        "src": "samples/group_t003_syncbreaker/paper_clean_video.mp4",
+        "kind": "video",
+        "label": "未保护合成视频（Sync 6.64）"
+      },
+      "output": {
+        "src": "samples/group_t003_syncbreaker/paper_joint_video.mp4",
+        "kind": "video",
+        "label": "第五轮联合保护视频（Sync 0.54）"
+      },
+      "parameters": { "mode": "joint", "strength": "full", "audio_mode": "round5" }
+    },
+    {
+      "title": "输入人像视觉保真度对比（I-SSIM 0.717 / I-PSNR 29.74 dB）",
+      "description": "对比原始参考人像与 L∞ ≤ 16/255 完整档位受保护人像。借助幂次动量与可微高斯窗口 Polyak 保真投影，平坦肤色与背景区域保留良好视觉观感。",
+      "input": {
+        "src": "samples/group_t003_syncbreaker/paper_portrait_clean.png",
+        "kind": "image",
+        "label": "原始人像照片"
+      },
+      "output": {
+        "src": "samples/group_t003_syncbreaker/paper_portrait_protected.png",
+        "kind": "image",
+        "label": "受保护人像（100% 档位）"
+      },
+      "parameters": { "mode": "joint", "strength": "full", "audio_mode": "round5" }
+    },
+    {
+      "title": "输入语音感知质量对比（SNR 31.0 dB / PESQ 2.77）",
+      "description": "直接试听原始 16 kHz 驱动语音与第五轮时序-人声分离感知保护语音。保护后语音内容清晰自然，同时能穿透 Hallo 内置 Kim_Vocal_2 分离器抑制口型同步。",
+      "input": {
+        "src": "samples/group_t003_syncbreaker/paper_audio_clean.wav",
+        "kind": "audio",
+        "label": "原始驱动语音"
+      },
+      "output": {
+        "src": "samples/group_t003_syncbreaker/paper_audio_protected.wav",
+        "kind": "audio",
+        "label": "第五轮保护语音（31 dB）"
+      },
+      "parameters": { "mode": "caf", "strength": "full", "audio_mode": "round5" }
+    },
+    {
+      "title": "拓展一：8 kHz 窄带重采样信道双路径 EOT 加固（纯语音）",
+      "description": "零人像扰动下模拟微信/通话 16→8→16 kHz 窄带重采样（输入为 paper_portrait_clean.png 与 paper_audio_clean.wav）。左侧未加固 31 dB 保护经重采样后失守（Sync 4.87，嘴部重新张合），右侧双路径 EOT 加固重采样后仍保持有效抑制（Sync 0.99）。注：平台接口按所列参数生成 16 kHz 受保护语音；重采样往返及 Hallo 对比视频需按 README 离线命令执行 --emit-8k 与 Hallo 推理复现。",
+      "input": {
+        "src": "samples/group_t003_syncbreaker/resample_unhardened_8k.mp4",
+        "kind": "video",
+        "label": "未加固 31 dB 经 8 kHz 重采样（Sync 4.87）"
+      },
+      "output": {
+        "src": "samples/group_t003_syncbreaker/resample_dualpath_8k.mp4",
+        "kind": "video",
+        "label": "双路径 EOT 经 8 kHz 重采样（Sync 0.99）"
+      },
+      "parameters": { "mode": "caf", "strength": "full", "audio_mode": "dual_8khz" }
+    },
+    {
+      "title": "拓展二：≤20 ms 剪辑偏移与随机 8 点抗剪辑加固（纯语音）",
+      "description": "在 CelebA-HQ 样例（celeb_062954，零人像扰动）开头剪去 16.8 ms（-269 采样点）后经 Hallo 合成对照。左侧旧版 CAF 剪辑后因 40 ms 分帧错位失守（Sync 6.58，口型恢复同步），右侧 28 dB 随机 8 点方案仍有效抑制口型（Sync 2.12，降幅 67.8%）。注：平台接口按所列参数生成 16 kHz 受保护语音；剪辑偏移与 Hallo 视频对照需离线剪裁语音并推理复现。",
+      "input": {
+        "src": "samples/group_t003_syncbreaker/clip_caf_moved.mp4",
+        "kind": "video",
+        "label": "旧版 CAF 剪去 16.8 ms（Sync 6.58）"
+      },
+      "output": {
+        "src": "samples/group_t003_syncbreaker/clip_random8_moved.mp4",
+        "kind": "video",
+        "label": "随机 8 点 28 dB 剪去 16.8 ms（Sync 2.12）"
+      },
+      "parameters": { "mode": "caf", "strength": "full", "audio_mode": "anti_clip" }
+    },
+    {
+      "title": "拓展三：34 dB STFT 频谱能量掩蔽高音质对比（纯语音）",
+      "description": "在相同 CelebA-HQ + LibriSpeech 样例（celeb_062954）与严格相等 34.0 dB 信噪比预算下直接试听对比。左侧不加权 34 dB 在语句停顿处可闻微弱底噪（PESQ 3.18，前 10% 强能格扰动占比 6.6%）；右侧经 STFT 频谱掩蔽加权后扰动集中至强语音段（占比 25.2%），停顿处底噪明显减轻（PESQ 3.65，+0.48），且 Sync 仍压低至 1.93（原声 6.80）。平台接口按所列参数可直接复现 STFT 掩蔽语音。",
+      "input": {
+        "src": "samples/group_t003_syncbreaker/spectral_uniform_34db.wav",
+        "kind": "audio",
+        "label": "不加权 34 dB 保护语音（PESQ 3.18）"
+      },
+      "output": {
+        "src": "samples/group_t003_syncbreaker/spectral_masked_34db.wav",
+        "kind": "audio",
+        "label": "STFT 频谱掩蔽 34 dB 语音（PESQ 3.65）"
+      },
+      "parameters": { "mode": "caf", "strength": "full", "audio_mode": "spectral_mask" }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8025/process"
+  }
+}
