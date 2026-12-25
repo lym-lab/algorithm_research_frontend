@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-15T01:41:42.583418+00:00",
+  "machine": "x86_64",
+  "python": "3.11.6",
+  "method": "hybrid128",
+  "snr_db": 36.05518187206207,
+  "host_sha256": "c7f1bf59e9d4b4b076a880e49496a9cf03e88dffd09ce7ac8574f634ca1a5186",
+  "reference_sha256": "7fdccd791aadda4930de0bd955322000138dd025b84a63258fae30b95029ed8d",
+  "extraction": [
+    {
+      "case": "marked",
+      "mode": "identity full-if-crc",
+      "bits": 16384,
+      "errors": 0,
+      "ber": 0.0,
+      "ncc": 1.0,
+      "wav_sha256": "2468c072262df10214213d3477b1492748a2e9a9e3d49e50d5e3f56a5b7b4bf7",
+      "png_sha256": "229e804bb89547ed74281ecd2460ffd8eabede5e305ea38ed3449f6988f534c4"
+    },
+    {
+      "case": "crop30",
+      "mode": "prefix-crop pilot=90.93",
+      "bits": 16384,
+      "errors": 0,
+      "ber": 0.0,
+      "ncc": 1.0,
+      "wav_sha256": "2f29198e54a89d776766f85ea17b5e1dc257202ac8901e6860ac51acfb301f3a",
+      "png_sha256": "229e804bb89547ed74281ecd2460ffd8eabede5e305ea38ed3449f6988f534c4"
+    }
+  ]
+}

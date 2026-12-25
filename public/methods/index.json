@@ -1,4 +1,6 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "if_audio_watermark.json",
+  "if_audio_custom.json"
 ]

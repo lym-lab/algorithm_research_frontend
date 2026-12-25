@@ -1,0 +1,422 @@
+[
+  {
+    "genre": "Classical",
+    "id": 120924,
+    "artist": "MIT Symphony Orchestra",
+    "title": "The Great Gatsby, Waiting (Harbison)",
+    "license": "Attribution-NonCommercial"
+  },
+  {
+    "genre": "Classical",
+    "id": 12923,
+    "artist": "Jody Pou",
+    "title": "Mentre che'l cor (S. d'India)",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Classical",
+    "id": 70461,
+    "artist": "Advent Chamber Orchestra",
+    "title": "Vivaldi - Credo: Credo in Unum Deum",
+    "license": "Attribution-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Classical",
+    "id": 24831,
+    "artist": "Paul Cantrell",
+    "title": "Chopin: Prelude Op 28 No 9",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Classical",
+    "id": 41958,
+    "artist": "Les Petits Chanteurs de Montigny",
+    "title": "O bone Jesu (C.G. Reissiger)",
+    "license": "Attribution-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Classical",
+    "id": 36532,
+    "artist": "The Tudor Consort",
+    "title": "Quis non posset",
+    "license": "Attribution 3.0 International"
+  },
+  {
+    "genre": "Classical",
+    "id": 34316,
+    "artist": "The Tudor Consort",
+    "title": "Claudio Monteverdi - Quel Augelin Che Canta",
+    "license": "Attribution 3.0 International"
+  },
+  {
+    "genre": "Classical",
+    "id": 140943,
+    "artist": "Dexter Britain",
+    "title": "Sleepless Nights",
+    "license": "Attribution-NonCommercial-ShareAlike"
+  },
+  {
+    "genre": "Classical",
+    "id": 148644,
+    "artist": "Gavin Gamboa",
+    "title": "Machinamentum Principalis",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Classical",
+    "id": 70471,
+    "artist": "Advent Chamber Orchestra",
+    "title": "Bughici - Suite for Violin, 8 Ardeleneasca, moderato",
+    "license": "Attribution-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Pop",
+    "id": 37369,
+    "artist": "Útidúr",
+    "title": "Grasping for Thoughts",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Pop",
+    "id": 124481,
+    "artist": "Attic Ted",
+    "title": "Farmer John",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Pop",
+    "id": 130265,
+    "artist": "Rockit Maxx",
+    "title": "Show The Way",
+    "license": "Attribution-NonCommercial"
+  },
+  {
+    "genre": "Pop",
+    "id": 61590,
+    "artist": "Ergo Phizmiz",
+    "title": "Nasal Masochism",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Pop",
+    "id": 5196,
+    "artist": "caUSE co-MOTION",
+    "title": "Only Fades Away",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Pop",
+    "id": 67333,
+    "artist": "Drama for Yamaha",
+    "title": "Lagoon",
+    "license": "Attribution-NonCommercial"
+  },
+  {
+    "genre": "Pop",
+    "id": 128477,
+    "artist": "Emerald Park",
+    "title": "GO!GO!GO!",
+    "license": "Attribution-NonCommercial-ShareAlike"
+  },
+  {
+    "genre": "Pop",
+    "id": 19758,
+    "artist": "Dirty Mittens",
+    "title": "Row",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Pop",
+    "id": 127269,
+    "artist": "Hissing Fauna",
+    "title": "Shine and Hum",
+    "license": "Attribution-NonCommercial-ShareAlike"
+  },
+  {
+    "genre": "Pop",
+    "id": 39662,
+    "artist": "Quiet Hooves",
+    "title": "Bigg Boy",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Rock",
+    "id": 131833,
+    "artist": "River Cult",
+    "title": "Temps Perdu",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Rock",
+    "id": 64690,
+    "artist": "Ljudske Potrebe",
+    "title": "Smrt glupog Avgusta",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Rock",
+    "id": 118379,
+    "artist": "Vitamin Pets",
+    "title": "Dig a Hole",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Rock",
+    "id": 863,
+    "artist": "I Am the Liquor",
+    "title": "Bariwax",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Rock",
+    "id": 87153,
+    "artist": "Still Pluto",
+    "title": "Southern spirit",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Rock",
+    "id": 95526,
+    "artist": "Westy Reflector",
+    "title": "the 12th step",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Rock",
+    "id": 111639,
+    "artist": "Thee Irma & Louise",
+    "title": "03 Up on the mountain",
+    "license": "Attribution-NonCommercial"
+  },
+  {
+    "genre": "Rock",
+    "id": 68914,
+    "artist": "Inperfektion",
+    "title": "Lost",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Rock",
+    "id": 17453,
+    "artist": "MCRB",
+    "title": "Herr Doktor",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Rock",
+    "id": 564,
+    "artist": "Cinwaves",
+    "title": "The Sugar Society",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Jazz",
+    "id": 68235,
+    "artist": "M.A.G. Trio",
+    "title": "Midnight voyage",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Jazz",
+    "id": 19487,
+    "artist": "Ilia Belorukov",
+    "title": "VII",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Jazz",
+    "id": 16452,
+    "artist": "Steve MacKay and the Blue Prostitutes",
+    "title": "Speed Turning Light",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Jazz",
+    "id": 136462,
+    "artist": "Paracoelops",
+    "title": "Naima",
+    "license": "Attribution-NonCommercial"
+  },
+  {
+    "genre": "Jazz",
+    "id": 10739,
+    "artist": "From Bacteria To Boys",
+    "title": "Rose",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Jazz",
+    "id": 64572,
+    "artist": "Quantum Jazz",
+    "title": "Passing Fields",
+    "license": "Attribution-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Jazz",
+    "id": 1058,
+    "artist": "Lozenge",
+    "title": "Credo",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Jazz",
+    "id": 68237,
+    "artist": "Miodrag Marjanov Quintet",
+    "title": "Good Old Club Days",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Jazz",
+    "id": 126432,
+    "artist": "Boom Boom Beckett",
+    "title": "Boom Boom Baby",
+    "license": "Attribution-NonCommercial"
+  },
+  {
+    "genre": "Jazz",
+    "id": 12673,
+    "artist": "Latché Swing",
+    "title": "Songe D'Automne",
+    "license": "Attribution-Noncommercial-Share Alike 2.0 France"
+  },
+  {
+    "genre": "Folk",
+    "id": 4069,
+    "artist": "Peter Walker",
+    "title": "Tune on Karen Dalton's Guitar",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Folk",
+    "id": 537,
+    "artist": "Charles Manson",
+    "title": "I Don't Need Water Sprinklers In The Desert",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Folk",
+    "id": 38363,
+    "artist": "A Way",
+    "title": "Conclusion",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Folk",
+    "id": 116455,
+    "artist": "Montana Skies",
+    "title": "Montana Skies",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Folk",
+    "id": 122352,
+    "artist": "David Mumford",
+    "title": "Lover",
+    "license": "Attribution"
+  },
+  {
+    "genre": "Folk",
+    "id": 12066,
+    "artist": "Big Blood",
+    "title": "Apes &amp; History (Swimmin in Paper)",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Folk",
+    "id": 68862,
+    "artist": "Howie & Ann Mitchell",
+    "title": "Merry-Go-Round",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Folk",
+    "id": 12486,
+    "artist": "Big Blood",
+    "title": "I'm So Glad",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Folk",
+    "id": 125185,
+    "artist": "Derek Clegg",
+    "title": "Life Unfolds",
+    "license": "Attribution-NonCommercial-ShareAlike"
+  },
+  {
+    "genre": "Folk",
+    "id": 107582,
+    "artist": "Kelly Latimore",
+    "title": "Ode to Travis' Dream",
+    "license": "Attribution"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 72234,
+    "artist": "Magic Daddy",
+    "title": "Death Machine",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 36990,
+    "artist": "Black Ant",
+    "title": "Brain HOle 9",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 5268,
+    "artist": "Dälek",
+    "title": "3 Rocks Blessed",
+    "license": "Attribution-NonCommercial-ShareAlike 3.0 International"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 11869,
+    "artist": "6th Sense &amp; Mick Boogie",
+    "title": "December 30th (King James) {prod. 6th Sense}",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 11815,
+    "artist": "It's Notherground Music!!",
+    "title": "What You Talkin Bout",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 138215,
+    "artist": "C-Doc",
+    "title": "Freak of Nature (Time Out Dubb)",
+    "license": "Attribution-NonCommercial-ShareAlike"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 78990,
+    "artist": "The Custodian of Records",
+    "title": "Big Snuff-change it up",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 78834,
+    "artist": "Stray",
+    "title": "O Demónio",
+    "license": "Attribution-NonCommercial-ShareAlike"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 142666,
+    "artist": "J1*",
+    "title": "Floridian Fighting Bear",
+    "license": "Attribution"
+  },
+  {
+    "genre": "Hip-Hop",
+    "id": 95910,
+    "artist": "Suicidal Rap Orgy",
+    "title": "Murder Rap",
+    "license": "Attribution-Noncommercial-Share Alike 3.0 United States"
+  }
+]
