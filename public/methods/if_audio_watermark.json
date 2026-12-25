@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "id": "if_audio_watermark",
+  "title": "音频盲水印：迭代滤波与裁剪恢复",
+  "english": "Blind audio watermarking",
+  "category": "内容水印",
+  "team": "张昊天",
+  "version": "1.0.0",
+  "runtime": "本机 CPU，Python 3.11",
+  "summary": "在 20 秒音乐中保存音符图，下载含水印音频或独立提取，比较原式与工程版。",
+  "description": "复现 Mushtaq 等（2025）Robust audio watermarking using adaptive embedding in intrinsic modes。嵌入用 20 秒音频。原式对照可能有大量误码。仅双层版支持指定裁剪，缩略图可能丢失细节。先启动本机 Python 服务。取消只停止等待，计算可能继续。结果暂存内存，15 分钟或超过 64 个文件时清理，重启即失效。内置黑白音符图，选择“仅盲提取”时无需参考图。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "单声道 PCM16 WAV，44.1 kHz",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 4
+    }
+  ],
+  "parameters": [
+    {
+      "name": "action",
+      "type": "select",
+      "label": "操作",
+      "required": true,
+      "default": "roundtrip",
+      "options": [
+        {
+          "value": "roundtrip",
+          "label": "嵌入、盲提取与评分"
+        },
+        {
+          "value": "extract",
+          "label": "仅盲提取"
+        },
+        {
+          "value": "crop",
+          "label": "嵌入后裁去前 6 秒再提取"
+        }
+      ],
+      "help": "裁剪实验只支持 128×128 双层版。"
+    },
+    {
+      "name": "codec",
+      "type": "select",
+      "label": "算法版本",
+      "required": true,
+      "default": "hybrid128",
+      "options": [
+        {
+          "value": "hybrid128",
+          "label": "128×128 双层工程版"
+        },
+        {
+          "value": "single64",
+          "label": "64×64 单点工程版"
+        },
+        {
+          "value": "paper64",
+          "label": "64×64 原式对照"
+        },
+        {
+          "value": "paper128",
+          "label": "128×128 原式对照"
+        }
+      ],
+      "help": "嵌入和提取须使用相同版本。原式判决采用本地约定。"
+    },
+    {
+      "name": "key",
+      "label": "实验密钥",
+      "type": "text",
+      "required": true,
+      "max_length": 256,
+      "default": "course-demo-2026",
+      "help": "参数可被页面记录和下载，请仅使用演示字符串，勿输入真实密码。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "完整音频的嵌入与提取",
+      "description": "用样例试一试。嵌入内置音符图，保存 WAV 后在另一个进程中提取。",
+      "input": {
+        "src": "samples/if_audio_watermark/host.wav",
+        "kind": "audio",
+        "label": "输入音频"
+      },
+      "output": {
+        "src": "samples/if_audio_watermark/marked128.wav",
+        "kind": "audio",
+        "label": "含水印 WAV"
+      },
+      "parameters": {
+        "action": "roundtrip",
+        "codec": "hybrid128",
+        "key": "course-demo-2026"
+      }
+    },
+    {
+      "title": "裁去开头六秒后盲提取",
+      "description": "这段 14 秒样本已经裁剪。选择仅盲提取，检查剩余声音能否恢复音符。",
+      "input": {
+        "src": "samples/if_audio_watermark/crop.wav",
+        "kind": "audio",
+        "label": "输入音频"
+      },
+      "output": {
+        "src": "samples/if_audio_watermark/restored128.png",
+        "kind": "image",
+        "label": "恢复的二值图"
+      },
+      "parameters": {
+        "action": "extract",
+        "codec": "hybrid128",
+        "key": "course-demo-2026"
+      }
+    },
+    {
+      "title": "单点版无攻击测试",
+      "description": "在 20 秒样本上单点写入 4,096 位。",
+      "input": {
+        "src": "samples/if_audio_watermark/host.wav",
+        "kind": "audio",
+        "label": "输入音频"
+      },
+      "output": {
+        "src": "samples/if_audio_watermark/marked64.wav",
+        "kind": "audio",
+        "label": "含水印 WAV"
+      },
+      "parameters": {
+        "action": "roundtrip",
+        "codec": "single64",
+        "key": "course-demo-2026"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:18541/process"
+  }
+}
