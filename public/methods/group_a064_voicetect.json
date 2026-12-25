@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a064_voicetect",
+  "title": "韵律扰动语音防护",
+  "english": "VoiceTect · Prosody Disruptor",
+  "category": "主动防御",
+  "summary": "向语音注入不可感知的 L∞ 受限扰动，压低音高跟踪器置信度、抹平帧级能量起伏，使语音合成拿不到可靠的韵律监督信号。",
+  "description": "论文：Prosody Disruptor for Voice Protection Against Unauthorized Speech Synthesis（IEEE Access）。方法只依赖一个权重冻结的 CREPE 音高跟踪器：在波形上做 Adam + L∞ 投影优化，最小化音高置信度、有话帧能量方差与多尺度谱差异三项损失，不需要代理 TTS 模型，也不需要文本转录，因此对下游 TTS 架构通用。\n\n适用范围：任意采样率的单声道语音，服务内部统一重采样到 16 kHz；多声道会混为单声道。建议时长 1–30 秒，100 迭代在 Tesla T4 上约 35 秒/条。\n\n效果限制：本服务只产出保护音频与客观指标（音高置信度、有话帧占比、扰动 SNR、谱距离 LSD），不包含下游 TTS 微调与 FAR / NISQA-MOS 评测。扰动听感上基本不可察觉（SNR 通常 25–35 dB），但它是主动防御而非加密：面对重采样、量化、语音增强等强后处理的鲁棒性未在本服务内评测。\n\n结果文件保留 24 小时后由服务自动清理，请及时下载；音频与报告均按本次输入真实计算，样例仅用于展示方法效果。",
+  "team": "第A064组-基于VoiceTect的语音保护",
+  "version": "1.0.0",
+  "runtime": "NVIDIA Tesla T4 · CUDA 12.2",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/flac", "audio/ogg", "audio/mpeg"],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "epsilon_255",
+      "label": "扰动预算 ε（1/255）",
+      "type": "integer",
+      "default": 8,
+      "min": 1,
+      "max": 16,
+      "required": true,
+      "help": "音频 [0,1] 取值域上的 L∞ 上限，论文默认 8（满量程 3.1%）。越大防护越强，听感风险也越大。"
+    },
+    {
+      "name": "iters",
+      "label": "优化迭代次数",
+      "type": "integer",
+      "default": 100,
+      "min": 1,
+      "max": 300,
+      "required": true,
+      "help": "PGD 迭代步数，论文用 100（T4 上约 35 秒）。降到 10–30 可快速试跑，防护强度会明显下降：实测 10 迭代时音高置信度几乎不降。"
+    },
+    {
+      "name": "lambda_stft",
+      "label": "感知正则权重",
+      "type": "number",
+      "default": 0.2,
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "required": true,
+      "help": "约束保护前后幅度谱差异，越大越不可闻，防护强度略降。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "单条语音的保护前后对比",
+      "description": "样例为 LJSpeech 公开语料（单说话人，6.4 秒）。100 迭代下音高置信度由 0.723 降到 0.553、有话帧占比由 74.1% 降到 30.5%，而扰动 SNR 仍有 29.3 dB，说明扰动作用在细粒度韵律结构上。",
+      "input": {
+        "src": "samples/group_a064_voicetect/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_a064_voicetect/output.wav",
+        "kind": "audio",
+        "label": "保护后语音"
+      },
+      "parameters": {
+        "epsilon_255": 8,
+        "iters": 100,
+        "lambda_stft": 0.2
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://119.3.178.132/api/process"
+  }
+}
