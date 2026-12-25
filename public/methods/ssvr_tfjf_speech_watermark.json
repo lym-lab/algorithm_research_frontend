@@ -6,7 +6,7 @@
   "category": "内容水印",
   "summary": "复现 Xu 等（2026）的语音合法性认证水印：在双树复小波子带上用 TFJF 调制、按 SSVR 自适应嵌入比特，接收端无需原始音频即可盲提取并判定该语音是否由授权系统生成且未被篡改。",
   "description": "选题编号 N024。本方法复现论文 A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF（F. Xu, J. Li, X. Xu, Circuits, Systems, and Signal Processing, 45: 1374-1401, 2026, DOI 10.1007/s00034-025-03292-6）的核心链路。输入 16 kHz 单声道语音后，先用 3 级双树复小波（DTCWT）分解得到 7 个子带，再按式 (19) 构造时间频率跳变因子 TFJF 完成调制，嵌入强度由信号与语音子带方差比 SSVR 自适应决定（adaptive_depth 关闭时退化为固定深度 embed_depth）。载荷为文本比特序列，按帧嵌入，每帧 1 bit，因此在 16 kHz / 320 点帧长下的载荷容量为 50 bps。接收端不依赖原始音频，直接从带噪信号中盲提取比特，并依据「SSVR 偏离 1 的帧占比」做与载荷内容无关的判决：干净语音约 0.20，含水印语音（含常见攻击后）约 0.64~1.00，阈值 0.50。适用范围：16 kHz 单声道语音，WAV / MP3 / FLAC，最大 25 MB，最大 60 秒（60 秒对应 3000 帧、150000 bit 载荷上限）。效果限制：失同步类攻击（重采样、时间伸缩）下的 BER 明显高于常见内容保持攻击；PESQ 在本方法中仅作为主观质量参考，不参与判决；接口当前为 HTTP，若平台以 HTTPS 部署需由平台侧或服务侧提供 HTTPS 反向代理，否则浏览器会拦截混合内容。",
-  "team": "第__GROUP_NO__组（赵佳鑫、李思衡）",
+  "team": "赵佳鑫3493_李思衡2609（选题 N024）",
   "version": "1.0.0",
   "runtime": "华为云 ECS · 8 vCPU / 16 GiB · CPU 推理（在线服务不依赖 GPU）",
   "inputs": [

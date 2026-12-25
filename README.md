@@ -1,4 +1,4 @@
-# 第__GROUP_NO__组：A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF
+# 赵佳鑫3493_李思衡2609：A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF
 
 > 本文件是**本组成果说明**，不是平台模板的副本。算法研究平台（baseline）的原始介绍保留在 [平台说明](docs/platform_overview.md)，接入规范见 [算法接入规范](docs/算法接入规范.md)，本组的提交自查见 [接入自查清单](docs/接入自查清单.md)。
 
@@ -6,10 +6,10 @@
 
 | 信息 | 本组填写 |
 | --- | --- |
-| 组号 | 第 __GROUP_NO__ 组 |
+| 组别标识 | 赵佳鑫3493_李思衡2609（本组未另设班级组号，按课程「组员姓名 + 学号后 4 位」规则标识） |
 | 选题编号 | N024 |
 | 选题名称 | A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
-| 成员 | 赵佳鑫（学号后 4 位 3493，GitHub 用户名：ye-0602）、李思衡（学号后 4 位 2609，GitHub 用户名：ye-0602） |
+| 成员 | 赵佳鑫（学号后 4 位 3493）、李思衡（学号后 4 位 2609）；组内共享 GitHub 账号 `ye-0602` |
 | 方法 ID | `ssvr_tfjf_speech_watermark` |
 | 本组仓库与提交分支 | https://github.com/ye-0602/algorithm_research_frontend ，分支 `feature/group-ssvr-tfjf-speech-watermark` |
 
