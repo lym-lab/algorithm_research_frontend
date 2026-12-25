@@ -16,6 +16,7 @@
 | 演示与部署手册 | [`docs/线下演示与部署操作手册.md`](docs/线下演示与部署操作手册.md) |
 | 提交操作手册（逐步照做） | [`docs/提交操作手册_逐步照做.md`](docs/提交操作手册_逐步照做.md)（填空→重建→改名→推送→网盘→邮件→收尾，含判定标准） |
 | 汇报 PPT | `docs/SSVR-TFJF-语音水印复现汇报.pptx` |
+| 选题编号 | **N024** —— A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
 | 资源下载 | 【待回填：百度网盘分享链接 + 提取码 —— 源码 zip（含 68 条 THCHS-30 音频）/ Word 报告 / PPT / 录屏】 |
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
 
