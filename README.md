@@ -22,7 +22,7 @@
 
 准备 Python 3.10–3.12、Node.js 22+，建议使用 NVIDIA GPU。Windows 实测 Python 3.12、PyTorch / torchaudio 2.5.1+cu121、RTX 4060 Laptop，前端 Node.js 24。以下命令均在仓库根目录执行。
 
-**模型下载：** 网盘链接待补。独立包 `A120_models.zip`（2.38 GB，共 43 个文件）包含两套推理权重、配套模型代码和先导演示空间。压缩包 SHA-256：`7e4c3b85acd5978084c30a7fd3b76303b7d72cfac5996cb71bc4f5a986910594`。
+**模型下载：** [百度网盘](https://pan.baidu.com/s/1lYChEElgo_4CiMB_ej8t9Q)（提取码：`2wtk`，永久有效）。独立包 `A120_models.zip`（2.38 GB，共 43 个文件）包含两套推理权重、配套模型代码和先导演示空间。压缩包 SHA-256：`7e4c3b85acd5978084c30a7fd3b76303b7d72cfac5996cb71bc4f5a986910594`。
 
 1. 将压缩包中的 `assets/` 整个解压到 [算法目录](algorithms/a120_voice/)，例如应能找到 `algorithms/a120_voice/assets/facodec/speaker_space.npz`。`assets/` 下有 `diffhiervc/`、`xls-r-300m/`、`facodec/`、`Diff-HierVC/`、`facodec_space/`。两套模型各有一份专属的 `speaker_space.npz`，不可互换。所有相对路径与 SHA-256 见 [校验清单](algorithms/a120_voice/checksums.json)。
 2. 创建虚拟环境并装依赖。以 Windows PowerShell、CUDA 12.1 为例：
