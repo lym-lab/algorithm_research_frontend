@@ -9,9 +9,9 @@
 | 组号 | 第 __GROUP_NO__ 组 |
 | 选题编号 | N024 |
 | 选题名称 | A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
-| 成员 | 赵佳鑫（学号后 4 位 3493，GitHub 用户名：__GITHUB_USER_1__）、李思衡（学号后 4 位 2609，GitHub 用户名：__GITHUB_USER_2__） |
+| 成员 | 赵佳鑫（学号后 4 位 3493，GitHub 用户名：ye-0602）、李思衡（学号后 4 位 2609，GitHub 用户名：ye-0602） |
 | 方法 ID | `ssvr_tfjf_speech_watermark` |
-| 本组仓库与提交分支 | https://github.com/__GITHUB_USER__/algorithm_research_frontend ，分支 `feature/group-ssvr-tfjf-speech-watermark` |
+| 本组仓库与提交分支 | https://github.com/ye-0602/algorithm_research_frontend ，分支 `feature/group-ssvr-tfjf-speech-watermark` |
 
 本组方法解决的是**语音合法性认证**：在语音中嵌入人耳不可感知、经得起内容保持操作（CPO）的比特信息，接收端**不需要原始音频**即可判断「这段语音是否由授权系统生成、内容是否未被篡改」。输入为 16 kHz 单声道语音，输出为嵌入水印后的语音与一份盲提取判决报告；目标效果是在保持较高信噪比与主观质量的同时，让载荷在常见攻击与失同步攻击下仍可恢复，并给出与载荷内容无关的盲判决结论。
 
@@ -134,7 +134,7 @@ curl http://127.0.0.1:8000/api/health
 ### 6.2 在前端安装依赖、启动并找到本组方法
 
 ```bash
-git clone https://github.com/__GITHUB_USER__/algorithm_research_frontend.git
+git clone https://github.com/ye-0602/algorithm_research_frontend.git
 cd algorithm_research_frontend
 npm install
 npm run dev
