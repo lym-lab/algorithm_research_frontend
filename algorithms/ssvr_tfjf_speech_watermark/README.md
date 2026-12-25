@@ -20,8 +20,8 @@
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
 
 > **组员与分工**
-> 赵佳鑫（学号后 4 位 3493）：论文精读与算法复现、THCHS-30 全量实验与消融、可训练判决层、华为云部署、汇报 PPT
-> 李思衡（学号后 4 位 2609）：早期简化实现与 Web 演示流程、Word 报告与演示手册、部署备选方案、一键演示与环境自检工具
+> 赵佳鑫（学号后 4 位 3493）：早期简化实现与 Web 演示流程、Word 报告与演示手册、部署备选方案、一键演示与环境自检工具
+> 李思衡（学号后 4 位 2609）：论文精读与算法复现、THCHS-30 全量实验与消融、可训练判决层、华为云部署、汇报 PPT
 
 ---
 
