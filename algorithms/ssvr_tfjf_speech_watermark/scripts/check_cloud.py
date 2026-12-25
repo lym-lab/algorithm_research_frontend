@@ -7,12 +7,14 @@
 
 逐项检查（全部通过才打印 [READY]）：
     1. GET  /api/health        健康检查 status == ok
-    2. GET  /openapi.json      接口数 == 10（确认跑的是合并版，不是 12-14 旧版）
+    2. GET  /openapi.json      核心接口齐全（10 个必须全在）+ 平台适配端点存在
     3. GET  /                 首页含 5 个页签与「一键演示」
     4. GET  /api/demo         一键演示：载荷还原 LEGIT-2026、BER 0.00%、PESQ 有值
     5. POST /api/embed/download -> POST /api/detect
                                盲提取闭环：载荷还原 LEGIT-2026 且判决 = 检测到水印
     6. POST /api/simulate      攻击表 25 行（14 常用 + 10 失同步 + 1 真实场景）
+    7. POST /api/platform/process
+                               平台接入契约：multipart 上传 -> artifacts -> 产物可下载
 """
 
 from __future__ import annotations
@@ -34,6 +36,27 @@ except Exception:
     pass
 
 DEFAULT_HOST = "1.94.232.200"
+
+#: 合并版必须提供的核心接口；缺任何一个都说明云端跑的是旧代码
+REQUIRED_PATHS = [
+    "/",
+    "/api/health",
+    "/api/config",
+    "/api/demo",
+    "/api/sample.wav",
+    "/api/embed",
+    "/api/embed/download",
+    "/api/detect",
+    "/api/attack",
+    "/api/simulate",
+]
+
+#: 算法研究平台接入所需的适配端点（2026-12-25 起）
+PLATFORM_PATHS = [
+    "/api/platform/process",
+    "/api/platform/manifest",
+    "/api/platform/files/{name}",
+]
 
 
 class Checker:
@@ -72,13 +95,46 @@ class Checker:
         try:
             st, body, _ = self._req("/openapi.json")
             paths = sorted(json.loads(body).get("paths", {}).keys())
-            ok = len(paths) == 10
-            return self.record(
-                "2) 接口数 /openapi.json", ok,
-                f"{len(paths)} 个" + ("" if ok else f"（应为 10，说明跑的是旧版）: {paths}"),
-            )
+            missing = [p for p in REQUIRED_PATHS if p not in paths]
+            plat_missing = [p for p in PLATFORM_PATHS if p not in paths]
+            ok = not missing
+            note = f"{len(paths)} 个"
+            if missing:
+                note += f"（缺少核心接口 {missing}，说明云端跑的是旧版）"
+            if plat_missing:
+                note += f"；缺平台适配端点 {plat_missing}"
+            else:
+                note += "；平台适配端点齐全"
+            return self.record("2) 接口数 /openapi.json", ok, note)
         except Exception as exc:
             return self.record("2) 接口数 /openapi.json", False, f"{type(exc).__name__}: {exc}")
+
+    def check_platform(self):
+        """平台接入端点：multipart 契约与产物下载。"""
+        try:
+            st, wav, _ = self._req("/api/sample.wav")
+            body, hdr = _multipart(
+                {
+                    "method_id": "ssvr_tfjf_speech_watermark",
+                    "parameters": json.dumps({"payload": "LEGIT-2026", "blind_detect": True}),
+                },
+                {"audio": ("sample.wav", wav, "audio/wav")},
+            )
+            st, b, _ = self._req("/api/platform/process", "POST", body, hdr)
+            doc = json.loads(b)
+            artifacts = doc.get("artifacts", [])
+            ok = st == 200 and len(artifacts) >= 1
+            detail = f"{len(artifacts)} 个产物"
+            if ok:
+                url = artifacts[0].get("url", "")
+                st2, blob, _ = self._req(url.replace(self.base, ""))
+                ok = st2 == 200 and len(blob) > 0
+                detail += f"，产物下载 {st2} / {len(blob)} B"
+            return self.record("7) 平台接入端点 /api/platform/process", ok, detail)
+        except Exception as exc:
+            return self.record(
+                "7) 平台接入端点 /api/platform/process", False, f"{type(exc).__name__}: {exc}"
+            )
 
     def check_index(self):
         try:
@@ -163,6 +219,7 @@ class Checker:
             self.check_demo,
             self.check_blind_roundtrip,
             self.check_simulate,
+            self.check_platform,
         ):
             fn()
             print()
@@ -172,8 +229,9 @@ class Checker:
             print(f"[READY] {passed}/{total} 项全部通过 —— 公网服务已就绪，可以直接上台演示。")
             print(f"        浏览器打开 {self.base}/  （页签 ① 嵌入 → ② 检测 → ③ 攻击仿真 → ④ 方法与参数 → ⚡ 一键演示）")
             return 0
-        print(f"[NOT READY] 只通过 {passed}/{total} 项。")
-        print("        若接口数不是 10 → 云端跑的是旧版代码，重跑 deploy/deploy_to_ecs.py 同步。")
+        print("[NOT READY] 只通过 {passed}/{total} 项。".format(passed=passed, total=total))
+        print("        若第 2 项缺核心接口 → 云端跑的是旧版代码，重跑 deploy/deploy_to_ecs.py 同步。")
+        print("        若第 7 项失败 → 平台适配端点不可用，检查 app/platform_api.py 是否已部署。")
         print("        若只有第 1 项失败 → 服务没起来，等 1 分钟后重试，或 systemctl restart wm-watermark。")
         return 1
 
