@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SSVR-TFJF 语音水印复现系统</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#171d2e; --panel2:#1e2537; --line:#2a3350;
+    --fg:#e8ecf6; --muted:#9aa5c0; --accent:#5b8cff; --accent2:#37d3a5;
+    --warn:#ffb547; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;}
+  header{padding:22px 28px;background:linear-gradient(90deg,#152036,#101728);
+    border-bottom:1px solid var(--line);}
+  header h1{margin:0;font-size:21px;letter-spacing:.5px}
+  header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+  .wrap{max-width:1220px;margin:0 auto;padding:22px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{padding:9px 18px;border-radius:9px;background:var(--panel);border:1px solid var(--line);
+    color:var(--muted);cursor:pointer;font-size:14px;transition:.15s}
+  .tab:hover{color:var(--fg)}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:20px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  h2{font-size:16px;margin:0 0 14px;color:var(--accent2)}
+  h3{font-size:14px;margin:18px 0 8px;color:var(--muted)}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:9px 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--fg);font-size:14px;font-family:inherit}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .row{display:flex;gap:10px;align-items:center}
+  .row>*{flex:1}
+  button{width:100%;margin-top:16px;padding:11px;border:0;border-radius:9px;cursor:pointer;
+    background:var(--accent);color:#fff;font-size:14px;font-weight:600;font-family:inherit}
+  button:hover{filter:brightness(1.1)}
+  button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:400}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+  .kpi .v{font-size:21px;font-weight:700;color:var(--accent2)}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:3px}
+  .kpi.warn .v{color:var(--warn)} .kpi.bad .v{color:var(--bad)}
+  /* 判决文案最长 5 个字，缩一点避免在投影上折行 */
+  #dStatus{font-size:17px;white-space:nowrap}
+  canvas{width:100%;height:150px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;display:block;margin-top:8px}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums}
+  .ok{color:var(--accent2)} .no{color:var(--bad)}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.75}
+  .note b{color:var(--fg)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;
+    background:#233052;color:var(--accent);margin-right:6px}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);
+    border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#9fd0ff}
+  .formula{background:var(--panel2);border-left:3px solid var(--accent);padding:11px 14px;
+    border-radius:0 8px 8px 0;font-size:13px;margin:10px 0;line-height:1.9;color:#cfe0ff}
+  .hidden{display:none!important}
+  .filebox{border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center;
+    color:var(--muted);font-size:13px;cursor:pointer;background:var(--panel2)}
+  .filebox:hover{border-color:var(--accent);color:var(--fg)}
+  .filebox b{color:var(--accent2);display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SSVR + TFJF 语音合法性认证水印系统</h1>
+  <p>复现 Xu F., Li J., Xu X., “A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF”, Circuits Syst Signal Process, 45:1374–1401 (2026)</p>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab on" data-tab="embed">① 水印嵌入</div>
+    <div class="tab" data-tab="detect">② 水印检测</div>
+    <div class="tab" data-tab="attack">③ 攻击仿真</div>
+    <div class="tab" data-tab="method">④ 方法与参数</div>
+    <div class="tab" data-tab="demo">⚡ 一键演示</div>
+  </div>
+
+  <!-- ============ 嵌入 ============ -->
+  <section id="tab-embed">
+    <div class="grid">
+      <div class="panel">
+        <h2>参数设置</h2>
+        <div class="filebox" id="fileEmbed">点击或拖入音频文件（wav / mp3，自动重采样至 16 kHz 单声道）<b id="nameEmbed">未选择文件</b></div>
+        <input type="file" id="inEmbed" accept="audio/*" hidden />
+        <button class="ghost" onclick="location.href='/api/sample.wav'">下载样例音频 (WAV)</button>
+        <div class="note">没有现成音频时：先点上面下载样例音频，再点上方方框把刚下载的文件选进来</div>
+
+        <label>采样间隔 j（子段划分方式）</label>
+        <select id="jEmbed">
+          <option value="1">j = 1（奇偶采样点交错）</option>
+          <option value="2">j = 2</option>
+          <option value="4">j = 4</option>
+          <option value="8" selected>j = 8</option>
+          <option value="20">j = lf/16 = 20</option>
+          <option value="40">j = lf/8 = 40</option>
+          <option value="80">j = lf/4 = 80</option>
+          <option value="160">j = lf/2 = 160（前半 / 后半）</option>
+        </select>
+
+        <label>嵌入深度 d</label>
+        <div class="row">
+          <input type="range" id="dEmbed" min="0.1" max="0.5" step="0.05" value="0.3" />
+          <input type="number" id="dEmbedNum" min="0.1" max="0.5" step="0.05" value="0.3" style="max-width:80px;flex:0 0 80px" />
+        </div>
+
+        <label>深度自适应（TFJF）</label>
+        <select id="adaptEmbed">
+          <option value="1" selected>开启：按 TFJF 分档（20% d=0.2 / 40% d=0.3 / 40% d=0.4）</option>
+          <option value="0">关闭：全部帧使用同一个 d</option>
+        </select>
+
+        <label>嵌入载荷（可留空，留空则嵌入随机比特）</label>
+        <input type="text" id="payloadEmbed" placeholder="例如：BJUT-2026-AUDIO-AUTH-0001" />
+
+        <button id="btnEmbed">开始嵌入水印</button>
+        <button class="ghost" id="btnDownload" disabled>下载含水印音频 (WAV)</button>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>嵌入结果</h2>
+          <div class="kpis">
+            <div class="kpi"><div class="v" id="mSnr">—</div><div class="l">SNR (dB)</div></div>
+            <div class="kpi"><div class="v" id="mPesq">—</div><div class="l">PESQ (P.862)</div></div>
+            <div class="kpi"><div class="v" id="mBer">—</div><div class="l">回检 BER (%)</div></div>
+            <div class="kpi"><div class="v" id="mCap">50</div><div class="l">载荷容量 (bps)</div></div>
+            <div class="kpi"><div class="v" id="mBits">—</div><div class="l">嵌入比特数</div></div>
+          </div>
+          <h3>原始波形</h3><canvas id="cvOrig" height="150"></canvas>
+          <h3>含水印波形</h3><canvas id="cvWm" height="150"></canvas>
+          <h3>波形差异（放大显示）</h3><canvas id="cvDiff" height="150"></canvas>
+          <div class="legend">
+            <span><i style="background:#5b8cff"></i>原始</span>
+            <span><i style="background:#37d3a5"></i>含水印</span>
+            <span><i style="background:#ff6b6b"></i>差异</span>
+          </div>
+          <h3>帧分组统计（TFJF 分档）</h3>
+          <table id="tblGroups"><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 检测 ============ -->
+  <section id="tab-detect" class="hidden">
+    <div class="grid">
+      <div class="panel">
+        <h2>待检测音频</h2>
+        <div class="filebox" id="fileDetect">上传含水印（或受攻击）的音频<b id="nameDetect">未选择文件</b></div>
+        <input type="file" id="inDetect" accept="audio/*" hidden />
+        <div class="note">上传「① 水印嵌入」页签里「下载含水印音频 (WAV)」保存下来的文件，即可盲提取还原载荷</div>
+        <label>采样间隔 j（须与嵌入时一致）</label>
+        <select id="jDetect">
+          <option value="1">j = 1</option><option value="2">j = 2</option><option value="4">j = 4</option>
+          <option value="8" selected>j = 8</option><option value="20">j = lf/16</option>
+          <option value="40">j = lf/8</option><option value="80">j = lf/4</option><option value="160">j = lf/2</option>
+        </select>
+        <label>原始音频（可选，用于计算 SNR / PESQ）</label>
+        <div class="filebox" id="fileRef">上传原始音频作为参考<b id="nameRef">未选择文件</b></div>
+        <input type="file" id="inRef" accept="audio/*" hidden />
+        <button id="btnDetect">开始检测</button>
+      </div>
+      <div class="panel">
+        <h2>检测结果</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="v" id="dStatus">—</div><div class="l">判决</div></div>
+          <div class="kpi"><div class="v" id="dFrames">—</div><div class="l">分析帧数</div></div>
+          <div class="kpi"><div class="v" id="dSsvr">—</div><div class="l">SSVR 均值</div></div>
+          <div class="kpi"><div class="v" id="dSnr">—</div><div class="l">SNR (dB)</div></div>
+          <div class="kpi"><div class="v" id="dPesq">—</div><div class="l">PESQ</div></div>
+        </div>
+        <div class="note" id="dEvidence" style="margin-top:10px"></div>
+        <h3>载荷内容</h3>
+        <div class="formula" id="dPayload">—</div>
+        <h3>SSVR 分布（判决阈值 = 1）</h3>
+        <canvas id="cvHist" height="150"></canvas>
+        <h3>比特串（前 240 bit）</h3>
+        <div class="formula" id="dBits" style="word-break:break-all;font-family:Consolas,monospace">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 攻击 ============ -->
+  <section id="tab-attack" class="hidden">
+    <div class="grid">
+      <div class="panel">
+        <h2>攻击仿真</h2>
+        <div class="filebox" id="fileAtk">上传任意语音，系统自动嵌入水印后逐项施加攻击<b id="nameAtk">未选择文件</b></div>
+        <input type="file" id="inAtk" accept="audio/*" hidden />
+        <label>采样间隔 j</label>
+        <select id="jAtk">
+          <option value="1">j = 1</option><option value="2">j = 2</option><option value="4">j = 4</option>
+          <option value="8" selected>j = 8</option><option value="40">j = lf/8</option><option value="160">j = lf/2</option>
+        </select>
+        <label>嵌入深度 d</label>
+        <input type="number" id="dAtk" value="0.3" step="0.05" min="0.1" max="0.5" />
+        <button id="btnAtk">批量仿真全部攻击</button>
+      </div>
+      <div class="panel">
+        <h2>BER 结果</h2>
+        <canvas id="cvBar" height="260"></canvas>
+        <h3>明细</h3>
+        <table id="tblAtk"><tbody></tbody></table>
+        <div class="note" id="atkNote" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 方法 ============ -->
+  <section id="tab-method" class="hidden">
+    <div class="panel">
+      <h2>算法要点</h2>
+      <div class="note">
+        <p><span class="pill">预处理</span>语音按 <code>lf = l / ln</code> 划分为不重叠帧（16 kHz、10 s → 500 帧 × 320 点），每帧承载 1 bit，载荷容量 <b>50 bps</b>。</p>
+        <p><span class="pill">TFJF</span>MFCC(22 mel, 11 维) 经 SVD 降维得 <code>S_MFCC</code>；与加权能量 <code>WHE / WME</code> 逐元素相乘得到 <code>TFJF-H / TFJF-M</code>，用于把帧分成 WEI1(20%, d=0.2)、WEI2(40%, d=0.3)、WEI3(40%, d=0.4)。</p>
+        <p><span class="pill">SSVR</span>帧内按采样间隔 j 划为 x₁ᵢ / x₂ᵢ，各做 3 级 DTCWT，取复近似分量的实部做 SVD 得单一奇异值 Λ₁ᵢ / Λ₂ᵢ，<code>SSVR(i) = Λ₁ᵢ / Λ₂ᵢ</code>。</p>
+        <p><span class="pill">嵌入</span>bit=0 要求 <code>SSVR' ≤ 1-d</code>，bit=1 要求 <code>SSVR' &gt; 1+d</code>；奇异值按下式更新：</p>
+        <div class="formula">
+          Λ′₁ = (Λ₁+Λ₂)(1−d)/(2−d)，Λ′₂ = (Λ₁+Λ₂)/(2−d)　（bit = 0）<br>
+          Λ′₁ = (Λ₁+Λ₂)(1+d)/(2+d)，Λ′₂ = (Λ₁+Λ₂)/(2+d)　（bit = 1）<br>
+          重建：A″ = 2A′ − A（式 19），抵消双树复小波合成带来的 1/2 衰减
+        </div>
+        <p><span class="pill">提取</span><code>w′(i) = 1 ⟺ SSVR′(i) &gt; 1</code>，逐帧判决即得载荷。</p>
+        <p style="margin-top:16px"><b>实现说明</b>：论文使用 MATLAB DTCWT 工具箱，本项目用 PyWavelets 自建双树复小波（双正交滤波器组 + 1 样点整数四分之一移位），并在构造时数值校验完美重建。式 (19) 中的 “2A′−A” 补偿因子正来源于双树合成取半和（½）导致的嵌入量减半效应——本实现已验证 <code>E = (A″+A)/2</code> 精确成立。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 一键演示 ============ -->
+  <section id="tab-demo" class="hidden">
+    <div class="grid">
+      <div class="panel">
+        <h2>一键演示</h2>
+        <p class="note">无需上传文件：系统取一条真实 THCHS-30 语音（数据缺失时自动改用内置合成类语音），
+          嵌入载荷后做盲提取回检，再批量施加攻击并给出 BER。现场演示直接点这一个按钮即可。</p>
+
+        <label>载荷文本</label>
+        <input type="text" id="payloadDemo" value="LEGIT-2026" />
+
+        <label>采样间隔 j</label>
+        <select id="jDemo">
+          <option value="1">j = 1（奇偶采样点交错）</option>
+          <option value="2">j = 2</option>
+          <option value="4">j = 4</option>
+          <option value="8" selected>j = 8</option>
+          <option value="20">j = lf/16 = 20</option>
+          <option value="40">j = lf/8 = 40</option>
+          <option value="80">j = lf/4 = 80</option>
+          <option value="160">j = lf/2 = 160（前半 / 后半）</option>
+        </select>
+
+        <label style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="fullDemo" style="width:auto" />
+          <span>跑完整 14 + 10 攻击集（默认只跑 10 项，速度更快）</span>
+        </label>
+
+        <button id="btnDemo">开始一键演示</button>
+        <button class="ghost" onclick="location.href='/api/sample.wav'">下载内置样例音频 (WAV)</button>
+        <div class="note" id="demoSource" style="margin-top:12px"></div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>演示结果</h2>
+          <div class="kpis">
+            <div class="kpi"><div class="v" id="dmSnr">—</div><div class="l">SNR (dB)</div></div>
+            <div class="kpi"><div class="v" id="dmPesq">—</div><div class="l">PESQ</div></div>
+            <div class="kpi"><div class="v" id="dmBer">—</div><div class="l">回检 BER (%)</div></div>
+            <div class="kpi"><div class="v" id="dmCommon">—</div><div class="l">常见攻击均值 (%)</div></div>
+            <div class="kpi"><div class="v" id="dmDesync">—</div><div class="l">失同步均值 (%)</div></div>
+            <div class="kpi"><div class="v" id="dmReal">—</div><div class="l">IM 二次转码 (%)</div></div>
+          </div>
+          <div class="formula" id="dmText">—</div>
+          <h3>原始波形</h3><canvas id="dmOrig" height="150"></canvas>
+          <h3>含水印波形</h3><canvas id="dmWm" height="150"></canvas>
+        </div>
+
+        <div class="panel">
+          <h2>逐攻击 BER</h2>
+          <canvas id="dmBar" height="260"></canvas>
+          <table id="tblDemo"><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>(v===null||v===undefined||Number.isNaN(v))?"—":Number(v).toFixed(d);
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  ['embed','detect','attack','method','demo'].forEach(k=>
+    $('tab-'+k).classList.toggle('hidden',k!==t.dataset.tab));
+});
+
+/* ---------- file pickers ---------- */
+function bind(box,input,label){
+  box.onclick=()=>input.click();
+  input.onchange=()=>{label.textContent=input.files[0]?.name||'未选择文件';};
+  box.ondragover=e=>e.preventDefault();
+  box.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0]){input.files=e.dataTransfer.files;
+    label.textContent=input.files[0].name;}};
+}
+bind($('fileEmbed'),$('inEmbed'),$('nameEmbed'));
+bind($('fileDetect'),$('inDetect'),$('nameDetect'));
+bind($('fileRef'),$('inRef'),$('nameRef'));
+bind($('fileAtk'),$('inAtk'),$('nameAtk'));
+$('dEmbed').oninput=e=>$('dEmbedNum').value=e.target.value;
+$('dEmbedNum').oninput=e=>$('dEmbed').value=e.target.value;
+
+/* ---------- canvas waveform ---------- */
+function drawWave(canvas,data,color,bg){
+  const c=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
+  c.fillStyle=bg||'#1e2537';c.fillRect(0,0,w,h);
+  if(!data||!data.length)return;
+  let mx=0;data.forEach(v=>mx=Math.max(mx,Math.abs(v)));
+  mx=mx||1;
+  c.strokeStyle=color;c.lineWidth=2;c.beginPath();
+  for(let i=0;i<data.length;i++){
+    const x=i/(data.length-1)*w, y=h/2-(data[i]/mx)*(h/2-8);
+    i?c.lineTo(x,y):c.moveTo(x,y);
+  }
+  c.stroke();
+  c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=1;
+  c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
+}
+
+function drawBars(canvas,items,color){
+  const c=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
+  c.fillStyle='#1e2537';c.fillRect(0,0,w,h);
+  if(!items.length)return;
+  const mx=Math.max(...items.map(i=>i.v))||1;
+  const bw=w/items.length, pad=Math.max(2,bw*0.22);
+  items.forEach((it,i)=>{
+    const bh=(it.v/mx)*(h-40);
+    c.fillStyle=it.color||color;
+    c.fillRect(i*bw+pad,h-24-bh,bw-2*pad,bh);
+    c.fillStyle='#9aa5c0';c.font=`${11*2}px sans-serif`;c.textAlign='center';
+    c.fillText(it.label,(i*bw+bw/2),h-6);
+  });
+}
+
+async function post(url,fd){
+  const r=await fetch(url,{method:'POST',body:fd});
+  if(!r.ok){const t=await r.text();throw new Error(t.slice(0,300));}
+  return r.json();
+}
+
+/* ---------- embed ---------- */
+let wmBlob=null;
+$('btnEmbed').onclick=async()=>{
+  const f=$('inEmbed').files[0]; if(!f){alert('请先选择音频文件');return;}
+  const btn=$('btnEmbed'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>处理中…';
+  try{
+    const fd=new FormData();
+    fd.append('file',f); fd.append('j',$('jEmbed').value); fd.append('d',$('dEmbedNum').value);
+    fd.append('adaptive',$('adaptEmbed').value==='1'); fd.append('payload',$('payloadEmbed').value);
+    const r=await post('/api/embed',fd);
+    const m=r.metrics;
+    $('mSnr').textContent=fmt(m.snr_db); $('mPesq').textContent=fmt(m.pesq,3);
+    $('mBer').textContent=fmt(m.ber_percent); $('mBits').textContent=m.n_bits;
+    $('mCap').textContent=fmt(m.payload_capacity_bps,0);
+    drawWave($('cvOrig'),r.waveform.original,'#5b8cff');
+    drawWave($('cvWm'),r.waveform.watermarked,'#37d3a5');
+    drawWave($('cvDiff'),r.waveform.difference,'#ff6b6b');
+    const h=m.depth_histogram, tb=$('tblGroups').querySelector('tbody');
+    tb.innerHTML=`<tr><th>分档</th><th>帧数</th><th>占比</th><th>嵌入深度 d</th></tr>
+      <tr><td>WEI1（TFJF-H 高能量）</td><td class="num">${h['0.2']}</td><td class="num">${(100*h['0.2']/m.n_frames).toFixed(1)}%</td><td class="num">0.2</td></tr>
+      <tr><td>WEI2（TFJF-M 中等）</td><td class="num">${h['0.3']}</td><td class="num">${(100*h['0.3']/m.n_frames).toFixed(1)}%</td><td class="num">0.3</td></tr>
+      <tr><td>WEI3（低能量 / 静音）</td><td class="num">${h['0.4']}</td><td class="num">${(100*h['0.4']/m.n_frames).toFixed(1)}%</td><td class="num">0.4</td></tr>
+      <tr><td>SSVR 嵌入前均值</td><td class="num" colspan="3">${fmt(m.ssvr_mean_before,4)}</td></tr>
+      <tr><td>SSVR 嵌入后均值</td><td class="num" colspan="3">${fmt(m.ssvr_mean_after,4)}</td></tr>`;
+    const fd2=new FormData();
+    fd2.append('file',f); fd2.append('j',$('jEmbed').value); fd2.append('d',$('dEmbedNum').value);
+    fd2.append('adaptive',$('adaptEmbed').value==='1'); fd2.append('payload',$('payloadEmbed').value);
+    const blob=await (await fetch('/api/embed/download',{method:'POST',body:fd2})).blob();
+    wmBlob=blob; $('btnDownload').disabled=false;
+  }catch(e){alert('嵌入失败：'+e.message);}
+  btn.disabled=false; btn.textContent='开始嵌入水印';
+};
+$('btnDownload').onclick=()=>{
+  if(!wmBlob)return;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(wmBlob);
+  a.download='watermarked.wav'; a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* ---------- detect ---------- */
+$('btnDetect').onclick=async()=>{
+  const f=$('inDetect').files[0]; if(!f){alert('请先选择待检测音频');return;}
+  const btn=$('btnDetect'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>检测中…';
+  try{
+    const fd=new FormData();
+    fd.append('file',f); fd.append('j',$('jDetect').value); fd.append('n_bits','500');
+    const ref=$('inRef').files[0]; if(ref) fd.append('reference',ref);
+    const r=await post('/api/detect',fd);
+    const ones=r.bits.split('1').length-1;
+    // 判决由后端给出：依据是「SSVR 偏离 1 的帧占比」，与载荷内容无关。
+    // 旧版本用「比特流里 1 的占比 > 35%」，会让有意义的文本载荷（1 占比低）被误判为未检测到。
+    const ok=(typeof r.detected==='boolean')?r.detected:(ones/r.bits.length>0.35);
+    $('dStatus').textContent=ok?'检测到水印':'未检测到';
+    $('dStatus').parentElement.className='kpi '+(ok?'ok':'bad');
+    const ev=r.evidence;
+    $('dEvidence').textContent=ev
+      ? ('判决依据：'+(ev.ssvr_dev_ratio*100).toFixed(1)+'% 的帧 SSVR 偏离 1 超过 '+ev.dev_margin
+         +'（判决阈值 '+(ev.threshold*100).toFixed(0)+'%）。该统计量与载荷内容无关，只判断「有没有水印结构」。')
+      : '';
+    $('dFrames').textContent=r.n_frames; $('dSsvr').textContent=fmt(r.ssvr_mean,4);
+    $('dSnr').textContent=fmt(r.snr_db); $('dPesq').textContent=fmt(r.pesq,3);
+    $('dPayload').textContent=r.decoded_text?r.decoded_text:'（空载荷或非文本载荷）';
+    $('dBits').textContent=r.bits.slice(0,240);
+    drawBars($('cvHist'),r.ssvr_hist.map(h=>({label:'',v:h.count})),'#5b8cff');
+  }catch(e){alert('检测失败：'+e.message);}
+  btn.disabled=false; btn.textContent='开始检测';
+};
+
+/* ---------- attack ---------- */
+$('btnAtk').onclick=async()=>{
+  const f=$('inAtk').files[0]; if(!f){alert('请先选择音频');return;}
+  const btn=$('btnAtk'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>仿真中…';
+  try{
+    const fd=new FormData();
+    fd.append('file',f); fd.append('j',$('jAtk').value); fd.append('d',$('dAtk').value);
+    fd.append('adaptive','true');
+    const r=await post('/api/simulate',fd);
+    const items=r.rows.map(x=>({label:x.attack,v:x.ber_percent,
+      color:x.group==='common'?'#5b8cff':(x.group==='desync'?'#ffb547':'#ff6b6b')}));
+    drawBars($('cvBar'),items);
+    const tb=$('tblAtk').querySelector('tbody');
+    tb.innerHTML='<tr><th>攻击</th><th>类别</th><th>BER (%)</th></tr>'+r.rows.map(x=>
+      `<tr><td>${x.attack}</td><td>${x.group}</td><td class="num ${x.ber_percent<5?'ok':'no'}">${fmt(x.ber_percent)}</td></tr>`).join('');
+    const cm=r.rows.filter(x=>x.group==='common'), ds=r.rows.filter(x=>x.group==='desync');
+    const avg=a=>a.reduce((s,x)=>s+x.ber_percent,0)/(a.length||1);
+    $('atkNote').innerHTML=`含水印语音 SNR = ${fmt(r.snr_db)} dB；常用攻击平均 BER = ${fmt(avg(cm))}%，
+      去同步攻击平均 BER = ${fmt(avg(ds))}%，真实场景（微信风格 MP3 二次转码）BER = ${fmt(r.rows.filter(x=>x.group==='real-world')[0]?.ber_percent)}%。`;
+  }catch(e){alert('仿真失败：'+e.message);}
+  btn.disabled=false; btn.textContent='批量仿真全部攻击';
+};
+
+/* ---------- one-click demo ---------- */
+$('btnDemo').onclick=async()=>{
+  const btn=$('btnDemo'); btn.disabled=true; btn.innerHTML='<span class="spin"></span>演示中…';
+  try{
+    const q=new URLSearchParams({payload:$('payloadDemo').value,j:$('jDemo').value,
+                                full:$('fullDemo').checked});
+    const resp=await fetch('/api/demo?'+q.toString());
+    if(!resp.ok){throw new Error((await resp.text()).slice(0,300));}
+    const r=await resp.json(), m=r.metrics, s=r.summary;
+    $('dmSnr').textContent=fmt(m.snr_db); $('dmPesq').textContent=fmt(m.pesq,3);
+    $('dmBer').textContent=fmt(m.ber_percent);
+    $('dmCommon').textContent=fmt(s.common_mean_percent);
+    $('dmDesync').textContent=fmt(s.desync_mean_percent);
+    $('dmReal').textContent=fmt(s.real_world_percent);
+    $('dmText').innerHTML=`载波：<b>${r.source}</b>；嵌入载荷 <code>${r.payload_text}</code>`
+      +`（${m.n_bits} bit / ${m.n_frames} 帧，${fmt(m.duration_sec,1)} s，容量 ${fmt(m.payload_capacity_bps,0)} bps）；`
+      +`盲提取还原文本：<b>${r.decoded_text||'（未还原）'}</b>`;
+    $('demoSource').textContent='载波来源：'+r.source;
+    drawWave($('dmOrig'),r.waveform.original,'#5b8cff');
+    drawWave($('dmWm'),r.waveform.watermarked,'#37d3a5');
+    drawBars($('dmBar'),r.rows.map(x=>({label:x.attack,v:x.ber_percent,
+      color:x.group==='common'?'#5b8cff':(x.group==='desync'?'#ffb547':'#ff6b6b')})));
+    $('tblDemo').querySelector('tbody').innerHTML=
+      '<tr><th>攻击</th><th>类别</th><th>BER (%)</th></tr>'+
+      r.rows.map(x=>`<tr><td>${x.attack}</td><td>${x.group}</td>`+
+        `<td class="num ${x.ber_percent<5?'ok':'no'}">${fmt(x.ber_percent)}</td></tr>`).join('');
+  }catch(e){alert('演示失败：'+e.message);}
+  btn.disabled=false; btn.textContent='开始一键演示';
+};
+</script>
+</body>
+</html>

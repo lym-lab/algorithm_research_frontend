@@ -1,0 +1,31 @@
+# SSVR / TFJF 语音水印复现 —— 运行依赖
+#
+# 华为云 Ubuntu 22.04 上安装（推荐使用华为云 PyPI 镜像，速度快）：
+#   pip install -i https://repo.huaweicloud.com/repository/pypi/simple/ \
+#       --trusted-host repo.huaweicloud.com -r requirements.txt
+
+numpy>=1.24,<3
+scipy>=1.10
+PyWavelets>=1.4          # 双树复小波的滤波器组底座
+soundfile>=0.12
+matplotlib>=3.7
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+lameenc>=1.7             # MP3 攻击所需的编码器
+pystoi>=0.4              # 纯 Python 实现的 STOI（客观音质指标）
+# 可选：PESQ (ITU-T P.862)。需要 C 编译器（Ubuntu 上 gcc 已自带；
+# 本地 Windows 需安装 "Microsoft C++ Build Tools"）。
+# 安装后 metrics.pesq() 才会返回数值。
+pesq>=0.0.4
+
+# ---------------------------------------------------------------------------
+# 说明：推理服务（app/server.py）不依赖 torch —— 判决层只在
+#       src/wm/detector.py 里按需 import，且仅训练/案例研究脚本使用。
+#       因此 torch 从本文件拆出到 requirements-train.txt，避免云端
+#       部署时拉取 2 GB+ 的 CUDA wheel。训练请安装：
+#           pip install -r requirements-train.txt
+#       华为云 T4 实例（Ubuntu 22.04 + Tesla 驱动 470.223.02 / CUDA 11.4）
+#       建议用匹配 CUDA 11.4 的版本：
+#           pip install torch==2.0.1 --index-url https://download.pytorch.org/whl/cu117
+# ---------------------------------------------------------------------------
