@@ -45,6 +45,24 @@ def main() -> None:
     if missing:
         print(f"[warn] Missing optional/runtime directories under {alg_root}: {', '.join(missing)}")
         print("[warn] Restore offline weights (checkpoints/) and clone upstream repos (third_party/) per README.md before running heavy models.")
+    else:
+        try:
+            from setup_third_party import ensure_checkpoints_link
+
+            ensure_checkpoints_link(alg_root)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] Could not ensure third_party/E2E-VGuard/checkpoints link: {exc}")
+
+    styletts_cfg = alg_root / "checkpoints" / "StyleTTS2" / "base_models" / "config.yml"
+    if styletts_cfg.is_file():
+        try:
+            cfg_text = styletts_cfg.read_text(encoding="utf-8", errors="ignore")
+            if "tts_models/styletts2/Utils/ASR/config.yml" not in cfg_text:
+                import subprocess
+
+                subprocess.run([sys.executable, str(alg_root / "tools" / "patch_styletts2_config.py")], check=False)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] Could not auto-patch StyleTTS2 config.yml: {exc}")
 
     print(f"[info] Algorithm root : {alg_root}")
     print(f"[info] Device         : {os.environ['E2E_DEVICE']}")

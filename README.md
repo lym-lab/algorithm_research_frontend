@@ -33,7 +33,7 @@
 | A090 GANmulti 全量复现（Libri/VCTK/MIAMI/CS-Dialogue 四大基准共 29,735 条 + GANmono 消融） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a090/`；15 份官方 `results.txt` 见 `results/repro_final/a090_full/` 与 `papers/a090/repro.md` |
 | 原创改进 1：Enkidu-Plus（300–3600 Hz 共振峰掩码 + 静音包络门控 + 可微 EoT） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a009/`；静音泄露 -21.57 dB，谱减降噪能量存活率 47.7% -> 99.9%，见 `results/bonus/l4_enkidu_plus_ablation.json` |
 | 原创改进 2：CS-Guard-Anon（零重训中英混说双语防意译引导） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a090/engine.py`；中英切换清零率由 8.0% 降至 4.0%（-50%），见 `results/bonus/l4_a090_cs_guard.json` |
-| 课程平台 HTTP 契约适配、单进程四模型隔离与一键启动入口 | 已完成 | `algorithms/group_a001_009_090_voice_privacy/app/backend/main.py`、`start_backend.py`、`tests/test_web_api.py` |
+| 课程平台 HTTP 契约适配、单进程四模型隔离与一键启动入口 | 已完成 | `algorithms/group_a001_009_090_voice_privacy/app/backend/main.py`、`start_backend.py`、`run_all.py`、`tests/test_web_api.py` |
 | 3 个方法配置文件、目录索引、标准化 WAV 样例与前端契约单测 | 已完成 | `public/methods/group_a001_009_090_*.json`、`public/methods/index.json`、`public/samples/group_a001_009_090_*/`、`tests/group_a001_009_090_manifest.test.js` |
 
 ## 4. 输入、输出与参数
@@ -71,24 +71,50 @@
 
 - **已验证环境**：
   - 服务端：Ubuntu 22.04 x86_64（华为云 ECS `x1.8u.32g`，8 vCPU / 32 GiB RAM，CPU 实测 4 模型热加载峰值内存 `7.8 GiB`）及 Windows 11 + CUDA 12.1（NVIDIA GeForce RTX 4070 Laptop GPU / RTX 4090）。
-  - Python 与核心依赖：Python `3.10`、`torch 2.3.0`、`torchaudio 2.3.0`、`transformers 4.44.2`、`speechbrain 1.0.0`、`openai-whisper 20231117`、`fastapi`、`uvicorn`、`pesq`、`pystoi`、`espeak-ng`、`ffmpeg`。
-  - 前端：Node.js `24.20.0`（要求 Node.js >= 22）。
+  - 基础运行时：`Git`、`Python 3.10`、`Node.js >= 22`（已验证 `24.20.0`）。
+    - **Windows 快捷安装前置工具**：`winget install Python.Python.3.10 OpenJS.NodeJS.LTS Git.Git`（依赖中的 `imageio-ffmpeg` 与 `espeakng-loader` 会自动内置所需运行时，无需手动管理员安装 `espeak-ng`）。
+    - **Ubuntu / Debian 快捷安装前置工具**：`sudo apt update && sudo apt install -y git python3.10 python3.10-venv ffmpeg libsndfile1 espeak-ng`（并确保 `node -v >= 22`）。
+  - 核心 Python 依赖：`torch 2.3.0`、`torchaudio 2.3.0`、`transformers 4.44.2`、`speechbrain 1.0.0`、`openai-whisper 20231117`、`fastapi`、`uvicorn`、`pystoi`、`torch-pesq`、`espeakng-loader`（Windows）。
 - **依赖文件位置**：[`algorithms/group_a001_009_090_voice_privacy/requirements.txt`](algorithms/group_a001_009_090_voice_privacy/requirements.txt) 及 [`algorithms/group_a001_009_090_voice_privacy/requirements/`](algorithms/group_a001_009_090_voice_privacy/requirements/)。
-- **权重放置位置**：从第 2 节百度网盘下载离线权重包后，按包内 `RESTORE_GUIDE.txt` 解压合并至 `algorithms/group_a001_009_090_voice_privacy/` 根目录（即生成 `checkpoints/` 与 `third_party/` 下对应权重子目录），并可按 `SHA256SUMS.txt` 校验完整性。
+- **权重放置位置（唯一需手动下载的外部资源）**：从第 2 节百度网盘下载 12.33 GB 离线权重包（提取码 `xsnq`），按包内 `RESTORE_GUIDE.txt` 解压合并至 `algorithms/group_a001_009_090_voice_privacy/` 目录（生成 `checkpoints/` 与 `third_party/` 下对应权重子目录），并可按 `SHA256SUMS.txt` 或 `tools/check_weights.py` 校验完整性。
 
-### 按顺序执行的安装命令（克隆本 Fork 后直接完成全部安装）
+### 方式 A（推荐）：一键初始化并运行完整项目（Windows / Linux / macOS 通用）
+
+本仓库内置跨平台一键引导与启动脚本 [`algorithms/group_a001_009_090_voice_privacy/run_all.py`](algorithms/group_a001_009_090_voice_privacy/run_all.py)（仅使用标准库，可用任意系统 `python` 直接运行）。脚本会自动定位本机 Python 3.10、拉取三篇官方上游代码并建立 `checkpoints` 链接、创建 `.venv` 并安装全部前后端依赖、自动修正 StyleTTS2 相对路径，并同时启动后端（`8000`）与前端（`5173`）：
+
+```bash
+# 1. 克隆本组 Fork 分支并进入仓库根目录
+git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git
+cd algorithm_research_frontend
+
+# 2. （手动步骤）将百度网盘离线权重包（提取码 xsnq）解压合并至 algorithms/group_a001_009_090_voice_privacy/
+
+# 3. 一键安装全部依赖并同时启动前后端（自动检测 NVIDIA GPU / CPU；国内网络推荐加 --mirror）
+python algorithms/group_a001_009_090_voice_privacy/run_all.py --mirror
+```
+
+常用一键参数：
+- **环境就绪自检（不改动文件）**：`python algorithms/group_a001_009_090_voice_privacy/run_all.py --check-only`
+- **仅安装环境不启动服务**：`python algorithms/group_a001_009_090_voice_privacy/run_all.py --setup-only --mirror`
+- **强制指定设备**：`--device cpu` 或 `--device cuda`（默认 `--device auto` 自动识别）
+- **显式指定 Python 3.10 路径**：`--python C:\path\to\python310\python.exe`（或设置环境变量 `E2E_PYTHON`）
+- **仅预览前端与 5 组预置样例（无需 Python 3.10 或离线权重）**：`python algorithms/group_a001_009_090_voice_privacy/run_all.py --frontend-only`
+
+### 方式 B（备选）：手动分步安装命令
+
+如需自定义虚拟环境或在受限网络下逐项排查，可按顺序执行：
 
 ```bash
 # 1. 克隆本组 Fork 分支
 git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git
 cd algorithm_research_frontend
 
-# 2. 一键拉取三篇论文官方上游基线代码到 third_party/（零修改上游）
+# 2. 拉取三篇论文官方上游基线代码到 third_party/，并自动创建 third_party/E2E-VGuard/checkpoints 链接
 python algorithms/group_a001_009_090_voice_privacy/setup_third_party.py
 
-# 3. 创建 Python 3.10 虚拟环境并安装依赖（Linux 需预先安装 ffmpeg、libsndfile1、espeak-ng）
+# 3. 创建 Python 3.10 虚拟环境并激活
 cd algorithms/group_a001_009_090_voice_privacy
-python3.10 -m venv .venv
+python3.10 -m venv .venv                           # Windows PowerShell: py -3.10 -m venv .venv
 source .venv/bin/activate                          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 
 # 3a. 先装 PyTorch 2.3.0（按需二选一：CPU 或 CUDA 12.1）
@@ -102,8 +128,10 @@ pip install -r requirements.txt
 pip install --no-build-isolation openai-whisper==20231117
 pip install --force-reinstall --no-deps numpy==1.23.5 huggingface_hub==0.25.2 transformers==4.44.2
 
-# 4. 还原百度网盘离线权重（解压至本目录 checkpoints/ 与 third_party/）后修正 StyleTTS2 相对配置路径
+# 4. 还原百度网盘离线权重（解压至本目录 checkpoints/ 与 third_party/）后修正 StyleTTS2 相对配置路径并自检
 python tools/patch_styletts2_config.py
+python tools/check_env.py
+python tools/check_weights.py
 ```
 
 ## 6. 启动与运行
@@ -113,30 +141,45 @@ python tools/patch_styletts2_config.py
 - [public/methods/group_a001_009_090_enkidu_plus.json](public/methods/group_a001_009_090_enkidu_plus.json)
 - [public/methods/group_a001_009_090_cs_guard_anon.json](public/methods/group_a001_009_090_cs_guard_anon.json)
 
-### 1. 启动内置后端算法服务（默认监听 `127.0.0.1:8000`）
+### 1. 一键同时启动前后端（推荐）
 
-在仓库根目录直接运行一键启动脚本（有 GPU 时可传 `--device cuda`）：
-
-```bash
-python algorithms/group_a001_009_090_voice_privacy/start_backend.py --device cpu --port 8000
-```
-
-启动后访问 `http://127.0.0.1:8000/health`，预期返回 `{"status": "ok", ...}`。如部署在远程云主机（如华为云 ECS），加参数 `--host 0.0.0.0` 并将上述三个方法 JSON 中的 `adapter.endpoint` 改为 `http://<云主机公网IP>:8000/api/process` 即可。
-
-### 2. 启动课程前端并找到本组方法
-
-另开一个终端，在仓库根目录执行：
+在仓库根目录直接运行（首次自动补全依赖，后续启动自动跳过已安装步骤）：
 
 ```bash
-npm install
-npm run dev
+python algorithms/group_a001_009_090_voice_privacy/run_all.py
 ```
 
-打开终端输出的前端地址，在“方法集合”中筛选“主动防御”或搜索 `A001` / `Enkidu` / `CS-Guard`，即可看到本组 3 个方法卡片（路由 `#/methods/group_a001_009_090_e2e_vguard`、`#/methods/group_a001_009_090_enkidu_plus`、`#/methods/group_a001_009_090_cs_guard_anon`）。
+启动完成后终端会输出访问地址：
+- 前端页面：`http://127.0.0.1:5173`
+- 后端健康检查：`http://127.0.0.1:8000/health`（预期返回 `{"status": "ok", ...}`）
+- 平台算法接口：`http://127.0.0.1:8000/api/process`
+- 按 `Ctrl+C` 可同时优雅停止前后端进程。
+
+### 2. 分开手动启动后端与前端（或云主机部署）
+
+如需分开在两个终端启动，或部署到远程云主机（如华为云 ECS）：
+
+1. **启动内置后端算法服务（默认监听 `127.0.0.1:8000`）**：使用已安装依赖的 `.venv` 解释器运行：
+   ```bash
+   # Linux / macOS
+   algorithms/group_a001_009_090_voice_privacy/.venv/bin/python algorithms/group_a001_009_090_voice_privacy/start_backend.py --device cpu --port 8000
+
+   # Windows PowerShell（有 NVIDIA GPU 时可将 --device cpu 改为 --device cuda）
+   .\algorithms\group_a001_009_090_voice_privacy\.venv\Scripts\python.exe algorithms\group_a001_009_090_voice_privacy\start_backend.py --device auto --port 8000
+   ```
+   如部署在远程云主机，加参数 `--host 0.0.0.0` 并将上述三个方法 JSON 中的 `adapter.endpoint` 改为 `http://<云主机公网IP>:8000/api/process` 即可。
+
+2. **启动课程前端并找到本组方法**：另开一个终端，在仓库根目录执行：
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+打开前端地址后，在“方法集合”中筛选“主动防御”或搜索 `A001` / `Enkidu` / `CS-Guard`，即可看到本组 3 个方法卡片（路由 `#/methods/group_a001_009_090_e2e_vguard`、`#/methods/group_a001_009_090_enkidu_plus`、`#/methods/group_a001_009_090_cs_guard_anon`）。
 
 ### 3. 完成第一次处理
 
-推荐先进入 **`group_a001_009_090_enkidu_plus`**，上传 [public/samples/group_a001_009_090_enkidu_plus/input.wav](public/samples/group_a001_009_090_enkidu_plus/input.wav)，保持 `noise_level = 0.4`、选择 `attack = sg_denoise`，点击“开始处理”，约数毫秒至 1 秒内即返回保护后音频、降噪攻击后音频与指标报告 JSON。
+推荐先进入 **`group_a001_009_090_enkidu_plus`**，上传 [public/samples/group_a001_009_090_enkidu_plus/input.wav](public/samples/group_a001_009_090_enkidu_plus/input.wav)（或直接点击“用样例试一试”），保持 `noise_level = 0.4`、选择 `attack = sg_denoise`，点击“开始处理”，约数毫秒至 1 秒内即返回保护后音频、降噪攻击后音频与指标报告 JSON。
 
 ### 4. 结果位置、下载与清理
 

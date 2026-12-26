@@ -6,6 +6,7 @@ Run from repository root or inside algorithms/group_a001_009_090_voice_privacy/:
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -25,6 +26,27 @@ def run(cmd: list[str], cwd: Path | None = None) -> None:
     subprocess.run(cmd, cwd=str(cwd) if cwd else None, check=True)
 
 
+def ensure_checkpoints_link(alg_root: Path | None = None) -> None:
+    """Ensure third_party/E2E-VGuard/checkpoints links to checkpoints/ (required by upstream A001)."""
+    root = alg_root or ALG_ROOT
+    upstream_dir = root / "third_party" / "E2E-VGuard"
+    if not upstream_dir.is_dir():
+        return
+    src = root / "checkpoints"
+    src.mkdir(parents=True, exist_ok=True)
+    target = upstream_dir / "checkpoints"
+    if target.is_symlink():
+        if target.exists():
+            return
+        target.unlink()
+    elif target.exists():
+        return
+    if os.name == "nt":
+        run(["cmd", "/c", "mklink", "/J", str(target), str(src)])
+    else:
+        os.symlink(os.path.join("..", "..", "checkpoints"), target)
+
+
 def main() -> None:
     TP.mkdir(parents=True, exist_ok=True)
     for name, url, branch, sha, recursive in REPOS:
@@ -40,6 +62,7 @@ def main() -> None:
         run(["git", "checkout", sha], cwd=dst)
         if recursive:
             run(["git", "submodule", "update", "--init", "--recursive"], cwd=dst)
+    ensure_checkpoints_link(ALG_ROOT)
     print("\nAll three upstream repositories are ready under:", TP)
 
 

@@ -6,8 +6,10 @@
 
 ```text
 algorithms/group_a001_009_090_voice_privacy/
-├── start_backend.py       # 跨平台一键启动脚本（提供 /health 与 /api/process）
-├── requirements.txt       # 默认核心依赖入口（指向 requirements/core.txt）
+├── run_all.py             # 跨平台一键初始化并同时启动前后端脚本（推荐入口）
+├── setup_third_party.py   # 拉取三篇论文官方上游源码并建立 checkpoints 链接
+├── start_backend.py       # 跨平台后端启动脚本（提供 /health 与 /api/process）
+├── requirements.txt       # 默认核心依赖入口（含 Windows espeakng-loader）
 ├── requirements/          # 分模块依赖清单（core / a009_tts / a090 / gsv / torch_*）
 ├── app/
 │   ├── backend/main.py    # FastAPI 推理与评测服务（兼容课程前端 /api/process）
@@ -28,29 +30,45 @@ algorithms/group_a001_009_090_voice_privacy/
 
 ## 快速启动
 
-1. **拉取上游基线代码（`third_party/`）**：
+### 方式 A（推荐）：一键初始化并同时启动前后端
+
+前提：本机已安装 `Git`、`Python 3.10`、`Node.js >= 22`，并已按仓库根目录 `README.md` 将百度网盘 12.33 GB 离线权重包（提取码 `xsnq`）解压合并至本目录。
+
+在**仓库根目录**执行：
+
+```bash
+python algorithms/group_a001_009_090_voice_privacy/run_all.py --mirror
+```
+
+脚本会自动完成：拉取 `third_party/` 与建立 `checkpoints` 链接 → 创建 `.venv` 并按本机是否有 GPU 自动安装 CUDA/CPU 版 PyTorch 与全部锁定依赖 → 自动修正 StyleTTS2 相对路径 → 执行前端 `npm install` → 同时启动后端（`127.0.0.1:8000`）与前端（`127.0.0.1:5173`）。常用参数：`--check-only`、`--setup-only`、`--device cpu|cuda`、`--python <Python3.10路径>`、`--frontend-only`。
+
+### 方式 B：手动分步启动
+
+1. **拉取上游基线代码（`third_party/`）并建立 `checkpoints` 链接**：
    ```bash
    python setup_third_party.py
    ```
-   自动拉取并锁定三篇官方上游提交：`wxzyd123/E2E-VGuard@f303c1d`、`NoobCodeNameless/Enkidu@93c388e`、`DigitalPhonetics/speaker-anonymization@0e688e4`（`codeswitching` 分支含 `IMSToucan@dab8fe99`）。
+   自动拉取并锁定三篇官方上游提交：`wxzyd123/E2E-VGuard@f303c1d`、`NoobCodeNameless/Enkidu@93c388e`、`DigitalPhonetics/speaker-anonymization@0e688e4`（`codeswitching` 分支含 `IMSToucan@dab8fe99`），并自动创建 `third_party/E2E-VGuard/checkpoints` 链接。
 2. **安装 Python 3.10 依赖**：
    ```bash
-   python -m venv .venv
+   python3.10 -m venv .venv                           # Windows PowerShell: py -3.10 -m venv .venv
    # Linux/macOS: source .venv/bin/activate
    # Windows:     .\.venv\Scripts\Activate.ps1
    pip install -r requirements/torch_cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+   # 若有 NVIDIA GPU（CUDA 12.1），改为：
+   # pip install -r requirements/torch_cu121.txt --extra-index-url https://download.pytorch.org/whl/cu121
    pip install setuptools==75.6.0
    pip install -r requirements.txt
    pip install --no-build-isolation openai-whisper==20231117
    pip install --force-reinstall --no-deps numpy==1.23.5 huggingface_hub==0.25.2 transformers==4.44.2
    ```
-3. **还原离线权重（`checkpoints/`）**：
-   - 从百度网盘下载 12.33 GB 离线权重包（提取码 `xsnq`，链接见仓库根目录 `README.md`），按包内 `RESTORE_GUIDE.txt` 解压至本目录，然后运行 `python tools/patch_styletts2_config.py`。
-4. **启动服务**：
+3. **还原离线权重（`checkpoints/`）并自检**：
+   - 从百度网盘下载 12.33 GB 离线权重包（提取码 `xsnq`，链接见仓库根目录 `README.md`），按包内 `RESTORE_GUIDE.txt` 解压至本目录，然后运行 `python tools/patch_styletts2_config.py`、`python tools/check_env.py` 与 `python tools/check_weights.py`。
+4. **启动后端服务**（需在已激活 `.venv` 的终端中运行）：
    ```bash
-   python start_backend.py --device cpu --port 8000
+   python start_backend.py --device auto --port 8000
    ```
-   有 NVIDIA GPU 时可将 `--device cpu` 改为 `--device cuda`。启动后访问 `http://127.0.0.1:8000/health` 确认服务就绪，即可直接通过仓库根目录的前端调用 `http://127.0.0.1:8000/api/process`。
+   启动后访问 `http://127.0.0.1:8000/health` 确认服务就绪，即可直接通过仓库根目录的前端调用 `http://127.0.0.1:8000/api/process`。
 
 ## 运行单元测试
 

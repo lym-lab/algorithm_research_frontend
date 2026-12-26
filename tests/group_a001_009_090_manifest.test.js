@@ -31,6 +31,8 @@ test('第 A001-009-090 组 3 份方法配置均已注册、符合平台契约且
 test('第 A001-009-090 组自包含后端与算法核心文件存在于 Fork 仓库内', () => {
   const requiredFiles = [
     '../algorithms/group_a001_009_090_voice_privacy/README.md',
+    '../algorithms/group_a001_009_090_voice_privacy/run_all.py',
+    '../algorithms/group_a001_009_090_voice_privacy/setup_third_party.py',
     '../algorithms/group_a001_009_090_voice_privacy/start_backend.py',
     '../algorithms/group_a001_009_090_voice_privacy/requirements.txt',
     '../algorithms/group_a001_009_090_voice_privacy/app/backend/main.py',
