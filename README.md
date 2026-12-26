@@ -26,7 +26,9 @@ py -3.11 -m venv .venv
 npm install
 ```
 
-**自训权重：本地验收版，百度网盘分享尚未发布。** 将单独提供的 `A042-时序解码器权重.zip` 放在仓库根目录。它只含两个推理解码器和 SHA-256 清单，不含第三方基座。此包已去掉训练样本标识和环境记录，请勿混用旧训练归档。基座从 [WavMark 固定版本](https://huggingface.co/M4869/WavMark/tree/0ad3c7b74f641bddb61f6b85cdf2de0d93a5bfef) 单独下载。
+**自训权重：** [从百度网盘下载 A042-时序解码器权重.zip](https://pan.baidu.com/s/1HcuYXA9b_mZIzuKytZXeEg?pwd=fmdf)（提取码：`fmdf`，约 11 MiB）。将 ZIP 原样放在仓库根目录。包内只有两个推理解码器和 SHA-256 清单，不含训练数据或第三方基座。
+
+**压缩包 SHA-256：** `6a306994cf245c56487ed042d4e2c3862cdecabcfed44d47785a7b0da5f1e198`。可用 `Get-FileHash -LiteralPath .\A042-时序解码器权重.zip` 核对。确认一致后，执行下列命令解压并从 [WavMark 固定版本](https://huggingface.co/M4869/WavMark/tree/0ad3c7b74f641bddb61f6b85cdf2de0d93a5bfef) 单独下载基座。
 
 ```powershell
 Expand-Archive -LiteralPath .\A042-时序解码器权重.zip -DestinationPath .\algorithms\group_a042_watermark
