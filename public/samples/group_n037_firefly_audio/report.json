@@ -1,0 +1,159 @@
+{
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "duration_seconds": 3.0,
+  "total_samples": 48000,
+  "changed_samples": 672,
+  "mode": "firefly",
+  "seed": 37032,
+  "stream_index": 0,
+  "population": 10,
+  "generations": 20,
+  "calibration": [
+    "clean",
+    "awgn_20db",
+    "hpf_50hz",
+    "requantize_8bit",
+    "jitter",
+    "echo_50ms"
+  ],
+  "calibration_selection": "stored",
+  "alpha": 0.0001,
+  "selection": "stored",
+  "threshold": "block",
+  "payload_bits": 150,
+  "correct_bits": 150,
+  "snr_db": 81.583123,
+  "ber_percent": 0.0,
+  "nc": 1.0,
+  "bch_success": true,
+  "bch_corrected_bits": 0,
+  "matched_slots": 43,
+  "original_bits": [
+    "000011111110000",
+    "001100000001100",
+    "010001000100010",
+    "100011000110001",
+    "100001000100001",
+    "101100000001101",
+    "100100000001001",
+    "010011111110010",
+    "001100000001100",
+    "000011111110000"
+  ],
+  "recovered_bits": [
+    "000011111110000",
+    "001100000001100",
+    "010001000100010",
+    "100011000110001",
+    "100001000100001",
+    "101100000001101",
+    "100100000001001",
+    "010011111110010",
+    "001100000001100",
+    "000011111110000"
+  ],
+  "optimization_history": [
+    {
+      "generation": 1,
+      "alpha": 0.008392772663968758,
+      "fitness": 0.009279660747798098
+    },
+    {
+      "generation": 2,
+      "alpha": 0.007686571532119251,
+      "fitness": 0.009118164152191235
+    },
+    {
+      "generation": 3,
+      "alpha": 0.002542290854739366,
+      "fitness": 0.007479623369515081
+    },
+    {
+      "generation": 4,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 5,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 6,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 7,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 8,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 9,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 10,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 11,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 12,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 13,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 14,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 15,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 16,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 17,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 18,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 19,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    },
+    {
+      "generation": 20,
+      "alpha": 0.0001,
+      "fitness": 0.004902974229627231
+    }
+  ],
+  "note": "指标来自对输出 WAV 的无攻击回读。提取存在假阳性，不能据此证明版权归属。"
+}
