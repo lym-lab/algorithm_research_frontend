@@ -1,0 +1,25 @@
+{
+  "method_id": "audio_watermark_lerqim",
+  "algorithm": "improved",
+  "parameters": {
+    "frame_length": 512,
+    "dwt_levels": 4,
+    "delta": 0.2,
+    "log_ratio_step": 0.45
+  },
+  "input": {
+    "filename": "input.wav",
+    "sample_rate": 16000,
+    "duration_seconds": 11,
+    "samples": 176000
+  },
+  "metrics": {
+    "snr_db": 30.2186,
+    "psnr_db": 45.0596
+  },
+  "extraction": {
+    "valid": true,
+    "reason": "CRC-16 通过",
+    "text": "JFK-2026"
+  }
+}

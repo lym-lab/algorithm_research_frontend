@@ -1,0 +1,21 @@
+{
+  "name": "audio-watermark-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DWT + DTMT + MLNCML audio watermarking reproduction with scale-invariant LER-QIM improvement",
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node cli.mjs verify",
+    "demo": "node cli.mjs demo",
+    "experiment": "node cli.mjs experiment",
+    "embed": "node cli.mjs embed",
+    "extract": "node cli.mjs extract",
+    "test": "node cli.mjs verify",
+    "large-validation": "node large-validation.mjs",
+    "ci": "node cli.mjs verify"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

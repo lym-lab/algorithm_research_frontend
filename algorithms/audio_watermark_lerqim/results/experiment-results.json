@@ -1,0 +1,1887 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-20T14:42:03.270Z",
+    "paper": "Yamni et al., Efficient watermarking algorithm for digital audio/speech signal, Digital Signal Processing 120 (2022) 103251",
+    "note": "公开资料可确认 DWT + DTMT + MLNCML + 能量量化；闭源参数表按等价可复现实现设置。",
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "attacks": [
+      {
+        "name": "none",
+        "label": "无攻击",
+        "category": "reference"
+      },
+      {
+        "name": "gain_0_5",
+        "label": "音量缩放 ×0.5",
+        "category": "gain"
+      },
+      {
+        "name": "gain_0_7",
+        "label": "音量缩放 ×0.7",
+        "category": "gain"
+      },
+      {
+        "name": "gain_0_85",
+        "label": "音量缩放 ×0.85",
+        "category": "gain"
+      },
+      {
+        "name": "gain_1_15",
+        "label": "音量缩放 ×1.15",
+        "category": "gain"
+      },
+      {
+        "name": "gain_1_3",
+        "label": "音量缩放 ×1.3",
+        "category": "gain"
+      },
+      {
+        "name": "gain_1_6",
+        "label": "音量缩放 ×1.6",
+        "category": "gain"
+      },
+      {
+        "name": "awgn_30",
+        "label": "高斯噪声 30 dB",
+        "category": "noise"
+      },
+      {
+        "name": "awgn_20",
+        "label": "高斯噪声 20 dB",
+        "category": "noise"
+      },
+      {
+        "name": "awgn_15",
+        "label": "高斯噪声 15 dB",
+        "category": "noise"
+      },
+      {
+        "name": "quantize_8bit",
+        "label": "8 bit 重量化",
+        "category": "quantization"
+      },
+      {
+        "name": "resample_half",
+        "label": "降采样 0.5× 再还原",
+        "category": "resample"
+      },
+      {
+        "name": "lowpass_4000",
+        "label": "低通 4 kHz",
+        "category": "filter"
+      },
+      {
+        "name": "lowpass_2000",
+        "label": "低通 2 kHz",
+        "category": "filter"
+      },
+      {
+        "name": "platform_proxy",
+        "label": "平台二次压缩代理",
+        "category": "composite"
+      },
+      {
+        "name": "crop_32",
+        "label": "裁剪开头 32 样本",
+        "category": "desync"
+      },
+      {
+        "name": "crop_64",
+        "label": "裁剪开头 64 样本",
+        "category": "desync"
+      }
+    ],
+    "options": {
+      "baseline": {
+        "algorithm": "baseline",
+        "frameLength": 512,
+        "levels": 4,
+        "delta": 0.2,
+        "logRatioStep": 0.45
+      },
+      "improved": {
+        "algorithm": "improved",
+        "frameLength": 512,
+        "levels": 4,
+        "delta": 0.2,
+        "logRatioStep": 0.45
+      }
+    },
+    "clips": [
+      {
+        "id": "real_speech_jfk",
+        "name": "真实语音：JFK 演讲片段",
+        "type": "speech",
+        "source": "real",
+        "attribution": "whisper.cpp/samples/jfk.wav",
+        "sampleRate": 16000,
+        "samples": 176000,
+        "duration": 11
+      },
+      {
+        "id": "real_whistle",
+        "name": "真实器乐/汽笛：Steam Train Whistle",
+        "type": "instrument",
+        "source": "real",
+        "attribution": "torchaudio tutorial-assets/steam-train-whistle-daniel_simon.wav",
+        "sampleRate": 44100,
+        "samples": 109368,
+        "duration": 2.48
+      },
+      {
+        "id": "synth_speech",
+        "name": "合成语音（谐波+共振峰）",
+        "type": "speech",
+        "source": "synthetic",
+        "attribution": "项目内生成",
+        "sampleRate": 16000,
+        "samples": 192000,
+        "duration": 12
+      },
+      {
+        "id": "synth_music",
+        "name": "合成音乐（和弦+打击）",
+        "type": "music",
+        "source": "synthetic",
+        "attribution": "项目内生成",
+        "sampleRate": 16000,
+        "samples": 192000,
+        "duration": 12
+      }
+    ]
+  },
+  "embeddingByClip": {
+    "real_speech_jfk": {
+      "baseline": {
+        "snrDb": {
+          "mean": 32.73396405437927,
+          "std": 0.16923927064517055,
+          "min": 32.538789123078274,
+          "max": 32.84003623406429,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 47.59876731500225,
+          "std": 0.15532186418633048,
+          "min": 47.420474030556505,
+          "max": 47.704751713473485,
+          "n": 3
+        },
+        "frameCount": 343,
+        "duration": 11,
+        "capacityBps": 31.181818181818183
+      },
+      "improved": {
+        "snrDb": {
+          "mean": 31.167908071756454,
+          "std": 0.03477227161675211,
+          "min": 31.128876728659222,
+          "max": 31.195580125187302,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 45.98800682954595,
+          "std": 0.03477227161675069,
+          "min": 45.948975486448724,
+          "max": 46.0156788829768,
+          "n": 3
+        },
+        "frameCount": 343,
+        "duration": 11,
+        "capacityBps": 31.181818181818183
+      }
+    },
+    "real_whistle": {
+      "baseline": {
+        "snrDb": {
+          "mean": 35.22280467232366,
+          "std": 0.2480219043368067,
+          "min": 35.04782870048645,
+          "max": 35.50664036510582,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 47.89484298915153,
+          "std": 0.23218577032808566,
+          "min": 47.686118839922514,
+          "max": 48.14493050454188,
+          "n": 3
+        },
+        "frameCount": 213,
+        "duration": 2.48,
+        "capacityBps": 85.88709677419355
+      },
+      "improved": {
+        "snrDb": {
+          "mean": 22.92163884613301,
+          "std": 0.3706338819374631,
+          "min": 22.539207715540655,
+          "max": 23.279225374056153,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 35.5179518934463,
+          "std": 0.370633881937463,
+          "min": 35.13552076285394,
+          "max": 35.87553842136944,
+          "n": 3
+        },
+        "frameCount": 213,
+        "duration": 2.48,
+        "capacityBps": 85.88709677419355
+      }
+    },
+    "synth_speech": {
+      "baseline": {
+        "snrDb": {
+          "mean": 33.90389000829125,
+          "std": 0.04433859387611975,
+          "min": 33.86695088717988,
+          "max": 33.953060332771486,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 48.04124536846734,
+          "std": 0.04433859387611877,
+          "min": 48.00430624735597,
+          "max": 48.09041569294757,
+          "n": 3
+        },
+        "frameCount": 375,
+        "duration": 12,
+        "capacityBps": 31.25
+      },
+      "improved": {
+        "snrDb": {
+          "mean": 24.038058878669077,
+          "std": 0.3451120625582,
+          "min": 23.639642198388543,
+          "max": 24.244369850635252,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 38.262353613877,
+          "std": 0.3392488071805767,
+          "min": 37.874317477165945,
+          "max": 38.50285523446567,
+          "n": 3
+        },
+        "frameCount": 375,
+        "duration": 12,
+        "capacityBps": 31.25
+      }
+    },
+    "synth_music": {
+      "baseline": {
+        "snrDb": {
+          "mean": 30.069043181523522,
+          "std": 0.1488911650656817,
+          "min": 29.950677319981885,
+          "max": 30.236210931369733,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 48.09231489247862,
+          "std": 0.14181445825040498,
+          "min": 47.98616644662339,
+          "max": 48.25337393448163,
+          "n": 3
+        },
+        "frameCount": 375,
+        "duration": 12,
+        "capacityBps": 31.25
+      },
+      "improved": {
+        "snrDb": {
+          "mean": 26.333480704105583,
+          "std": 0.4768189349192468,
+          "min": 25.824918122210846,
+          "max": 26.770462219245328,
+          "n": 3
+        },
+        "psnrDb": {
+          "mean": 44.353831916451504,
+          "std": 0.4793704476556983,
+          "min": 43.84208112532275,
+          "max": 44.79240753620826,
+          "n": 3
+        },
+        "frameCount": 375,
+        "duration": 12,
+        "capacityBps": 31.25
+      }
+    }
+  },
+  "robustness": {
+    "none": {
+      "label": "无攻击",
+      "category": "reference",
+      "baseline": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 0,
+      "ties": 12,
+      "pairs": 12
+    },
+    "gain_0_5": {
+      "label": "音量缩放 ×0.5",
+      "category": "gain",
+      "baseline": {
+        "mean": 0.4993792779351849,
+        "std": 0.027839454237291745,
+        "min": 0.456,
+        "max": 0.5481049562682215,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "gain_0_7": {
+      "label": "音量缩放 ×0.7",
+      "category": "gain",
+      "baseline": {
+        "mean": 0.497832655798738,
+        "std": 0.01942719985965607,
+        "min": 0.47417840375586856,
+        "max": 0.5335276967930029,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "gain_0_85": {
+      "label": "音量缩放 ×0.85",
+      "category": "gain",
+      "baseline": {
+        "mean": 0.5154088978314332,
+        "std": 0.057751506101125394,
+        "min": 0.4198250728862974,
+        "max": 0.5866666666666667,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "gain_1_15": {
+      "label": "音量缩放 ×1.15",
+      "category": "gain",
+      "baseline": {
+        "mean": 0.5154088978314332,
+        "std": 0.057751506101125394,
+        "min": 0.4198250728862974,
+        "max": 0.5866666666666667,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "gain_1_3": {
+      "label": "音量缩放 ×1.3",
+      "category": "gain",
+      "baseline": {
+        "mean": 0.497832655798738,
+        "std": 0.01942719985965607,
+        "min": 0.47417840375586856,
+        "max": 0.5335276967930029,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "gain_1_6": {
+      "label": "音量缩放 ×1.6",
+      "category": "gain",
+      "baseline": {
+        "mean": 0.488330043754591,
+        "std": 0.023823883376673984,
+        "min": 0.43466666666666665,
+        "max": 0.5258215962441315,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "awgn_30": {
+      "label": "高斯噪声 30 dB",
+      "category": "noise",
+      "baseline": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.012737422266022438,
+        "std": 0.014918881811005017,
+        "min": 0,
+        "max": 0.03755868544600939,
+        "n": 12
+      },
+      "improvedWins": 0,
+      "ties": 6,
+      "pairs": 12
+    },
+    "awgn_20": {
+      "label": "高斯噪声 20 dB",
+      "category": "noise",
+      "baseline": {
+        "mean": 0.025040136510674018,
+        "std": 0.021406703394717855,
+        "min": 0,
+        "max": 0.052478134110787174,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.06970831793481981,
+        "std": 0.06715734588244426,
+        "min": 0.0026666666666666666,
+        "max": 0.17201166180758018,
+        "n": 12
+      },
+      "improvedWins": 0,
+      "ties": 0,
+      "pairs": 12
+    },
+    "awgn_15": {
+      "label": "高斯噪声 15 dB",
+      "category": "noise",
+      "baseline": {
+        "mean": 0.16273250386673785,
+        "std": 0.11590258633602828,
+        "min": 0.010666666666666666,
+        "max": 0.30903790087463556,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.11635317574380523,
+        "std": 0.08996152935240702,
+        "min": 0.018666666666666668,
+        "max": 0.27405247813411077,
+        "n": 12
+      },
+      "improvedWins": 9,
+      "ties": 0,
+      "pairs": 12
+    },
+    "quantize_8bit": {
+      "label": "8 bit 重量化",
+      "category": "quantization",
+      "baseline": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.011629869922482742,
+        "std": 0.01796079746151662,
+        "min": 0,
+        "max": 0.046948356807511735,
+        "n": 12
+      },
+      "improvedWins": 0,
+      "ties": 6,
+      "pairs": 12
+    },
+    "resample_half": {
+      "label": "降采样 0.5× 再还原",
+      "category": "resample",
+      "baseline": {
+        "mean": 0.04164625850340136,
+        "std": 0.05517911011568181,
+        "min": 0,
+        "max": 0.13119533527696792,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.0031111111111111114,
+        "std": 0.005666369570346088,
+        "min": 0,
+        "max": 0.013333333333333334,
+        "n": 12
+      },
+      "improvedWins": 6,
+      "ties": 6,
+      "pairs": 12
+    },
+    "lowpass_4000": {
+      "label": "低通 4 kHz",
+      "category": "filter",
+      "baseline": {
+        "mean": 0.17290819748422506,
+        "std": 0.2711843117795787,
+        "min": 0,
+        "max": 0.6244131455399061,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "improvedWins": 6,
+      "ties": 6,
+      "pairs": 12
+    },
+    "lowpass_2000": {
+      "label": "低通 2 kHz",
+      "category": "filter",
+      "baseline": {
+        "mean": 0.2696368870821299,
+        "std": 0.1131694668222408,
+        "min": 0.11733333333333333,
+        "max": 0.4272300469483568,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.003887269193391642,
+        "std": 0.007068866421379104,
+        "min": 0,
+        "max": 0.01749271137026239,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "platform_proxy": {
+      "label": "平台二次压缩代理",
+      "category": "composite",
+      "baseline": {
+        "mean": 0.45978719482427444,
+        "std": 0.10041604675829395,
+        "min": 0.3236151603498542,
+        "max": 0.5706666666666667,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.017659991696209,
+        "std": 0.018184156484209756,
+        "min": 0,
+        "max": 0.051643192488262914,
+        "n": 12
+      },
+      "improvedWins": 12,
+      "ties": 0,
+      "pairs": 12
+    },
+    "crop_32": {
+      "label": "裁剪开头 32 样本",
+      "category": "desync",
+      "baseline": {
+        "mean": 0.33457993587045215,
+        "std": 0.07528167501002356,
+        "min": 0.23615160349854228,
+        "max": 0.44919786096256686,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.5104902640282989,
+        "std": 0.03492521206278454,
+        "min": 0.46647230320699706,
+        "max": 0.568075117370892,
+        "n": 12
+      },
+      "improvedWins": 0,
+      "ties": 0,
+      "pairs": 12
+    },
+    "crop_64": {
+      "label": "裁剪开头 64 样本",
+      "category": "desync",
+      "baseline": {
+        "mean": 0.3899158376843817,
+        "std": 0.07527843737613218,
+        "min": 0.27113702623906705,
+        "max": 0.4625668449197861,
+        "n": 12
+      },
+      "improved": {
+        "mean": 0.48244549328785835,
+        "std": 0.028470960919309573,
+        "min": 0.43315508021390375,
+        "max": 0.5267379679144385,
+        "n": 12
+      },
+      "improvedWins": 1,
+      "ties": 0,
+      "pairs": 12
+    }
+  },
+  "gainCurve": [
+    {
+      "gain": 0.5,
+      "baseline": 0.4993792779351849,
+      "improved": 0,
+      "baselineStd": 0.027839454237291745,
+      "improvedStd": 0
+    },
+    {
+      "gain": 0.7,
+      "baseline": 0.497832655798738,
+      "improved": 0,
+      "baselineStd": 0.01942719985965607,
+      "improvedStd": 0
+    },
+    {
+      "gain": 0.85,
+      "baseline": 0.5154088978314332,
+      "improved": 0,
+      "baselineStd": 0.057751506101125394,
+      "improvedStd": 0
+    },
+    {
+      "gain": 1,
+      "baseline": 0,
+      "improved": 0,
+      "baselineStd": 0,
+      "improvedStd": 0
+    },
+    {
+      "gain": 1.15,
+      "baseline": 0.5154088978314332,
+      "improved": 0,
+      "baselineStd": 0.057751506101125394,
+      "improvedStd": 0
+    },
+    {
+      "gain": 1.3,
+      "baseline": 0.497832655798738,
+      "improved": 0,
+      "baselineStd": 0.01942719985965607,
+      "improvedStd": 0
+    },
+    {
+      "gain": 1.6,
+      "baseline": 0.488330043754591,
+      "improved": 0,
+      "baselineStd": 0.023823883376673984,
+      "improvedStd": 0
+    }
+  ],
+  "ablationSummary": {
+    "baseline_gain_0_7": {
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": {
+        "mean": 0.497832655798738,
+        "std": 0.01942719985965607,
+        "min": 0.47417840375586856,
+        "max": 0.5335276967930029,
+        "n": 12
+      },
+      "berRestored": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      }
+    },
+    "baseline_gain_1_3": {
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": {
+        "mean": 0.497832655798738,
+        "std": 0.01942719985965607,
+        "min": 0.47417840375586856,
+        "max": 0.5335276967930029,
+        "n": 12
+      },
+      "berRestored": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      }
+    },
+    "improved_gain_0_7": {
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "berRestored": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      }
+    },
+    "improved_gain_1_3": {
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      },
+      "berRestored": {
+        "mean": 0,
+        "std": 0,
+        "min": 0,
+        "max": 0,
+        "n": 12
+      }
+    }
+  },
+  "runs": [
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 11,
+      "algorithm": "baseline",
+      "frameCount": 343,
+      "duration": 11,
+      "capacityBps": 31.181818181818183,
+      "snrDb": 32.84003623406429,
+      "psnrDb": 47.67107620097675,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.5481049562682215,
+        "gain_0_7": 0.5189504373177842,
+        "gain_0_85": 0.4198250728862974,
+        "gain_1_15": 0.4198250728862974,
+        "gain_1_3": 0.5189504373177842,
+        "gain_1_6": 0.5102040816326531,
+        "awgn_30": 0,
+        "awgn_20": 0.03498542274052478,
+        "awgn_15": 0.3032069970845481,
+        "quantize_8bit": 0,
+        "resample_half": 0.13119533527696792,
+        "lowpass_4000": 0.06997084548104957,
+        "lowpass_2000": 0.23323615160349853,
+        "platform_proxy": 0.32653061224489793,
+        "crop_32": 0.25072886297376096,
+        "crop_64": 0.27988338192419826
+      }
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 11,
+      "algorithm": "improved",
+      "frameCount": 343,
+      "duration": 11,
+      "capacityBps": 31.181818181818183,
+      "snrDb": 31.179267361422838,
+      "psnrDb": 45.99936611921234,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0.01749271137026239,
+        "awgn_20": 0.16909620991253643,
+        "awgn_15": 0.27405247813411077,
+        "quantize_8bit": 0.0058309037900874635,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.01749271137026239,
+        "platform_proxy": 0.008746355685131196,
+        "crop_32": 0.4839650145772595,
+        "crop_64": 0.4897959183673469
+      }
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 29,
+      "algorithm": "baseline",
+      "frameCount": 343,
+      "duration": 11,
+      "capacityBps": 31.181818181818183,
+      "snrDb": 32.823066805995246,
+      "psnrDb": 47.704751713473485,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.4956268221574344,
+        "gain_0_7": 0.5335276967930029,
+        "gain_0_85": 0.446064139941691,
+        "gain_1_15": 0.446064139941691,
+        "gain_1_3": 0.5335276967930029,
+        "gain_1_6": 0.478134110787172,
+        "awgn_30": 0,
+        "awgn_20": 0.04956268221574344,
+        "awgn_15": 0.30903790087463556,
+        "quantize_8bit": 0,
+        "resample_half": 0.1282798833819242,
+        "lowpass_4000": 0.0728862973760933,
+        "lowpass_2000": 0.23615160349854228,
+        "platform_proxy": 0.3236151603498542,
+        "crop_32": 0.23615160349854228,
+        "crop_64": 0.27113702623906705
+      }
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 29,
+      "algorithm": "improved",
+      "frameCount": 343,
+      "duration": 11,
+      "capacityBps": 31.181818181818183,
+      "snrDb": 31.195580125187302,
+      "psnrDb": 46.0156788829768,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0.014577259475218658,
+        "awgn_20": 0.17201166180758018,
+        "awgn_15": 0.239067055393586,
+        "quantize_8bit": 0.0058309037900874635,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.014577259475218658,
+        "platform_proxy": 0.0029154518950437317,
+        "crop_32": 0.46938775510204084,
+        "crop_64": 0.521865889212828
+      }
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 47,
+      "algorithm": "baseline",
+      "frameCount": 343,
+      "duration": 11,
+      "capacityBps": 31.181818181818183,
+      "snrDb": 32.538789123078274,
+      "psnrDb": 47.420474030556505,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.478134110787172,
+        "gain_0_7": 0.5247813411078717,
+        "gain_0_85": 0.4198250728862974,
+        "gain_1_15": 0.4198250728862974,
+        "gain_1_3": 0.5247813411078717,
+        "gain_1_6": 0.48104956268221577,
+        "awgn_30": 0,
+        "awgn_20": 0.052478134110787174,
+        "awgn_15": 0.2944606413994169,
+        "quantize_8bit": 0,
+        "resample_half": 0.1282798833819242,
+        "lowpass_4000": 0.0728862973760933,
+        "lowpass_2000": 0.23615160349854228,
+        "platform_proxy": 0.32653061224489793,
+        "crop_32": 0.24198250728862974,
+        "crop_64": 0.27113702623906705
+      }
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 47,
+      "algorithm": "improved",
+      "frameCount": 343,
+      "duration": 11,
+      "capacityBps": 31.181818181818183,
+      "snrDb": 31.128876728659222,
+      "psnrDb": 45.948975486448724,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0.01749271137026239,
+        "awgn_20": 0.17201166180758018,
+        "awgn_15": 0.2478134110787172,
+        "quantize_8bit": 0.0058309037900874635,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.014577259475218658,
+        "platform_proxy": 0.008746355685131196,
+        "crop_32": 0.46647230320699706,
+        "crop_64": 0.4868804664723032
+      }
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 11,
+      "algorithm": "baseline",
+      "frameCount": 213,
+      "duration": 2.48,
+      "capacityBps": 85.88709677419355,
+      "snrDb": 35.04782870048645,
+      "psnrDb": 47.686118839922514,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.539906103286385,
+        "gain_0_7": 0.4788732394366197,
+        "gain_0_85": 0.5539906103286385,
+        "gain_1_15": 0.5539906103286385,
+        "gain_1_3": 0.4788732394366197,
+        "gain_1_6": 0.5023474178403756,
+        "awgn_30": 0,
+        "awgn_20": 0.04225352112676056,
+        "awgn_15": 0.2300469483568075,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0.6150234741784038,
+        "lowpass_2000": 0.40375586854460094,
+        "platform_proxy": 0.4084507042253521,
+        "crop_32": 0.3286384976525822,
+        "crop_64": 0.4084507042253521
+      }
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 11,
+      "algorithm": "improved",
+      "frameCount": 213,
+      "duration": 2.48,
+      "capacityBps": 85.88709677419355,
+      "snrDb": 23.279225374056153,
+      "psnrDb": 35.87553842136944,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0.03286384976525822,
+        "awgn_20": 0.07981220657276995,
+        "awgn_15": 0.10328638497652583,
+        "quantize_8bit": 0.04225352112676056,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.046948356807511735,
+        "crop_32": 0.539906103286385,
+        "crop_64": 0.4647887323943662
+      }
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 29,
+      "algorithm": "baseline",
+      "frameCount": 213,
+      "duration": 2.48,
+      "capacityBps": 85.88709677419355,
+      "snrDb": 35.50664036510582,
+      "psnrDb": 48.14493050454188,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.5023474178403756,
+        "gain_0_7": 0.5023474178403756,
+        "gain_0_85": 0.5446009389671361,
+        "gain_1_15": 0.5446009389671361,
+        "gain_1_3": 0.5023474178403756,
+        "gain_1_6": 0.5117370892018779,
+        "awgn_30": 0,
+        "awgn_20": 0.04225352112676056,
+        "awgn_15": 0.2300469483568075,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0.6244131455399061,
+        "lowpass_2000": 0.4084507042253521,
+        "platform_proxy": 0.4131455399061033,
+        "crop_32": 0.3333333333333333,
+        "crop_64": 0.36619718309859156
+      }
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 29,
+      "algorithm": "improved",
+      "frameCount": 213,
+      "duration": 2.48,
+      "capacityBps": 85.88709677419355,
+      "snrDb": 22.539207715540655,
+      "psnrDb": 35.13552076285394,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0.03286384976525822,
+        "awgn_20": 0.07042253521126761,
+        "awgn_15": 0.09859154929577464,
+        "quantize_8bit": 0.046948356807511735,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.051643192488262914,
+        "crop_32": 0.5446009389671361,
+        "crop_64": 0.4694835680751174
+      }
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 47,
+      "algorithm": "baseline",
+      "frameCount": 213,
+      "duration": 2.48,
+      "capacityBps": 85.88709677419355,
+      "snrDb": 35.11394495137873,
+      "psnrDb": 47.85347962299019,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.5164319248826291,
+        "gain_0_7": 0.47417840375586856,
+        "gain_0_85": 0.5446009389671361,
+        "gain_1_15": 0.5446009389671361,
+        "gain_1_3": 0.47417840375586856,
+        "gain_1_6": 0.5258215962441315,
+        "awgn_30": 0,
+        "awgn_20": 0.046948356807511735,
+        "awgn_15": 0.22065727699530516,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0.6197183098591549,
+        "lowpass_2000": 0.4272300469483568,
+        "platform_proxy": 0.41784037558685444,
+        "crop_32": 0.3380281690140845,
+        "crop_64": 0.38967136150234744
+      }
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 47,
+      "algorithm": "improved",
+      "frameCount": 213,
+      "duration": 2.48,
+      "capacityBps": 85.88709677419355,
+      "snrDb": 22.946483448802223,
+      "psnrDb": 35.54279649611551,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0.03755868544600939,
+        "awgn_20": 0.07981220657276995,
+        "awgn_15": 0.1267605633802817,
+        "quantize_8bit": 0.03286384976525822,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.04225352112676056,
+        "crop_32": 0.568075117370892,
+        "crop_64": 0.47417840375586856
+      }
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 11,
+      "algorithm": "baseline",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 33.86695088717988,
+      "psnrDb": 48.00430624735597,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.48533333333333334,
+        "gain_0_7": 0.496,
+        "gain_0_85": 0.512,
+        "gain_1_15": 0.512,
+        "gain_1_3": 0.496,
+        "gain_1_6": 0.4826666666666667,
+        "awgn_30": 0,
+        "awgn_20": 0.008,
+        "awgn_15": 0.112,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.30933333333333335,
+        "platform_proxy": 0.528,
+        "crop_32": 0.4358288770053476,
+        "crop_64": 0.446524064171123
+      }
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 11,
+      "algorithm": "improved",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 23.639642198388543,
+      "psnrDb": 37.874317477165945,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0,
+        "awgn_20": 0.02666666666666667,
+        "awgn_15": 0.08533333333333333,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.008,
+        "crop_32": 0.5187165775401069,
+        "crop_64": 0.4572192513368984
+      }
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 29,
+      "algorithm": "baseline",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 33.891658804922365,
+      "psnrDb": 48.02901416509846,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.4613333333333333,
+        "gain_0_7": 0.49333333333333335,
+        "gain_0_85": 0.5146666666666667,
+        "gain_1_15": 0.5146666666666667,
+        "gain_1_3": 0.49333333333333335,
+        "gain_1_6": 0.48533333333333334,
+        "awgn_30": 0,
+        "awgn_20": 0.013333333333333334,
+        "awgn_15": 0.10666666666666667,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.31466666666666665,
+        "platform_proxy": 0.544,
+        "crop_32": 0.446524064171123,
+        "crop_64": 0.44385026737967914
+      }
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 29,
+      "algorithm": "improved",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 24.230164586983435,
+      "psnrDb": 38.50285523446567,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0,
+        "awgn_20": 0.029333333333333333,
+        "awgn_15": 0.07733333333333334,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0,
+        "crop_32": 0.5401069518716578,
+        "crop_64": 0.4625668449197861
+      }
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 47,
+      "algorithm": "baseline",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 33.953060332771486,
+      "psnrDb": 48.09041569294757,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.49333333333333335,
+        "gain_0_7": 0.496,
+        "gain_0_85": 0.5093333333333333,
+        "gain_1_15": 0.5093333333333333,
+        "gain_1_3": 0.496,
+        "gain_1_6": 0.49866666666666665,
+        "awgn_30": 0,
+        "awgn_20": 0.010666666666666666,
+        "awgn_15": 0.112,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.31466666666666665,
+        "platform_proxy": 0.544,
+        "crop_32": 0.44919786096256686,
+        "crop_64": 0.4411764705882353
+      }
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 47,
+      "algorithm": "improved",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 24.244369850635252,
+      "psnrDb": 38.4098881299994,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0,
+        "awgn_20": 0.029333333333333333,
+        "awgn_15": 0.08266666666666667,
+        "quantize_8bit": 0,
+        "resample_half": 0,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.005333333333333333,
+        "crop_32": 0.5374331550802139,
+        "crop_64": 0.43315508021390375
+      }
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 11,
+      "algorithm": "baseline",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 30.236210931369733,
+      "psnrDb": 48.25337393448163,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.512,
+        "gain_0_7": 0.47733333333333333,
+        "gain_0_85": 0.5866666666666667,
+        "gain_1_15": 0.5866666666666667,
+        "gain_1_3": 0.47733333333333333,
+        "gain_1_6": 0.48,
+        "awgn_30": 0,
+        "awgn_20": 0,
+        "awgn_15": 0.010666666666666666,
+        "quantize_8bit": 0,
+        "resample_half": 0.037333333333333336,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.11733333333333333,
+        "platform_proxy": 0.5706666666666667,
+        "crop_32": 0.3048128342245989,
+        "crop_64": 0.45454545454545453
+      }
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 11,
+      "algorithm": "improved",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 26.40506177086057,
+      "psnrDb": 44.427007087823505,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0,
+        "awgn_20": 0.0026666666666666666,
+        "awgn_15": 0.021333333333333333,
+        "quantize_8bit": 0,
+        "resample_half": 0.013333333333333334,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.013333333333333334,
+        "crop_32": 0.4839572192513369,
+        "crop_64": 0.5267379679144385
+      }
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 29,
+      "algorithm": "baseline",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 30.02024129321894,
+      "psnrDb": 48.03740429633084,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.456,
+        "gain_0_7": 0.49866666666666665,
+        "gain_0_85": 0.5626666666666666,
+        "gain_1_15": 0.5626666666666666,
+        "gain_1_3": 0.49866666666666665,
+        "gain_1_6": 0.4693333333333333,
+        "awgn_30": 0,
+        "awgn_20": 0,
+        "awgn_15": 0.010666666666666666,
+        "quantize_8bit": 0,
+        "resample_half": 0.037333333333333336,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.11733333333333333,
+        "platform_proxy": 0.5653333333333334,
+        "crop_32": 0.3235294117647059,
+        "crop_64": 0.44385026737967914
+      }
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 29,
+      "algorithm": "improved",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 26.770462219245328,
+      "psnrDb": 44.79240753620826,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0,
+        "awgn_20": 0.0026666666666666666,
+        "awgn_15": 0.021333333333333333,
+        "quantize_8bit": 0,
+        "resample_half": 0.010666666666666666,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.010666666666666666,
+        "crop_32": 0.47593582887700536,
+        "crop_64": 0.5187165775401069
+      }
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 47,
+      "algorithm": "baseline",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 29.950677319981885,
+      "psnrDb": 47.98616644662339,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0.504,
+        "gain_0_7": 0.48,
+        "gain_0_85": 0.5706666666666667,
+        "gain_1_15": 0.5706666666666667,
+        "gain_1_3": 0.48,
+        "gain_1_6": 0.43466666666666665,
+        "awgn_30": 0,
+        "awgn_20": 0,
+        "awgn_15": 0.013333333333333334,
+        "quantize_8bit": 0,
+        "resample_half": 0.037333333333333336,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0.11733333333333333,
+        "platform_proxy": 0.5493333333333333,
+        "crop_32": 0.32620320855614976,
+        "crop_64": 0.4625668449197861
+      }
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 47,
+      "algorithm": "improved",
+      "frameCount": 375,
+      "duration": 12,
+      "capacityBps": 31.25,
+      "snrDb": 25.824918122210846,
+      "psnrDb": 43.84208112532275,
+      "ber": {
+        "none": 0,
+        "gain_0_5": 0,
+        "gain_0_7": 0,
+        "gain_0_85": 0,
+        "gain_1_15": 0,
+        "gain_1_3": 0,
+        "gain_1_6": 0,
+        "awgn_30": 0,
+        "awgn_20": 0.0026666666666666666,
+        "awgn_15": 0.018666666666666668,
+        "quantize_8bit": 0,
+        "resample_half": 0.013333333333333334,
+        "lowpass_4000": 0,
+        "lowpass_2000": 0,
+        "platform_proxy": 0.013333333333333334,
+        "crop_32": 0.49732620320855614,
+        "crop_64": 0.4839572192513369
+      }
+    }
+  ],
+  "ablation": [
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.5189504373177842,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.5189504373177842,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.5335276967930029,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.5335276967930029,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.5247813411078717,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.5247813411078717,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_speech_jfk",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.4788732394366197,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.4788732394366197,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.5023474178403756,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.5023474178403756,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.47417840375586856,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.47417840375586856,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "real_whistle",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.496,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.496,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.49333333333333335,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.49333333333333335,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.496,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.496,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_speech",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.47733333333333333,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 11,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.47733333333333333,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 11,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.49866666666666665,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 29,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.49866666666666665,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 29,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 0.7,
+      "berDirect": 0.48,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 47,
+      "algorithm": "baseline",
+      "gain": 1.3,
+      "berDirect": 0.48,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 0.7,
+      "berDirect": 0,
+      "berRestored": 0
+    },
+    {
+      "clipId": "synth_music",
+      "seed": 47,
+      "algorithm": "improved",
+      "gain": 1.3,
+      "berDirect": 0,
+      "berRestored": 0
+    }
+  ]
+}
