@@ -15,7 +15,9 @@ python algorithms/group_a088_easy/server.py --assets /absolute/path/to/a088-asse
 
 要求 Python 3.11–3.12。CPU 版本不需要 CUDA。使用 CUDA 时需安装与机器驱动匹配的 PyTorch，并将 `--device` 改为 `cuda`；本次平台适配以 Windows CPU 为实测环境，不宣称已经对所有 CUDA 环境验证。
 
-资产必须在仓库外，包含：`encoder.bin`、`decoder.bin`、`D2000.pt`、`pool.pt`；`two` 还需要 `A20000.pt`、`emotion2vec_base.pt`、`emotion-config.yaml`。所有内容受 `weights-manifest.json` 的 SHA256 检查。FACodec 和 emotion2vec 上游链接及许可证见 [第三方说明](THIRD_PARTY.md)。本组微调权重尚未公开托管，请向组员获取匹配摘要的独立权重包；**只克隆代码而没有权重不能完成模型推理**，服务不会静默换成其他模型。
+资产必须在仓库外，包含：`encoder.bin`、`decoder.bin`、`D2000.pt`、`pool.pt`；`two` 还需要 `A20000.pt`、`emotion2vec_base.pt`、`emotion-config.yaml`。所有内容受 `weights-manifest.json` 的 SHA256 检查。FACodec 和 emotion2vec 上游链接及许可证见 [第三方说明](THIRD_PARTY.md)。
+
+完整包为 `EASY-A088-weights-v1.zip`，约1.37GB：[百度网盘](https://pan.baidu.com/s/1aykhwXvDG0n7MWvTmM1-Zw)，提取码 `cnam`。ZIP SHA256：`d45c83cffceadb4a510f768b3586784cee9b5d77686d24f89fb6987c3f390d5b`。解压后将 `--assets` 指向直接含7个文件的 `a088-assets/`。**只克隆代码而没有权重不能完成模型推理**，服务不会静默换成其他模型。包内不含训练数据、原生生成器或韵律再生模型。
 
 服务默认 `http://127.0.0.1:8765`，`GET /health` 检查加载状态，`POST /process` 进行实际推理。上传 WAV，字段 `audio`；`method_id=group_a088_easy`；`parameters` 是 JSON 字符串，如 `{"variant":"two","seed":2025}`。成功返回匿名 WAV 及参数报告两个 artifact URL。前端与后端必须同时启动。
 

@@ -10,9 +10,9 @@
 | 成员2 | 周塬森，1120240602，GitHub：yuansenzhou123，负责自主改进与本次接入 |
 | 方法ID | group_a088_easy |
 | 本组Fork | https://github.com/yuansenzhou123/algorithm_research_frontend |
-| 提交分支 | group_a088_submission |
+| 提交分支 | [group_a088_submission](https://github.com/yuansenzhou123/algorithm_research_frontend/tree/group_a088_submission) |
 
-本组研究在保留语音内容和情绪的同时改变说话人身份。工作包括按EASY论文思路的独立实现，以及基于预训练FACodec的残差过滤、残差预测和特征再生。当前平台运行两种自主改版：来源残差直通与双供体加噪，不将其称为原论文等规模复现。
+本组研究在保留语音内容和情绪的同时改变说话人身份。工作包括按EASY论文思路的独立实现，以及基于预训练FACodec的残差过滤、残差预测和特征再生。当前平台运行两种自主改版：来源残差直通与双供体加噪
 
 ## 2. 论文与代码来源
 
@@ -49,26 +49,56 @@
 
 前端要求Node.js 22+，后端以Python 3.12、PyTorch 2.7.1 CPU环境进行本次实际验证。依赖见 [requirements.txt](algorithms/group_a088_easy/requirements.txt)。历史训练使用过单张V100及RTX3090，本次平台接入不需要开云GPU。
 
-权重放在仓库外：公开预训练来源、本组权重的获取条件、文件名及校验方式见 [算法运行说明](algorithms/group_a088_easy/README.md)。本组训练权重尚未提供公共托管地址，需向组员获取独立资产包；只克隆前端而缺少资产不能执行模型。权重不夹带在课程成果仓库。
+### 权重下载与校验
+
+- 文件：`EASY-A088-weights-v1.zip`，约1.37GB。
+- [百度网盘下载](https://pan.baidu.com/s/1aykhwXvDG0n7MWvTmM1-Zw)，提取码：`cnam`。
+- ZIP的SHA256：`d45c83cffceadb4a510f768b3586784cee9b5d77686d24f89fb6987c3f390d5b`。
+
+将压缩包解压到仓库之外，例如 `D:/models/`，得到 `D:/models/a088-assets/`。该目录直接包含以下7个文件，不要将 `--assets` 指向ZIP或它的上一级目录：
+
+| 文件 | 用途 |
+| --- | --- |
+| encoder.bin | FACodec编码器 |
+| decoder.bin | FACodec解码器 |
+| D2000.pt | 来源残差直通检查点，含门控与解码微调 |
+| pool.pt | 伪说话人采样音色池 |
+| A20000.pt | 双供体加噪所用残差预测模型 |
+| emotion2vec_base.pt | 残差预测的冻结情绪教师 |
+| emotion-config.yaml | 情绪教师配套结构配置 |
+
+包内附使用说明、逐文件校验值及独立校验脚本；本地原包已逐项解压读取并验证SHA256。下载者仍应校验网盘取得的文件，网盘副本未在本次文档更新中重新完整下载。上述包覆盖当前接口两种方法，不含训练语料、IEMOCAP音频、原生EASY生成器或韵律再生检查点。模型原始来源与许可见 [第三方说明](algorithms/group_a088_easy/THIRD_PARTY.md)。
+
+Windows校验压缩包可运行 `Get-FileHash D:/Downloads/EASY-A088-weights-v1.zip -Algorithm SHA256`。解压后按下一节执行逐文件校验。权重在网盘单独分发，不提交进课程Git仓库。
 
 ## 6. 启动与第一次处理
 
-仓库根目录依次执行：
+先取得本组提交分支：
+
+```bash
+git clone --branch group_a088_submission https://github.com/yuansenzhou123/algorithm_research_frontend.git
+cd algorithm_research_frontend
+```
+
+下载并解压权重后，Windows PowerShell在仓库根目录依次执行（以下以权重解压到 `D:/models/a088-assets` 为例）：
 
 ```bash
 python -m venv .venv
-# 激活后端虚拟环境后：
-python -m pip install -r algorithms/group_a088_easy/requirements.txt
-python algorithms/group_a088_easy/check_assets.py --assets /absolute/path/to/a088-assets
-python algorithms/group_a088_easy/server.py --assets /absolute/path/to/a088-assets --output-dir /absolute/path/to/a088-results --device cpu
+.\.venv\Scripts\python.exe -m pip install -r algorithms/group_a088_easy/requirements.txt
+.\.venv\Scripts\python.exe algorithms/group_a088_easy/check_assets.py --assets D:/models/a088-assets
+.\.venv\Scripts\python.exe algorithms/group_a088_easy/server.py --assets D:/models/a088-assets --output-dir D:/models/a088-results --device cpu
 ```
+
+文件校验应对7个文件输出 `OK`。Linux使用 `.venv/bin/python` 代替 `.\.venv\Scripts\python.exe`，并将资产和结果目录换为实际Linux路径。详细说明见 [算法运行说明](algorithms/group_a088_easy/README.md)。
 
 新开终端，在仓库根目录执行：
 
 ```bash
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
+
+Linux可直接使用 `npm install` 和 `npm run dev`。Windows若系统npm缓存目录不可写，可改为 `npm.cmd install --cache .npm-cache`。
 
 打开终端显示的本机页面，进入“EASY语音匿名化复现与改进”，或访问 `#/methods/group_a088_easy`。选择样例“用样例试一试”，保持 `variant=two, seed=2025` 后开始处理；也可以上传自己的短WAV。结果区可播放匿名音频、下载WAV及处理记录。服务默认 `http://127.0.0.1:8765/process`，不是公网常驻接口。
 
@@ -85,7 +115,7 @@ npm run dev
 
 观察内容是否清楚、音色是否改变及是否有合成失真。样例不是整个数据集成绩；服务用输入采样SHA256作键，与历史语句ID采样不同。实际输出与耗时证据见 [样例运行记录](public/samples/group_a088_easy/sample-results.json)。
 
-完整开发集历史结果：来源残差直通 WER 2.29%、UAR 63.08%、S-ECAPA EER 12.06%；双供体加噪分别2.58%、56.51%、22.06%。带标签辅助的音色情绪偏移诊断分别2.58%、60.01%、23.06%。S-ECAPA是独立小规模重训，不等于论文正式EER。完整口径、统计区间和局限见报告。
+完整开发集历史结果：来源残差直通 WER 2.29%、UAR 63.08%、S-ECAPA EER 12.06%；双供体加噪分别2.58%、56.51%、22.06%。带标签辅助的音色情绪偏移诊断分别2.58%、60.01%、23.06%。
 
 ## 8. 验证与限制
 
@@ -105,4 +135,4 @@ npm run dev
 - [公开样例授权](public/samples/group_a088_easy/ATTRIBUTION.md)
 - [原生训练的历史说明](algorithms/group_a088_easy/native_easy/REPRODUCE.md)
 
-成果PR按仓库要求保持打开供反馈，后续更新同一分支，不自行合并或关闭。
+成
