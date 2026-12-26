@@ -1,0 +1,30 @@
+{
+  "encoder.bin": {
+    "sha256": "c8fa7b8d79ccd915e6c3b19cd3c9d5f4cba3fbeb794a2e598d7e31db8efee47e",
+    "bytes": 16918629
+  },
+  "decoder.bin": {
+    "sha256": "4b8f2c9a691385c1a61542585116f52263a029758dcb4a3a955ff2c190afd536",
+    "bytes": 397810979
+  },
+  "D2000.pt": {
+    "sha256": "a2a161a1fcd5f048b4533d27171627aca445d399c74fc737023ea4f38204cf86",
+    "bytes": 5777129
+  },
+  "A20000.pt": {
+    "sha256": "87f2d94b33b74c5e2926859e546438338378cc57b7cb27f81efd5e1ef0f2529a",
+    "bytes": 56004473
+  },
+  "pool.pt": {
+    "sha256": "b21ee5c4f3e78d481ae44ca70af0981ee531a82536a2605c603fa96222afa38b",
+    "bytes": 186524
+  },
+  "emotion2vec_base.pt": {
+    "sha256": "4f14ddf7ba394bcafdd4bff6ae0f24ab2e4134260d4dd42c58ea791a201b02dd",
+    "bytes": 1125606009
+  },
+  "emotion-config.yaml": {
+    "sha256": "844e4728d4ca9ab355a2f77b905c7a2e74fe21ed3294444e88d1e52fd874f4ef",
+    "bytes": 3028
+  }
+}

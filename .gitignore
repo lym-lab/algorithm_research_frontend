@@ -13,3 +13,9 @@ models/
 *.pt
 *.pth
 *.safetensors
+.npm-cache/
+__pycache__/
+*.pyc
+.venv/
+private_assets/
+service-results/

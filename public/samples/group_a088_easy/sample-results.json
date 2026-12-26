@@ -1,0 +1,43 @@
+{
+  "d2000": {
+    "method_id": "group_a088_easy",
+    "variant": "d2000",
+    "seed": 2025,
+    "sampling_key": "46509b2aec0820d7b63ebb3194c1cb0f3e4812d1232585596adea278597ef3ce",
+    "sampling_rule": "SHA256 of decoded mono 16k float32 samples",
+    "input_sha256": "824bd0b7c14c6af394fa0fcb7d79a0aa6e41419833dc070d53046d0e6685b1ff",
+    "seconds": 3.18,
+    "processing_seconds": 4.14000000001397,
+    "source_identity_labels_used": false,
+    "expires_in_seconds": 3600,
+    "metrics": "未对用户上传音频计算WER/UAR/EER"
+  },
+  "two": {
+    "method_id": "group_a088_easy",
+    "variant": "two",
+    "seed": 2025,
+    "sampling_key": "46509b2aec0820d7b63ebb3194c1cb0f3e4812d1232585596adea278597ef3ce",
+    "sampling_rule": "SHA256 of decoded mono 16k float32 samples",
+    "input_sha256": "824bd0b7c14c6af394fa0fcb7d79a0aa6e41419833dc070d53046d0e6685b1ff",
+    "seconds": 3.18,
+    "processing_seconds": 9.23399999999674,
+    "source_identity_labels_used": false,
+    "expires_in_seconds": 3600,
+    "metrics": "未对用户上传音频计算WER/UAR/EER"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "cpu",
+    "threads": 4
+  },
+  "checks": [
+    "reject_boolean_seed",
+    "reject_unknown_variant",
+    "reject_method_id",
+    "reject_invalid_audio",
+    "fresh_one_second_input_actual_inference"
+  ],
+  "total_seconds": 17.953000000008615
+}
