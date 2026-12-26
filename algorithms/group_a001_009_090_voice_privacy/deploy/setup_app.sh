@@ -7,7 +7,7 @@
 set -euo pipefail
 
 DIR="${DIR:-/opt/e2e}"
-REPO="${REPO:-https://github.com/nothing-4413/e2e.git}"
+REPO="${REPO:-https://github.com/nothing-4413/algorithm_research_frontend.git}"
 export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"   # 国内直连 HF 镜像
 COMPOSE="docker compose -f docker/docker-compose.yml"
 if [ "${CPU_ONLY:-0}" = "1" ]; then

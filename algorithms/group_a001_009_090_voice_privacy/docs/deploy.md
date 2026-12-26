@@ -88,7 +88,8 @@ apt-get update && apt-get install -y git python3 python3-yaml curl ca-certificat
 ## 3. 装 Docker（+ GPU 直通）
 
 ```bash
-git clone https://github.com/nothing-4413/e2e.git /opt/e2e
+git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git /opt/algorithm_research_frontend
+cd /opt/algorithm_research_frontend/algorithms/group_a001_009_090_voice_privacy
 cd /opt/e2e
 sudo bash deploy/install_docker.sh
 ```

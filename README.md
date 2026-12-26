@@ -15,10 +15,10 @@
 ## 2. 论文与代码来源
 
 - **论文与官方代码来源**（上游 `third_party/` 代码零修改，通过独立插件适配层调用）：
-  1. **A001 · E2E-VGuard**：*E2E-VGuard: End-to-End Proactive Defense Against Zero-Shot Voice Cloning*（NeurIPS 2025，[arXiv:2511.07099](https://arxiv.org/abs/2511.07099)）。官方代码基线：`third_party/E2E-VGuard`（锁定提交 `f303c1d`）。
-  2. **A009 · Enkidu**：*Enkidu: Real-Time Proactive Voice Privacy Protection Against Deepfake Cloning*（ACM MM 2025，[arXiv:2507.12932](https://arxiv.org/abs/2507.12932)）。官方代码基线：`third_party/Enkidu`（锁定提交 `93c388e`）。
-  3. **A090 · Code-Switching Voice Anonymization (GANmulti)**：S. Meyer et al., *Code-Switching Voice Anonymization*（Interspeech 2025）。官方代码基线：`third_party/speaker-anonymization`（锁定提交 `0e688e4`，含子模块 `IMSToucan@dab8fe99`）。
-- **本组算法代码位置**：直接内置于本 Fork 分支 [`algorithms/group_a001_009_090_voice_privacy/`](algorithms/group_a001_009_090_voice_privacy/)（与开发仓 [nothing-4413/e2e@4222452](https://github.com/nothing-4413/e2e/tree/4222452) 保持代码同步）。
+  1. **A001 · E2E-VGuard**：*E2E-VGuard: End-to-End Proactive Defense Against Zero-Shot Voice Cloning*（NeurIPS 2025，[arXiv:2511.07099](https://arxiv.org/abs/2511.07099)）。官方代码基线：`https://github.com/wxzyd123/E2E-VGuard`（锁定提交 `f303c1d`）。
+  2. **A009 · Enkidu**：*Enkidu: Real-Time Proactive Voice Privacy Protection Against Deepfake Cloning*（ACM MM 2025，[arXiv:2507.12932](https://arxiv.org/abs/2507.12932)）。官方代码基线：`https://github.com/NoobCodeNameless/Enkidu`（锁定提交 `93c388e`）。
+  3. **A090 · Code-Switching Voice Anonymization (GANmulti)**：S. Meyer et al., *Code-Switching Voice Anonymization*（Interspeech 2025）。官方代码基线：`https://github.com/DigitalPhonetics/speaker-anonymization`（`codeswitching` 分支锁定提交 `0e688e4`，含子模块 `IMSToucan@dab8fe99`）。
+- **本组算法代码位置**：全部自包含于本 Fork 分支 [`algorithms/group_a001_009_090_voice_privacy/`](algorithms/group_a001_009_090_voice_privacy/)，克隆本 Fork 即可直接运行，不依赖任何额外私有或外部开发仓库。
 - **离线模型权重归档（12.33 GB，含 `SHA256SUMS.txt` 与 `RESTORE_GUIDE.txt`）**：百度网盘 [https://pan.baidu.com/s/1l4YpAV_wWt9jYa3A6X6WFQ?pwd=xsnq](https://pan.baidu.com/s/1l4YpAV_wWt9jYa3A6X6WFQ?pwd=xsnq)（提取码 `xsnq`）。
 - **第三方许可证与引用说明**：各上游项目分别遵循其仓库自带开源许可证（MIT / Apache-2.0），所依赖公开语料（LibriTTS、LibriSpeech、VCTK、CMU ARCTIC、THCHS-30、AISHELL-1、Common Voice fr-FR、Bangor MIAMI、CS-Dialogue）仅用于课程学术复现与评测。
 
@@ -83,19 +83,26 @@
 git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git
 cd algorithm_research_frontend
 
-# 2. 进入内置算法目录并拉取三篇官方上游基线（零修改）
-cd algorithms/group_a001_009_090_voice_privacy
-mkdir -p third_party
-git clone https://github.com/E2E-VGuard/E2E-VGuard.git third_party/E2E-VGuard && git -C third_party/E2E-VGuard checkout f303c1d
-git clone https://github.com/Enkidu-Voice/Enkidu.git third_party/Enkidu && git -C third_party/Enkidu checkout 93c388e
-git clone --recursive https://github.com/DigitalPhonetics/speaker-anonymization.git third_party/speaker-anonymization && git -C third_party/speaker-anonymization checkout 0e688e4
+# 2. 一键拉取三篇论文官方上游基线代码到 third_party/（零修改上游）
+python algorithms/group_a001_009_090_voice_privacy/setup_third_party.py
 
 # 3. 创建 Python 3.10 虚拟环境并安装依赖（Linux 需预先安装 ffmpeg、libsndfile1、espeak-ng）
+cd algorithms/group_a001_009_090_voice_privacy
 python3.10 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+source .venv/bin/activate                          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 
-# 4. 还原百度网盘离线权重后修正 StyleTTS2 相对配置路径
+# 3a. 先装 PyTorch 2.3.0（按需二选一：CPU 或 CUDA 12.1）
+pip install -r requirements/torch_cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# 若有 NVIDIA GPU（CUDA 12.1），改为：
+# pip install -r requirements/torch_cu121.txt --extra-index-url https://download.pytorch.org/whl/cu121
+
+# 3b. 安装核心依赖、Whisper（关闭构建隔离避免新版 setuptools 缺 pkg_resources）并锁回兼容版本
+pip install setuptools==75.6.0
+pip install -r requirements.txt
+pip install --no-build-isolation openai-whisper==20231117
+pip install --force-reinstall --no-deps numpy==1.23.5 huggingface_hub==0.25.2 transformers==4.44.2
+
+# 4. 还原百度网盘离线权重（解压至本目录 checkpoints/ 与 third_party/）后修正 StyleTTS2 相对配置路径
 python tools/patch_styletts2_config.py
 ```
 

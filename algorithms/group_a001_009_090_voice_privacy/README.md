@@ -28,18 +28,25 @@ algorithms/group_a001_009_090_voice_privacy/
 
 ## 快速启动
 
-1. **安装 Python 3.10 依赖**：
+1. **拉取上游基线代码（`third_party/`）**：
    ```bash
-   cd algorithms/group_a001_009_090_voice_privacy
+   python setup_third_party.py
+   ```
+   自动拉取并锁定三篇官方上游提交：`wxzyd123/E2E-VGuard@f303c1d`、`NoobCodeNameless/Enkidu@93c388e`、`DigitalPhonetics/speaker-anonymization@0e688e4`（`codeswitching` 分支含 `IMSToucan@dab8fe99`）。
+2. **安装 Python 3.10 依赖**：
+   ```bash
    python -m venv .venv
    # Linux/macOS: source .venv/bin/activate
-   # Windows:     .venv\Scripts\activate
+   # Windows:     .\.venv\Scripts\Activate.ps1
+   pip install -r requirements/torch_cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+   pip install setuptools==75.6.0
    pip install -r requirements.txt
+   pip install --no-build-isolation openai-whisper==20231117
+   pip install --force-reinstall --no-deps numpy==1.23.5 huggingface_hub==0.25.2 transformers==4.44.2
    ```
-2. **准备上游基线代码（`third_party/`）与离线权重（`checkpoints/`）**：
-   - 上游基线锁定提交：`E2E-VGuard@f303c1d`、`Enkidu@93c388e`、`speaker-anonymization@0e688e4`（含 `IMSToucan@dab8fe99`）。
-   - 12.33 GB 离线模型权重包请从百度网盘下载（提取码 `xsnq`，链接见仓库根目录 `README.md`），按包内 `RESTORE_GUIDE.txt` 解压至本目录下，并执行 `python tools/patch_styletts2_config.py`。
-3. **启动服务**：
+3. **还原离线权重（`checkpoints/`）**：
+   - 从百度网盘下载 12.33 GB 离线权重包（提取码 `xsnq`，链接见仓库根目录 `README.md`），按包内 `RESTORE_GUIDE.txt` 解压至本目录，然后运行 `python tools/patch_styletts2_config.py`。
+4. **启动服务**：
    ```bash
    python start_backend.py --device cpu --port 8000
    ```
