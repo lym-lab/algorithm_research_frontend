@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a042_watermark",
+  "title": "音频水印时序解码与起点校正",
+  "english": "Temporal Audio Watermark Decoding",
+  "summary": "在同一段音频上比较 WavMark、固定网格与时序解码，或检验前置静音时是否应移动起点。",
+  "description": "A042 组复现 No Time to Collapse 的 WavMark 路线。单消息取前 5 秒，双消息取前 8 秒，短音频补零。起点对照要求至少 8 秒，模拟四类片头，返回三种对齐策略的读数；非零底噪可能使校正失效。先启动本机 CPU 服务，再点击处理。取消等待不会停止已开始的推理，结果仅暂存内存，最多保留最近 8 组，15 分钟后失效。",
+  "team": "A042 组 · 邓子杰、胡奕晴",
+  "category": "内容水印",
+  "version": "1.0.0",
+  "runtime": "本机 CPU · PyTorch",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "WAV · 单/双声道，8–96 kHz，建议 8–120 秒",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "task",
+      "label": "实验任务",
+      "type": "select",
+      "required": true,
+      "default": "multiplex",
+      "options": [
+        {
+          "value": "multiplex",
+          "label": "双消息 · 8 秒 ABAB"
+        },
+        {
+          "value": "single",
+          "label": "单消息 · 5 秒"
+        },
+        {
+          "value": "origin",
+          "label": "起点校正 · 四种片头对照"
+        }
+      ],
+      "help": "起点对照按种子生成消息，不使用下方 A、B 和扰动选项。"
+    },
+    {
+      "name": "message_a",
+      "label": "消息 A（单、双消息）",
+      "type": "text",
+      "default": "1011001010100110",
+      "required": true,
+      "max_length": 16,
+      "help": "保留默认值或输入 16 个 0 或 1。"
+    },
+    {
+      "name": "message_b",
+      "label": "消息 B（仅双消息）",
+      "type": "text",
+      "default": "0100110101011001",
+      "required": true,
+      "max_length": 16,
+      "help": "保留默认值或输入 16 个 0 或 1。"
+    },
+    {
+      "name": "attack",
+      "label": "水印嵌入后的扰动",
+      "type": "select",
+      "required": true,
+      "default": "median",
+      "options": [
+        {
+          "value": "none",
+          "label": "不加扰动"
+        },
+        {
+          "value": "median",
+          "label": "中值滤波"
+        },
+        {
+          "value": "pink_noise",
+          "label": "粉红噪声"
+        },
+        {
+          "value": "white_noise",
+          "label": "白噪声"
+        },
+        {
+          "value": "smoothing",
+          "label": "均值平滑"
+        },
+        {
+          "value": "lowpass",
+          "label": "低通滤波"
+        },
+        {
+          "value": "highpass",
+          "label": "高通滤波"
+        },
+        {
+          "value": "resample",
+          "label": "重采样"
+        },
+        {
+          "value": "amplitude",
+          "label": "幅度缩放"
+        },
+        {
+          "value": "quantization",
+          "label": "量化"
+        },
+        {
+          "value": "dropout",
+          "label": "随机丢点"
+        },
+        {
+          "value": "stft_mask",
+          "label": "时频遮罩"
+        }
+      ],
+      "help": "仅用于单、双消息实验。"
+    },
+    {
+      "name": "delay_ms",
+      "label": "片头长度（仅起点对照）",
+      "type": "select",
+      "required": true,
+      "default": "160",
+      "options": [
+        {
+          "value": "80",
+          "label": "80 ms"
+        },
+        {
+          "value": "160",
+          "label": "160 ms"
+        },
+        {
+          "value": "320",
+          "label": "320 ms"
+        }
+      ],
+      "help": "前插时截掉等长尾部，保持总时长 8 秒。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子",
+      "type": "integer",
+      "required": true,
+      "default": 42,
+      "min": 0,
+      "max": 4294967295,
+      "step": 1
+    }
+  ],
+  "examples": [
+    {
+      "title": "双消息经过中值滤波后还能读出吗？",
+      "description": "8 秒合成元音，不含真人录音。每两秒轮换一次 A、B；请下载报告核对消息和逐位误码率。",
+      "input": {
+        "src": "samples/group_a042_watermark/input.wav",
+        "kind": "audio",
+        "label": "合成元音"
+      },
+      "output": {
+        "src": "samples/group_a042_watermark/processed.wav",
+        "kind": "audio",
+        "label": "嵌入双消息后做中值滤波"
+      },
+      "parameters": {
+        "task": "multiplex",
+        "message_a": "1011001010100110",
+        "message_b": "0100110101011001",
+        "attack": "median",
+        "delay_ms": "160",
+        "seed": 42
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8042/process"
+  }
+}
