@@ -1,0 +1,10 @@
+---- Time: 15-12-26_03:24 ----
+
+---- ASR results ----
+    dataset split       asr     WER     PER
+0  miami-en  test  original  26.788  19.143
+1  miami-cs  test  original  35.688  27.882
+2  miami-es  test  original  29.061  20.322
+3  miami-en  test      anon  30.760  24.967
+4  miami-cs  test      anon  43.112  34.989
+5  miami-es  test      anon  36.596  21.852

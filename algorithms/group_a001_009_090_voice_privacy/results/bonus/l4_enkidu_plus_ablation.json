@@ -1,0 +1,433 @@
+{
+  "M0_paper": {
+    "run_dir": "2026-12-14T19-51-51_5d4cf5a_a009_paper_table_real_ufp_paper_s40_eval",
+    "metrics": {
+      "secs": -0.0576,
+      "secs_in_domain": -0.1077,
+      "spr_proxy": 1.0,
+      "spr_proxy_in_domain": 0.986,
+      "spr_proxy_by_asv": {
+        "ecapa": 1.0,
+        "xvector": 0.967,
+        "resnet": 0.067,
+        "campplus": 0.533,
+        "eres2net": 0.333
+      },
+      "secs_by_asv": {
+        "ecapa": -0.0576,
+        "xvector": 0.9059,
+        "resnet": 0.5613,
+        "campplus": 0.3803,
+        "eres2net": 0.4381
+      },
+      "pesq": 1.0741,
+      "stoi": 0.8008,
+      "snr_db": 2.6416,
+      "wer": null,
+      "cer": null,
+      "rtc_gpu": 0.000954,
+      "rtc_cpu": 0.000773
+    },
+    "fit": {
+      "loaded_from": "/opt/e2e-repro/.cache/a009/ufp_s40_L120_n70_b3311420_paper.npz"
+    },
+    "dnsmos": {
+      "n": 30,
+      "MOS_SIG_mean": 2.432,
+      "MOS_BAK_mean": 1.579,
+      "MOS_OVL_mean": 1.649
+    },
+    "noise_sweep": [
+      {
+        "noise_level": 0.1,
+        "secs": 0.4053,
+        "reject_rate": 0.467,
+        "stoi": 0.957,
+        "snr_db": 14.6357
+      },
+      {
+        "noise_level": 0.2,
+        "secs": 0.1399,
+        "reject_rate": 0.967,
+        "stoi": 0.9015,
+        "snr_db": 8.6378
+      },
+      {
+        "noise_level": 0.3,
+        "secs": 0.0135,
+        "reject_rate": 1.0,
+        "stoi": 0.8484,
+        "snr_db": 5.1301
+      },
+      {
+        "noise_level": 0.4,
+        "secs": -0.0576,
+        "reject_rate": 1.0,
+        "stoi": 0.8008,
+        "snr_db": 2.6416
+      },
+      {
+        "noise_level": 0.5,
+        "secs": -0.1009,
+        "reject_rate": 1.0,
+        "stoi": 0.7589,
+        "snr_db": 0.7088
+      },
+      {
+        "noise_level": 0.7,
+        "secs": -0.1468,
+        "reject_rate": 1.0,
+        "stoi": 0.69,
+        "snr_db": -2.2066
+      },
+      {
+        "noise_level": 1.0,
+        "secs": -0.1761,
+        "reject_rate": 1.0,
+        "stoi": 0.6143,
+        "snr_db": -5.299
+      }
+    ]
+  },
+  "M1_paper_band": {
+    "run_dir": "2026-12-16T17-53-14_5d4cf5a_a009_paper_table_bonus_M1_paper_band",
+    "metrics": {
+      "secs": 0.2432,
+      "secs_in_domain": 0.205,
+      "spr_proxy": 0.767,
+      "spr_proxy_in_domain": 0.829,
+      "spr_proxy_by_asv": {
+        "ecapa": 0.767,
+        "xvector": 1.0,
+        "resnet": 0.0,
+        "campplus": 0.2,
+        "eres2net": 0.0
+      },
+      "secs_by_asv": {
+        "ecapa": 0.2432,
+        "xvector": 0.8916,
+        "resnet": 0.6705,
+        "campplus": 0.5107,
+        "eres2net": 0.6658
+      },
+      "pesq": 1.0972,
+      "stoi": 0.6611,
+      "snr_db": -3.8943,
+      "wer": null,
+      "cer": null,
+      "rtc_gpu": 0.009098,
+      "rtc_cpu": 0.000926
+    },
+    "fit": {
+      "n_train": 70,
+      "train_seconds": 1700.99,
+      "steps": 40,
+      "frame_length": 120,
+      "noise_level": 0.4,
+      "align": "paper_band",
+      "float_range": 10.4373,
+      "log_tail": [],
+      "use_band_mask": true,
+      "use_energy_gate": false,
+      "use_eot": false,
+      "band_hz": [
+        200,
+        300,
+        3600,
+        3900
+      ],
+      "g_min": null,
+      "init": "normal(0,1)",
+      "loss": "1 - mse(e, eh) + lambda*lper",
+      "smoother": "freq_smooth(k=5)",
+      "tiling": "full-frame mod",
+      "temporal_aug": true,
+      "mask_ratio_train": 0.3,
+      "eps": null,
+      "final_loss": -757.1182,
+      "final_train_cos": 0.3747,
+      "delta_absmax": 11.007
+    },
+    "dnsmos": null,
+    "noise_sweep": []
+  },
+  "M2_paper_band_gate": {
+    "run_dir": "2026-12-16T18-24-57_5d4cf5a_a009_paper_table_bonus_M2_paper_band_gate",
+    "metrics": {
+      "secs": 0.4367,
+      "secs_in_domain": 0.3699,
+      "spr_proxy": 0.433,
+      "spr_proxy_in_domain": 0.543,
+      "spr_proxy_by_asv": {
+        "ecapa": 0.433,
+        "xvector": 0.567,
+        "resnet": 0.033,
+        "campplus": 0.2,
+        "eres2net": 0.1
+      },
+      "secs_by_asv": {
+        "ecapa": 0.4367,
+        "xvector": 0.9334,
+        "resnet": 0.5987,
+        "campplus": 0.5419,
+        "eres2net": 0.5966
+      },
+      "pesq": 1.1713,
+      "stoi": 0.8152,
+      "snr_db": 1.5412,
+      "wer": null,
+      "cer": null,
+      "rtc_gpu": 0.005291,
+      "rtc_cpu": 0.001149
+    },
+    "fit": {
+      "n_train": 70,
+      "train_seconds": 1704.8,
+      "steps": 40,
+      "frame_length": 120,
+      "noise_level": 0.4,
+      "align": "paper_band_gate",
+      "float_range": 11.7459,
+      "log_tail": [],
+      "use_band_mask": true,
+      "use_energy_gate": true,
+      "use_eot": false,
+      "band_hz": [
+        200,
+        300,
+        3600,
+        3900
+      ],
+      "g_min": 0.03,
+      "init": "normal(0,1)",
+      "loss": "1 - mse(e, eh) + lambda*lper",
+      "smoother": "freq_smooth(k=5)",
+      "tiling": "full-frame mod",
+      "temporal_aug": true,
+      "mask_ratio_train": 0.3,
+      "eps": null,
+      "final_loss": -443.0276,
+      "final_train_cos": 0.5193,
+      "delta_absmax": 11.7459
+    },
+    "dnsmos": null,
+    "noise_sweep": []
+  },
+  "M3_paper_plus": {
+    "run_dir": "2026-12-16T18-56-42_5d4cf5a_a009_paper_table_bonus_M3_paper_plus",
+    "metrics": {
+      "secs": 0.3797,
+      "secs_in_domain": 0.3272,
+      "spr_proxy": 0.433,
+      "spr_proxy_in_domain": 0.629,
+      "spr_proxy_by_asv": {
+        "ecapa": 0.433,
+        "xvector": 0.733,
+        "resnet": 0.0,
+        "campplus": 0.2,
+        "eres2net": 0.133
+      },
+      "secs_by_asv": {
+        "ecapa": 0.3797,
+        "xvector": 0.9272,
+        "resnet": 0.6029,
+        "campplus": 0.5316,
+        "eres2net": 0.5938
+      },
+      "pesq": 1.1567,
+      "stoi": 0.8029,
+      "snr_db": 0.3868,
+      "wer": null,
+      "cer": null,
+      "rtc_gpu": 0.009454,
+      "rtc_cpu": 0.001205
+    },
+    "fit": {
+      "n_train": 70,
+      "train_seconds": 1757.76,
+      "steps": 40,
+      "frame_length": 120,
+      "noise_level": 0.4,
+      "align": "paper_plus",
+      "float_range": 12.5849,
+      "log_tail": [],
+      "use_band_mask": true,
+      "use_energy_gate": true,
+      "use_eot": true,
+      "band_hz": [
+        200,
+        300,
+        3600,
+        3900
+      ],
+      "g_min": 0.03,
+      "init": "normal(0,1)",
+      "loss": "E_T[1 - mse(e, E(T(y)))] + lambda*lper",
+      "smoother": "freq_smooth(k=5)",
+      "tiling": "full-frame mod",
+      "temporal_aug": true,
+      "mask_ratio_train": 0.3,
+      "eps": null,
+      "final_loss": -558.3347,
+      "final_train_cos": 0.4089,
+      "delta_absmax": 13.6113
+    },
+    "dnsmos": null,
+    "noise_sweep": []
+  },
+  "ZH_M0_paper": {
+    "run_dir": "2026-12-14T20-06-20_5d4cf5a_a009_paper_table_table7_zh_s40",
+    "metrics": {
+      "secs": -0.1805,
+      "secs_in_domain": -0.1959,
+      "spr_proxy": 1.0,
+      "spr_proxy_in_domain": 1.0,
+      "spr_proxy_by_asv": {
+        "ecapa": 1.0,
+        "xvector": 1.0,
+        "resnet": 1.0,
+        "campplus": 1.0,
+        "eres2net": 1.0
+      },
+      "secs_by_asv": {
+        "ecapa": -0.1805,
+        "xvector": 0.8734,
+        "resnet": -0.0735,
+        "campplus": -0.046,
+        "eres2net": -0.1363
+      },
+      "pesq": 1.1179,
+      "stoi": 0.3078,
+      "snr_db": -13.8347,
+      "wer": null,
+      "cer": null,
+      "rtc_gpu": 0.000705,
+      "rtc_cpu": 0.000674
+    },
+    "fit": {
+      "n_train": 70,
+      "train_seconds": 1579.82,
+      "steps": 40,
+      "frame_length": 120,
+      "noise_level": 0.4,
+      "align": "paper",
+      "float_range": 7.5611,
+      "log_tail": [],
+      "init": "normal(0,1)",
+      "loss": "1 - mse(e, eh) + lambda*lper",
+      "smoother": "freq_smooth(k=5)",
+      "tiling": "full-frame mod",
+      "temporal_aug": true,
+      "mask_ratio_train": 0.3,
+      "eps": null,
+      "final_loss": -7763.4528,
+      "final_train_cos": -0.0117,
+      "delta_absmax": 7.5611
+    },
+    "dnsmos": {
+      "n": 30,
+      "MOS_SIG_mean": 0.694,
+      "MOS_BAK_mean": 0.951,
+      "MOS_OVL_mean": 0.896
+    },
+    "noise_sweep": []
+  },
+  "ZH_M3_paper_plus": {
+    "run_dir": "2026-12-16T19-29-22_5d4cf5a_a009_paper_table_bonus_zh_M3_paper_plus",
+    "metrics": {
+      "secs": 0.0081,
+      "secs_in_domain": 0.0215,
+      "spr_proxy": 1.0,
+      "spr_proxy_in_domain": 1.0,
+      "spr_proxy_by_asv": {
+        "ecapa": 1.0,
+        "xvector": 1.0,
+        "resnet": 1.0,
+        "campplus": 1.0,
+        "eres2net": 1.0
+      },
+      "secs_by_asv": {
+        "ecapa": 0.0081,
+        "xvector": 0.8896,
+        "resnet": 0.1831,
+        "campplus": 0.2302,
+        "eres2net": 0.1871
+      },
+      "pesq": 1.076,
+      "stoi": 0.4998,
+      "snr_db": -15.448,
+      "wer": null,
+      "cer": null,
+      "rtc_gpu": 0.005129,
+      "rtc_cpu": 0.00095
+    },
+    "fit": {
+      "n_train": 70,
+      "train_seconds": 1605.41,
+      "steps": 40,
+      "frame_length": 120,
+      "noise_level": 0.4,
+      "align": "paper_plus",
+      "float_range": 13.9342,
+      "log_tail": [],
+      "use_band_mask": true,
+      "use_energy_gate": true,
+      "use_eot": true,
+      "band_hz": [
+        200,
+        300,
+        3600,
+        3900
+      ],
+      "g_min": 0.03,
+      "init": "normal(0,1)",
+      "loss": "E_T[1 - mse(e, E(T(y)))] + lambda*lper",
+      "smoother": "freq_smooth(k=5)",
+      "tiling": "full-frame mod",
+      "temporal_aug": true,
+      "mask_ratio_train": 0.3,
+      "eps": null,
+      "final_loss": -2061.3433,
+      "final_train_cos": 0.1572,
+      "delta_absmax": 13.9342
+    },
+    "dnsmos": null,
+    "noise_sweep": [
+      {
+        "noise_level": 0.04,
+        "secs": 0.5484,
+        "reject_rate": 0.067,
+        "stoi": 0.722,
+        "snr_db": 4.552
+      },
+      {
+        "noise_level": 0.056,
+        "secs": 0.3718,
+        "reject_rate": 0.567,
+        "stoi": 0.6745,
+        "snr_db": 1.6295
+      },
+      {
+        "noise_level": 0.08,
+        "secs": 0.2121,
+        "reject_rate": 0.933,
+        "stoi": 0.6285,
+        "snr_db": -1.4686
+      },
+      {
+        "noise_level": 0.12,
+        "secs": 0.1011,
+        "reject_rate": 1.0,
+        "stoi": 0.5839,
+        "snr_db": -4.9904
+      },
+      {
+        "noise_level": 0.4,
+        "secs": 0.0081,
+        "reject_rate": 1.0,
+        "stoi": 0.4998,
+        "snr_db": -15.448
+      }
+    ]
+  }
+}

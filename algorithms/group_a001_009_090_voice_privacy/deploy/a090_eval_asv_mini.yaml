@@ -1,0 +1,36 @@
+root_dir: ..
+exp_dir: !ref <root_dir>/exp/vpc
+models_dir:  !ref <root_dir>/models
+results_summary_dir: !ref <exp_dir>/results_summary/eval_post_vpc_<lang>
+lang: en
+
+datasets:
+    - name: libri_dev
+      data: libri
+      set: dev
+      enrolls: [ enrolls ]
+      trials: [ trials_f, trials_m ]
+    - name: libri_test
+      data: libri
+      set: test
+      enrolls: [ enrolls ]
+      trials: [ trials_f, trials_m ]
+
+eval_steps:
+  privacy:
+    - asv
+
+anon_data_suffix: anon
+eval_data_dir: !ref <root_dir>/results/vpc/formatted_data/ims_sttts
+
+privacy:
+  asv:
+    model_dir: /opt/e2e/checkpoints/a090/asv_orig/exp/asv_orig
+    vec_type: ecapa
+    evaluation:
+      results_dir: !ref <exp_dir>/asv_anon
+      distance: cosine
+      plda:
+        model_dir: null
+        train_data_dir: null
+        anon: true

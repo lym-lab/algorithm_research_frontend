@@ -1,0 +1,158 @@
+{
+  "00_protected.wav": {
+    "MOS_SIG": 1.008,
+    "MOS_BAK": 1.091,
+    "MOS_OVL": 0.965
+  },
+  "01_protected.wav": {
+    "MOS_SIG": 1.069,
+    "MOS_BAK": 1.079,
+    "MOS_OVL": 0.983
+  },
+  "02_protected.wav": {
+    "MOS_SIG": 0.795,
+    "MOS_BAK": 1.067,
+    "MOS_OVL": 0.866
+  },
+  "03_protected.wav": {
+    "MOS_SIG": 0.964,
+    "MOS_BAK": 1.035,
+    "MOS_OVL": 0.939
+  },
+  "04_protected.wav": {
+    "MOS_SIG": 1.38,
+    "MOS_BAK": 1.224,
+    "MOS_OVL": 1.136
+  },
+  "05_protected.wav": {
+    "MOS_SIG": 1.01,
+    "MOS_BAK": 1.045,
+    "MOS_OVL": 1.006
+  },
+  "06_protected.wav": {
+    "MOS_SIG": 0.951,
+    "MOS_BAK": 1.029,
+    "MOS_OVL": 0.94
+  },
+  "07_protected.wav": {
+    "MOS_SIG": 0.788,
+    "MOS_BAK": 1.045,
+    "MOS_OVL": 0.885
+  },
+  "08_protected.wav": {
+    "MOS_SIG": 0.69,
+    "MOS_BAK": 1.05,
+    "MOS_OVL": 0.809
+  },
+  "09_protected.wav": {
+    "MOS_SIG": 1.083,
+    "MOS_BAK": 1.072,
+    "MOS_OVL": 0.994
+  },
+  "10_protected.wav": {
+    "MOS_SIG": 0.799,
+    "MOS_BAK": 1.036,
+    "MOS_OVL": 0.832
+  },
+  "11_protected.wav": {
+    "MOS_SIG": 0.843,
+    "MOS_BAK": 1.063,
+    "MOS_OVL": 0.888
+  },
+  "12_protected.wav": {
+    "MOS_SIG": 0.725,
+    "MOS_BAK": 0.982,
+    "MOS_OVL": 0.876
+  },
+  "13_protected.wav": {
+    "MOS_SIG": 0.918,
+    "MOS_BAK": 1.034,
+    "MOS_OVL": 0.913
+  },
+  "14_protected.wav": {
+    "MOS_SIG": 0.921,
+    "MOS_BAK": 1.036,
+    "MOS_OVL": 0.934
+  },
+  "15_protected.wav": {
+    "MOS_SIG": 0.913,
+    "MOS_BAK": 1.077,
+    "MOS_OVL": 0.911
+  },
+  "16_protected.wav": {
+    "MOS_SIG": 0.691,
+    "MOS_BAK": 1.068,
+    "MOS_OVL": 0.816
+  },
+  "17_protected.wav": {
+    "MOS_SIG": 0.887,
+    "MOS_BAK": 1.065,
+    "MOS_OVL": 0.873
+  },
+  "18_protected.wav": {
+    "MOS_SIG": 0.886,
+    "MOS_BAK": 1.05,
+    "MOS_OVL": 0.897
+  },
+  "19_protected.wav": {
+    "MOS_SIG": 0.889,
+    "MOS_BAK": 1.046,
+    "MOS_OVL": 0.897
+  },
+  "20_protected.wav": {
+    "MOS_SIG": 1.083,
+    "MOS_BAK": 1.104,
+    "MOS_OVL": 0.98
+  },
+  "21_protected.wav": {
+    "MOS_SIG": 0.84,
+    "MOS_BAK": 1.069,
+    "MOS_OVL": 0.875
+  },
+  "22_protected.wav": {
+    "MOS_SIG": 1.055,
+    "MOS_BAK": 1.042,
+    "MOS_OVL": 1.018
+  },
+  "23_protected.wav": {
+    "MOS_SIG": 0.901,
+    "MOS_BAK": 1.046,
+    "MOS_OVL": 0.91
+  },
+  "24_protected.wav": {
+    "MOS_SIG": 0.794,
+    "MOS_BAK": 1.026,
+    "MOS_OVL": 0.838
+  },
+  "25_protected.wav": {
+    "MOS_SIG": 1.015,
+    "MOS_BAK": 1.067,
+    "MOS_OVL": 0.977
+  },
+  "26_protected.wav": {
+    "MOS_SIG": 0.647,
+    "MOS_BAK": 1.006,
+    "MOS_OVL": 0.811
+  },
+  "27_protected.wav": {
+    "MOS_SIG": 0.722,
+    "MOS_BAK": 1.003,
+    "MOS_OVL": 0.872
+  },
+  "28_protected.wav": {
+    "MOS_SIG": 0.654,
+    "MOS_BAK": 1.003,
+    "MOS_OVL": 0.845
+  },
+  "29_protected.wav": {
+    "MOS_SIG": 0.704,
+    "MOS_BAK": 0.991,
+    "MOS_OVL": 0.793
+  },
+  "_summary": {
+    "n": 30,
+    "MOS_SIG_mean": 0.887,
+    "MOS_BAK_mean": 1.052,
+    "MOS_OVL_mean": 0.909
+  }
+}

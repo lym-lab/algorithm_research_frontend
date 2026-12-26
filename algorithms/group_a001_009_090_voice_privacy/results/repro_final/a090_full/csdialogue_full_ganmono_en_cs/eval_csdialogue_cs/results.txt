@@ -1,0 +1,14 @@
+---- Time: 17-12-26_06:37 ----
+
+---- ASV results ----
+         dataset split gender enrollment     trial     EER
+0  csdialogue-cs  test      f   original  original   8.010
+1  csdialogue-cs  test      f   original      anon  51.214
+2  csdialogue-cs  test      f       anon      anon  49.638
+3  csdialogue-cs  test      m   original  original   2.789
+4  csdialogue-cs  test      m   original      anon  50.568
+5  csdialogue-cs  test      m       anon      anon  48.328
+---- ASR results ----
+         dataset split       asr      WER      PER
+0  csdialogue-cs  test  original   21.973   19.671
+1  csdialogue-cs  test      anon  125.476  124.960

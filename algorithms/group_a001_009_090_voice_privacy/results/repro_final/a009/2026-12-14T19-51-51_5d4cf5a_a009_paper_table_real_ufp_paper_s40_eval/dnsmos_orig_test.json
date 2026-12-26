@@ -1,0 +1,158 @@
+{
+  "data/src/LibriSpeech/test-clean/4446/2271/4446-2271-0000.flac": {
+    "MOS_SIG": 3.878,
+    "MOS_BAK": 4.191,
+    "MOS_OVL": 3.561
+  },
+  "data/src/LibriSpeech/test-clean/4446/2271/4446-2271-0005.flac": {
+    "MOS_SIG": 3.953,
+    "MOS_BAK": 4.101,
+    "MOS_OVL": 3.669
+  },
+  "data/src/LibriSpeech/test-clean/4446/2271/4446-2271-0022.flac": {
+    "MOS_SIG": 3.828,
+    "MOS_BAK": 4.106,
+    "MOS_OVL": 3.504
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0002.flac": {
+    "MOS_SIG": 4.003,
+    "MOS_BAK": 4.224,
+    "MOS_OVL": 3.738
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0004.flac": {
+    "MOS_SIG": 4.136,
+    "MOS_BAK": 4.493,
+    "MOS_OVL": 3.938
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0006.flac": {
+    "MOS_SIG": 3.897,
+    "MOS_BAK": 4.334,
+    "MOS_OVL": 3.703
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0007.flac": {
+    "MOS_SIG": 3.917,
+    "MOS_BAK": 3.862,
+    "MOS_OVL": 3.5
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0012.flac": {
+    "MOS_SIG": 3.904,
+    "MOS_BAK": 4.22,
+    "MOS_OVL": 3.639
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0013.flac": {
+    "MOS_SIG": 3.699,
+    "MOS_BAK": 4.025,
+    "MOS_OVL": 3.403
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0014.flac": {
+    "MOS_SIG": 4.074,
+    "MOS_BAK": 4.413,
+    "MOS_OVL": 3.846
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0020.flac": {
+    "MOS_SIG": 3.806,
+    "MOS_BAK": 4.254,
+    "MOS_OVL": 3.544
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0029.flac": {
+    "MOS_SIG": 3.995,
+    "MOS_BAK": 4.156,
+    "MOS_OVL": 3.715
+  },
+  "data/src/LibriSpeech/test-clean/4446/2273/4446-2273-0033.flac": {
+    "MOS_SIG": 4.128,
+    "MOS_BAK": 4.333,
+    "MOS_OVL": 3.835
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0004.flac": {
+    "MOS_SIG": 3.932,
+    "MOS_BAK": 4.428,
+    "MOS_OVL": 3.743
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0011.flac": {
+    "MOS_SIG": 3.81,
+    "MOS_BAK": 4.22,
+    "MOS_OVL": 3.565
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0013.flac": {
+    "MOS_SIG": 4.141,
+    "MOS_BAK": 4.393,
+    "MOS_OVL": 3.919
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0014.flac": {
+    "MOS_SIG": 4.202,
+    "MOS_BAK": 4.477,
+    "MOS_OVL": 3.956
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0015.flac": {
+    "MOS_SIG": 3.902,
+    "MOS_BAK": 4.217,
+    "MOS_OVL": 3.657
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0019.flac": {
+    "MOS_SIG": 3.659,
+    "MOS_BAK": 4.241,
+    "MOS_OVL": 3.46
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0020.flac": {
+    "MOS_SIG": 3.841,
+    "MOS_BAK": 4.309,
+    "MOS_OVL": 3.617
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0021.flac": {
+    "MOS_SIG": 3.807,
+    "MOS_BAK": 4.515,
+    "MOS_OVL": 3.711
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0023.flac": {
+    "MOS_SIG": 4.187,
+    "MOS_BAK": 4.501,
+    "MOS_OVL": 3.98
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0024.flac": {
+    "MOS_SIG": 3.991,
+    "MOS_BAK": 3.782,
+    "MOS_OVL": 3.495
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0025.flac": {
+    "MOS_SIG": 3.933,
+    "MOS_BAK": 4.131,
+    "MOS_OVL": 3.642
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0028.flac": {
+    "MOS_SIG": 3.956,
+    "MOS_BAK": 3.917,
+    "MOS_OVL": 3.593
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0030.flac": {
+    "MOS_SIG": 3.938,
+    "MOS_BAK": 4.398,
+    "MOS_OVL": 3.74
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0031.flac": {
+    "MOS_SIG": 3.793,
+    "MOS_BAK": 4.136,
+    "MOS_OVL": 3.542
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0036.flac": {
+    "MOS_SIG": 4.262,
+    "MOS_BAK": 4.486,
+    "MOS_OVL": 4.063
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0039.flac": {
+    "MOS_SIG": 3.726,
+    "MOS_BAK": 4.263,
+    "MOS_OVL": 3.501
+  },
+  "data/src/LibriSpeech/test-clean/4446/2275/4446-2275-0044.flac": {
+    "MOS_SIG": 3.821,
+    "MOS_BAK": 3.6,
+    "MOS_OVL": 3.32
+  },
+  "_summary": {
+    "n": 30,
+    "MOS_SIG_mean": 3.937,
+    "MOS_BAK_mean": 4.224,
+    "MOS_OVL_mean": 3.67
+  }
+}

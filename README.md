@@ -6,11 +6,11 @@
 | --- | --- |
 | 组号 | 第 A001-009-090 组 |
 | 选题名称 | 面向零样本语音克隆的主动隐私保护与多语匿名化复现及增强 |
-| 成员 | 王万淇（1120243224，`nothing-4413`）：三篇论文核心适配与基线复现、L2/L3 跨信道与机理分析、Web 服务与华为云部署；刘澜轩（1120241269）：多语与全量评测验证、L1/L4 改进实验（Enkidu-Plus / CS-Guard-Anon）、样例整理与文档核验 |
+| 成员 | 王万淇（1120243224，`Quin557`）：三篇论文核心适配与基线复现、L2/L3 跨信道与机理分析、Web 服务与华为云部署；刘澜轩（1120241269，`nothing-4413`）：多语与全量评测验证、L1/L4 改进实验（Enkidu-Plus / CS-Guard-Anon）、样例整理与文档核验 |
 | 方法 ID | `group_a001_009_090_e2e_vguard`、`group_a001_009_090_enkidu_plus`、`group_a001_009_090_cs_guard_anon` |
-| 本组仓库与提交分支 | Fork 提交分支：`https://github.com/nothing-4413/algorithm_research_frontend/tree/group_a001_009_090_submission`；算法源码仓库：`https://github.com/nothing-4413/e2e/tree/4222452` |
+| 本组仓库与提交分支 | Fork 提交分支：`https://github.com/nothing-4413/algorithm_research_frontend/tree/group_a001_009_090_submission`（完整前后端与算法代码均自包含于本仓库 [`algorithms/group_a001_009_090_voice_privacy/`](algorithms/group_a001_009_090_voice_privacy/)，克隆本 Fork 即可直接运行） |
 
-本项目针对零样本语音克隆与声纹窃取风险，在统一框架下完整复现并横向对比了三条正交技术路线的顶会方案：波形级逐条对抗微扰（**A001 · E2E-VGuard**，NeurIPS 2025）、实时频域通用补丁（**A009 · Enkidu**，ACM MM 2025）以及级联多语重合成匿名化（**A090 · Code-Switching Voice Anonymization**，Interspeech 2025）。在此基础上，系统评测了三类方法在 12 种真实社交压缩与降噪信道下的脆弱性差异，并针对实测失效提出了两项改进方法：**Enkidu-Plus**（频带掩码 + 静音能量门控 + 可微 EoT）与 **CS-Guard-Anon**（零重训双语防意译解码引导），统一接入本平台 HTTP 处理接口。
+本项目针对零样本语音克隆与声纹窃取风险，在统一框架下完整复现并横向对比了三条正交技术路线的顶会方案：波形级逐条对抗微扰（**A001 · E2E-VGuard**，NeurIPS 2025）、实时频域通用补丁（**A009 · Enkidu**，ACM MM 2025）以及级联多语重合成匿名化（**A090 · Code-Switching Voice Anonymization**，Interspeech 2025）。在此基础上，系统评测了三类方法在 12 种真实社交压缩与降噪信道下的脆弱性差异，并针对实测失效提出了两项改进方法：**Enkidu-Plus**（频带掩码 + 静音能量门控 + 可微 EoT）与 **CS-Guard-Anon**（零重训双语防意译解码引导），全套算法源码、HTTP 服务与评测结果均内置于本 Fork 仓库中，可直接一键启动并联调本平台前端。
 
 ## 2. 论文与代码来源
 
@@ -18,23 +18,23 @@
   1. **A001 · E2E-VGuard**：*E2E-VGuard: End-to-End Proactive Defense Against Zero-Shot Voice Cloning*（NeurIPS 2025，[arXiv:2511.07099](https://arxiv.org/abs/2511.07099)）。官方代码基线：`third_party/E2E-VGuard`（锁定提交 `f303c1d`）。
   2. **A009 · Enkidu**：*Enkidu: Real-Time Proactive Voice Privacy Protection Against Deepfake Cloning*（ACM MM 2025，[arXiv:2507.12932](https://arxiv.org/abs/2507.12932)）。官方代码基线：`third_party/Enkidu`（锁定提交 `93c388e`）。
   3. **A090 · Code-Switching Voice Anonymization (GANmulti)**：S. Meyer et al., *Code-Switching Voice Anonymization*（Interspeech 2025）。官方代码基线：`third_party/speaker-anonymization`（锁定提交 `0e688e4`，含子模块 `IMSToucan@dab8fe99`）。
-- **本组算法源码仓库与版本**：[https://github.com/nothing-4413/e2e/tree/4222452](https://github.com/nothing-4413/e2e/tree/4222452)（分支 `main`，锁定提交 `4222452`）。
+- **本组算法代码位置**：直接内置于本 Fork 分支 [`algorithms/group_a001_009_090_voice_privacy/`](algorithms/group_a001_009_090_voice_privacy/)（与开发仓 [nothing-4413/e2e@4222452](https://github.com/nothing-4413/e2e/tree/4222452) 保持代码同步）。
 - **离线模型权重归档（12.33 GB，含 `SHA256SUMS.txt` 与 `RESTORE_GUIDE.txt`）**：百度网盘 [https://pan.baidu.com/s/1l4YpAV_wWt9jYa3A6X6WFQ?pwd=xsnq](https://pan.baidu.com/s/1l4YpAV_wWt9jYa3A6X6WFQ?pwd=xsnq)（提取码 `xsnq`）。
 - **第三方许可证与引用说明**：各上游项目分别遵循其仓库自带开源许可证（MIT / Apache-2.0），所依赖公开语料（LibriTTS、LibriSpeech、VCTK、CMU ARCTIC、THCHS-30、AISHELL-1、Common Voice fr-FR、Bangor MIAMI、CS-Dialogue）仅用于课程学术复现与评测。
 
 ## 3. 本组实现内容
 
-在零修改上游官方源码的前提下，本组完成了统一核心框架（`src/core/`）、三篇插件适配（`src/plugins/{a001,a009,a090}/`）、平台兼容 HTTP 服务（`app/backend/main.py`）与两项面向真实信道的原创改进。
+在零修改上游官方源码的前提下，本组在 [`algorithms/group_a001_009_090_voice_privacy/`](algorithms/group_a001_009_090_voice_privacy/) 中完成了统一核心框架（`src/core/`）、三篇插件适配（`src/plugins/{a001,a009,a090}/`）、平台兼容 HTTP 服务（`app/backend/main.py` + `start_backend.py`）与两项面向真实信道的原创改进。
 
 | 功能 | 完成状态 | 实现位置与验证方式 |
 | --- | --- | --- |
-| A001 E2E-VGuard 复现（LibriTTS 243 说话人全覆盖、`n=973`、11 信道矩阵、Table 4 消融、GPT-SoVITS v2 克隆实测） | 已完成 | `src/plugins/a001/`、`tools/evaluate.py`；冻结指标见源码仓 `results/baseline/a001_v2.json` 与 `papers/a001/repro.md` |
-| A009 Enkidu 复现（6 TTS × 5 ASV 异构克隆评测、英/中/法三语评测、中文 RMS 等响度恢复） | 已完成 | `src/plugins/a009/`、`tools/spr_dpr.py`；冻结指标见源码仓 `results/baseline/a009.json` 与 `papers/a009/repro.md` |
-| A090 GANmulti 全量复现（Libri/VCTK/MIAMI/CS-Dialogue 四大基准共 29,735 条 + GANmono 消融） | 已完成 | `src/plugins/a090/`；15 份官方 `results.txt` 见源码仓 `results/repro_final/a090_full/` 与 `papers/a090/repro.md` |
-| 原创改进 1：Enkidu-Plus（300–3600 Hz 共振峰掩码 + 静音包络门控 + 可微 EoT） | 已完成 | `src/plugins/a009/`；静音泄露 -21.57 dB，谱减降噪能量存活率 47.7% -> 99.9%，见 `results/bonus/l4_enkidu_plus_ablation.json` |
-| 原创改进 2：CS-Guard-Anon（零重训中英混说双语防意译引导） | 已完成 | `src/plugins/a090/engine.py`；中英切换清零率由 8.0% 降至 4.0%（-50%），见 `results/bonus/l4_a090_cs_guard.json` |
-| 课程平台 HTTP 契约适配与多模型单进程隔离（StyleTTS2 与 IMS-Toucan 命名空间隔离） | 已完成 | `app/backend/main.py`（`POST /api/process`）、`src/plugins/a001/compat.py`、`tests/test_web_api.py` |
-| 3 个方法配置文件、目录索引与标准化 WAV 样例接入 | 已完成 | `public/methods/group_a001_009_090_*.json`、`public/methods/index.json`、`public/samples/group_a001_009_090_*/` |
+| A001 E2E-VGuard 复现（LibriTTS 243 说话人全覆盖、`n=973`、11 信道矩阵、Table 4 消融、GPT-SoVITS v2 克隆实测） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a001/`；冻结结果见 `results/baseline/a001_v2.json` 与 `papers/a001/repro.md` |
+| A009 Enkidu 复现（6 TTS × 5 ASV 异构克隆评测、英/中/法三语评测、中文 RMS 等响度恢复） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a009/`；冻结结果见 `results/baseline/a009.json` 与 `papers/a009/repro.md` |
+| A090 GANmulti 全量复现（Libri/VCTK/MIAMI/CS-Dialogue 四大基准共 29,735 条 + GANmono 消融） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a090/`；15 份官方 `results.txt` 见 `results/repro_final/a090_full/` 与 `papers/a090/repro.md` |
+| 原创改进 1：Enkidu-Plus（300–3600 Hz 共振峰掩码 + 静音包络门控 + 可微 EoT） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a009/`；静音泄露 -21.57 dB，谱减降噪能量存活率 47.7% -> 99.9%，见 `results/bonus/l4_enkidu_plus_ablation.json` |
+| 原创改进 2：CS-Guard-Anon（零重训中英混说双语防意译引导） | 已完成 | `algorithms/group_a001_009_090_voice_privacy/src/plugins/a090/engine.py`；中英切换清零率由 8.0% 降至 4.0%（-50%），见 `results/bonus/l4_a090_cs_guard.json` |
+| 课程平台 HTTP 契约适配、单进程四模型隔离与一键启动入口 | 已完成 | `algorithms/group_a001_009_090_voice_privacy/app/backend/main.py`、`start_backend.py`、`tests/test_web_api.py` |
+| 3 个方法配置文件、目录索引、标准化 WAV 样例与前端契约单测 | 已完成 | `public/methods/group_a001_009_090_*.json`、`public/methods/index.json`、`public/samples/group_a001_009_090_*/`、`tests/group_a001_009_090_manifest.test.js` |
 
 ## 4. 输入、输出与参数
 
@@ -70,30 +70,32 @@
 ## 5. 环境与安装
 
 - **已验证环境**：
-  - 服务端：Ubuntu 22.04 x86_64（华为云 ECS `x1.8u.32g`，8 vCPU / 32 GiB RAM，CPU 实测 4 模型热加载峰值内存 `7.8 GiB`）及 Windows 11 + CUDA 12.1（GPU 训练/批量评测在 RTX 4090 / V100 验证）。
+  - 服务端：Ubuntu 22.04 x86_64（华为云 ECS `x1.8u.32g`，8 vCPU / 32 GiB RAM，CPU 实测 4 模型热加载峰值内存 `7.8 GiB`）及 Windows 11 + CUDA 12.1（NVIDIA GeForce RTX 4070 Laptop GPU / RTX 4090）。
   - Python 与核心依赖：Python `3.10`、`torch 2.3.0`、`torchaudio 2.3.0`、`transformers 4.44.2`、`speechbrain 1.0.0`、`openai-whisper 20231117`、`fastapi`、`uvicorn`、`pesq`、`pystoi`、`espeak-ng`、`ffmpeg`。
   - 前端：Node.js `24.20.0`（要求 Node.js >= 22）。
-- **依赖与脚本位置**：算法源码仓库 `requirements.txt` 与 `deploy/`。
-- **权重放置位置**：从上述百度网盘下载后，按包内 `RESTORE_GUIDE.txt` 将 `00_shared_common`、`01_a001_E2E_VGuard`、`02_a009_Enkidu`、`03_a090_CS_Voice_Anon` 解压合并至算法仓库根目录（对应 `checkpoints/` 与 `third_party/` 权重子目录），并可按 `SHA256SUMS.txt` 校验完整性。
+- **依赖文件位置**：[`algorithms/group_a001_009_090_voice_privacy/requirements.txt`](algorithms/group_a001_009_090_voice_privacy/requirements.txt) 及 [`algorithms/group_a001_009_090_voice_privacy/requirements/`](algorithms/group_a001_009_090_voice_privacy/requirements/)。
+- **权重放置位置**：从第 2 节百度网盘下载离线权重包后，按包内 `RESTORE_GUIDE.txt` 解压合并至 `algorithms/group_a001_009_090_voice_privacy/` 根目录（即生成 `checkpoints/` 与 `third_party/` 下对应权重子目录），并可按 `SHA256SUMS.txt` 校验完整性。
 
-### 按顺序执行的安装命令
+### 按顺序执行的安装命令（克隆本 Fork 后直接完成全部安装）
 
 ```bash
-# 1. 克隆算法源码仓库及三篇官方 baseline（零修改）
-git clone https://github.com/nothing-4413/e2e.git
-cd e2e
-git checkout 4222452
+# 1. 克隆本组 Fork 分支
+git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git
+cd algorithm_research_frontend
+
+# 2. 进入内置算法目录并拉取三篇官方上游基线（零修改）
+cd algorithms/group_a001_009_090_voice_privacy
 mkdir -p third_party
 git clone https://github.com/E2E-VGuard/E2E-VGuard.git third_party/E2E-VGuard && git -C third_party/E2E-VGuard checkout f303c1d
 git clone https://github.com/Enkidu-Voice/Enkidu.git third_party/Enkidu && git -C third_party/Enkidu checkout 93c388e
 git clone --recursive https://github.com/DigitalPhonetics/speaker-anonymization.git third_party/speaker-anonymization && git -C third_party/speaker-anonymization checkout 0e688e4
 
-# 2. 创建 Python 3.10 虚拟环境并安装依赖（Linux 需预先安装 ffmpeg、libsndfile1、espeak-ng）
+# 3. 创建 Python 3.10 虚拟环境并安装依赖（Linux 需预先安装 ffmpeg、libsndfile1、espeak-ng）
 python3.10 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 3. 还原百度网盘离线权重后修正 StyleTTS2 相对配置路径
+# 4. 还原百度网盘离线权重后修正 StyleTTS2 相对配置路径
 python tools/patch_styletts2_config.py
 ```
 
@@ -104,34 +106,34 @@ python tools/patch_styletts2_config.py
 - [public/methods/group_a001_009_090_enkidu_plus.json](public/methods/group_a001_009_090_enkidu_plus.json)
 - [public/methods/group_a001_009_090_cs_guard_anon.json](public/methods/group_a001_009_090_cs_guard_anon.json)
 
-### 1. 启动后端算法服务（默认监听 `8000` 端口）
+### 1. 启动内置后端算法服务（默认监听 `127.0.0.1:8000`）
+
+在仓库根目录直接运行一键启动脚本（有 GPU 时可传 `--device cuda`）：
 
 ```bash
-cd e2e
-export E2E_DEVICE=cpu            # 有 GPU 时可设为 cuda
-export HF_HUB_OFFLINE=1
-uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
+python algorithms/group_a001_009_090_voice_privacy/start_backend.py --device cpu --port 8000
 ```
 
-启动后访问 `http://127.0.0.1:8000/health`，预期返回 `{"status": "ok", ...}`。如部署在远程云主机（如华为云 ECS），将上述三个方法 JSON 中的 `adapter.endpoint` 修改为 `http://<云主机公网IP>:8000/api/process` 即可。
+启动后访问 `http://127.0.0.1:8000/health`，预期返回 `{"status": "ok", ...}`。如部署在远程云主机（如华为云 ECS），加参数 `--host 0.0.0.0` 并将上述三个方法 JSON 中的 `adapter.endpoint` 改为 `http://<云主机公网IP>:8000/api/process` 即可。
 
-### 2. 启动课程前端并定位本组方法
+### 2. 启动课程前端并找到本组方法
+
+另开一个终端，在仓库根目录执行：
 
 ```bash
-cd algorithm_research_frontend
 npm install
 npm run dev
 ```
 
-打开终端输出的前端地址，在“方法集合”中筛选“主动防御”或搜索 `A001` / `Enkidu` / `CS-Guard`，即可看到本组 3 个方法卡片（路由 `#/methods/group_a001_009_090_e2e_vguard` 等）。
+打开终端输出的前端地址，在“方法集合”中筛选“主动防御”或搜索 `A001` / `Enkidu` / `CS-Guard`，即可看到本组 3 个方法卡片（路由 `#/methods/group_a001_009_090_e2e_vguard`、`#/methods/group_a001_009_090_enkidu_plus`、`#/methods/group_a001_009_090_cs_guard_anon`）。
 
 ### 3. 完成第一次处理
 
-推荐先进入 **`group_a001_009_090_enkidu_plus`**，上传 [public/samples/group_a001_009_090_enkidu_plus/input.wav](public/samples/group_a001_009_090_enkidu_plus/input.wav)，保持默认参数 `noise_level = 0.4`、`attack = sg_denoise`，点击“开始处理”，约数毫秒到 1 秒内即返回保护后音频、降噪攻击后音频与指标报告 JSON。
+推荐先进入 **`group_a001_009_090_enkidu_plus`**，上传 [public/samples/group_a001_009_090_enkidu_plus/input.wav](public/samples/group_a001_009_090_enkidu_plus/input.wav)，保持 `noise_level = 0.4`、选择 `attack = sg_denoise`，点击“开始处理”，约数毫秒至 1 秒内即返回保护后音频、降噪攻击后音频与指标报告 JSON。
 
 ### 4. 结果位置、下载与清理
 
-前端处理完成后可直接在页面播放器试听并点击下载各产物（WAV 与 JSON）。后端临时任务文件生成于算法仓库 `results/web/` 目录，清理历史临时文件执行 `rm -rf results/web/*`（Windows 可删除 `results\web\*`）。
+前端处理完成后可直接在页面播放器试听并点击下载各产物（WAV 与 JSON）。后端临时运行文件生成于 `algorithms/group_a001_009_090_voice_privacy/results/web/`，清理时删除该目录下生成的临时文件即可。
 
 ## 7. 样例与实际结果
 
@@ -146,11 +148,12 @@ npm run dev
 ## 8. 验证与已知限制
 
 - **已执行测试与结果**：
-  - 前端契约测试与生产构建：`npm test` 全量通过（含本组 3 份方法 JSON 的 `validateManifest` 与默认参数校验），`npm run build` 0 报错。
-  - 后端与算法单测：源码仓库 `pytest -q tests` 通过 `52 passed, 2 deselected`（含 `tests/test_web_api.py` 兼容接口测试）。
-  - 云端全栈实测：2026-12-21 在华为云 ECS（`x1.8u.32g`，8 vCPU / 32 GiB，Ubuntu 22.04，纯 CPU 离线权重模式）完成四模型同进程热加载实测：`a009_plus + sg_denoise` 耗时 `5.7 ms`（攻击后 SECS `0.1476`），`a090` 3.28 s 音频耗时 `20.5 s`（SECS `0.0468`），`a001` 10 步耗时 `13.2 s`（WER `100%`、PESQ `1.1792`、STOI `0.8767`），全部加载后内存占用 `7.8 GiB / 30 GiB`。
+  - 前端契约与本组清单校验：`npm test` 全量通过（含内置 6 项契约测试及 `tests/group_a001_009_090_manifest.test.js` 2 项本组专项校验）；`npm run build` 0 报错。
+  - 后端与算法单测：`pytest -q algorithms/group_a001_009_090_voice_privacy/tests` 通过 `52 passed, 2 deselected`。
+  - 课程官方前端全链路实测：已通过本 Fork 预览前端直连本地后端（`127.0.0.1:8000/api/process`）逐一跑通 `a009_plus + sg_denoise`（`964.6 ms`，ECAPA `0.1633 -> 0.1474`）、`a090`（ECAPA `0.1467` 拒识）与 `a001`（30 steps，`SNR 14.37 dB`、`STOI 0.9248`）。
+  - 云端全栈实测：2026-12-21 在华为云 ECS（`x1.8u.32g`，8 vCPU / 32 GiB，Ubuntu 22.04，纯 CPU 离线权重模式）完成四模型同进程热加载实测，内存占用 `7.8 GiB / 30 GiB`。
 - **接口可用性与访问条件**：
-  - 按需计费华为云演示实例已于答辩结束后停机释放以控制费用，当前方法 JSON 默认指向本地接口 `http://127.0.0.1:8000/api/process`；按第 6 节启动本地或云端服务后即可实时调用，未启动后端时仍可在前端直接试听第 7 节全部预置样例。
+  - 按需计费华为云演示实例已于答辩结束后停机释放，当前方法 JSON 默认指向本 Fork 内置后端地址 `http://127.0.0.1:8000/api/process`；按第 5–6 节一键启动后即可本地或云端实时调用，未启动后端时仍可在前端直接试听第 7 节全部 5 组输入输出样例。
 - **已知限制与耗时说明**：
   - `a001` 为逐条波形 PGD 反传优化，纯 CPU 运行 500 步需数分钟，同步 HTTP 交互建议保持 10–50 步或在 GPU 环境运行；`a090` 长音频（>30 s）在纯 CPU 下需 40–50 s。
   - `a009` 单说话人通用补丁跨未见说话人零样本泛化存在衰减，实际部署需按目标说话人执行一次约 35 s（GPU）离线补丁拟合。
@@ -158,11 +161,11 @@ npm run dev
 
 ## 9. 附加文档
 
-- [算法源码仓库主目录（锁定提交 `4222452`）](https://github.com/nothing-4413/e2e/tree/4222452)
-- [三篇论文汇总结果（RESULTS.md）](https://github.com/nothing-4413/e2e/blob/4222452/RESULTS.md)
-- [HTTP 接口说明（docs/api.md）](https://github.com/nothing-4413/e2e/blob/4222452/docs/api.md)
-- [跨信道脆弱性与双路改进实验说明（docs/bonus/README.md）](https://github.com/nothing-4413/e2e/blob/4222452/docs/bonus/README.md)
-- [A001 复现记录（papers/a001/repro.md）](https://github.com/nothing-4413/e2e/blob/4222452/papers/a001/repro.md)
-- [A009 复现记录（papers/a009/repro.md）](https://github.com/nothing-4413/e2e/blob/4222452/papers/a009/repro.md)
-- [A090 复现记录（papers/a090/repro.md）](https://github.com/nothing-4413/e2e/blob/4222452/papers/a090/repro.md)
+- [本组算法与后端模块说明](algorithms/group_a001_009_090_voice_privacy/README.md)
+- [三篇论文汇总结果（RESULTS.md）](algorithms/group_a001_009_090_voice_privacy/RESULTS.md)
+- [HTTP 接口说明（docs/api.md）](algorithms/group_a001_009_090_voice_privacy/docs/api.md)
+- [数据集与评测清单说明（docs/datasets.md）](algorithms/group_a001_009_090_voice_privacy/docs/datasets.md)
+- [华为云与本地部署指南（docs/deploy.md）](algorithms/group_a001_009_090_voice_privacy/docs/deploy.md)
+- [跨信道脆弱性与双路改进实验说明（docs/bonus/README.md）](algorithms/group_a001_009_090_voice_privacy/docs/bonus/README.md)
+- [A001 复现记录](algorithms/group_a001_009_090_voice_privacy/papers/a001/repro.md) ｜ [A009 复现记录](algorithms/group_a001_009_090_voice_privacy/papers/a009/repro.md) ｜ [A090 复现记录](algorithms/group_a001_009_090_voice_privacy/papers/a090/repro.md)
 - [平台原始使用说明](docs/使用说明.md) ｜ [算法接入规范](docs/算法接入规范.md)

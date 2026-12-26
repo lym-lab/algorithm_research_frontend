@@ -1,0 +1,22 @@
+[Unit]
+Description=e2e voice protection demo (a001/a009)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/e2e
+Environment=E2E_DEVICE=cpu
+Environment=E2E_CHUNK_SECONDS=8
+Environment=HF_ENDPOINT=https://hf-mirror.com
+Environment=HF_HOME=/opt/e2e/checkpoints/hf
+Environment=TQDM_DISABLE=1
+Environment=OMP_NUM_THREADS=4
+ExecStart=/usr/bin/python3 -m uvicorn app.backend.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+StandardOutput=append:/root/app.log
+StandardError=append:/root/app.log
+
+[Install]
+WantedBy=multi-user.target

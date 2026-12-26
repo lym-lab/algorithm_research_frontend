@@ -1,0 +1,14 @@
+{
+  "source": "data/src/LibriSpeech/test-clean/4446/2271/4446-2271-0000.flac",
+  "ecapa_cos_vs_orig": {
+    "01_original.wav": 1.0,
+    "02_a009_M0_clean.wav": -0.107,
+    "03_a009_M0_opus16.wav": -0.024,
+    "04_a009_M0_resample8k.wav": 0.0782,
+    "05_a009_M0_sg_denoise.wav": 0.1748,
+    "06_a009_M3_plus_clean.wav": 0.1637,
+    "07_a009_M3_plus_opus16.wav": 0.1636,
+    "08_a009_M3_plus_resample8k.wav": 0.028,
+    "09_a009_M3_plus_sg_denoise.wav": 0.1476
+  }
+}
