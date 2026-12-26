@@ -1,0 +1,9 @@
+torch==2.7.1
+torchaudio==2.7.1
+numpy==1.26.4
+scipy==1.16.0
+soundfile==0.13.1
+einops==0.8.1
+omegaconf==2.3.0
+PyYAML==6.0.2
+setuptools<81

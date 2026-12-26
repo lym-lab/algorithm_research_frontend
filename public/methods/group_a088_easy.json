@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a088_easy",
+  "title": "EASY语音匿名化复现与改进",
+  "english": "EASY reproduction and FACodec-based speaker anonymization",
+  "category": "主动防御",
+  "summary": "A088组：在FACodec上对比来源残差直通与双供体加噪残差预测，输出匿名语音及运行记录。",
+  "description": "论文：EASY: Emotion-aware Speaker Anonymization via Factorized Distillation，Interspeech 2025，https://www.isca-archive.org/interspeech_2025/yao25_interspeech.pdf。本接口运行FACodec自主改版，不是原论文等规模复现。适用于0.1–30秒WAV，保留内容和情绪的同时尝试削弱身份关联；不保证匿名安全或自然度，也不为上传语音计算正式指标。来源残差直通保留门控残差输入；双供体加噪改为预测残差。TS-delta需要来源分组，仅记录在报告中。本机服务需要外部匹配权重并手动启动，非持续在线公网接口。请求取消不保证中止推理，结果保留一小时。",
+  "team": "A088 邓鉴洋（论文复现）、周塬森（自主改进）",
+  "version": "1.0.0",
+  "runtime": "Python / PyTorch，CPU；可选CUDA但本次服务适配按CPU验证",
+  "inputs": [{"name":"audio","label":"原始WAV语音","kind":"audio","accept":["audio/wav","audio/x-wav","audio/wave"],"required":true,"max_mb":8}],
+  "parameters": [
+    {"name":"variant","label":"匿名方法","type":"select","required":true,"default":"two","options":[{"value":"d2000","label":"来源残差直通"},{"value":"two","label":"双供体加噪残差预测"}],"help":"两种方法有不同的残差处理与伪音色采样配置，不作为单变量因果对照。"},
+    {"name":"seed","label":"伪音色随机种子","type":"integer","required":true,"default":2025,"min":0,"max":2147483647,"step":1,"help":"输入采样SHA256与seed共同确定采样，复测需保持文件、种子及环境一致。"}
+  ],
+  "examples": [
+    {"title":"来源残差直通","description":"LibriSpeech公开样例，CC BY 4.0。观察内容、音色与细节保留。真实输出由输入实际推理得到。","input":{"src":"samples/group_a088_easy/input.wav","kind":"audio","label":"原始语音"},"output":{"src":"samples/group_a088_easy/output-d2000.wav","kind":"audio","label":"来源残差直通输出"},"parameters":{"variant":"d2000","seed":2025}},
+    {"title":"双供体加噪残差预测","description":"同一公开语句，使用预测残差与双供体采样；单条试听不代表完整隐私或情绪指标。","input":{"src":"samples/group_a088_easy/input.wav","kind":"audio","label":"原始语音"},"output":{"src":"samples/group_a088_easy/output-two.wav","kind":"audio","label":"双供体加噪输出"},"parameters":{"variant":"two","seed":2025}}
+  ],
+  "adapter":{"type":"http","endpoint":"http://127.0.0.1:8765/process"}
+}
