@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n016_speaker_anonymization",
+  "title": "说话人匿名化复现：基于时标修改的随机移调",
+  "english": "Speaker Anonymization by Pitch Shifting Based on Time-Scale Modification (Reproduction)",
+  "category": "主动防御",
+  "summary": "无需训练的说话人匿名化：逐句随机移调（改音高、不改时长），提供 TD-PSOLA、PV-TSM 及 WSOLA、PVLock 对照。",
+  "description": "复现 SPSC 2022 论文《Speaker Anonymization by Pitch Shifting Based on Time-Scale Modification》的无训练说话人匿名化方法：先重采样改变音高，再用时标修改（TSM）把时长恢复原长。可选的四种实现：PV-TSM（论文 3.2.2，相位声码器）、TD-PSOLA（论文 3.2.1，时域基音同步叠加）、PVLock（PV-TSM 开启相位锁定）和 WSOLA（时域对照）。输入为单条语音，输出匿名语音 wav、原声/匿名对比图和 JSON 报告（方法、半音数、耗时等）。参数 span 选择 2–3 或 3–5 半音的随机档位，direction 选择仅升调或升/降双向随机，seed 可选用于复现。效果与局限：在 VCTK/LibriSpeech 的本地复现实验上，TD-PSOLA 几乎不能匿名（o-a EER 3.33%）；普通 PV 的 a-a EER 最高但 WER 也最高（66.83%）；论文默认的 phaseLocking=0 会使 LibriSpeech 40 句的 WER 从 11.46% 升到 28.65%，开启相位锁定后 WER 回到 10.94%、但 o-a EER 从 21.56% 降到 10.00%。本接口返回的是真实处理结果，方法效果以本组 README 的说明为限。",
+  "team": "第N016组",
+  "version": "1.0.0",
+  "runtime": "CPU · FastAPI 服务（120.46.212.205:8000）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "待匿名化语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/flac"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "method",
+      "label": "匿名化方法",
+      "type": "select",
+      "default": "pv-tsm",
+      "options": [
+        {"value": "pv-tsm", "label": "PV-TSM（论文 3.2.2，相位声码器）"},
+        {"value": "td-psola", "label": "TD-PSOLA（论文 3.2.1，时域基音同步）"},
+        {"value": "pvlock", "label": "PVLock（PV-TSM + 相位锁定）"},
+        {"value": "wsola", "label": "WSOLA（时域对照）"}
+      ],
+      "required": true,
+      "help": "默认 PV-TSM 是论文默认设置（phaseLocking=0）；PVLock 为开启相位锁定的版本。"
+    },
+    {
+      "name": "span",
+      "label": "移调范围",
+      "type": "select",
+      "default": "23",
+      "options": [
+        {"value": "23", "label": "2–3 半音（论文 U{2,3}）"},
+        {"value": "35", "label": "3–5 半音（论文 U{3,5}）"}
+      ],
+      "required": true,
+      "help": "每句从该区间的整数半音数中随机取幅度。"
+    },
+    {
+      "name": "direction",
+      "label": "移调方向",
+      "type": "select",
+      "default": "both",
+      "options": [
+        {"value": "both", "label": "升/降随机（论文式 1）"},
+        {"value": "up", "label": "仅升调（早期设置）"}
+      ],
+      "required": true,
+      "help": "论文式 (1) 的符号双向随机对应 both。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子（可选）",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 4294967295,
+      "required": false,
+      "help": "固定随机种子以便复现。样例使用 span=35、direction=up、seed=1，此时抽到 +4 半音。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "PV-TSM：+4 半音匿名后转写出错",
+      "description": "p257_009 原声与 PV-TSM（默认 phaseLocking=0）的结果。参数 span=35、direction=up、seed=1，抽取到 +4 半音。可观察 Vosk 自动转写明显偏离原句，说明普通 PV-TSM 会损伤可懂度。",
+      "input": {"src": "samples/group_n016_speaker_anonymization/p257_009.wav", "kind": "audio", "label": "原始语音"},
+      "output": {"src": "samples/group_n016_speaker_anonymization/p257_009_pv-tsm.wav", "kind": "audio", "label": "PV-TSM 匿名后"},
+      "parameters": {"method": "pv-tsm", "span": "35", "direction": "up", "seed": 1}
+    },
+    {
+      "title": "PVLock：开启相位锁定后的转写恢复",
+      "description": "同一句话、同一组参数的 PVLock（PV-TSM+相位锁定）结果。可观察可懂度恢复（Vosk 转写回到正常文本），但隐私保护也同时下降。",
+      "input": {"src": "samples/group_n016_speaker_anonymization/p257_009.wav", "kind": "audio", "label": "原始语音"},
+      "output": {"src": "samples/group_n016_speaker_anonymization/p257_009_pvlock.wav", "kind": "audio", "label": "PVLock 匿名后"},
+      "parameters": {"method": "pvlock", "span": "35", "direction": "up", "seed": 1}
+    },
+    {
+      "title": "TD-PSOLA：隐私保护较弱但可懂",
+      "description": "同一句话、同一组参数的 TD-PSOLA 结果。可观察其转写仍正确，但该方法的 o-a EER 与原始语音几乎相同（隐私不足）。",
+      "input": {"src": "samples/group_n016_speaker_anonymization/p257_009.wav", "kind": "audio", "label": "原始语音"},
+      "output": {"src": "samples/group_n016_speaker_anonymization/p257_009_td-psola.wav", "kind": "audio", "label": "TD-PSOLA 匿名后"},
+      "parameters": {"method": "td-psola", "span": "35", "direction": "up", "seed": 1}
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://120.46.212.205:8000/api/platform/anonymize"
+  }
+}
