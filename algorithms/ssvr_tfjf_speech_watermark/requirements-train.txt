@@ -1,0 +1,19 @@
+# SSVR / TFJF 语音水印复现 —— 训练/研究依赖（含 torch）
+#
+# 推理服务不需要 torch，只有 scripts/train_detector.py 与
+# scripts/run_case_study.py 需要。请按下面的方式安装。
+#
+# 华为云 T4 实例（Ubuntu 22.04 server 64bit + Tesla 驱动 470.223.02 + CUDA 11.4）：
+#   pip install -i https://repo.huaweicloud.com/repository/pypi/simple/ \
+#       --trusted-host repo.huaweicloud.com -r requirements-train.txt
+#
+#   # 驱动 470 对应 CUDA 11.4，用 cu117 轮子才能真正跑上 GPU：
+#   pip install torch==2.0.1 --index-url https://download.pytorch.org/whl/cu117
+#   # 若外网受限，退回 CPU 版（训练仍可跑，只是慢）：
+#   pip install torch==2.0.1 --index-url https://download.pytorch.org/whl/cpu
+#
+#   python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+#
+-r requirements.txt
+
+torch==2.0.1

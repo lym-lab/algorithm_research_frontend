@@ -1,0 +1,42 @@
+# 华为云 ECS 公网验收快照（合并版）
+# 实例 ecs-6840-a529 / EIP 124.70.14.147 / Ubuntu 22.04 + CUDA 11.4
+# 采样时间：2026-12-21 23:28 CST（关机前最后一次自检，实例随后普通关机）
+
+[自启配置]
+wm-watermark  enabled / active
+nginx         enabled / active
+/etc/systemd/system/wm-watermark.service  : WorkingDirectory=/root/ssvr-tfjf-watermark
+                                                 ExecStart=.../uvicorn app.server:app --host 127.0.0.1 --port 8000 --workers 2
+                                                 Restart=always  RestartSec=5  WantedBy=multi-user.target
+/etc/nginx/conf.d/wm-watermark.conf        : listen 80 default_server; proxy_pass http://127.0.0.1:8000;
+
+[落盘状态（关机不丢）]
+/root/ssvr-tfjf-watermark/data/thchs30/wav  20 MB / 68 条 THCHS-30 语音
+app/server.py 含 /api/demo                 : 2 处
+deploy/bootstrap.sh 含 systemctl restart    : 2 处
+系统盘 /dev/vda1 40G 已用 16G（42%）
+
+[公网验收]
+GET  /api/health      -> {"status":"ok","service":"ssvr-tfjf-watermark","fs":16000,"frame_len":320,"payload_capacity_bps":50.0}
+GET  /openapi.json    -> paths = 10
+GET  /api/demo        -> src=THCHS-30 真实语音 A19_233.wav（前 8.4 s）
+                         payload=LEGIT-2026  decoded=LEGIT-2026
+                         SNR=21.2971 dB  PESQ=2.6006  BER=0.00%
+                         bits=422  frames=422  dur=8.44 s  capacity=50 bps
+                         summary: common=1.4557%  desync=46.9757%  real-world=0.0000%  rows=11
+POST /api/embed       -> HTTP 200  SNR=21.3765 dB  PESQ=2.6421  BER=0.00%  422 bits/frames
+                          payload BJUT-2026-AUDIO-AUTH-0001 完整还原
+                          （与 2026-12-14 部署版逐位一致 → 合并未改动核心嵌入算法）
+POST /api/embed/download -> HTTP 200  270124 bytes WAV
+POST /api/detect      -> HTTP 200  decoded_text='LEGIT-2026'  n_frames=422  ssvr_mean=0.7309  （盲提取闭环通过）
+POST /api/attack      -> HTTP 200  MP3X BER=0.00%  SNR=19.2208
+POST /api/simulate    -> HTTP 200  rows=25  SNR=21.6153
+GET  /                -> HTTP 200  5 个页签 [embed, detect, attack, method, demo]
+浏览器 UI 级验证：点击「⚡ 一键演示」-> 6 张 KPI 全部有值
+  SNR 21.30 dB / PESQ 2.601 / 回检 BER 0.00% / 常见攻击均值 1.46% /
+  失同步均值 46.98% / IM 二次转码 0.00%；11 行攻击明细；还原文本 LEGIT-2026
+  console 报错 0 / 警告 0
+
+[结论]
+表 9 部署验收清单第 4-9 项全部 PASS。关机后 systemd + nginx 自动恢复，
+开机约 1 分钟即可对外服务，无需重新上传代码。

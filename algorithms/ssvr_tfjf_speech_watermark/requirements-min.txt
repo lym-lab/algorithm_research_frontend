@@ -1,0 +1,23 @@
+# SSVR / TFJF 语音水印复现 —— 最小运行依赖（不含 pesq）
+#
+# 用途：助教 / 同学在没有 C 编译器的机器（典型：Windows 无 MSVC）上快速跑起来。
+# 与 requirements.txt 的唯一区别是去掉了 pesq —— 它是 C 扩展，编译失败会让
+# 整条 `pip install -r requirements.txt` 中断，导致「助教运行失败」。
+#
+#   pip install -i https://repo.huaweicloud.com/repository/pypi/simple/ \
+#       --trusted-host repo.huaweicloud.com -r requirements-min.txt
+#   # 之后再单独尝试（失败可忽略，PESQ 指标显示为空，SNR/BER 不受影响）：
+#   pip install pesq
+#
+# 华为云 / Docker 部署仍用 requirements.txt（gcc 可用，pesq 能编译）。
+
+numpy>=1.24,<3
+scipy>=1.10
+PyWavelets>=1.4          # 双树复小波的滤波器组底座
+soundfile>=0.12
+matplotlib>=3.7
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+lameenc>=1.7             # MP3 攻击所需的编码器
+pystoi>=0.4              # 纯 Python 实现的 STOI（客观音质指标）

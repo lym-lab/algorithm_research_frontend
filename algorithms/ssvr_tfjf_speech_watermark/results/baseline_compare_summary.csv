@@ -1,0 +1,6 @@
+variant,label,j,snr_db,ber_none_percent,ber_common_mean_percent,ber_desync_mean_percent
+full,本项目完整实现（DTCWT + 式(19)）,8,20.804,0.0,1.8003,49.6261
+dwt_only,仅换变换域（DWT db4）,8,19.94,0.0,1.4648,49.708
+scale_only,仅换嵌入规则（波形缩放）,8,14.913,1.5124,3.2446,49.9396
+teammate_j1,简化版原样（奇偶分段 j=1）,1,12.22,0.0173,14.4017,50.0315
+teammate_j8,简化版流水线 + 本项目 j=8 分段,8,12.217,0.6746,2.7301,49.6654

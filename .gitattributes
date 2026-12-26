@@ -1,0 +1,8 @@
+# 只约束本组新增的目录，不改变平台原有文件的换行行为。
+# 原因：本组目录含 deploy/bootstrap.sh 等 shell 脚本，若在 Windows 上检出时
+# 被转换为 CRLF，在 Ubuntu 上执行会报 `bad interpreter: /bin/bash^M`。
+algorithms/ssvr_tfjf_speech_watermark/** text=auto eol=lf
+
+# Windows 专有脚本保持 CRLF
+algorithms/ssvr_tfjf_speech_watermark/**/*.bat text eol=crlf
+algorithms/ssvr_tfjf_speech_watermark/**/*.cmd text eol=crlf

@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "id": "ssvr_tfjf_speech_watermark",
+  "title": "SSVR + TFJF 语音合法性认证水印",
+  "english": "SSVR + TFJF Speech Legitimacy Authentication Watermarking",
+  "category": "内容水印",
+  "summary": "复现 Xu 等（2026）的语音合法性认证水印：在双树复小波子带上用 TFJF 调制、按 SSVR 自适应嵌入比特，接收端无需原始音频即可盲提取并判定该语音是否由授权系统生成且未被篡改。",
+  "description": "选题编号 N024。本方法复现论文 A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF（F. Xu, J. Li, X. Xu, Circuits, Systems, and Signal Processing, 45: 1374-1401, 2026, DOI 10.1007/s00034-025-03292-6）的核心链路。输入 16 kHz 单声道语音后，先用 3 级双树复小波（DTCWT）分解得到 7 个子带，再按式 (19) 构造时间频率跳变因子 TFJF 完成调制，嵌入强度由信号与语音子带方差比 SSVR 自适应决定（adaptive_depth 关闭时退化为固定深度 embed_depth）。载荷为文本比特序列，按帧嵌入，每帧 1 bit，因此在 16 kHz / 320 点帧长下的载荷容量为 50 bps。接收端不依赖原始音频，直接从带噪信号中盲提取比特，并依据「SSVR 偏离 1 的帧占比」做与载荷内容无关的判决：干净语音约 0.20，含水印语音（含常见攻击后）约 0.64~1.00，阈值 0.50。适用范围：16 kHz 单声道语音，WAV / MP3 / FLAC，最大 25 MB，最大 60 秒（60 秒对应 3000 帧、150000 bit 载荷上限）。效果限制：失同步类攻击（重采样、时间伸缩）下的 BER 明显高于常见内容保持攻击；PESQ 在本方法中仅作为主观质量参考，不参与判决；接口当前为 HTTP，若平台以 HTTPS 部署需由平台侧或服务侧提供 HTTPS 反向代理，否则浏览器会拦截混合内容。",
+  "team": "赵佳鑫3493_李思衡2609",
+  "version": "1.0.0",
+  "runtime": "华为云 ECS · 8 vCPU / 16 GiB · CPU 推理（在线服务不依赖 GPU）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/flac"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "payload",
+      "label": "水印载荷",
+      "type": "text",
+      "default": "LEGIT-2026",
+      "required": true,
+      "max_length": 64,
+      "help": "要嵌入的文本，接收端盲提取后应还原为同一文本。长度受音频时长限制（16 kHz / 320 点帧长 = 50 bps）。"
+    },
+    {
+      "name": "sampling_interval",
+      "label": "采样间隔 / 帧",
+      "type": "integer",
+      "default": 8,
+      "min": 1,
+      "max": 40,
+      "required": true,
+      "help": "每隔多少帧嵌入一个比特。越小容量越高、鲁棒性越弱；8 为论文常用取值。"
+    },
+    {
+      "name": "embed_depth",
+      "label": "嵌入深度 d",
+      "type": "number",
+      "default": 0.3,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05,
+      "required": true,
+      "help": "自适应关闭时使用的固定嵌入深度。值越大扰动越强、信噪比越低但抗攻击越好。"
+    },
+    {
+      "name": "adaptive_depth",
+      "label": "按 SSVR 自适应嵌入",
+      "type": "boolean",
+      "default": true,
+      "help": "开启后嵌入强度随语音子带方差比 SSVR 自适应调整，论文默认做法。"
+    },
+    {
+      "name": "attack",
+      "label": "施加的内容保持攻击",
+      "type": "select",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "不施加攻击" },
+        { "value": "RS", "label": "RS 重采样" },
+        { "value": "RQ", "label": "RQ 重量化" },
+        { "value": "EA", "label": "EA 回声攻击" },
+        { "value": "LF4", "label": "LF 低通 4 kHz" },
+        { "value": "N20", "label": "N 加性高斯噪声 20 dB" },
+        { "value": "N30", "label": "N 加性高斯噪声 30 dB" },
+        { "value": "AS1.1", "label": "AS 幅度缩放 1.1" },
+        { "value": "MP364", "label": "MP3 64 kbps 重编码" },
+        { "value": "J1/10", "label": "J 1/10 段重采样（失同步）" },
+        { "value": "TS1.1", "label": "TS 1.1 倍时间伸缩（失同步）" },
+        { "value": "PS1.1", "label": "PS 1.1 倍相移（失同步）" },
+        { "value": "WECHAT", "label": "WECHAT 二次转码（64 kbps × 2 轮）" }
+      ],
+      "help": "嵌入后先施加该攻击再返回结果，用于观察水印在内容保持操作下的存活情况。"
+    },
+    {
+      "name": "blind_detect",
+      "label": "返回盲检测判决",
+      "type": "boolean",
+      "default": true,
+      "help": "对返回的音频做一次盲提取，给出检出结论、SSVR 偏离占比与 BER。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "THCHS-30 语音嵌入不可感知水印",
+      "description": "输入为 THCHS-30 公开数据集的一条真实语音（A19_233.wav，8.44 秒，16 kHz / 单声道 / 16 bit）。输出由同一输入经本服务真实嵌入得到：SNR 21.30 dB、PESQ 2.60、载荷容量 50 bps，422 bit 全部落在 422 帧上，盲提取完全还原载荷 LEGIT-2026（BER 0.00%）。对比输入与输出可听出无明显差异，而波形差分显示扰动集中在语音主要能量段。",
+      "input": {
+        "src": "samples/ssvr_tfjf_speech_watermark/input_thchs30_a19_233.wav",
+        "kind": "audio",
+        "label": "原始语音（THCHS-30 A19_233）"
+      },
+      "output": {
+        "src": "samples/ssvr_tfjf_speech_watermark/output_watermarked.wav",
+        "kind": "audio",
+        "label": "嵌入水印后的语音"
+      },
+      "parameters": {
+        "payload": "LEGIT-2026",
+        "sampling_interval": 8,
+        "embed_depth": 0.3,
+        "adaptive_depth": true,
+        "attack": "none",
+        "blind_detect": true
+      }
+    },
+    {
+      "title": "同一语音经 MP3 重编码后的水印存活情况",
+      "description": "输入与第一组样例完全相同，输出是在嵌入后额外施加 64 kbps MP3 重编码的结果。可观察到重编码引入的量化噪声抬高了 BER，但载荷文本仍被完整还原，盲检测依然判定为「检测到水印」。对应的完整指标见 report_mp3attacked.json。",
+      "input": {
+        "src": "samples/ssvr_tfjf_speech_watermark/input_thchs30_a19_233.wav",
+        "kind": "audio",
+        "label": "原始语音（THCHS-30 A19_233）"
+      },
+      "output": {
+        "src": "samples/ssvr_tfjf_speech_watermark/output_watermarked_mp3attacked.wav",
+        "kind": "audio",
+        "label": "嵌入水印并经 MP3 重编码后的语音"
+      },
+      "parameters": {
+        "payload": "LEGIT-2026",
+        "sampling_interval": 8,
+        "embed_depth": 0.3,
+        "adaptive_depth": true,
+        "attack": "MP364",
+        "blind_detect": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://1.94.232.200/api/platform/process"
+  }
+}

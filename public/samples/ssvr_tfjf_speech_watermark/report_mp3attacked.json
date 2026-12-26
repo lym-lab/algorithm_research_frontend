@@ -1,0 +1,32 @@
+{
+  "method_id": "ssvr_tfjf_speech_watermark",
+  "carrier_filename": "A19_233.wav",
+  "payload_text": "LEGIT-2026",
+  "attack_applied": "MP364",
+  "parameters": {
+    "payload": "LEGIT-2026",
+    "sampling_interval": 8,
+    "embed_depth": 0.3,
+    "adaptive_depth": true,
+    "attack": "MP364",
+    "blind_detect": true
+  },
+  "metrics": {
+    "snr_db": 21.2971,
+    "pesq": 2.600571393966675,
+    "ber_percent": 0.0,
+    "n_bits": 422,
+    "n_frames": 422,
+    "duration_sec": 8.44,
+    "payload_capacity_bps": 50.0
+  },
+  "blind_detection": {
+    "detected": true,
+    "ssvr_dev_ratio": 1.0,
+    "ssvr_mean_abs_dev": 0.3204,
+    "decoded_text": "LEGIT-2026",
+    "ber_percent": 0.0,
+    "threshold": 0.5,
+    "dev_margin": 0.15
+  }
+}
