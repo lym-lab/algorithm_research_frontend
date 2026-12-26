@@ -6,7 +6,7 @@
 
 | 信息 | 本组填写 |
 | --- | --- |
-| 组别标识 | 赵佳鑫3493_李思衡2609（本组未另设班级组号，按课程「组员姓名 + 学号后 4 位」规则标识） |
+| 组别标识 | 赵佳鑫3493_李思衡2609 |
 | 选题编号 | N024 |
 | 选题名称 | A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
 | 成员 | 赵佳鑫（学号后 4 位 3493）、李思衡（学号后 4 位 2609）；组内共享 GitHub 账号 `ye-0602` |
