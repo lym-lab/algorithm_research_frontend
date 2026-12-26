@@ -155,4 +155,3 @@ class AudioEncoder(ModalitySpecificEncoder):
                 mod.reset_parameters()
         if self.decoder is not None:
             self.decoder.reset_parameters()
-

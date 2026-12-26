@@ -303,4 +303,3 @@ def index_put(tensor, indices, value):
     else:
         tensor[indices] = value
     return tensor
-

@@ -620,4 +620,3 @@ def masked_alibi(alibi_bias, mask_info):
     )
 
     return alibi_bias
-
