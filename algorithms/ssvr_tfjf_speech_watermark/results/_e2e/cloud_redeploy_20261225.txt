@@ -1,27 +1,29 @@
-# 云端重建验收快照（2026-12-25，队友账号）
+# 云端验收快照（首次重建 2026-12-25；2026-12-26 用升级后的 7 项脚本复测）
 # 实例 ssvr-tfjf-demo / ID 432bc7fc-61cc-4164-9770-5aac1c1858b6 / EIP 1.94.232.200
 # 规格 c7.2xlarge.2（8 vCPU / 16 GiB / Intel Ice Lake，无 GPU）/ Ubuntu 22.04.5 LTS
 # 账号 hw022140921217794（账号ID 01a15e4a22977bc9a7dc45762c8caf06）/ 华北-北京四 可用区2
 # 登录：root 密码 + 密钥对 ssvr-tfjf-demo-key；sshd 监听 22 与 3389
 # 部署：deploy_to_ecs.py -> bootstrap.sh（无 Docker，venv + systemd wm-watermark + nginx 80->8000）
 # 数据：deploy/push_data.py 推送 68 条 THCHS-30（19.1 MB）到 data/thchs30/wav
-# 生成时间：2026-12-25 16:06:54
+# 生成时间：2026-12-26 15:02:32
 # --- 以下为 scripts/check_cloud.py --host 1.94.232.200 的原始输出 ---
 [check] 目标 http://1.94.232.200
 
-  [PASS] 1) 健康检查 /api/health  — 1.70s  fs=16000  capacity=50.0 bps
+  [PASS] 1) 健康检查 /api/health  — 0.80s  fs=16000  capacity=50.0 bps
 
-  [PASS] 2) 接口数 /openapi.json  — 10 个
+  [PASS] 2) 接口数 /openapi.json  — 13 个；平台适配端点齐全
 
   [PASS] 3) 首页 5 个页签  — 全部存在
 
-  [PASS] 4) 一键演示 /api/demo  — 1.94s  SNR=21.2971 dB  PESQ=2.600571393966675  BER=0.0%  422bit/422帧  11行攻击
+  [PASS] 4) 一键演示 /api/demo  — 1.97s  SNR=21.2971 dB  PESQ=2.600571393966675  BER=0.0%  422bit/422帧  11行攻击
 
   [PASS] 5) 盲提取闭环 嵌入→下载→检测  — 载荷='LEGIT-2026'  判决=检测到水印  偏离占比=1.0  (阈值 0.5)
 
   [PASS] 6) 攻击仿真 /api/simulate  — 25 行
 
-[READY] 6/6 项全部通过 —— 公网服务已就绪，可以直接上台演示。
+  [PASS] 7) 平台接入端点 /api/platform/process  — 2 个产物，产物下载 200 / 270124 B
+
+[READY] 7/7 项全部通过 —— 公网服务已就绪，可以直接上台演示。
         浏览器打开 http://1.94.232.200/  （页签 ① 嵌入 → ② 检测 → ③ 攻击仿真 → ④ 方法与参数 → ⚡ 一键演示）
 
 # exit code = 0

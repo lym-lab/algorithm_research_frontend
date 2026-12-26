@@ -184,7 +184,7 @@ npm run dev
 | 攻击仿真全量 | `GET /api/simulate` | 25 行（14 常见 + 10 失同步 + WECHAT×2）全部返回 |
 | 盲提取闭环 | 嵌入 → 下载 → 再上传检测 | 载荷还原为 `LEGIT-2026`，判决「检测到水印」，偏离占比 1.0（阈值 0.5） |
 | 平台契约 | 公网 `multipart/form-data` 实测 | HTTP 200 + `Access-Control-Allow-Origin: *`；产物可直接下载；错误入参返回 400 + `{"error": ...}` |
-| 云端 6 项自检 | `scripts/check_cloud.py` | 6/6 PASS，退出码 0 |
+| 云端 7 项自检 | `scripts/check_cloud.py` | 7/7 PASS，退出码 0 |
 | 前端可用性 | 浏览器逐页签点选 + F12 控制台 | 5 个页签全部可用，0 报错 0 警告 |
 | 平台前端契约 | `npm test`、`npm run build` | 通过（见本 PR 描述） |
 
@@ -203,8 +203,11 @@ npm run dev
 
 ## 9. 附加文档
 
-本组全部说明文档均在根目录 README 中提供可点击入口：
+本组全部说明文档均在根目录 README 中提供可点击入口；Word 报告、演示手册与汇报 PPT 已随本分支提交，可直接下载：
 
+- [项目报告（Word 交付件）](algorithms/ssvr_tfjf_speech_watermark/docs/项目报告_合并版.docx)
+- [汇报 PPT（14 页）](algorithms/ssvr_tfjf_speech_watermark/docs/SSVR-TFJF-语音水印复现汇报.pptx)
+- [线下演示与部署手册（Word 交付件）](algorithms/ssvr_tfjf_speech_watermark/docs/线下演示与部署操作手册.docx)
 - [本组算法子项目完整说明（工程结构、接口清单、实验命令）](algorithms/ssvr_tfjf_speech_watermark/README.md)
 - [项目报告（论文背景 → 方法 → 实验 → 偏差分析）](algorithms/ssvr_tfjf_speech_watermark/docs/项目报告.md)
 - [论文逐格对照复现报告](algorithms/ssvr_tfjf_speech_watermark/docs/复现报告.md)
