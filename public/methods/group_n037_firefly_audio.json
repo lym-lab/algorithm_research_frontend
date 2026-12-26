@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n037_firefly_audio",
+  "title": "基于萤火虫算法的频域音频水印",
+  "english": "Firefly Audio Watermarking",
+  "category": "内容水印",
+  "summary": "上传一段语音，自动选择嵌入强度。试听带水印的音频，对照原始和提取的 150 位图案，查看信噪比与误码率。",
+  "description": "复现 Pai 等人 2026 年论文 Robust Frequency Domain Audio Watermarking based on Firefly Algorithm（DOI 10.1007/s00034-026-03703-2）。萤火虫算法在六种校准条件下选择强度，随后在 DCT-DHT-SVD 变换域嵌入 BCH 编码水印。输入限 8 或 16 kHz 单声道整数 PCM WAV，最长 30 秒。静音及有效子帧不足的录音无法处理。提取时使用同次嵌入产生的检测参数，未加水印的原声也可能恢复图案，结果不能证明版权归属。需先在本机启动 Python 服务。取消只停止等待，已启动的计算会继续。结果最多保留 15 分钟，仅缓存最近 16 次。",
+  "team": "第N037组 · 朱啸闻、黄宇博",
+  "version": "1.0.0",
+  "runtime": "本机 Python · CPU",
+  "inputs": [
+    {
+      "name": "input_file", "label": "单声道 PCM WAV（8 或 16 kHz，最长 30 秒）", "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave"],
+      "required": true, "max_mb": 4
+    }
+  ],
+  "parameters": [
+    {
+      "name": "seed", "label": "随机种子", "type": "integer", "default": 37032,
+      "min": 0, "max": 2147483647, "required": true,
+      "help": "控制萤火虫初始种群及校准扰动。复现样例请用 37032。"
+    },
+    {
+      "name": "selection", "label": "提取时如何定位语音帧", "type": "select",
+      "options": [
+        { "value": "stored", "label": "沿用嵌入时的帧位置" },
+        { "value": "reselect", "label": "从输出音频重新选帧" }
+      ],
+      "default": "stored", "required": true,
+      "help": "只改变输出音频的验证步骤。重新选帧时，位置偏移可能增加误码。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "3 秒合成信号 · 16 kHz 单声道",
+      "description": "由数学模型生成，无真人录音。两段音频听感接近。点击“用样例试一试”并开始处理，比较两幅笑脸。本机示例恢复了 150/150 位，信噪比约 81.58 dB。",
+      "input": { "kind": "audio", "src": "samples/group_n037_firefly_audio/input.wav", "label": "原始合成信号" },
+      "output": { "kind": "audio", "src": "samples/group_n037_firefly_audio/output.wav", "label": "带水印的合成信号" },
+      "parameters": { "seed": 37032, "selection": "stored" }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/process" }
+}

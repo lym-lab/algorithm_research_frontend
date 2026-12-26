@@ -13,3 +13,12 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# 本地 Python 环境及语音处理临时文件
+.venv/
+__pycache__/
+*.py[cod]
+*.npz
+.pytest_cache/
+*.egg-info/
+/algorithms/group_n037_firefly_audio/input.wav
