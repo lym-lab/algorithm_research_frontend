@@ -17,7 +17,7 @@
 | 提交操作手册（逐步照做） | [`docs/提交操作手册_逐步照做.md`](docs/提交操作手册_逐步照做.md)（填空→重建→改名→推送→网盘→邮件→收尾，含判定标准） |
 | 汇报 PPT | `docs/SSVR-TFJF-语音水印复现汇报.pptx` |
 | 选题编号 | **N024** —— A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
-| 资源下载 | 源码 zip（含 68 条 THCHS-30 音频）/ Word 报告 / PPT / 录屏：百度网盘链接与提取码见课程提交邮件；THCHS-30 数据集亦可执行 `scripts/prepare_data.py` 从 OpenSLR 公开下载 |
+| 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频 / Word 报告 / 汇报 PPT / 演示录屏） |
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
 
 > **组员与分工**
@@ -438,7 +438,7 @@ SNR 21.3765 dB、**PESQ 2.6421**、载荷编解码完全一致；
 | 华为云部署 | `http://1.94.232.200/` | ✅ 已部署，**当前运行中**（演示/提交前跑 `scripts/check_cloud.py` 自检） |
 | GitHub 仓库 | https://github.com/lym-lab/algorithm_research_frontend | ✅ 已 Fork 到 `ye-0602` 并推送接入分支 `feature/group-ssvr-tfjf-speech-watermark`，成果 PR 保持打开供查看与反馈 |
 | 组员姓名与学号后 4 位 | 赵佳鑫 3493 / 李思衡 2609 | ✅ 已填入报告封面、手册署名与文件命名 |
-| 网盘链接 | 见本文件顶部「资源下载」行 | ⏳ 本组上传网盘后回填真实链接与提取码 |
+| 网盘链接 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888` | ✅ 已上传（含 68 条 THCHS-30 音频） |
 
 ---
 
