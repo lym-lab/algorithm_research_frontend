@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const read = path => fs.readFileSync(new URL('../'+path,import.meta.url));
+const config = JSON.parse(read('public/methods/soundprint.json'));
+const sample = file => read('public/samples/soundprint/'+file);
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+
+test('Soundprint catalog, example and 12 unique model digests', () => {
+  assert.equal(JSON.parse(read('public/methods/index.json')).filter(f=>f==='soundprint.json').length,1);
+  const result=JSON.parse(sample('report.json'));
+  assert.equal(hash(sample('input.wav')),result.input_sha256);
+  assert.deepEqual(config.examples[0].parameters,result.parameters);
+  const runs=JSON.parse(read('docs/soundprint/CPU-check.json'));
+  assert.equal(new Set(runs.map(r=>r.sha256)).size,12);
+  for(const r of runs) assert.deepEqual(r.cpu,r.cloud);
+  assert.deepEqual(config.parameters[0].options.map(o=>o.value).sort(),
+    runs.map(r=>[r.codec,r.length,r.epoch].join('_')).sort());
+  assert.equal(result.weight_sha256,runs.find(r=>r.codec===result.codec&&r.length===10&&r.epoch===result.epoch).sha256);
+  assert.deepEqual(result.correct_bits,result.decoded.map(s=>[...s].filter((v,i)=>v===result.message[i]).length));
+  for(const name of ['marked.wav','compressed.wav']) assert.equal(sample(name).toString('ascii',0,4),'RIFF');
+});
+
+for(const codec of ['dac','encodec']) test(codec+' independent holdout, all 10-bit branches',()=>{
+  const rows=read('docs/soundprint/'+codec+'.jsonl').toString().trim().split(/\r?\n/).map(s=>JSON.parse(s));
+  assert.equal(rows.length,1310);
+  assert.equal(new Set(rows.map(x=>x.name)).size,1310);
+  const checks=read('docs/soundprint/results.csv').toString().trim().split(/\r?\n/).map(s=>s.split(',')).filter(r=>r[0]==='10'&&r[1]===codec);
+  assert.equal(checks.length,10);
+  for(const r of checks){
+    let bits=0,exact=0,gained=0,lost=0;
+    for(const {decoded,expected} of rows){
+      const s=decoded[r[2]];
+      assert.match(s,/^[01]{10}$/);
+      bits += [...s].filter((b,i)=>b===expected[i]).length;
+      exact += s===expected;
+      gained += s===expected&&decoded.direct!==expected;
+      lost += s!==expected&&decoded.direct===expected;
+    }
+    assert.deepEqual([bits,exact,gained,lost],[4,6,8,9].map(i=>Number(r[i])));
+  }
+});

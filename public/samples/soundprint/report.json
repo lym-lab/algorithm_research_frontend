@@ -1,0 +1,51 @@
+{
+  "codec": "dac",
+  "selected": "dac",
+  "probability": null,
+  "message": "1001111000",
+  "length": 10,
+  "decoded": [
+    "1001111000",
+    "0111011000",
+    "0111111000"
+  ],
+  "blend": 0.25,
+  "timing": {
+    "original_frames": 96000,
+    "original_rate": 24000,
+    "resampled_samples": 88200,
+    "pad_samples": 42616,
+    "trim_samples": 0
+  },
+  "model": "fig2-full10-l1",
+  "epoch": 16,
+  "weight_sha256": "3545821e714908cfa1f96bf3f7a5c1cd108ccf5984b7fa4608eccf43325199b1",
+  "routing": "known",
+  "device": "cpu",
+  "sample_rate": 22050,
+  "samples": 130816,
+  "elapsed": 58.75,
+  "input_sha256": "b3f1722d34203628e4d58f867ce517f82c83e5c160b2e99dce71d5035fd45781",
+  "parameters": {
+    "profile": "dac_10_16",
+    "message": "1001111000",
+    "blend": "0.25"
+  },
+  "stages": [
+    "marked",
+    "compressed",
+    "restored"
+  ],
+  "correct_bits": [
+    10,
+    6,
+    7
+  ],
+  "ber": 0.3,
+  "exact": false,
+  "gain_pp": 10.0,
+  "fixed": [
+    5
+  ],
+  "added": []
+}
