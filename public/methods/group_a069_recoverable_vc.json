@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a069_recoverable_vc",
+  "title": "面向单样本语音转换的可恢复音频对抗保护",
+  "english": "Recoverable Audio Adversarial Examples for Voice Protection in One-shot VC",
+  "category": "主动防御",
+  "summary": "向待保护语音添加对抗扰动以降低单样本语音转换（One-shot VC）的声纹克隆相似度，并支持授权方通过恢复优化近似还原说话人特征。",
+  "description": "复现 APSIPA ASC 2025 论文《Recoverable Audio Adversarial Examples for Voice Protection in One-shot Voice Conversion》（Chenshuai Shu, Tianpeng Zheng, Yanxiang Chen，非开源论文）。系统在梅尔频谱空间实现 Embedding、End-to-end、Feedback 三种攻击与授权恢复方法，并额外提供频带感知 + EoT 鲁棒优化选项。上传待保护语音（参考语音 y 与内容语音 u 可选，留空使用内置默认音频）后，后端执行保护、恢复、白盒 AdaIN-VC 转换对比、独立 d-vector 声纹相似度验证、PESQ/STOI 音质评估及频谱可视化，同步返回 8 项结果。适用范围与限制：支持单段 1–15 秒 WAV/MP3/FLAC 语音，华为云 T4 GPU 约 18–30 秒返回；临时文件在服务端保留 1 小时后自动清理；One-shot VC 仅迁移说话人音色而保留内容语音的语调与节奏，且白盒代理 AdaIN-VC 采用 Griffin-Lim 重建，听感存在年代局限，建议结合 d-vector 客观指标与频谱图综合观察；恢复过程为有效近似恢复而非无损可逆。",
+  "team": "第A069组（张家硕）",
+  "version": "1.0.0",
+  "runtime": "华为云 Tesla T4 GPU · PyTorch",
+  "inputs": [
+    {
+      "name": "protected_audio",
+      "label": "待保护语音 (x)",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
+      "required": true,
+      "max_mb": 20,
+      "sample_src": "samples/group_a069_recoverable_vc/sample_x_p227.wav"
+    },
+    {
+      "name": "target_audio",
+      "label": "目标参考语音 (y，可选；留空自动选最远异性参考人)",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
+      "required": false,
+      "max_mb": 20,
+      "sample_src": "samples/group_a069_recoverable_vc/sample_y_p253.wav"
+    },
+    {
+      "name": "content_audio",
+      "label": "内容语音 (u，可选；留空自动用内置默认)",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
+      "required": false,
+      "max_mb": 20,
+      "sample_src": "samples/group_a069_recoverable_vc/sample_u_p225.wav"
+    }
+  ],
+  "sample_parameters": {
+    "mode": "full_pipeline",
+    "approach": "e2e",
+    "eps": 0.4,
+    "lam": 0.5,
+    "n_iters": 1000,
+    "robust_eot": false,
+    "band_aware": false
+  },
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "运行模式",
+      "type": "select",
+      "default": "full_pipeline",
+      "required": true,
+      "options": [
+        { "value": "full_pipeline", "label": "完整保护 + 授权恢复 + VC克隆对比" },
+        { "value": "protect_only", "label": "仅生成保护音频 + VC克隆对比" },
+        { "value": "recover_only", "label": "仅对已保护音频执行授权恢复" }
+      ],
+      "help": "默认运行完整流程，一次性输出保护、恢复、三组 VC 克隆对比及全套可视化图表。"
+    },
+    {
+      "name": "approach",
+      "label": "论文优化方法",
+      "type": "select",
+      "default": "e2e",
+      "required": true,
+      "options": [
+        { "value": "e2e", "label": "End-to-end（端到端法，白盒恢复最稳、不易过冲）" },
+        { "value": "emb", "label": "Embedding（嵌入空间法，速度快；建议 500–800 步避免过恢复）" },
+        { "value": "fb", "label": "Feedback（反馈法，保护态音质 PESQ 最优）" }
+      ],
+      "help": "对应论文 Section II-B/C/D 的三种攻击与恢复方法，实时演示默认推荐 End-to-end。"
+    },
+    {
+      "name": "eps",
+      "label": "扰动幅值上限 (eps)",
+      "type": "number",
+      "default": 0.4,
+      "min": 0.05,
+      "max": 0.7,
+      "step": 0.05,
+      "required": true,
+      "help": "梅尔谱空间限幅阈值：VCTK 音频推荐 0.35–0.40；域外/野生录音推荐 0.45–0.55 以获得更明显的防御效果。"
+    },
+    {
+      "name": "lam",
+      "label": "源/目标平衡权重 (λ)",
+      "type": "number",
+      "default": 0.5,
+      "min": 0.1,
+      "max": 2.0,
+      "step": 0.1,
+      "required": true,
+      "help": "论文公式 (4)–(9) 中的超参数 λ，默认 0.5。"
+    },
+    {
+      "name": "n_iters",
+      "label": "优化迭代步数",
+      "type": "integer",
+      "default": 1500,
+      "min": 100,
+      "max": 1500,
+      "required": true,
+      "help": "论文标准为 1500 步（华为云 T4 GPU 约 25–30 秒）；想要快速体验可调至 500 步（约 18 秒）。"
+    },
+    {
+      "name": "robust_eot",
+      "label": "启用 EoT 抗压缩鲁棒优化（改进版）",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "help": "在优化循环中模拟有损压缩/滤波，提升经社交平台转发后的恢复稳定性。"
+    },
+    {
+      "name": "band_aware",
+      "label": "启用声纹频带感知约束（改进版）",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "help": "将 99% 扰动能量集中于 200–3500 Hz 说话人共振峰频段，避免 MP3/重采样截断丢失。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "① 案例总览（白盒 AdaIN-VC 与黑盒 FreeVC 评测）",
+      "description": "典型样本（VCTK p253 → 目标 p281，Feedback 1500 步，eps=0.35）：左侧为原始待保护语音 x；右侧汇总图展示保护与恢复前后的客观指标变化——白盒 AdaIN-VC 相似度由 0.818 降至 0.427、恢复后回升至 0.655；黑盒 FreeVC 相似度由 0.748 降至 0.495、恢复后回升至 0.692；PESQ 由 1.62 提升至 3.12。",
+      "input": {
+        "src": "samples/group_a069_recoverable_vc/input_x.wav",
+        "kind": "audio",
+        "label": "原始待保护语音 (VCTK p253)"
+      },
+      "output": {
+        "src": "samples/group_a069_recoverable_vc/showcase_overview.png",
+        "kind": "image",
+        "label": "保护与恢复流程指标及频谱总览"
+      },
+      "parameters": {
+        "mode": "full_pipeline",
+        "approach": "fb",
+        "eps": 0.35,
+        "lam": 0.5,
+        "n_iters": 1500,
+        "robust_eot": false,
+        "band_aware": false
+      }
+    },
+    {
+      "title": "② 黑盒 FreeVC 试听对比：原始输入 vs 保护输入",
+      "description": "对比原始语音与加入对抗扰动后的语音分别输入黑盒 FreeVC 模型的转换输出（内容句为不同说话人的英文句，转换仅迁移音色而保留原句语调）。保护后 d-vector 声纹余弦相似度由 0.780 下降至 0.339，听感上音色偏沉并出现一定失真。",
+      "input": {
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_oi.wav",
+        "kind": "audio",
+        "label": "未保护输入的 FreeVC 输出 (OI, Sim=0.780)"
+      },
+      "output": {
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_ai_strong.wav",
+        "kind": "audio",
+        "label": "保护后输入的 FreeVC 输出 (AI, Sim=0.339)"
+      },
+      "parameters": {
+        "mode": "full_pipeline",
+        "approach": "emb",
+        "eps": 0.5,
+        "lam": 0.5,
+        "n_iters": 1500,
+        "robust_eot": false,
+        "band_aware": false
+      }
+    },
+    {
+      "title": "③ 黑盒 FreeVC 试听对比：保护输入 vs 恢复输入",
+      "description": "在黑盒 FreeVC 场景下（Feedback 1500 步，eps=0.35）：左侧为保护态输入的转换输出（Sim=0.495，低于 0.657 验证阈值）；右侧为授权恢复优化后的转换输出，d-vector 相似度回升至 0.692（高于验证阈值），主观听感上语音清晰度与音色较保护态有所恢复。",
+      "input": {
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_ai.wav",
+        "kind": "audio",
+        "label": "保护态输入的 FreeVC 输出 (AI, Sim=0.495)"
+      },
+      "output": {
+        "src": "samples/group_a069_recoverable_vc/vc_freevc_ri.wav",
+        "kind": "audio",
+        "label": "授权恢复输入的 FreeVC 输出 (RI, Sim=0.692)"
+      },
+      "parameters": {
+        "mode": "full_pipeline",
+        "approach": "fb",
+        "eps": 0.35,
+        "lam": 0.5,
+        "n_iters": 1500,
+        "robust_eot": false,
+        "band_aware": false
+      }
+    },
+    {
+      "title": "④ 20 组定量复现统计与信道压缩改进对比",
+      "description": "左图为 20 组 VCTK 异性配对在白盒 AdaIN-VC 与黑盒 FreeVC 上的复现统计（对应论文 Table I/II）；右图为 7 种有损信道（MP3 64k/32k、μ-law、8 kHz 重采样、低通与加噪）下的对比实验，显示原方法在低码率压缩下可恢复率明显下降，引入频带感知与 EoT 后各信道恢复指标均有所改善。",
+      "input": {
+        "src": "samples/group_a069_recoverable_vc/benchmark_bars_paper.png",
+        "kind": "image",
+        "label": "20 组白盒与黑盒复现统计 (Table I/II)"
+      },
+      "output": {
+        "src": "samples/group_a069_recoverable_vc/compression_comparison.png",
+        "kind": "image",
+        "label": "真实信道退化与 Band+EoT 改进对比"
+      },
+      "parameters": {
+        "mode": "full_pipeline",
+        "approach": "emb",
+        "eps": 0.35,
+        "lam": 0.5,
+        "n_iters": 1500,
+        "robust_eot": true,
+        "band_aware": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://113.47.12.98:8000/process"
+  }
+}

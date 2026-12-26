@@ -65,29 +65,47 @@ export default function Workbench({ method, example }) {
     sampleController.current?.abort(); sampleController.current = active;
     setLoadingSample(true); setError('');
     try {
-      const input = method.inputs[0];
-      if (method.inputs.length !== 1 || example.input.kind !== input.kind) throw new Error('多输入方法请按各输入框手动选择素材。');
-      const response = await fetch(assetUrl(example.input.src), { signal: active.signal, credentials: 'omit' });
-      if (!response.ok) throw new Error('样例素材加载失败，请检查样例路径。');
-      let blob = await response.blob();
-      let filename = example.input.src.split('/').pop();
-      if (input.kind === 'image' && blob.type.includes('svg')) {
-        const url = URL.createObjectURL(blob);
-        try {
-          const image = new Image();
-          image.src = url;
-          await image.decode();
-          const canvas = document.createElement('canvas');
-          canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-          canvas.getContext('2d').drawImage(image, 0, 0);
-          blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-          filename = 'sample_image.png';
-        } finally { URL.revokeObjectURL(url); }
+      const sampleSources = method.inputs
+        .map(input => ({ input, src: example.sample_inputs?.[input.name] || input.sample_src }))
+        .filter(item => Boolean(item.src));
+
+      const fetchAsFile = async (input, src) => {
+        const response = await fetch(assetUrl(src), { signal: active.signal, credentials: 'omit' });
+        if (!response.ok) throw new Error(`样例素材加载失败（${input.label}），请检查样例路径。`);
+        let blob = await response.blob();
+        let filename = src.split('/').pop();
+        if (input.kind === 'image' && blob.type.includes('svg')) {
+          const url = URL.createObjectURL(blob);
+          try {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+            canvas.getContext('2d').drawImage(image, 0, 0);
+            blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            filename = 'sample_image.png';
+          } finally { URL.revokeObjectURL(url); }
+        }
+        const fallbackType = input.kind === 'audio' ? 'audio/wav' : input.kind === 'video' ? 'video/mp4' : 'image/png';
+        return new File([blob], filename, { type: blob.type || fallbackType });
+      };
+
+      if (sampleSources.length > 0) {
+        const entries = await Promise.all(sampleSources.map(async ({ input, src }) => [input.name, await fetchAsFile(input, src)]));
+        active.signal.throwIfAborted();
+        clearResult();
+        setFiles(Object.fromEntries(entries));
+        setValues({ ...defaultsFor(method), ...(example.sample_parameters || method.sample_parameters || example.parameters) });
+      } else {
+        const input = method.inputs[0];
+        if (method.inputs.length !== 1 || example.input.kind !== input.kind) throw new Error('多输入方法请按各输入框手动选择素材。');
+        const file = await fetchAsFile(input, example.input.src);
+        active.signal.throwIfAborted();
+        clearResult();
+        setFiles({ [input.name]: file });
+        setValues({ ...defaultsFor(method), ...example.parameters });
       }
-      active.signal.throwIfAborted();
-      clearResult();
-      setFiles({ [input.name]: new File([blob], filename, { type: blob.type }) });
-      setValues({ ...defaultsFor(method), ...example.parameters });
     } catch (problem) { if (problem.name !== 'AbortError') setError(problem.message); }
     finally { if (sampleController.current === active) setLoadingSample(false); }
   }

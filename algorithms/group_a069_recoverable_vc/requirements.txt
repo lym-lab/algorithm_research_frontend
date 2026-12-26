@@ -1,0 +1,30 @@
+# Core PyTorch (install with --index-url https://download.pytorch.org/whl/cu121 on GPU machines)
+torch==2.5.1
+torchaudio==2.5.1
+
+# Audio processing & evaluation
+numpy<2.0
+scipy
+librosa
+soundfile
+pyyaml
+tqdm
+pystoi
+pydub
+pesq
+
+# Visualization & ML utils
+matplotlib
+scikit-learn
+pyarrow
+
+# Backend service (lym-lab/algorithm_research_frontend HTTP contract)
+fastapi
+uvicorn
+python-multipart
+
+# Model download / FreeVC black-box evaluation
+huggingface_hub
+transformers
+gdown
+requests
