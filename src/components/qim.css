@@ -1,0 +1,43 @@
+.qim-summary { background:#fff; border:1px solid #d8e2d1; padding:clamp(14px,2vw,24px); border-radius:10px; margin:18px 0 24px; color:#243d2c; }
+.qim-title { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.qim-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:18px 36px; margin:14px 0; }
+.qim-score { padding:6px 0; font-variant-numeric:tabular-nums; }
+.qim-score strong { display:inline-block; margin:4px 14px 6px 0; font-size:clamp(22px,2.4vw,34px); line-height:1.4; color:#243d2c; }
+.qim-score span,.qim-note { font-size:14px; line-height:1.65; color:#48604f; }
+.qim-strip { display:grid; grid-template-columns:repeat(48,1fr); gap:2px; margin-top:6px; }
+.qim-strip i { height:10px; background:#397053; border-radius:1px; }
+.qim-strip .wrong { background:#d54729; }
+.qim-strip .missing { background:#a8b4bd; }
+
+.qim-strip .unknown { background:#526a80; }
+.qim-hint { font-size:14px; line-height:1.65; margin:0 0 18px; color:#385747; }
+.qim-hint p { margin:4px 0; }
+.qim-controls,.qim-meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; font-size:14px; margin-top:12px; }
+.qim-controls .text_button { margin:0; color:#345f43; }
+.qim-controls .text_button:disabled { opacity:.45; cursor:default; }
+.qim-meta { border-top:1px solid #dbe4d5; padding:14px 0; font-variant-numeric:tabular-nums; }
+.qim-bits summary { cursor:pointer; font-weight:600; font-size:14px; }
+.qim-bits label { display:block; margin:12px 0; font-size:14px; }
+.qim-bits textarea { display:block; margin-top:4px; width:100%; resize:vertical; padding:9px; border:1px solid #b6ccc7; border-radius:6px; font:14px/1.6 monospace; word-break:break-all; }
+@media(max-width:520px) {
+  .qim-controls .button { width:100%; }
+  .qim-strip { grid-template-columns:repeat(24,1fr); }
+}
+
+.qim-fields .parameter_field { margin:14px 0; }
+.qim-fields .parameter_field small:empty { display:none; }
+.qim-fields details { border-top:1px solid #dce5d6; padding-top:14px; }
+.qim-fields summary,.qim-message summary { cursor:pointer; font-size:14px; color:#385747; }
+.qim-fields summary span { float:right; font-variant-numeric:tabular-nums; }
+.qim-message { margin-top:8px; }
+.qim-title b:last-child:not(:first-child) { font-weight:500; }
+.qim-pages { margin-top:6px; }
+.qim-meta { color:#48604f; }
+
+.qim-report { grid-column:1 / -1; display:flex; align-items:center; gap:8px 22px; flex-wrap:wrap; font-size:14px; color:#345f43; }
+.qim-report a { text-decoration:underline; text-underline-offset:3px; }
+.qim-report .text_button { margin:0; }
+
+@media(min-width:1200px) {
+  .artifact_grid:has(.qim-report:nth-child(4)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

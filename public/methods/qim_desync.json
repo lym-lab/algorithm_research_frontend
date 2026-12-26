@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "id": "qim_desync",
+  "title": "抗变速与变调的音频水印",
+  "english": "Residual-Guided QIM Audio Watermarking",
+  "category": "内容水印",
+  "team": "第 N048 组",
+  "version": "0.2.1",
+  "runtime": "Python · CPU",
+  "summary": "在音频中写入二进制水印，测量变速、变调、加噪和剪辑后的误码率。",
+  "description": "根据 Li 等人（2025）的改进 QIM 方法复现。支持 WAV、MP3 和 FLAC，统一转为 44.1 kHz 单声道。读取结果仅用于实验，不能单独证明版权归属。取消等待后服务器仍可能继续计算。结果最多保留 15 分钟，服务重启或空间不足时会提前清除。",
+  "inputs": [
+    {"name":"audio","label":"音频 · 0.5–200 秒","kind":"audio","required":true,"accept":["audio/wav","audio/x-wav","audio/wave","audio/mpeg","audio/mp3","audio/flac","audio/x-flac"],"max_mb":25}
+  ],
+  "parameters": [
+    {"name":"mode","label":"操作","type":"select","required":true,"default":"embed","options":[{"value":"embed","label":"嵌入并验证"},{"value":"extract","label":"单独提取"}],"help":"提取时需沿用嵌入时的参数。"},
+    {"name":"watermark","label":"二进制水印（可选）","type":"textarea","max_length":8000,"help":"仅限 0 和 1，留空自动生成。"},
+    {"name":"bps","label":"水印速率","type":"select","required":true,"default":"30","options":[{"value":"30","label":"每秒 30 位"},{"value":"40","label":"每秒 40 位"}],"help":"未指定水印和位数时，按音频时长计算。"},
+    {"name":"bit_count","label":"水印位数","type":"integer","required":true,"default":0,"min":0,"max":8000,"step":1,"help":"0 表示自动计算。变速或裁剪后请填原始位数。"},
+    {"name":"strength","label":"嵌入强度 k","type":"number","required":true,"default":0.23,"min":0.1,"max":0.6,"step":0.01,"help":"默认 0.23。强度越高，对音质的影响可能越大。"},
+    {"name":"scramble","label":"水印置乱与异或","type":"boolean","default":true,"help":"提取时保持相同设置。"},
+    {"name":"attack","label":"嵌入后的测试","type":"select","default":"none","required":true,"options":[{"value":"none","label":"不做处理"},{"value":"tempo","label":"变速 · 加快 10%"},{"value":"pitch","label":"变调 · 音高上移 10%"},{"value":"noise","label":"白噪声 · 15 dB"},{"value":"crop","label":"连续裁剪 · 随机删除 10%"},{"value":"cascade","label":"组合测试 · MP3 转 AAC、加速 10%、加噪"}],"help":"裁剪对齐需要原始时长，缺失位以 ? 标记。"}
+  ],
+  "examples": [
+    {"title":"正常提取","description":"6 秒旋律，每秒写入 30 位，共 180 位。保存为 WAV 后重新读取。","input":{"src":"samples/qim_desync/input.wav","kind":"audio","label":"原始旋律"},"output":{"src":"samples/qim_desync/watermarked.wav","kind":"audio","label":"含水印的旋律"},"parameters":{"mode":"embed","bps":"30","bit_count":0,"strength":0.23,"scramble":true,"attack":"none"}},
+    {"title":"白噪声对照","description":"加入 15 dB 白噪声，比较同一段音频在补偿前后的误码率。","input":{"src":"samples/qim_desync/input.wav","kind":"audio","label":"原始旋律"},"output":{"src":"samples/qim_desync/noise.wav","kind":"audio","label":"含水印 · 加噪后"},"parameters":{"mode":"embed","bps":"30","bit_count":0,"strength":0.23,"scramble":true,"attack":"noise"}},
+    {"title":"裁剪恢复","description":"随机删除一段，占原时长的 10%。按原始长度对齐，缺失位填零计分。","input":{"src":"samples/qim_desync/input.wav","kind":"audio","label":"原始旋律"},"output":{"src":"samples/qim_desync/crop.wav","kind":"audio","label":"含水印 · 裁剪后"},"parameters":{"mode":"embed","bps":"30","bit_count":0,"strength":0.23,"scramble":true,"attack":"crop"}},
+    {"title":"加速 10%","description":"音高不变，播放速度提高 10%。","input":{"src":"samples/qim_desync/input.wav","kind":"audio","label":"原始旋律"},"output":{"src":"samples/qim_desync/tempo.wav","kind":"audio","label":"含水印 · 加速 10%"},"parameters":{"mode":"embed","bps":"30","bit_count":0,"strength":0.23,"scramble":true,"attack":"tempo"}},
+    {"title":"升调 10%","description":"时长不变，音高提高 10%。","input":{"src":"samples/qim_desync/input.wav","kind":"audio","label":"原始旋律"},"output":{"src":"samples/qim_desync/pitch.wav","kind":"audio","label":"含水印 · 升调 10%"},"parameters":{"mode":"embed","bps":"30","bit_count":0,"strength":0.23,"scramble":true,"attack":"pitch"}},
+    {"title":"组合测试","description":"先后以 64 kbps 编码为 MP3 和 AAC，再加速 10% 并加入 20 dB 白噪声。","input":{"src":"samples/qim_desync/input.wav","kind":"audio","label":"原始旋律"},"output":{"src":"samples/qim_desync/cascade.wav","kind":"audio","label":"含水印 · 组合测试"},"parameters":{"mode":"embed","bps":"30","bit_count":0,"strength":0.23,"scramble":true,"attack":"cascade"}}
+  ],
+  "adapter":{"type":"http","endpoint":"http://127.0.0.1:8765/process"}
+}
