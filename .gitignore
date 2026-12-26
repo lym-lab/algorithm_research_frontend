@@ -13,3 +13,9 @@ models/
 *.pt
 *.pth
 *.safetensors
+*.pkl
+*.zip
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
