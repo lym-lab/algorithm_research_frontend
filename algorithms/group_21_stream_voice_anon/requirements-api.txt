@@ -1,0 +1,5 @@
+# API / 部署额外依赖（模型本体依赖见上游 environment/requirements-inference.txt）
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+paramiko>=3.4

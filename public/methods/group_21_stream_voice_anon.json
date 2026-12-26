@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "group_21_stream_voice_anon",
+  "title": "流式语音匿名化（Stream-Voice-Anon）",
+  "english": "Streaming Voice Anonymization (Stream-Voice-Anon)",
+  "category": "主动防御",
+  "summary": "把源说话人的语音转换为参考音色并施加可控随机化，降低说话人可识别性，用于语音隐私保护演示。",
+  "description": "基于 Stream-Voice-Anon (Plus v0.2.0) 复现：以源音频 + 参考音频为输入，通过神经音频编解码器与语言模型做流式音色转换，并在说话人嵌入上做 alpha 加权的随机化噪声混合以实现匿名化。alpha 越小匿名化越强（alpha=1.0 为纯音色转换、无匿名化，0.0 近似随机噪声，明显拐点约 0.7）。说明：本方法降低源说话人可辨识度（SECS 相对降低），但不等于完全去身份，EER 未达随机天花板；效果受参考音频与 alpha 影响。论文：Stream-Voice-Anon: Enhancing Utility of Real-Time Speaker Anonymization via Neural Audio Codec and Language Models (arXiv:2601.13948)。",
+  "team": "第21组（刘思涵）",
+  "version": "0.1.0",
+  "runtime": "GPU · CUDA（服务端推理）",
+  "inputs": [
+    { "name": "src", "label": "源音频（要被匿名化）", "kind": "audio", "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp4", "audio/*"], "required": true, "max_mb": 25 },
+    { "name": "ref", "label": "参考音频（可选，音色来源）", "kind": "audio", "accept": ["audio/*"], "required": false, "max_mb": 25 },
+    { "name": "ref2", "label": "参考音频 2（可选，多参考）", "kind": "audio", "accept": ["audio/*"], "required": false, "max_mb": 25 },
+    { "name": "ref3", "label": "参考音频 3（可选，多参考）", "kind": "audio", "accept": ["audio/*"], "required": false, "max_mb": 25 }
+  ],
+  "parameters": [
+    { "name": "alpha", "label": "匿名化强度 alpha", "type": "number", "default": 0.8, "min": 0, "max": 1, "step": 0.05, "required": true, "help": "越小匿名化越强；1.0 为纯音色转换（无匿名化），0.0 近似随机噪声；明显拐点约 0.7。" },
+    { "name": "delay", "label": "流式延迟 delay", "type": "integer", "default": 2, "min": 0, "max": 8, "required": true, "help": "0–8 帧；演示建议 ≥2；delay=0 配 torch.compile 会触发约 30s 重编译，不建议。" }
+  ],
+  "examples": [
+    {
+      "title": "带参考音色的匿名化示例",
+      "description": "输入一段源语音与一段参考语音，alpha=0.8、delay=2 得到匿名化输出。可对比听出音色向参考靠拢、源说话人身份被削弱。样例为公开测试素材（azuma_0 源 / trump_0 参考）。未上传参考时服务端使用默认参考。",
+      "input": { "src": "samples/group_21_stream_voice_anon/input.wav", "kind": "audio", "label": "源音频 azuma_0" },
+      "output": { "src": "samples/group_21_stream_voice_anon/output.wav", "kind": "audio", "label": "匿名化输出（alpha=0.8）" },
+      "parameters": { "alpha": 0.8, "delay": 2 }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://1.92.108.183:8000/process" }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "group_21_speaker_anon",
+  "title": "说话人匿名化（韵律克隆）",
+  "english": "Prosody-Cloning Speaker Anonymization",
+  "category": "主动防御",
+  "summary": "对输入语音做说话人匿名化：解耦并随机偏移韵律（音高/能量/时长）后重新合成，在保留语音内容的同时降低说话人可识别性。",
+  "description": "复现 Meyer 等《Prosody Is Not Identity: A Speaker Anonymization Approach Using Prosody Cloning》(ICASSP 2023)。流程：ASR（ESPnet2 Branchformer）提取音素级后验与对齐 → 每音素归一化 F0/能量/时长 → ECAPA-TDNN 提取说话人嵌入 → GAN 生成匿名嵌入 → 对韵律做随机偏移 → FastSpeech2+HiFiGAN 重合成。提供 5 档韵律偏移尺度；偏移越偏离 100，隐私保护越强但自然度可能下降。本方法用于语音隐私保护的主动防御。",
+  "team": "第21组（刘思涵）",
+  "version": "1.0.0",
+  "runtime": "算法服务 · GPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/flac", "audio/mpeg", "audio/*"],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "offset_mode",
+      "label": "韵律偏移尺度",
+      "type": "select",
+      "default": "none",
+      "required": true,
+      "options": [
+        { "value": "off", "label": "off（关闭克隆）" },
+        { "value": "none", "label": "none（精确克隆）" },
+        { "value": "95_105", "label": "95,105（±5%）" },
+        { "value": "90_110", "label": "90,110（±10%）" },
+        { "value": "80_120", "label": "80,120（±20%）" }
+      ],
+      "help": "5 档韵律偏移尺度。数值越偏离 100，匿名化越强，语音自然度可能下降。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "原始语音 vs 匿名化语音（偏移 80,120）",
+      "description": "输入为一段说话人语音，输出为经韵律克隆匿名化后的语音。观察重点：说话人音色/身份被弱化，而语音内容基本可懂。",
+      "input": {
+        "src": "samples/group_21_speaker_anon/1089_original.flac",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_21_speaker_anon/1089_anon_80-120.wav",
+        "kind": "audio",
+        "label": "匿名化语音"
+      },
+      "parameters": { "offset_mode": "80_120" }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://1.92.108.183:7860/process"
+  }
+}

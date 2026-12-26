@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "gan_speaker_anonymization",
+  "title": "GAN 语音说话人匿名化",
+  "english": "GAN Speaker Anonymization",
+  "category": "主动防御",
+  "summary": "从输入语音提取音素和说话人向量，通过 WGAN 选择目标说话人向量并重新合成语音，降低原始说话人身份信息的可识别性。",
+  "description": "复现 GAN 语音匿名化链路，支持 WAV 上传、匿名音频下载、音素结果和处理报告返回。指标为小样本 Whisper 词错误率与说话人向量余弦相似度代理结果，不等同于正式 EER、GVD 或 MOS。",
+  "team": "朱芝瑶1283+刘思涵3469",
+  "version": "1.0.0",
+  "runtime": "GPU 算法服务；Ubuntu 22.04、CUDA 11.4、Python 3.10",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav"],
+      "required": true,
+      "max_mb": 100
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "长句语音匿名化样例",
+      "description": "输入为 LibriSpeech 长句片段，输出为匿名语音。",
+      "input": {
+        "src": "samples/gan_speaker_anonymization/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/gan_speaker_anonymization/output.wav",
+        "kind": "audio",
+        "label": "匿名语音"
+      },
+      "parameters": {}
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:80/api/anonymize"
+  }
+}
