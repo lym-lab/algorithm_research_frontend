@@ -1,0 +1,4793 @@
+{
+  "short_filter_and_energy_screen": {
+    "paper_doi": "10.1038/s41598-023-45619-w",
+    "delta": 0.2,
+    "seed": 53,
+    "formula_audit": {
+      "target_as_printed": [
+        1.05,
+        1.15
+      ],
+      "target_with_delta_factor": [
+        0.25,
+        0.35000000000000003
+      ],
+      "both_equations_as_printed": {
+        "actual_energy": [
+          0.0356498866213152,
+          0.02971947069943291
+        ],
+        "decoded": [
+          0,
+          0
+        ]
+      },
+      "only_target_corrected": {
+        "actual_energy": [
+          0.6288640000000002,
+          0.3208489795918368
+        ],
+        "decoded": [
+          0,
+          1
+        ]
+      },
+      "scheme_with_consistent_multiplier": {
+        "actual_energy": [
+          0.25,
+          0.35000000000000003
+        ],
+        "decoded": [
+          0,
+          1
+        ],
+        "decoded_after_gain_1.2": [
+          1,
+          1
+        ]
+      },
+      "numeric_grid_mismatches": {
+        "both_as_printed": 4261,
+        "only_target_corrected": 4381,
+        "target_and_multiplier_corrected": 0
+      },
+      "numeric_grid_trials": 8192
+    },
+    "farras_sha256": "793d2299979bdb69b7adc00556dfd43df951e8750de2bbf4a119be34e5ee87ca",
+    "variants": {
+      "current": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "native_padding": [
+        "near_sym_a",
+        "qshift_a",
+        0,
+        16,
+        0.2,
+        false
+      ],
+      "longer_filters": [
+        "near_sym_b",
+        "qshift_b",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "farras_qshift06": [
+        "farras",
+        "qshift_06",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "farras_qshifta": [
+        "farras",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "farras_qshiftb": [
+        "farras",
+        "qshift_b",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "first_four": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        4,
+        0.2,
+        false
+      ],
+      "first_eight": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        8,
+        0.2,
+        false
+      ],
+      "first_four_order_zero": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        4,
+        0.0,
+        false
+      ],
+      "farras_first_four": [
+        "farras",
+        "qshift_06",
+        13,
+        4,
+        0.2,
+        false
+      ],
+      "norm_energy": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        true
+      ],
+      "norm_energy_pcm": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        true
+      ]
+    },
+    "results": [
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 42.45861677060577,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 304,
+          "compared_bits": 725,
+          "ber_percent": 41.93103448275862
+        },
+        "marked_sha256": "c34ef4d17f6b40b98347210f3274e6f29bdc526071a5e802b4b69f794e3b6750",
+        "mp3_128": {
+          "wrong_bits": 379,
+          "compared_bits": 725,
+          "ber_percent": 52.275862068965516
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 20,
+          "compared_bits": 725,
+          "ber_percent": 2.7586206896551726
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 20,
+          "ber_percent": 2.7586206896551726,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.7010291077064633
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 42.38422266104054,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 291,
+          "compared_bits": 725,
+          "ber_percent": 40.13793103448276
+        },
+        "marked_sha256": "e4f51d4d1aa9a1f095be9a6eb1ba4844b09fbf7a86ee77fa42ccb0df493d4a9e",
+        "mp3_128": {
+          "wrong_bits": 380,
+          "compared_bits": 725,
+          "ber_percent": 52.41379310344828
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 14,
+          "compared_bits": 725,
+          "ber_percent": 1.9310344827586208
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 42.475648605554255,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 300,
+          "compared_bits": 725,
+          "ber_percent": 41.37931034482759
+        },
+        "marked_sha256": "555a646af59d671631321eea1fe7fb1682ed83743228bbfcc88ed02ad285eb92",
+        "mp3_128": {
+          "wrong_bits": 382,
+          "compared_bits": 725,
+          "ber_percent": 52.689655172413794
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 16,
+          "compared_bits": 725,
+          "ber_percent": 2.206896551724138
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 48.37448831796322,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 351,
+          "compared_bits": 725,
+          "ber_percent": 48.41379310344828
+        },
+        "marked_sha256": "01c124366e9f5e17cd1d7f554340ca78e6cb4f543d35faf30435f9919ce1417d",
+        "mp3_128": {
+          "wrong_bits": 374,
+          "compared_bits": 725,
+          "ber_percent": 51.58620689655172
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 61,
+          "compared_bits": 725,
+          "ber_percent": 8.413793103448276
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 48.363665228339286,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 331,
+          "compared_bits": 725,
+          "ber_percent": 45.6551724137931
+        },
+        "marked_sha256": "1d114c48c0d0786434c727ce0e73e043e4e0eed3c8524409b1f6ea080fbde8cd",
+        "mp3_128": {
+          "wrong_bits": 357,
+          "compared_bits": 725,
+          "ber_percent": 49.241379310344826
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 63,
+          "compared_bits": 725,
+          "ber_percent": 8.689655172413794
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 48.457750074555605,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 339,
+          "compared_bits": 725,
+          "ber_percent": 46.758620689655174
+        },
+        "marked_sha256": "6b32a67fdd20af3249730ccaeb7280a2ea5c21855fc102ad23faa3e4a438f0cb",
+        "mp3_128": {
+          "wrong_bits": 359,
+          "compared_bits": 725,
+          "ber_percent": 49.51724137931034
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 60,
+          "compared_bits": 725,
+          "ber_percent": 8.275862068965518
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.530508712148446,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 271,
+          "compared_bits": 725,
+          "ber_percent": 37.37931034482759
+        },
+        "marked_sha256": "f78e444945090af888ca5b1bd394a7e726d06ecb02acb76a860b10cd6a04e1e0",
+        "mp3_128": {
+          "wrong_bits": 370,
+          "compared_bits": 725,
+          "ber_percent": 51.03448275862069
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 39.53378233055295,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 318,
+          "compared_bits": 725,
+          "ber_percent": 43.86206896551724
+        },
+        "marked_sha256": "f6b4c6c3812e032e35df8179b9f2d0bb17a7cfdfba2a58a4dd9f91cc49afd0fc",
+        "mp3_128": {
+          "wrong_bits": 369,
+          "compared_bits": 725,
+          "ber_percent": 50.89655172413793
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.32004438745546,
+        "clean": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "shift_5": {
+          "wrong_bits": 279,
+          "compared_bits": 725,
+          "ber_percent": 38.48275862068966
+        },
+        "marked_sha256": "c0170088f16c0c7098c9838689241b6323f7d2f049b59c14142d21ce39ff0e46",
+        "mp3_128": {
+          "wrong_bits": 385,
+          "compared_bits": 725,
+          "ber_percent": 53.10344827586207
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 9,
+          "compared_bits": 725,
+          "ber_percent": 1.2413793103448276
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 42.166145485701215,
+        "clean": {
+          "wrong_bits": 3,
+          "compared_bits": 725,
+          "ber_percent": 0.41379310344827586
+        },
+        "shift_5": {
+          "wrong_bits": 328,
+          "compared_bits": 725,
+          "ber_percent": 45.241379310344826
+        },
+        "marked_sha256": "2fec2741b8409095103dc36e5c66db76509ee62b18f5c4cf901b543f7290fa89",
+        "mp3_128": {
+          "wrong_bits": 364,
+          "compared_bits": 725,
+          "ber_percent": 50.206896551724135
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 19,
+          "compared_bits": 725,
+          "ber_percent": 2.6206896551724137
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 32.242147276764,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 128,
+          "compared_bits": 725,
+          "ber_percent": 17.655172413793103
+        },
+        "marked_sha256": "e3e418d9322d691d160f8df40947f33bb5ef98632722236d9f32d3102118a118",
+        "mp3_128": {
+          "wrong_bits": 421,
+          "compared_bits": 725,
+          "ber_percent": 58.06896551724138
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.9397421708965266
+        }
+      },
+      {
+        "track": "jazz_15-23.wav",
+        "sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 34.36369504056451,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 117,
+          "compared_bits": 725,
+          "ber_percent": 16.137931034482758
+        },
+        "marked_sha256": "f8b88b59e14403c80f21d9850ae2cd0850b29b3686887f4720abe4390407890f",
+        "mp3_128": {
+          "wrong_bits": 416,
+          "compared_bits": 725,
+          "ber_percent": 57.37931034482759
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.9731462885232673
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 44.65814853182139,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 331,
+          "compared_bits": 725,
+          "ber_percent": 45.6551724137931
+        },
+        "marked_sha256": "5cdd6f384f34e19a7eebc66c870837e5071e75407f3760d6787bd0072a58d23a",
+        "mp3_128": {
+          "wrong_bits": 373,
+          "compared_bits": 725,
+          "ber_percent": 51.44827586206897
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 32,
+          "compared_bits": 725,
+          "ber_percent": 4.413793103448276
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 31,
+          "ber_percent": 4.275862068965517,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.7089655207983092
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 45.233457843199105,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 366,
+          "compared_bits": 725,
+          "ber_percent": 50.48275862068966
+        },
+        "marked_sha256": "bdfe86ee702d31f2860e200850e6ca4ecc812ebed388d453a766213077299537",
+        "mp3_128": {
+          "wrong_bits": 376,
+          "compared_bits": 725,
+          "ber_percent": 51.86206896551724
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 32,
+          "compared_bits": 725,
+          "ber_percent": 4.413793103448276
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 45.1517690060703,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 333,
+          "compared_bits": 725,
+          "ber_percent": 45.93103448275862
+        },
+        "marked_sha256": "e2168df89dc08c51db4c7ae39622c9e90a2dafffe135653df167c671a44618dd",
+        "mp3_128": {
+          "wrong_bits": 377,
+          "compared_bits": 725,
+          "ber_percent": 52.0
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 35,
+          "compared_bits": 725,
+          "ber_percent": 4.827586206896552
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 50.954833577992076,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 352,
+          "compared_bits": 725,
+          "ber_percent": 48.55172413793103
+        },
+        "marked_sha256": "36619372f8e43f1b3ef6c98fdd30767eee4b971cefcc19ffb0f256e876a37abd",
+        "mp3_128": {
+          "wrong_bits": 357,
+          "compared_bits": 725,
+          "ber_percent": 49.241379310344826
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 76,
+          "compared_bits": 725,
+          "ber_percent": 10.482758620689655
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 50.97817245542948,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 346,
+          "compared_bits": 725,
+          "ber_percent": 47.724137931034484
+        },
+        "marked_sha256": "05faf7298485b1277c282efe4ca7bf651178fba1e67a4d0ca6aefb83aed0f874",
+        "mp3_128": {
+          "wrong_bits": 370,
+          "compared_bits": 725,
+          "ber_percent": 51.03448275862069
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 85,
+          "compared_bits": 725,
+          "ber_percent": 11.724137931034482
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 51.29015546028391,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 347,
+          "compared_bits": 725,
+          "ber_percent": 47.86206896551724
+        },
+        "marked_sha256": "157087397b67f73be6d74e0f655d0c90bf36d6ea1088a2e9952aad2833b52f68",
+        "mp3_128": {
+          "wrong_bits": 373,
+          "compared_bits": 725,
+          "ber_percent": 51.44827586206897
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 96,
+          "compared_bits": 725,
+          "ber_percent": 13.241379310344827
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.90900978089033,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 315,
+          "compared_bits": 725,
+          "ber_percent": 43.44827586206897
+        },
+        "marked_sha256": "e73ecec2c70a35310acc7fee6c265fb28e60b70c679beb2c10121cad42a0280b",
+        "mp3_128": {
+          "wrong_bits": 409,
+          "compared_bits": 725,
+          "ber_percent": 56.41379310344828
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 41.4076804494964,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 356,
+          "compared_bits": 725,
+          "ber_percent": 49.10344827586207
+        },
+        "marked_sha256": "91ee7cbc1e3331f9f54f2fedc9cec9a2579d508c2efecd78600aa1691eb96ac8",
+        "mp3_128": {
+          "wrong_bits": 349,
+          "compared_bits": 725,
+          "ber_percent": 48.13793103448276
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 11,
+          "compared_bits": 725,
+          "ber_percent": 1.5172413793103448
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.231858615657096,
+        "clean": {
+          "wrong_bits": 3,
+          "compared_bits": 725,
+          "ber_percent": 0.41379310344827586
+        },
+        "shift_5": {
+          "wrong_bits": 340,
+          "compared_bits": 725,
+          "ber_percent": 46.89655172413793
+        },
+        "marked_sha256": "a384b32f0906f967008e73fd23b07af16e6bf0c1876900451191a102bac8915f",
+        "mp3_128": {
+          "wrong_bits": 408,
+          "compared_bits": 725,
+          "ber_percent": 56.275862068965516
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 12,
+          "compared_bits": 725,
+          "ber_percent": 1.6551724137931034
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 44.111009084997484,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 337,
+          "compared_bits": 725,
+          "ber_percent": 46.48275862068966
+        },
+        "marked_sha256": "6c0c5189077ec54b9c501310dc9253f4c7d435e82f1adb7db4053f170c2a13d7",
+        "mp3_128": {
+          "wrong_bits": 395,
+          "compared_bits": 725,
+          "ber_percent": 54.48275862068966
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 28,
+          "compared_bits": 725,
+          "ber_percent": 3.8620689655172415
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 31.737255045785556,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 175,
+          "compared_bits": 725,
+          "ber_percent": 24.137931034482758
+        },
+        "marked_sha256": "216e244318128eedc5b5475143cbfc2782891c36cb1edfc30333b32792930de6",
+        "mp3_128": {
+          "wrong_bits": 577,
+          "compared_bits": 725,
+          "ber_percent": 79.58620689655173
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95,
+          "score": 0.9364392125536027
+        }
+      },
+      {
+        "track": "pop_15-23.wav",
+        "sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 33.771671020556695,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 180,
+          "compared_bits": 725,
+          "ber_percent": 24.82758620689655
+        },
+        "marked_sha256": "f5eba202a11deeba929813dfc09c93ee8dee24ffc4ca9bcf8e765f40abd92397",
+        "mp3_128": {
+          "wrong_bits": 592,
+          "compared_bits": 725,
+          "ber_percent": 81.65517241379311
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.9634597697544425
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 38.84675747756247,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 279,
+          "compared_bits": 725,
+          "ber_percent": 38.48275862068966
+        },
+        "marked_sha256": "be083b265b8ff0add457d9a7d9444243b85eb57c0c92cf46c5fb39e751eeeb66",
+        "mp3_128": {
+          "wrong_bits": 313,
+          "compared_bits": 725,
+          "ber_percent": 43.172413793103445
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 69,
+          "compared_bits": 725,
+          "ber_percent": 9.517241379310345
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 70,
+          "ber_percent": 9.655172413793103,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.4687929217669599
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 39.08946706933379,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 268,
+          "compared_bits": 725,
+          "ber_percent": 36.96551724137931
+        },
+        "marked_sha256": "c50329046b8a23f8018577850e7f860621da292c8550bc304db5e6e5eccd2c47",
+        "mp3_128": {
+          "wrong_bits": 348,
+          "compared_bits": 725,
+          "ber_percent": 48.0
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 52,
+          "compared_bits": 725,
+          "ber_percent": 7.172413793103448
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 38.76573823672673,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 281,
+          "compared_bits": 725,
+          "ber_percent": 38.758620689655174
+        },
+        "marked_sha256": "a018cc79683edc1e6ac0cc61d00f0c7a74dbddaf4a4fb44150d47bd77644c467",
+        "mp3_128": {
+          "wrong_bits": 311,
+          "compared_bits": 725,
+          "ber_percent": 42.89655172413793
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 73,
+          "compared_bits": 725,
+          "ber_percent": 10.068965517241379
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 44.06661047201205,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 299,
+          "compared_bits": 725,
+          "ber_percent": 41.241379310344826
+        },
+        "marked_sha256": "2c5a01bb078dc1f0b6f7e68229ba05035cbcad34023a0d837f1042bfe38f1511",
+        "mp3_128": {
+          "wrong_bits": 304,
+          "compared_bits": 725,
+          "ber_percent": 41.93103448275862
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 132,
+          "compared_bits": 725,
+          "ber_percent": 18.20689655172414
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 44.0375889164343,
+        "clean": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "shift_5": {
+          "wrong_bits": 295,
+          "compared_bits": 725,
+          "ber_percent": 40.689655172413794
+        },
+        "marked_sha256": "397e3897fe98be4c947a339b9fff848b506f55c71ea9a514bbac1bf1ec7aff1e",
+        "mp3_128": {
+          "wrong_bits": 305,
+          "compared_bits": 725,
+          "ber_percent": 42.06896551724138
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 128,
+          "compared_bits": 725,
+          "ber_percent": 17.655172413793103
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 43.91243350828391,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 292,
+          "compared_bits": 725,
+          "ber_percent": 40.275862068965516
+        },
+        "marked_sha256": "74e76e8dff51b77ea10c1b0ef4a87e60b9216794348db5a37ba38a1a183057e8",
+        "mp3_128": {
+          "wrong_bits": 301,
+          "compared_bits": 725,
+          "ber_percent": 41.51724137931034
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 142,
+          "compared_bits": 725,
+          "ber_percent": 19.586206896551722
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 35.2523685989786,
+        "clean": {
+          "wrong_bits": 15,
+          "compared_bits": 725,
+          "ber_percent": 2.0689655172413794
+        },
+        "shift_5": {
+          "wrong_bits": 268,
+          "compared_bits": 725,
+          "ber_percent": 36.96551724137931
+        },
+        "marked_sha256": "d63116e5344c4342f3d71e7f61a5b7751aff2c1d261981efcb4d337c4a63649d",
+        "mp3_128": {
+          "wrong_bits": 286,
+          "compared_bits": 725,
+          "ber_percent": 39.44827586206897
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 42,
+          "compared_bits": 725,
+          "ber_percent": 5.793103448275862
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.81511195904565,
+        "clean": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "shift_5": {
+          "wrong_bits": 279,
+          "compared_bits": 725,
+          "ber_percent": 38.48275862068966
+        },
+        "marked_sha256": "5d4148ea511b85606833f02372850f14828bd5044fbc36f778f45b4f645c15c7",
+        "mp3_128": {
+          "wrong_bits": 299,
+          "compared_bits": 725,
+          "ber_percent": 41.241379310344826
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 49,
+          "compared_bits": 725,
+          "ber_percent": 6.758620689655173
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 35.13929910589113,
+        "clean": {
+          "wrong_bits": 16,
+          "compared_bits": 725,
+          "ber_percent": 2.206896551724138
+        },
+        "shift_5": {
+          "wrong_bits": 268,
+          "compared_bits": 725,
+          "ber_percent": 36.96551724137931
+        },
+        "marked_sha256": "3349de3e67a60341f7a32bfafcc8234f912e2501b13d9c6b995529547750f263",
+        "mp3_128": {
+          "wrong_bits": 278,
+          "compared_bits": 725,
+          "ber_percent": 38.3448275862069
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 31,
+          "compared_bits": 725,
+          "ber_percent": 4.275862068965517
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 40.15566126008443,
+        "clean": {
+          "wrong_bits": 7,
+          "compared_bits": 725,
+          "ber_percent": 0.9655172413793104
+        },
+        "shift_5": {
+          "wrong_bits": 311,
+          "compared_bits": 725,
+          "ber_percent": 42.89655172413793
+        },
+        "marked_sha256": "581f4a3a86b05e04eb6c186b21a517c874188abfa19f4ae886a119a9e18e19ec",
+        "mp3_128": {
+          "wrong_bits": 300,
+          "compared_bits": 725,
+          "ber_percent": 41.37931034482759
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 69,
+          "compared_bits": 725,
+          "ber_percent": 9.517241379310345
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 35.225465580082854,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 153,
+          "compared_bits": 725,
+          "ber_percent": 21.103448275862068
+        },
+        "marked_sha256": "57950534339a3ddcc713f76551b42a9d0a0410e7c3d032be86f4c9ba34f63422",
+        "mp3_128": {
+          "wrong_bits": 280,
+          "compared_bits": 725,
+          "ber_percent": 38.62068965517241
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 2,
+          "ber_percent": 0.27586206896551724,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94985,
+          "score": 0.8812651492707702
+        }
+      },
+      {
+        "track": "hip_15-23.wav",
+        "sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.34744192320004,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 150,
+          "compared_bits": 725,
+          "ber_percent": 20.689655172413794
+        },
+        "marked_sha256": "7969738468e4ce8e748678bdf7822fbaa7e614ea2956c82040ff47dc6d28933b",
+        "mp3_128": {
+          "wrong_bits": 284,
+          "compared_bits": 725,
+          "ber_percent": 39.172413793103445
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 1,
+          "ber_percent": 0.13793103448275862,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.9629191144736815
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 32.420134236093126,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 271,
+          "compared_bits": 725,
+          "ber_percent": 37.37931034482759
+        },
+        "marked_sha256": "0f90bcd4865d050ec80f6b2691c8e58d103182964126f2b405b64ebd370b3166",
+        "mp3_128": {
+          "wrong_bits": 343,
+          "compared_bits": 725,
+          "ber_percent": 47.310344827586206
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 16,
+          "compared_bits": 725,
+          "ber_percent": 2.206896551724138
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 16,
+          "ber_percent": 2.206896551724138,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.6846106645093627
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 32.60427630473483,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 312,
+          "compared_bits": 725,
+          "ber_percent": 43.03448275862069
+        },
+        "marked_sha256": "ad0100992e2a83139a8b5525df0a548fbae78cbd5937a3bb138133bca5c9292e",
+        "mp3_128": {
+          "wrong_bits": 355,
+          "compared_bits": 725,
+          "ber_percent": 48.96551724137931
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 13,
+          "compared_bits": 725,
+          "ber_percent": 1.793103448275862
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 32.42150116329121,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 269,
+          "compared_bits": 725,
+          "ber_percent": 37.10344827586207
+        },
+        "marked_sha256": "1efbd428e882b747865cdeace8db4592214246bfc381c70f1488278cf144c3d2",
+        "mp3_128": {
+          "wrong_bits": 344,
+          "compared_bits": 725,
+          "ber_percent": 47.44827586206897
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 14,
+          "compared_bits": 725,
+          "ber_percent": 1.9310344827586208
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.67194950828822,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 351,
+          "compared_bits": 725,
+          "ber_percent": 48.41379310344828
+        },
+        "marked_sha256": "0091037ff9727adb4dbe1914f8fd1e5770af05ae3af75a0551943ba9254845cf",
+        "mp3_128": {
+          "wrong_bits": 346,
+          "compared_bits": 725,
+          "ber_percent": 47.724137931034484
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 65,
+          "compared_bits": 725,
+          "ber_percent": 8.96551724137931
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.696230752399636,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 354,
+          "compared_bits": 725,
+          "ber_percent": 48.827586206896555
+        },
+        "marked_sha256": "a4d9548de46679abeb8b253cd5a64cd0523e3fbfbdecae72e7cfd2f162d400cc",
+        "mp3_128": {
+          "wrong_bits": 362,
+          "compared_bits": 725,
+          "ber_percent": 49.93103448275862
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 75,
+          "compared_bits": 725,
+          "ber_percent": 10.344827586206897
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.688140692670416,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 350,
+          "compared_bits": 725,
+          "ber_percent": 48.275862068965516
+        },
+        "marked_sha256": "b7e2899fcc476230484a9ffc1e1880c90aea735e1ee49b3bc364486f98a6abd3",
+        "mp3_128": {
+          "wrong_bits": 361,
+          "compared_bits": 725,
+          "ber_percent": 49.793103448275865
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 95,
+          "compared_bits": 725,
+          "ber_percent": 13.10344827586207
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 29.396828244367423,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 251,
+          "compared_bits": 725,
+          "ber_percent": 34.62068965517241
+        },
+        "marked_sha256": "185f56d2afc60feb93a6c6420826853a3d92bfc0420f65e688aea650f0792ded",
+        "mp3_128": {
+          "wrong_bits": 321,
+          "compared_bits": 725,
+          "ber_percent": 44.275862068965516
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 6,
+          "compared_bits": 725,
+          "ber_percent": 0.8275862068965517
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 30.809075255956266,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 243,
+          "compared_bits": 725,
+          "ber_percent": 33.51724137931034
+        },
+        "marked_sha256": "07e930f1a24b4d4997413f4fc571411519cb4b8c6215af05954cbec4b20164db",
+        "mp3_128": {
+          "wrong_bits": 360,
+          "compared_bits": 725,
+          "ber_percent": 49.6551724137931
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 5,
+          "compared_bits": 725,
+          "ber_percent": 0.6896551724137931
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 28.829245694518463,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 252,
+          "compared_bits": 725,
+          "ber_percent": 34.758620689655174
+        },
+        "marked_sha256": "531455cabb14be66abc287a337393c5dbfa540961cbf3e26648e023c10ae2dff",
+        "mp3_128": {
+          "wrong_bits": 310,
+          "compared_bits": 725,
+          "ber_percent": 42.758620689655174
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 33.85266529721675,
+        "clean": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "shift_5": {
+          "wrong_bits": 316,
+          "compared_bits": 725,
+          "ber_percent": 43.58620689655172
+        },
+        "marked_sha256": "f5ceb57f169cb22f24eb4ff93bca77752948b71500a39878cfdeaab13dcf1330",
+        "mp3_128": {
+          "wrong_bits": 361,
+          "compared_bits": 725,
+          "ber_percent": 49.793103448275865
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 28.780555544237195,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 87,
+          "compared_bits": 725,
+          "ber_percent": 12.0
+        },
+        "marked_sha256": "5126a8cdd167e30dfbec5487021c315214adeb576eb4bd556de74f7c7c16341a",
+        "mp3_128": {
+          "wrong_bits": 613,
+          "compared_bits": 725,
+          "ber_percent": 84.55172413793103
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95,
+          "score": 0.9720695792834875
+        }
+      },
+      {
+        "track": "rock_15-23.wav",
+        "sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 31.211028917774968,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 83,
+          "compared_bits": 725,
+          "ber_percent": 11.448275862068966
+        },
+        "marked_sha256": "3cbd84dd2bd77c3fbd4dc606aa471412b53f0a7a25f3100a137668a1f83dd6e7",
+        "mp3_128": {
+          "wrong_bits": 609,
+          "compared_bits": 725,
+          "ber_percent": 84.0
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.9624149538783588
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 40.504960803161836,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 299,
+          "compared_bits": 725,
+          "ber_percent": 41.241379310344826
+        },
+        "marked_sha256": "7e34e44df84e1a834c2086078d44a16d104b1cca45e2bff1aaa5cfb14f2a0ebb",
+        "mp3_128": {
+          "wrong_bits": 341,
+          "compared_bits": 725,
+          "ber_percent": 47.03448275862069
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 213,
+          "compared_bits": 725,
+          "ber_percent": 29.379310344827587
+        },
+        "mp3_128_blind_gain": {
+          "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 40.68651501530482,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 310,
+          "compared_bits": 725,
+          "ber_percent": 42.758620689655174
+        },
+        "marked_sha256": "be650698e8c6aaef3c592c91c19a07c396f6481a1b9e5d8dbf2898b87b3f3479",
+        "mp3_128": {
+          "wrong_bits": 341,
+          "compared_bits": 725,
+          "ber_percent": 47.03448275862069
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 201,
+          "compared_bits": 725,
+          "ber_percent": 27.724137931034484
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 40.49721407081484,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 300,
+          "compared_bits": 725,
+          "ber_percent": 41.37931034482759
+        },
+        "marked_sha256": "ffc8a7f3721d39d5d53b8345fa401902d9f7de72f03c01f22b213056478816c6",
+        "mp3_128": {
+          "wrong_bits": 347,
+          "compared_bits": 725,
+          "ber_percent": 47.86206896551724
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 182,
+          "compared_bits": 725,
+          "ber_percent": 25.103448275862068
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 45.56621855877061,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 328,
+          "compared_bits": 725,
+          "ber_percent": 45.241379310344826
+        },
+        "marked_sha256": "40b0c3dbe5ee96a7f1b201efd5c044e8007ef15039f75a6cd4d1457b785535e9",
+        "mp3_128": {
+          "wrong_bits": 338,
+          "compared_bits": 725,
+          "ber_percent": 46.62068965517241
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 247,
+          "compared_bits": 725,
+          "ber_percent": 34.06896551724138
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 45.5760907562655,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 325,
+          "compared_bits": 725,
+          "ber_percent": 44.827586206896555
+        },
+        "marked_sha256": "6594dc4f115538ff1eddfb53cecc41bb2af27ac5488c98bfaf15a74f3b516f8a",
+        "mp3_128": {
+          "wrong_bits": 320,
+          "compared_bits": 725,
+          "ber_percent": 44.13793103448276
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 246,
+          "compared_bits": 725,
+          "ber_percent": 33.93103448275862
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 45.5858387543553,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 329,
+          "compared_bits": 725,
+          "ber_percent": 45.37931034482759
+        },
+        "marked_sha256": "1ba04c6735024a8c8f51aa11cc8a7fe1f397d96a9de0ff6906013f3649498b29",
+        "mp3_128": {
+          "wrong_bits": 329,
+          "compared_bits": 725,
+          "ber_percent": 45.37931034482759
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 246,
+          "compared_bits": 725,
+          "ber_percent": 33.93103448275862
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.85568376774812,
+        "clean": {
+          "wrong_bits": 11,
+          "compared_bits": 725,
+          "ber_percent": 1.5172413793103448
+        },
+        "shift_5": {
+          "wrong_bits": 286,
+          "compared_bits": 725,
+          "ber_percent": 39.44827586206897
+        },
+        "marked_sha256": "3d5a65cb548f58f82a9f19bdf1e077a72881576e23094e24592ae0030fdcce50",
+        "mp3_128": {
+          "wrong_bits": 298,
+          "compared_bits": 725,
+          "ber_percent": 41.10344827586207
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 110,
+          "compared_bits": 725,
+          "ber_percent": 15.172413793103448
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 38.242783769260804,
+        "clean": {
+          "wrong_bits": 6,
+          "compared_bits": 725,
+          "ber_percent": 0.8275862068965517
+        },
+        "shift_5": {
+          "wrong_bits": 315,
+          "compared_bits": 725,
+          "ber_percent": 43.44827586206897
+        },
+        "marked_sha256": "306208a57f075439a43f25a24fb68749e56ff5161ef168e3c9439699a0ea77b8",
+        "mp3_128": {
+          "wrong_bits": 297,
+          "compared_bits": 725,
+          "ber_percent": 40.96551724137931
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 158,
+          "compared_bits": 725,
+          "ber_percent": 21.79310344827586
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.80867071582563,
+        "clean": {
+          "wrong_bits": 11,
+          "compared_bits": 725,
+          "ber_percent": 1.5172413793103448
+        },
+        "shift_5": {
+          "wrong_bits": 302,
+          "compared_bits": 725,
+          "ber_percent": 41.6551724137931
+        },
+        "marked_sha256": "5e1f8cd867a20765ea72d958c8e0d22e31b893c9406dd7a68e9431fe4984d1ae",
+        "mp3_128": {
+          "wrong_bits": 303,
+          "compared_bits": 725,
+          "ber_percent": 41.793103448275865
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 135,
+          "compared_bits": 725,
+          "ber_percent": 18.620689655172413
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 41.65160710019564,
+        "clean": {
+          "wrong_bits": 11,
+          "compared_bits": 725,
+          "ber_percent": 1.5172413793103448
+        },
+        "shift_5": {
+          "wrong_bits": 320,
+          "compared_bits": 725,
+          "ber_percent": 44.13793103448276
+        },
+        "marked_sha256": "9b62c4433b2a9aa1ccfd86ce727601d98b260cc372d5b30ee6d16cf3d11b4bf3",
+        "mp3_128": {
+          "wrong_bits": 310,
+          "compared_bits": 725,
+          "ber_percent": 42.758620689655174
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 182,
+          "compared_bits": 725,
+          "ber_percent": 25.103448275862068
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.03114529512611,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 167,
+          "compared_bits": 725,
+          "ber_percent": 23.03448275862069
+        },
+        "marked_sha256": "8406916af7949e0018712853bd9c24d265f7574e98e200abf21781cd08775aa8",
+        "mp3_128": {
+          "wrong_bits": 244,
+          "compared_bits": 725,
+          "ber_percent": 33.6551724137931
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 19,
+          "compared_bits": 725,
+          "ber_percent": 2.6206896551724137
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 19,
+          "ber_percent": 2.6206896551724137,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95,
+          "score": 0.7011644618735323
+        }
+      },
+      {
+        "track": "dance_15-23.wav",
+        "sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 38.37925117195571,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 162,
+          "compared_bits": 725,
+          "ber_percent": 22.344827586206897
+        },
+        "marked_sha256": "5ab0c3708b6652c91dd5cb4d950e71776feed2ee37793506106a427227f53bbe",
+        "mp3_128": {
+          "wrong_bits": 242,
+          "compared_bits": 725,
+          "ber_percent": 33.37931034482759
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 9,
+          "ber_percent": 1.2413793103448276,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9496,
+          "score": 0.7601866261101734
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.00638353821024,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 42,
+          "compared_bits": 725,
+          "ber_percent": 5.793103448275862
+        },
+        "marked_sha256": "ed67742bd74c03621fdb240a81ad67de69eed1632d3c15a4b0a2e07df6c8268a",
+        "mp3_128": {
+          "wrong_bits": 200,
+          "compared_bits": 725,
+          "ber_percent": 27.586206896551722
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94975,
+          "score": 0.9524820923741132
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.051829710403847,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 41,
+          "compared_bits": 725,
+          "ber_percent": 5.655172413793103
+        },
+        "marked_sha256": "87286d27dc7887d96c97945f9999f6cc4fe01246bdfbdb44119853433dfa67fa",
+        "mp3_128": {
+          "wrong_bits": 197,
+          "compared_bits": 725,
+          "ber_percent": 27.17241379310345
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 18.9955076683138,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 35,
+          "compared_bits": 725,
+          "ber_percent": 4.827586206896552
+        },
+        "marked_sha256": "5608ed76d4aa0c42847bd3981cc16a1b2d552d69809f36f0a5c320d4c4237023",
+        "mp3_128": {
+          "wrong_bits": 204,
+          "compared_bits": 725,
+          "ber_percent": 28.137931034482758
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 24.824114225736928,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 104,
+          "compared_bits": 725,
+          "ber_percent": 14.344827586206897
+        },
+        "marked_sha256": "b893da1e1907b52770b43c0791caff0940b0f5f9d347a7788b04cc8bd93e7d52",
+        "mp3_128": {
+          "wrong_bits": 308,
+          "compared_bits": 725,
+          "ber_percent": 42.48275862068966
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 24.858396776203854,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 97,
+          "compared_bits": 725,
+          "ber_percent": 13.379310344827585
+        },
+        "marked_sha256": "6cf9ceceef74a40da3738781e46fdf555fe160180bb340c78213f693dda36895",
+        "mp3_128": {
+          "wrong_bits": 310,
+          "compared_bits": 725,
+          "ber_percent": 42.758620689655174
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 24.769065922597356,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 98,
+          "compared_bits": 725,
+          "ber_percent": 13.517241379310345
+        },
+        "marked_sha256": "6d20058211ed4732fb3c907536bd1e41be973b852b4a63abda48ef8a2599acf6",
+        "mp3_128": {
+          "wrong_bits": 315,
+          "compared_bits": 725,
+          "ber_percent": 43.44827586206897
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 15.78466533097795,
+        "clean": {
+          "wrong_bits": 7,
+          "compared_bits": 725,
+          "ber_percent": 0.9655172413793104
+        },
+        "shift_5": {
+          "wrong_bits": 40,
+          "compared_bits": 725,
+          "ber_percent": 5.517241379310345
+        },
+        "marked_sha256": "1795e7a183bcf3d2dda022b04dfded46095f1f25c419da2355af623ce73c0f8b",
+        "mp3_128": {
+          "wrong_bits": 44,
+          "compared_bits": 725,
+          "ber_percent": 6.068965517241379
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 8,
+          "compared_bits": 725,
+          "ber_percent": 1.103448275862069
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 17.36514498651762,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 37,
+          "compared_bits": 725,
+          "ber_percent": 5.103448275862069
+        },
+        "marked_sha256": "5e8e9e70d31c09a8f533faafba028e9dc94a267c67720f38d7e91af6349caea2",
+        "mp3_128": {
+          "wrong_bits": 80,
+          "compared_bits": 725,
+          "ber_percent": 11.03448275862069
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 15.629391126360856,
+        "clean": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        },
+        "shift_5": {
+          "wrong_bits": 46,
+          "compared_bits": 725,
+          "ber_percent": 6.344827586206897
+        },
+        "marked_sha256": "2c433485cc8bb1ac5f140e86360605cdc1f9c9327ed3d03d9d0acac112c45fa2",
+        "mp3_128": {
+          "wrong_bits": 43,
+          "compared_bits": 725,
+          "ber_percent": 5.931034482758621
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 20.361190398093257,
+        "clean": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "shift_5": {
+          "wrong_bits": 79,
+          "compared_bits": 725,
+          "ber_percent": 10.89655172413793
+        },
+        "marked_sha256": "6cef7963c7790aebf02b502588d746e6168c54f3043e496246e1a43fa3b25a78",
+        "mp3_128": {
+          "wrong_bits": 106,
+          "compared_bits": 725,
+          "ber_percent": 14.620689655172415
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 20.06371877002694,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 12,
+          "compared_bits": 725,
+          "ber_percent": 1.6551724137931034
+        },
+        "marked_sha256": "2ec49b84cf10c2d6901381c0aea8e68ecab205e0994f3d296c8b6caea02e711c",
+        "mp3_128": {
+          "wrong_bits": 98,
+          "compared_bits": 725,
+          "ber_percent": 13.517241379310345
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9497,
+          "score": 0.9624663699518685
+        }
+      },
+      {
+        "track": "aria-28.wav",
+        "sha256": "a049dcf5c6a579cfafb85d6ac2f2adc8bc05ba603e0e1461bd315cd9632931a0",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 22.421242262698044,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 10,
+          "compared_bits": 725,
+          "ber_percent": 1.3793103448275863
+        },
+        "marked_sha256": "f4433b4433ed222ce471c2d109e86978a842336d96f5b40b124dfc01eba34ffe",
+        "mp3_128": {
+          "wrong_bits": 76,
+          "compared_bits": 725,
+          "ber_percent": 10.482758620689655
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9498,
+          "score": 0.9927839113835849
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.59371683900749,
+        "clean": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "shift_5": {
+          "wrong_bits": 108,
+          "compared_bits": 725,
+          "ber_percent": 14.89655172413793
+        },
+        "marked_sha256": "987a173944661054425d52993fbd9c3d1289d9e4b3c418e820aeb24721513a73",
+        "mp3_128": {
+          "wrong_bits": 216,
+          "compared_bits": 725,
+          "ber_percent": 29.79310344827586
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 4,
+          "compared_bits": 725,
+          "ber_percent": 0.5517241379310345
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 4,
+          "ber_percent": 0.5517241379310345,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.8826866696566406
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "native_padding",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.99548440798558,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 126,
+          "compared_bits": 725,
+          "ber_percent": 17.379310344827587
+        },
+        "marked_sha256": "b7e412e8d6c65ea7357cf2ddac07c5e2e92c54cfd03e03c71b1a603eee87aa03",
+        "mp3_128": {
+          "wrong_bits": 228,
+          "compared_bits": 725,
+          "ber_percent": 31.448275862068964
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "longer_filters",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.576298324446935,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 114,
+          "compared_bits": 725,
+          "ber_percent": 15.724137931034482
+        },
+        "marked_sha256": "e84c1eb8e62f0d1a4d77948c7badb7e2027b868f717324434ba85e8e255156ae",
+        "mp3_128": {
+          "wrong_bits": 220,
+          "compared_bits": 725,
+          "ber_percent": 30.344827586206897
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "farras_qshift06",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 23.54346893576743,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 137,
+          "compared_bits": 725,
+          "ber_percent": 18.896551724137932
+        },
+        "marked_sha256": "c1cbdf94f2b453bf290c5a6010624c2dbd6f8cbddfbeae5c3e4703580cad06bb",
+        "mp3_128": {
+          "wrong_bits": 212,
+          "compared_bits": 725,
+          "ber_percent": 29.24137931034483
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 5,
+          "compared_bits": 725,
+          "ber_percent": 0.6896551724137931
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "farras_qshifta",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 23.579506646876418,
+        "clean": {
+          "wrong_bits": 2,
+          "compared_bits": 725,
+          "ber_percent": 0.27586206896551724
+        },
+        "shift_5": {
+          "wrong_bits": 136,
+          "compared_bits": 725,
+          "ber_percent": 18.75862068965517
+        },
+        "marked_sha256": "e66cfaca1327e831e29d86b097094f6ed7f1a3ed1d7ef296bf512e403dd3a9e0",
+        "mp3_128": {
+          "wrong_bits": 215,
+          "compared_bits": 725,
+          "ber_percent": 29.655172413793103
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "farras_qshiftb",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 23.537525349300203,
+        "clean": {
+          "wrong_bits": 1,
+          "compared_bits": 725,
+          "ber_percent": 0.13793103448275862
+        },
+        "shift_5": {
+          "wrong_bits": 140,
+          "compared_bits": 725,
+          "ber_percent": 19.310344827586206
+        },
+        "marked_sha256": "2acae7546deb7b2d946a8e1d327a3edd8806e8725ef9ec0eadb57616ba38272d",
+        "mp3_128": {
+          "wrong_bits": 215,
+          "compared_bits": 725,
+          "ber_percent": 29.655172413793103
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 6,
+          "compared_bits": 725,
+          "ber_percent": 0.8275862068965517
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 18.786609757887433,
+        "clean": {
+          "wrong_bits": 29,
+          "compared_bits": 725,
+          "ber_percent": 4.0
+        },
+        "shift_5": {
+          "wrong_bits": 147,
+          "compared_bits": 725,
+          "ber_percent": 20.275862068965516
+        },
+        "marked_sha256": "5737afb115c6027f29c82f4f03c87502fe485d48f276bce8a0b8c9474af5ceaa",
+        "mp3_128": {
+          "wrong_bits": 202,
+          "compared_bits": 725,
+          "ber_percent": 27.862068965517242
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 29,
+          "compared_bits": 725,
+          "ber_percent": 4.0
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "first_eight",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.057948162782207,
+        "clean": {
+          "wrong_bits": 11,
+          "compared_bits": 725,
+          "ber_percent": 1.5172413793103448
+        },
+        "shift_5": {
+          "wrong_bits": 112,
+          "compared_bits": 725,
+          "ber_percent": 15.448275862068966
+        },
+        "marked_sha256": "4a70b8392b38b71a815bc8ee1a68ed70c9b5c5d477c0684fde3787e4ebb2d8bb",
+        "mp3_128": {
+          "wrong_bits": 221,
+          "compared_bits": 725,
+          "ber_percent": 30.482758620689655
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 9,
+          "compared_bits": 725,
+          "ber_percent": 1.2413793103448276
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "first_four_order_zero",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 18.674378042698365,
+        "clean": {
+          "wrong_bits": 27,
+          "compared_bits": 725,
+          "ber_percent": 3.7241379310344827
+        },
+        "shift_5": {
+          "wrong_bits": 137,
+          "compared_bits": 725,
+          "ber_percent": 18.896551724137932
+        },
+        "marked_sha256": "7cd8254e34ad54085a575e50af07e2c8bdc63b2851afb8085564581cc4f7db09",
+        "mp3_128": {
+          "wrong_bits": 177,
+          "compared_bits": 725,
+          "ber_percent": 24.413793103448278
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 26,
+          "compared_bits": 725,
+          "ber_percent": 3.586206896551724
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "farras_first_four",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 22.411241746858714,
+        "clean": {
+          "wrong_bits": 24,
+          "compared_bits": 725,
+          "ber_percent": 3.310344827586207
+        },
+        "shift_5": {
+          "wrong_bits": 172,
+          "compared_bits": 725,
+          "ber_percent": 23.724137931034484
+        },
+        "marked_sha256": "a83d3d794dbdd2a50f9bd753d6411483181e04f682acbd4ef4ad7ed8d4c7f930",
+        "mp3_128": {
+          "wrong_bits": 216,
+          "compared_bits": 725,
+          "ber_percent": 29.79310344827586
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 24,
+          "compared_bits": 725,
+          "ber_percent": 3.310344827586207
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 26.183007496193845,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 35,
+          "compared_bits": 725,
+          "ber_percent": 4.827586206896552
+        },
+        "marked_sha256": "82b5dbed44815839e91aafb21616d9169b97a36d924adae9cbfc14849a58cccb",
+        "mp3_128": {
+          "wrong_bits": 261,
+          "compared_bits": 725,
+          "ber_percent": 36.0
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9502,
+          "score": 0.9582623372433658
+        }
+      },
+      {
+        "track": "librispeech-1272-135031-0000.wav",
+        "sha256": "b6bbe20944ddd0847bc4c6d6eeb772d7df17a78d0e753797f5c332cf1e22dec5",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 27.560843971981278,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 27,
+          "compared_bits": 725,
+          "ber_percent": 3.7241379310344827
+        },
+        "marked_sha256": "e9086007d8a164c80338aaaa919343e1dac06db5d903f66fb2cbc5b084cf6896",
+        "mp3_128": {
+          "wrong_bits": 262,
+          "compared_bits": 725,
+          "ber_percent": 36.13793103448276
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95015,
+          "score": 0.986792522675433
+        }
+      }
+    ]
+  },
+  "long_energy_and_step_comparison": {
+    "paper_doi": "10.1038/s41598-023-45619-w",
+    "delta": 0.2,
+    "seed": 53,
+    "formula_audit": {
+      "target_as_printed": [
+        1.05,
+        1.15
+      ],
+      "target_with_delta_factor": [
+        0.25,
+        0.35000000000000003
+      ],
+      "both_equations_as_printed": {
+        "actual_energy": [
+          0.0356498866213152,
+          0.02971947069943291
+        ],
+        "decoded": [
+          0,
+          0
+        ]
+      },
+      "only_target_corrected": {
+        "actual_energy": [
+          0.6288640000000002,
+          0.3208489795918368
+        ],
+        "decoded": [
+          0,
+          1
+        ]
+      },
+      "scheme_with_consistent_multiplier": {
+        "actual_energy": [
+          0.25,
+          0.35000000000000003
+        ],
+        "decoded": [
+          0,
+          1
+        ],
+        "decoded_after_gain_1.2": [
+          1,
+          1
+        ]
+      }
+    },
+    "farras_sha256": null,
+    "variants": {
+      "current": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "norm_energy": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        true
+      ],
+      "square_step_0.4": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "square_step_1.0": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "square_step_2.0": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ]
+    },
+    "results": [
+      {
+        "track": "jazz_60s.wav",
+        "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 40.439213186152465,
+        "clean": {
+          "wrong_bits": 22,
+          "compared_bits": 5444,
+          "ber_percent": 0.4041146216017634
+        },
+        "shift_5": {
+          "wrong_bits": 2240,
+          "compared_bits": 5444,
+          "ber_percent": 41.146216017634096
+        },
+        "marked_sha256": "c3a988d414510f7274fe6a7e9d59f352b456ffd00335a8193f73a3c243953269",
+        "mp3_128": {
+          "wrong_bits": 2828,
+          "compared_bits": 5444,
+          "ber_percent": 51.947097722263045
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 181,
+          "compared_bits": 5444,
+          "ber_percent": 3.324761204996326
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 181,
+          "ber_percent": 3.324761204996326,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9499,
+          "score": 0.6780793465214114
+        }
+      },
+      {
+        "track": "jazz_60s.wav",
+        "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 31.767893965628527,
+        "clean": {
+          "wrong_bits": 25,
+          "compared_bits": 5444,
+          "ber_percent": 0.4592211609110948
+        },
+        "shift_5": {
+          "wrong_bits": 1169,
+          "compared_bits": 5444,
+          "ber_percent": 21.473181484202794
+        },
+        "marked_sha256": "393fb5101ef84428e864ff538cbafad283534baa739a64034be887970b0238c4",
+        "mp3_128": {
+          "wrong_bits": 3591,
+          "compared_bits": 5444,
+          "ber_percent": 65.96252755326965
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 24,
+          "compared_bits": 5444,
+          "ber_percent": 0.440852314474651
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 24,
+          "ber_percent": 0.440852314474651,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.8692179054018665
+        }
+      },
+      {
+        "track": "jazz_60s.wav",
+        "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+        "variant": "square_step_0.4",
+        "delta": 0.4,
+        "clipped_samples": 0,
+        "snr_db": 35.121264250648885,
+        "clean": {
+          "wrong_bits": 20,
+          "compared_bits": 5444,
+          "ber_percent": 0.36737692872887584
+        },
+        "shift_5": {
+          "wrong_bits": 1867,
+          "compared_bits": 5444,
+          "ber_percent": 34.29463629684056
+        },
+        "marked_sha256": "f9c78d075141c4cec2f2139ecc11857a913161bd2721697dc5bb4c5b6d4cd5ac",
+        "mp3_128": {
+          "wrong_bits": 2819,
+          "compared_bits": 5444,
+          "ber_percent": 51.78177810433505
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 62,
+          "compared_bits": 5444,
+          "ber_percent": 1.1388684790595152
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 63,
+          "ber_percent": 1.157237325495959,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.8141457952074593
+        }
+      },
+      {
+        "track": "jazz_60s.wav",
+        "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+        "variant": "square_step_1.0",
+        "delta": 1.0,
+        "clipped_samples": 0,
+        "snr_db": 27.677903394410535,
+        "clean": {
+          "wrong_bits": 24,
+          "compared_bits": 5444,
+          "ber_percent": 0.440852314474651
+        },
+        "shift_5": {
+          "wrong_bits": 1178,
+          "compared_bits": 5444,
+          "ber_percent": 21.638501102130785
+        },
+        "marked_sha256": "40354f5395db5b6796cc6f451a453021776cbb0734147ae6024eaabd2ea3c6d0",
+        "mp3_128": {
+          "wrong_bits": 2710,
+          "compared_bits": 5444,
+          "ber_percent": 49.77957384276267
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 26,
+          "compared_bits": 5444,
+          "ber_percent": 0.4775900073475386
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 26,
+          "ber_percent": 0.4775900073475386,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94985,
+          "score": 0.894905787283112
+        }
+      },
+      {
+        "track": "jazz_60s.wav",
+        "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+        "variant": "square_step_2.0",
+        "delta": 2.0,
+        "clipped_samples": 0,
+        "snr_db": 22.39925302199177,
+        "clean": {
+          "wrong_bits": 24,
+          "compared_bits": 5444,
+          "ber_percent": 0.440852314474651
+        },
+        "shift_5": {
+          "wrong_bits": 618,
+          "compared_bits": 5444,
+          "ber_percent": 11.351947097722263
+        },
+        "marked_sha256": "a482123f3894f26795a83bffa1d3d205cb1eb4803470185ece411bb05c03fa00",
+        "mp3_128": {
+          "wrong_bits": 2503,
+          "compared_bits": 5444,
+          "ber_percent": 45.97722263041881
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 25,
+          "compared_bits": 5444,
+          "ber_percent": 0.4592211609110948
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 25,
+          "ber_percent": 0.4592211609110948,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.9077568088054266
+        }
+      },
+      {
+        "track": "pop_60s.wav",
+        "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 47.10191333604216,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 2626,
+          "compared_bits": 5444,
+          "ber_percent": 48.2365907421014
+        },
+        "marked_sha256": "39a9d1ceaac79a10f871c4b0fbea34c22632b718634db2dc352ec2ab66044610",
+        "mp3_128": {
+          "wrong_bits": 2751,
+          "compared_bits": 5444,
+          "ber_percent": 50.53269654665687
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 750,
+          "compared_bits": 5444,
+          "ber_percent": 13.776634827332844
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 755,
+          "ber_percent": 13.868479059515062,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.5348199070358964
+        }
+      },
+      {
+        "track": "pop_60s.wav",
+        "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 33.49985970618261,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1476,
+          "compared_bits": 5444,
+          "ber_percent": 27.112417340191037
+        },
+        "marked_sha256": "584620610e38431ad321ca85147ae0c02bd2b770fa691e2c75f0c6c804d66682",
+        "mp3_128": {
+          "wrong_bits": 3817,
+          "compared_bits": 5444,
+          "ber_percent": 70.11388684790595
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 37,
+          "compared_bits": 5444,
+          "ber_percent": 0.6796473181484203
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 33,
+          "ber_percent": 0.6061719324026451,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9498,
+          "score": 0.8680619812562532
+        }
+      },
+      {
+        "track": "pop_60s.wav",
+        "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+        "variant": "square_step_0.4",
+        "delta": 0.4,
+        "clipped_samples": 0,
+        "snr_db": 41.07379943305169,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 2421,
+          "compared_bits": 5444,
+          "ber_percent": 44.47097722263042
+        },
+        "marked_sha256": "ac3b0e6992be8e503faf63d9a70e3659118995334adabd12a8e6cf8c718ab335",
+        "mp3_128": {
+          "wrong_bits": 2681,
+          "compared_bits": 5444,
+          "ber_percent": 49.24687729610581
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 452,
+          "compared_bits": 5444,
+          "ber_percent": 8.302718589272594
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 447,
+          "ber_percent": 8.210874357090375,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9496,
+          "score": 0.6805537513956614
+        }
+      },
+      {
+        "track": "pop_60s.wav",
+        "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+        "variant": "square_step_1.0",
+        "delta": 1.0,
+        "clipped_samples": 0,
+        "snr_db": 33.069345050772014,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1536,
+          "compared_bits": 5444,
+          "ber_percent": 28.214548126377665
+        },
+        "marked_sha256": "99c5d7bd906dc0c74d6b3065c9247973ec590f9ac7c109925198cecc4cb7a6d6",
+        "mp3_128": {
+          "wrong_bits": 3374,
+          "compared_bits": 5444,
+          "ber_percent": 61.97648787656135
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 139,
+          "compared_bits": 5444,
+          "ber_percent": 2.553269654665687
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 135,
+          "ber_percent": 2.4797942689199117,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95015,
+          "score": 0.8325506491504193
+        }
+      },
+      {
+        "track": "pop_60s.wav",
+        "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+        "variant": "square_step_2.0",
+        "delta": 2.0,
+        "clipped_samples": 0,
+        "snr_db": 26.784673145663955,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 688,
+          "compared_bits": 5444,
+          "ber_percent": 12.637766348273328
+        },
+        "marked_sha256": "4fe11900273e288049cb743b9eb1aba787969222e5dd0ddd48e1a2c4abd91067",
+        "mp3_128": {
+          "wrong_bits": 3170,
+          "compared_bits": 5444,
+          "ber_percent": 58.22924320352682
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 37,
+          "compared_bits": 5444,
+          "ber_percent": 0.6796473181484203
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 51,
+          "ber_percent": 0.9368111682586333,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9510500000000001,
+          "score": 0.8903962776298144
+        }
+      },
+      {
+        "track": "hip_60s.wav",
+        "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 37.33424321137866,
+        "clean": {
+          "wrong_bits": 19,
+          "compared_bits": 5444,
+          "ber_percent": 0.349008082292432
+        },
+        "shift_5": {
+          "wrong_bits": 1851,
+          "compared_bits": 5444,
+          "ber_percent": 34.00073475385746
+        },
+        "marked_sha256": "b822e03ec341518215dd500bb099184425263180667aa4e6155481481ff80a4f",
+        "mp3_128": {
+          "wrong_bits": 2391,
+          "compared_bits": 5444,
+          "ber_percent": 43.91991182953711
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 446,
+          "compared_bits": 5444,
+          "ber_percent": 8.19250551065393
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 463,
+          "ber_percent": 8.504775900073476,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9499,
+          "score": 0.6571543343498736
+        }
+      },
+      {
+        "track": "hip_60s.wav",
+        "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 34.569101056494176,
+        "clean": {
+          "wrong_bits": 12,
+          "compared_bits": 5444,
+          "ber_percent": 0.2204261572373255
+        },
+        "shift_5": {
+          "wrong_bits": 904,
+          "compared_bits": 5444,
+          "ber_percent": 16.605437178545188
+        },
+        "marked_sha256": "2ea5f87ffa7ffcba1e8488bd53a55c9d151aa3ea24b454a0a9881961eb17b5c4",
+        "mp3_128": {
+          "wrong_bits": 2561,
+          "compared_bits": 5444,
+          "ber_percent": 47.04261572373255
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 18,
+          "compared_bits": 5444,
+          "ber_percent": 0.33063923585598826
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 18,
+          "ber_percent": 0.33063923585598826,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.936471993996878
+        }
+      },
+      {
+        "track": "hip_60s.wav",
+        "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+        "variant": "square_step_0.4",
+        "delta": 0.4,
+        "clipped_samples": 0,
+        "snr_db": 32.383341892544294,
+        "clean": {
+          "wrong_bits": 27,
+          "compared_bits": 5444,
+          "ber_percent": 0.49595885378398236
+        },
+        "shift_5": {
+          "wrong_bits": 1604,
+          "compared_bits": 5444,
+          "ber_percent": 29.463629684055842
+        },
+        "marked_sha256": "627aca92a988593f232b64982ef6e02876f8842030b7faf84fb883c575d58f86",
+        "mp3_128": {
+          "wrong_bits": 2296,
+          "compared_bits": 5444,
+          "ber_percent": 42.17487141807494
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 200,
+          "compared_bits": 5444,
+          "ber_percent": 3.673769287288758
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 193,
+          "ber_percent": 3.545187362233652,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.7164890685348991
+        }
+      },
+      {
+        "track": "hip_60s.wav",
+        "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+        "variant": "square_step_1.0",
+        "delta": 1.0,
+        "clipped_samples": 0,
+        "snr_db": 25.98924299031932,
+        "clean": {
+          "wrong_bits": 38,
+          "compared_bits": 5444,
+          "ber_percent": 0.698016164584864
+        },
+        "shift_5": {
+          "wrong_bits": 1078,
+          "compared_bits": 5444,
+          "ber_percent": 19.801616458486407
+        },
+        "marked_sha256": "6e941df2bf1c98f39288fbeba1064d2fbb61ceb4e0e68fe32870935d618e8093",
+        "mp3_128": {
+          "wrong_bits": 2048,
+          "compared_bits": 5444,
+          "ber_percent": 37.619397501836886
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 63,
+          "compared_bits": 5444,
+          "ber_percent": 1.157237325495959
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 63,
+          "ber_percent": 1.157237325495959,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.852550438140215
+        }
+      },
+      {
+        "track": "hip_60s.wav",
+        "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+        "variant": "square_step_2.0",
+        "delta": 2.0,
+        "clipped_samples": 0,
+        "snr_db": 21.66431824591571,
+        "clean": {
+          "wrong_bits": 61,
+          "compared_bits": 5444,
+          "ber_percent": 1.1204996326230712
+        },
+        "shift_5": {
+          "wrong_bits": 737,
+          "compared_bits": 5444,
+          "ber_percent": 13.537839823659073
+        },
+        "marked_sha256": "b0db8270bf2f1afd6c0ecbe8856b79eed934873a1708d2a75a6d78da102d71cf",
+        "mp3_128": {
+          "wrong_bits": 1803,
+          "compared_bits": 5444,
+          "ber_percent": 33.11903012490816
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 69,
+          "compared_bits": 5444,
+          "ber_percent": 1.2674504041146215
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 69,
+          "ber_percent": 1.2674504041146215,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95,
+          "score": 0.8809852281071299
+        }
+      },
+      {
+        "track": "rock_60s.wav",
+        "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 40.03868199087607,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 2380,
+          "compared_bits": 5444,
+          "ber_percent": 43.717854518736225
+        },
+        "marked_sha256": "04a8f5ba6e31466aa423dd585226bea5abc55c3c903affcbcbea2a782fe85f7c",
+        "mp3_128": {
+          "wrong_bits": 2757,
+          "compared_bits": 5444,
+          "ber_percent": 50.642909625275536
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 678,
+          "compared_bits": 5444,
+          "ber_percent": 12.45407788390889
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 674,
+          "ber_percent": 12.380602498163116,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.4133540900796471
+        }
+      },
+      {
+        "track": "rock_60s.wav",
+        "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 32.52575193139517,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1098,
+          "compared_bits": 5444,
+          "ber_percent": 20.168993387215284
+        },
+        "marked_sha256": "630a26a5b92f5e18dd0f2b523e1bddbc87067f51bda251b0590a31212b3c41ea",
+        "mp3_128": {
+          "wrong_bits": 4153,
+          "compared_bits": 5444,
+          "ber_percent": 76.28581925055107
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 36,
+          "compared_bits": 5444,
+          "ber_percent": 0.6612784717119765
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 33,
+          "ber_percent": 0.6061719324026451,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94965,
+          "score": 0.8843844757740247
+        }
+      },
+      {
+        "track": "rock_60s.wav",
+        "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+        "variant": "square_step_0.4",
+        "delta": 0.4,
+        "clipped_samples": 0,
+        "snr_db": 34.924466766709514,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1886,
+          "compared_bits": 5444,
+          "ber_percent": 34.64364437913299
+        },
+        "marked_sha256": "793354c9af622614c64bfc0bd775c07344585c5a9cba2bc6a67e15635bd5942d",
+        "mp3_128": {
+          "wrong_bits": 2838,
+          "compared_bits": 5444,
+          "ber_percent": 52.13078618662748
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 319,
+          "compared_bits": 5444,
+          "ber_percent": 5.859662013225569
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 325,
+          "ber_percent": 5.969875091844232,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9505,
+          "score": 0.6810554916407661
+        }
+      },
+      {
+        "track": "rock_60s.wav",
+        "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+        "variant": "square_step_1.0",
+        "delta": 1.0,
+        "clipped_samples": 0,
+        "snr_db": 28.119874939805317,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 964,
+          "compared_bits": 5444,
+          "ber_percent": 17.707567964731815
+        },
+        "marked_sha256": "a6ff2e132cbea201960a1336f9642db635c9c74432f413ddc94cd9ccd99b9502",
+        "mp3_128": {
+          "wrong_bits": 3136,
+          "compared_bits": 5444,
+          "ber_percent": 57.60470242468773
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 114,
+          "compared_bits": 5444,
+          "ber_percent": 2.0940484937545922
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 117,
+          "ber_percent": 2.1491550330639235,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94975,
+          "score": 0.8223373366569806
+        }
+      },
+      {
+        "track": "rock_60s.wav",
+        "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+        "variant": "square_step_2.0",
+        "delta": 2.0,
+        "clipped_samples": 0,
+        "snr_db": 22.90305026444966,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 502,
+          "compared_bits": 5444,
+          "ber_percent": 9.221160911094783
+        },
+        "marked_sha256": "535b5411bb14d90556cc6ceab01bb84e12ae843e52702334508f0398fad755a2",
+        "mp3_128": {
+          "wrong_bits": 2310,
+          "compared_bits": 5444,
+          "ber_percent": 42.43203526818516
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 36,
+          "compared_bits": 5444,
+          "ber_percent": 0.6612784717119765
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 35,
+          "ber_percent": 0.6429096252755327,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9501000000000001,
+          "score": 0.9110968579861616
+        }
+      },
+      {
+        "track": "dance_60s.wav",
+        "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 33.08825843001492,
+        "clean": {
+          "wrong_bits": 10,
+          "compared_bits": 5444,
+          "ber_percent": 0.18368846436443792
+        },
+        "shift_5": {
+          "wrong_bits": 1786,
+          "compared_bits": 5444,
+          "ber_percent": 32.80675973548861
+        },
+        "marked_sha256": "bdc850666265a382b4b3238e5135435257dec47eeed7c4bdcdc8d3882826024e",
+        "mp3_128": {
+          "wrong_bits": 2216,
+          "compared_bits": 5444,
+          "ber_percent": 40.70536370315944
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 805,
+          "compared_bits": 5444,
+          "ber_percent": 14.786921381337253
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 805,
+          "ber_percent": 14.786921381337253,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95,
+          "score": 0.48034363013169923
+        }
+      },
+      {
+        "track": "dance_60s.wav",
+        "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 33.85895901392561,
+        "clean": {
+          "wrong_bits": 6,
+          "compared_bits": 5444,
+          "ber_percent": 0.11021307861866275
+        },
+        "shift_5": {
+          "wrong_bits": 1067,
+          "compared_bits": 5444,
+          "ber_percent": 19.599559147685525
+        },
+        "marked_sha256": "732695d99a9024c28308a4a354c6a2d1b54781bbb699bb5f875862e53e0b2a43",
+        "mp3_128": {
+          "wrong_bits": 1995,
+          "compared_bits": 5444,
+          "ber_percent": 36.64584864070537
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 75,
+          "compared_bits": 5444,
+          "ber_percent": 1.3776634827332843
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 71,
+          "ber_percent": 1.3041880969875093,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9498,
+          "score": 0.7510430273308535
+        }
+      },
+      {
+        "track": "dance_60s.wav",
+        "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+        "variant": "square_step_0.4",
+        "delta": 0.4,
+        "clipped_samples": 0,
+        "snr_db": 28.76945273547716,
+        "clean": {
+          "wrong_bits": 14,
+          "compared_bits": 5444,
+          "ber_percent": 0.2571638501102131
+        },
+        "shift_5": {
+          "wrong_bits": 1476,
+          "compared_bits": 5444,
+          "ber_percent": 27.112417340191037
+        },
+        "marked_sha256": "c06810ef19df1d11e2b2bb99f2cfd6e89a7c8786ac82f70aad17d70e05bc7bfb",
+        "mp3_128": {
+          "wrong_bits": 2062,
+          "compared_bits": 5444,
+          "ber_percent": 37.876561351947096
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 588,
+          "compared_bits": 5444,
+          "ber_percent": 10.80088170462895
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 587,
+          "ber_percent": 10.782512858192506,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9499,
+          "score": 0.5971334127833263
+        }
+      },
+      {
+        "track": "dance_60s.wav",
+        "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+        "variant": "square_step_1.0",
+        "delta": 1.0,
+        "clipped_samples": 0,
+        "snr_db": 23.140056826895353,
+        "clean": {
+          "wrong_bits": 21,
+          "compared_bits": 5444,
+          "ber_percent": 0.3857457751653196
+        },
+        "shift_5": {
+          "wrong_bits": 1094,
+          "compared_bits": 5444,
+          "ber_percent": 20.095518001469507
+        },
+        "marked_sha256": "e20e390f984195a10b32ce274103b50f86541d5a1c249c3361ae8c6201815297",
+        "mp3_128": {
+          "wrong_bits": 1663,
+          "compared_bits": 5444,
+          "ber_percent": 30.547391623806025
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 238,
+          "compared_bits": 5444,
+          "ber_percent": 4.371785451873622
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 237,
+          "ber_percent": 4.353416605437179,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95015,
+          "score": 0.6949113450618031
+        }
+      },
+      {
+        "track": "dance_60s.wav",
+        "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+        "variant": "square_step_2.0",
+        "delta": 2.0,
+        "clipped_samples": 0,
+        "snr_db": 19.032231906523844,
+        "clean": {
+          "wrong_bits": 33,
+          "compared_bits": 5444,
+          "ber_percent": 0.6061719324026451
+        },
+        "shift_5": {
+          "wrong_bits": 739,
+          "compared_bits": 5444,
+          "ber_percent": 13.574577516531962
+        },
+        "marked_sha256": "2d3377568668dded19443a60e02e17a465f7805b3d56020e385371e0f471b037",
+        "mp3_128": {
+          "wrong_bits": 1788,
+          "compared_bits": 5444,
+          "ber_percent": 32.8434974283615
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 91,
+          "compared_bits": 5444,
+          "ber_percent": 1.671565025716385
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 90,
+          "ber_percent": 1.6531961792799412,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94985,
+          "score": 0.7351241408966329
+        }
+      },
+      {
+        "track": "a053_aria_60s.wav",
+        "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 14.512278157354544,
+        "clean": {
+          "wrong_bits": 67,
+          "compared_bits": 5444,
+          "ber_percent": 1.230712711241734
+        },
+        "shift_5": {
+          "wrong_bits": 326,
+          "compared_bits": 5444,
+          "ber_percent": 5.988243938280676
+        },
+        "marked_sha256": "e5f89b2d90af80a0cbde67f2ebe12120b391fb590da48606a89db0ebb5f10787",
+        "mp3_128": {
+          "wrong_bits": 1021,
+          "compared_bits": 5444,
+          "ber_percent": 18.75459221160911
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 67,
+          "compared_bits": 5444,
+          "ber_percent": 1.230712711241734
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 65,
+          "ber_percent": 1.1939750183688465,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9496,
+          "score": 0.814684311068748
+        }
+      },
+      {
+        "track": "a053_aria_60s.wav",
+        "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+        "variant": "norm_energy",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 18.88550602712422,
+        "clean": {
+          "wrong_bits": 59,
+          "compared_bits": 5444,
+          "ber_percent": 1.0837619397501836
+        },
+        "shift_5": {
+          "wrong_bits": 202,
+          "compared_bits": 5444,
+          "ber_percent": 3.7105069801616457
+        },
+        "marked_sha256": "44d38bc1e87a8ab53258b942e3e2e79c57c801305d7f172005e763aebcce23a3",
+        "mp3_128": {
+          "wrong_bits": 514,
+          "compared_bits": 5444,
+          "ber_percent": 9.441587068332108
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 58,
+          "compared_bits": 5444,
+          "ber_percent": 1.0653930933137399
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 57,
+          "ber_percent": 1.0470242468772961,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94895,
+          "score": 0.809971039270251
+        }
+      },
+      {
+        "track": "a053_aria_60s.wav",
+        "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+        "variant": "square_step_0.4",
+        "delta": 0.4,
+        "clipped_samples": 0,
+        "snr_db": 9.985182159477928,
+        "clean": {
+          "wrong_bits": 92,
+          "compared_bits": 5444,
+          "ber_percent": 1.6899338721528288
+        },
+        "shift_5": {
+          "wrong_bits": 220,
+          "compared_bits": 5444,
+          "ber_percent": 4.041146216017634
+        },
+        "marked_sha256": "b4a930f2e05218c2968619e57745348147b0f8b25ae591a263ddb7e726ed1194",
+        "mp3_128": {
+          "wrong_bits": 492,
+          "compared_bits": 5444,
+          "ber_percent": 9.037472446730346
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 93,
+          "compared_bits": 5444,
+          "ber_percent": 1.7083027185892725
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 90,
+          "ber_percent": 1.6531961792799412,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94755,
+          "score": 0.7941581893947197
+        }
+      },
+      {
+        "track": "a053_aria_60s.wav",
+        "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+        "variant": "square_step_1.0",
+        "delta": 1.0,
+        "clipped_samples": 0,
+        "snr_db": 4.327411810801324,
+        "clean": {
+          "wrong_bits": 134,
+          "compared_bits": 5444,
+          "ber_percent": 2.461425422483468
+        },
+        "shift_5": {
+          "wrong_bits": 181,
+          "compared_bits": 5444,
+          "ber_percent": 3.324761204996326
+        },
+        "marked_sha256": "e01516cfd91a9e8e16bc4ec5c4382366578fc9acbf919d48ce8d9f67f9f5ec82",
+        "mp3_128": {
+          "wrong_bits": 290,
+          "compared_bits": 5444,
+          "ber_percent": 5.3269654665687
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 134,
+          "compared_bits": 5444,
+          "ber_percent": 2.461425422483468
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 120,
+          "ber_percent": 2.204261572373255,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.93505,
+          "score": 0.7905907703260926
+        }
+      },
+      {
+        "track": "a053_aria_60s.wav",
+        "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+        "variant": "square_step_2.0",
+        "delta": 2.0,
+        "clipped_samples": 0,
+        "snr_db": 0.15253527347574466,
+        "clean": {
+          "wrong_bits": 169,
+          "compared_bits": 5444,
+          "ber_percent": 3.1043350477590006
+        },
+        "shift_5": {
+          "wrong_bits": 210,
+          "compared_bits": 5444,
+          "ber_percent": 3.8574577516531963
+        },
+        "marked_sha256": "aea2ec71413a6f3ddfff1ebb7ba7c072ca42d9dcd59b7f4e81943d37ddb12b78",
+        "mp3_128": {
+          "wrong_bits": 300,
+          "compared_bits": 5444,
+          "ber_percent": 5.510653930933137
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 173,
+          "compared_bits": 5444,
+          "ber_percent": 3.177810433504776
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 131,
+          "ber_percent": 2.4063188831741367,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9204,
+          "score": 0.758405876519054
+        }
+      }
+    ]
+  },
+  "long_norm_pcm_and_constant_gain_bound": {
+    "paper_doi": "10.1038/s41598-023-45619-w",
+    "delta": 0.2,
+    "seed": 53,
+    "formula_audit": {
+      "target_as_printed": [
+        1.05,
+        1.15
+      ],
+      "target_with_delta_factor": [
+        0.25,
+        0.35000000000000003
+      ],
+      "both_equations_as_printed": {
+        "actual_energy": [
+          0.0356498866213152,
+          0.02971947069943291
+        ],
+        "decoded": [
+          0,
+          0
+        ]
+      },
+      "only_target_corrected": {
+        "actual_energy": [
+          0.6288640000000002,
+          0.3208489795918368
+        ],
+        "decoded": [
+          0,
+          1
+        ]
+      },
+      "scheme_with_consistent_multiplier": {
+        "actual_energy": [
+          0.25,
+          0.35000000000000003
+        ],
+        "decoded": [
+          0,
+          1
+        ],
+        "decoded_after_gain_1.2": [
+          1,
+          1
+        ]
+      },
+      "numeric_grid_mismatches": {
+        "both_as_printed": 4261,
+        "only_target_corrected": 4381,
+        "target_and_multiplier_corrected": 0
+      },
+      "numeric_grid_trials": 8192
+    },
+    "farras_sha256": null,
+    "variants": {
+      "norm_energy_pcm": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        true
+      ]
+    },
+    "results": [
+      {
+        "track": "jazz_60s.wav",
+        "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 33.5072216611208,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1132,
+          "compared_bits": 5444,
+          "ber_percent": 20.79353416605437
+        },
+        "marked_sha256": "20adfc55c2828b96a924bbea795eb758b4ae95e9ed9dc590c7d80d22c28259d7",
+        "mp3_128": {
+          "wrong_bits": 3619,
+          "compared_bits": 5444,
+          "ber_percent": 66.47685525349009
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "mp3_128_best_constant_gain": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "gain": 0.9502595172065914
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94985,
+          "score": 0.9771945389517958
+        }
+      },
+      {
+        "track": "pop_60s.wav",
+        "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 35.537470713058916,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1478,
+          "compared_bits": 5444,
+          "ber_percent": 27.149155033063924
+        },
+        "marked_sha256": "6c47f7e8d2638dce473f4d41ba8dea5d99510090769bf8b5080925833af248ba",
+        "mp3_128": {
+          "wrong_bits": 3859,
+          "compared_bits": 5444,
+          "ber_percent": 70.8853783982366
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 44,
+          "compared_bits": 5444,
+          "ber_percent": 0.8082292432035268
+        },
+        "mp3_128_best_constant_gain": {
+          "wrong_bits": 41,
+          "compared_bits": 5444,
+          "gain": 0.9489745053361225
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 45,
+          "ber_percent": 0.8265980896399706,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.8951097174278416
+        }
+      },
+      {
+        "track": "hip_60s.wav",
+        "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 36.50076836766376,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 859,
+          "compared_bits": 5444,
+          "ber_percent": 15.778839088905217
+        },
+        "marked_sha256": "0bd365cfa80f93c4126ef312139ee13b94eae936bd5d5bf9d087d0070544c6d6",
+        "mp3_128": {
+          "wrong_bits": 2497,
+          "compared_bits": 5444,
+          "ber_percent": 45.867009551800145
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 9,
+          "compared_bits": 5444,
+          "ber_percent": 0.16531961792799413
+        },
+        "mp3_128_best_constant_gain": {
+          "wrong_bits": 6,
+          "compared_bits": 5444,
+          "gain": 0.9479236761377969
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 9,
+          "ber_percent": 0.16531961792799413,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94985,
+          "score": 0.9655142835489134
+        }
+      },
+      {
+        "track": "rock_60s.wav",
+        "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 34.82852720741174,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1086,
+          "compared_bits": 5444,
+          "ber_percent": 19.948567229977957
+        },
+        "marked_sha256": "ca41b22fb259e8bc5d66a92376f6531524f146f7418c27153740642620086c56",
+        "mp3_128": {
+          "wrong_bits": 4138,
+          "compared_bits": 5444,
+          "ber_percent": 76.01028655400441
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 32,
+          "compared_bits": 5444,
+          "ber_percent": 0.5878030859662013
+        },
+        "mp3_128_best_constant_gain": {
+          "wrong_bits": 29,
+          "compared_bits": 5444,
+          "gain": 0.9492270481485608
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 30,
+          "ber_percent": 0.5510653930933137,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94975,
+          "score": 0.8814521661706307
+        }
+      },
+      {
+        "track": "dance_60s.wav",
+        "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 35.568918336864236,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 1027,
+          "compared_bits": 5444,
+          "ber_percent": 18.864805290227775
+        },
+        "marked_sha256": "69047401312b8a36d72c31a5eedcef3f2eec3ffa98bfe85b8b9765f2b822bb6f",
+        "mp3_128": {
+          "wrong_bits": 1965,
+          "compared_bits": 5444,
+          "ber_percent": 36.09478324761205
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 57,
+          "compared_bits": 5444,
+          "ber_percent": 1.0470242468772961
+        },
+        "mp3_128_best_constant_gain": {
+          "wrong_bits": 52,
+          "compared_bits": 5444,
+          "gain": 0.949149953164999
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 55,
+          "ber_percent": 1.0102865540044086,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9498,
+          "score": 0.8237432026201882
+        }
+      },
+      {
+        "track": "a053_aria_60s.wav",
+        "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 20.058452859456303,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 99,
+          "compared_bits": 5444,
+          "ber_percent": 1.8185157972079353
+        },
+        "marked_sha256": "4f739fa569d549d66ac42f138d4dae13a11d727317dda282f0721ebb9e0adea1",
+        "mp3_128": {
+          "wrong_bits": 299,
+          "compared_bits": 5444,
+          "ber_percent": 5.492285084496694
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "ber_percent": 0.0
+        },
+        "mp3_128_best_constant_gain": {
+          "wrong_bits": 0,
+          "compared_bits": 5444,
+          "gain": 0.9506796253695271
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 5444,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95025,
+          "score": 0.990426348345739
+        }
+      }
+    ]
+  },
+  "additional_classical_and_speech_clips": {
+    "paper_doi": "10.1038/s41598-023-45619-w",
+    "delta": 0.2,
+    "seed": 53,
+    "formula_audit": {
+      "target_as_printed": [
+        1.05,
+        1.15
+      ],
+      "target_with_delta_factor": [
+        0.25,
+        0.35000000000000003
+      ],
+      "both_equations_as_printed": {
+        "actual_energy": [
+          0.0356498866213152,
+          0.02971947069943291
+        ],
+        "decoded": [
+          0,
+          0
+        ]
+      },
+      "only_target_corrected": {
+        "actual_energy": [
+          0.6288640000000002,
+          0.3208489795918368
+        ],
+        "decoded": [
+          0,
+          1
+        ]
+      },
+      "scheme_with_consistent_multiplier": {
+        "actual_energy": [
+          0.25,
+          0.35000000000000003
+        ],
+        "decoded": [
+          0,
+          1
+        ],
+        "decoded_after_gain_1.2": [
+          1,
+          1
+        ]
+      },
+      "numeric_grid_mismatches": {
+        "both_as_printed": 4261,
+        "only_target_corrected": 4381,
+        "target_and_multiplier_corrected": 0
+      },
+      "numeric_grid_trials": 8192
+    },
+    "farras_sha256": null,
+    "variants": {
+      "current": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        false
+      ],
+      "norm_energy_pcm": [
+        "near_sym_a",
+        "qshift_a",
+        13,
+        16,
+        0.2,
+        true
+      ]
+    },
+    "results": [
+      {
+        "track": "aria-04.wav",
+        "sha256": "b9321663a8e96f20178abe0205ade28e333d352940a7871831eb528ac15aa884",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 13.335510908344839,
+        "clean": {
+          "wrong_bits": 21,
+          "compared_bits": 725,
+          "ber_percent": 2.896551724137931
+        },
+        "shift_5": {
+          "wrong_bits": 66,
+          "compared_bits": 725,
+          "ber_percent": 9.10344827586207
+        },
+        "marked_sha256": "a9559a4a216f1014fb8ed4ede4a8fc1196770758f52a8de5bc2989436bf61729",
+        "mp3_128": {
+          "wrong_bits": 107,
+          "compared_bits": 725,
+          "ber_percent": 14.758620689655173
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 21,
+          "compared_bits": 725,
+          "ber_percent": 2.896551724137931
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 21,
+          "ber_percent": 2.896551724137931,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94965,
+          "score": 0.7747717446770352
+        }
+      },
+      {
+        "track": "aria-04.wav",
+        "sha256": "b9321663a8e96f20178abe0205ade28e333d352940a7871831eb528ac15aa884",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.85860026829706,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 16,
+          "compared_bits": 725,
+          "ber_percent": 2.206896551724138
+        },
+        "marked_sha256": "d40bdd83c119b049222cf1cbe9339b2e6f2e3761654857442a90af4944f2deda",
+        "mp3_128": {
+          "wrong_bits": 64,
+          "compared_bits": 725,
+          "ber_percent": 8.827586206896552
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.94995,
+          "score": 0.9945313550723799
+        }
+      },
+      {
+        "track": "aria-47.wav",
+        "sha256": "7554035d5442dbacf0c8d3f8d88ef7d04747c726447cb0efb3ab3935bb1a862e",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 17.239785232329186,
+        "clean": {
+          "wrong_bits": 19,
+          "compared_bits": 725,
+          "ber_percent": 2.6206896551724137
+        },
+        "shift_5": {
+          "wrong_bits": 89,
+          "compared_bits": 725,
+          "ber_percent": 12.275862068965518
+        },
+        "marked_sha256": "fb94214d9cbd09fd43ff42f4cf1494915bc28815dd1ef9909dd6f91fe10e0c05",
+        "mp3_128": {
+          "wrong_bits": 132,
+          "compared_bits": 725,
+          "ber_percent": 18.20689655172414
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 19,
+          "compared_bits": 725,
+          "ber_percent": 2.6206896551724137
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 20,
+          "ber_percent": 2.7586206896551726,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9447,
+          "score": 0.6193651143487358
+        }
+      },
+      {
+        "track": "aria-47.wav",
+        "sha256": "7554035d5442dbacf0c8d3f8d88ef7d04747c726447cb0efb3ab3935bb1a862e",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 19.76658782202431,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 61,
+          "compared_bits": 725,
+          "ber_percent": 8.413793103448276
+        },
+        "marked_sha256": "0ba29d2cae57948c8e311ed28e6fb54cb02d5143e3cbe9d258ca604f51b32d0a",
+        "mp3_128": {
+          "wrong_bits": 5,
+          "compared_bits": 725,
+          "ber_percent": 0.6896551724137931
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9497,
+          "score": 0.9877023167668585
+        }
+      },
+      {
+        "track": "librispeech-1272-128104-0000.wav",
+        "sha256": "882ca960d69236886b8933684edb851b3ab2b4c77cb4f95ffb01726f676c68b0",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 18.496475490211065,
+        "clean": {
+          "wrong_bits": 15,
+          "compared_bits": 531,
+          "ber_percent": 2.824858757062147
+        },
+        "shift_5": {
+          "wrong_bits": 114,
+          "compared_bits": 531,
+          "ber_percent": 21.468926553672315
+        },
+        "marked_sha256": "4690612b72e8dacf78940f1c4c90dda0622f3b395559e9d012bcf59852d19200",
+        "mp3_128": {
+          "wrong_bits": 176,
+          "compared_bits": 531,
+          "ber_percent": 33.145009416195855
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 17,
+          "compared_bits": 531,
+          "ber_percent": 3.2015065913371
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 17,
+          "ber_percent": 3.2015065913371,
+          "compared_bits": 531,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95035,
+          "score": 0.8021222790710593
+        }
+      },
+      {
+        "track": "librispeech-1272-128104-0000.wav",
+        "sha256": "882ca960d69236886b8933684edb851b3ab2b4c77cb4f95ffb01726f676c68b0",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 25.977036398791395,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 531,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 39,
+          "compared_bits": 531,
+          "ber_percent": 7.344632768361582
+        },
+        "marked_sha256": "87dfdf78e016c9c327e5bc969e0cb023c68da07c69f70a6f8660323b453c687c",
+        "mp3_128": {
+          "wrong_bits": 202,
+          "compared_bits": 531,
+          "ber_percent": 38.04143126177024
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 531,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 531,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95025,
+          "score": 0.9852787546622235
+        }
+      },
+      {
+        "track": "librispeech-1272-141231-0000.wav",
+        "sha256": "1f63510a982e9af19cece3adbad174f2079d7179a7cfe95030182243bb170d7c",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 20.951375136226325,
+        "clean": {
+          "wrong_bits": 12,
+          "compared_bits": 421,
+          "ber_percent": 2.8503562945368173
+        },
+        "shift_5": {
+          "wrong_bits": 102,
+          "compared_bits": 421,
+          "ber_percent": 24.228028503562946
+        },
+        "marked_sha256": "913b11522e19bd6246e0af45cb9eef057992b2fd8048c96484a3130681ae3c92",
+        "mp3_128": {
+          "wrong_bits": 111,
+          "compared_bits": 421,
+          "ber_percent": 26.36579572446556
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 16,
+          "compared_bits": 421,
+          "ber_percent": 3.8004750593824226
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 16,
+          "ber_percent": 3.8004750593824226,
+          "compared_bits": 421,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.95,
+          "score": 0.7447416012132426
+        }
+      },
+      {
+        "track": "librispeech-1272-141231-0000.wav",
+        "sha256": "1f63510a982e9af19cece3adbad174f2079d7179a7cfe95030182243bb170d7c",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 29.099551910910016,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 421,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 43,
+          "compared_bits": 421,
+          "ber_percent": 10.21377672209026
+        },
+        "marked_sha256": "1df41f7cb4511e4918da0e5de256afc5534f570132b576f266d8ca09712cb09e",
+        "mp3_128": {
+          "wrong_bits": 109,
+          "compared_bits": 421,
+          "ber_percent": 25.890736342042754
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 421,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 421,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9499,
+          "score": 0.9828703027047154
+        }
+      },
+      {
+        "track": "librispeech-1272-141231-0025.wav",
+        "sha256": "6cb5c51805bffa29eef10633beba5068ef028df2db56cc298521980ad471fce6",
+        "variant": "current",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 22.883934219142876,
+        "clean": {
+          "wrong_bits": 12,
+          "compared_bits": 725,
+          "ber_percent": 1.6551724137931034
+        },
+        "shift_5": {
+          "wrong_bits": 192,
+          "compared_bits": 725,
+          "ber_percent": 26.482758620689655
+        },
+        "marked_sha256": "ce8f7b433f187e1493e7fc67ffaef5ec87fe0c481a4109ada6014db279f4172f",
+        "mp3_128": {
+          "wrong_bits": 267,
+          "compared_bits": 725,
+          "ber_percent": 36.827586206896555
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 16,
+          "compared_bits": 725,
+          "ber_percent": 2.206896551724138
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 16,
+          "ber_percent": 2.206896551724138,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9501000000000001,
+          "score": 0.8263912188242142
+        }
+      },
+      {
+        "track": "librispeech-1272-141231-0025.wav",
+        "sha256": "6cb5c51805bffa29eef10633beba5068ef028df2db56cc298521980ad471fce6",
+        "variant": "norm_energy_pcm",
+        "delta": 0.2,
+        "clipped_samples": 0,
+        "snr_db": 29.509800680597486,
+        "clean": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "shift_5": {
+          "wrong_bits": 77,
+          "compared_bits": 725,
+          "ber_percent": 10.620689655172415
+        },
+        "marked_sha256": "f87090ae2cf784c0a8f6553d86b2143ef3364a3707e71a66fc058dfca47042b3",
+        "mp3_128": {
+          "wrong_bits": 320,
+          "compared_bits": 725,
+          "ber_percent": 44.13793103448276
+        },
+        "mp3_128_gain_control_0.95": {
+          "wrong_bits": 0,
+          "compared_bits": 725,
+          "ber_percent": 0.0
+        },
+        "mp3_128_blind_gain": {
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "compared_bits": 725,
+          "first_bit": 0,
+          "lag_samples": 0,
+          "gain": 0.9500500000000001,
+          "score": 0.982562486739107
+        }
+      }
+    ]
+  }
+}

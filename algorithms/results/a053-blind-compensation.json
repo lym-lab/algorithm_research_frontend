@@ -1,0 +1,1846 @@
+{
+  "full_length_reanalysis": {
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "watermark_seed": 53,
+    "delta": 0.2,
+    "alpha": 0.2,
+    "calibration_margin": 0.2,
+    "tracks": [
+      {
+        "file": "dance_60s_margin_0200.wav",
+        "sha256": "c7c538e0404b089ab2ca6600f39381fd178efcafcd8d6597091be50de15056b7",
+        "payload_bits": 5444,
+        "reference_gain": 0.9495601208603741,
+        "conditions": {
+          "clean": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 1.0,
+              "score": 0.8184281414774235
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 0
+          },
+          "mp3_128_kbps": {
+            "blind": {
+              "wrong_bits": 799,
+              "ber_percent": 14.67670830271859,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.9501000000000001,
+              "score": 0.5004894675578444
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2196
+          },
+          "right_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 5,
+              "gain": 1.0,
+              "score": 0.8184281414774235
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 1752
+          },
+          "left_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5443,
+              "first_bit": 1,
+              "lag_samples": -5,
+              "gain": 1.0,
+              "score": 0.8184281414774235
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 1854
+          },
+          "mp3_128_kbps_right_50": {
+            "blind": {
+              "wrong_bits": 799,
+              "ber_percent": 14.67670830271859,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 50,
+              "gain": 0.9501000000000001,
+              "score": 0.5004894675578444
+            },
+            "max_shift": 64,
+            "direct_wrong_bits": 2201
+          },
+          "gain_0_87": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.8700000000000001,
+              "score": 0.8184599130110255
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2327
+          }
+        }
+      },
+      {
+        "file": "hip_60s_margin_0200.wav",
+        "sha256": "3204f7a80e9ca5bd02aa4f5d8dde00fae4ad7e85cf037470ef65ad3ee4df3e19",
+        "payload_bits": 5444,
+        "reference_gain": 0.9499343060805704,
+        "conditions": {
+          "clean": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.99995,
+              "score": 0.8216309674437389
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 0
+          },
+          "mp3_128_kbps": {
+            "blind": {
+              "wrong_bits": 606,
+              "ber_percent": 11.131520940484938,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.9503,
+              "score": 0.4756319535827612
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2400
+          },
+          "right_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 5,
+              "gain": 0.99995,
+              "score": 0.8216309674437389
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 1878
+          },
+          "left_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5443,
+              "first_bit": 1,
+              "lag_samples": -5,
+              "gain": 0.99995,
+              "score": 0.8216309674437389
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 1875
+          },
+          "mp3_128_kbps_right_50": {
+            "blind": {
+              "wrong_bits": 606,
+              "ber_percent": 11.131520940484938,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 50,
+              "gain": 0.9503,
+              "score": 0.4756319535827612
+            },
+            "max_shift": 64,
+            "direct_wrong_bits": 2431
+          },
+          "gain_0_87": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.8700000000000001,
+              "score": 0.8210552269173316
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2447
+          }
+        }
+      },
+      {
+        "file": "jazz_60s_margin_0200.wav",
+        "sha256": "4ac2a0727df9501cffca776013709109a01e3dfca537fc2ebd7163312ccc9335",
+        "payload_bits": 5444,
+        "reference_gain": 0.9499895760344473,
+        "conditions": {
+          "clean": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.99995,
+              "score": 0.8216624849135548
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 0
+          },
+          "mp3_128_kbps": {
+            "blind": {
+              "wrong_bits": 173,
+              "ber_percent": 3.177810433504776,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.94995,
+              "score": 0.6066621049522098
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2832
+          },
+          "right_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 5,
+              "gain": 0.99995,
+              "score": 0.8216624849135548
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2247
+          },
+          "left_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5443,
+              "first_bit": 1,
+              "lag_samples": -5,
+              "gain": 0.99995,
+              "score": 0.8216624849135548
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2331
+          },
+          "mp3_128_kbps_right_50": {
+            "blind": {
+              "wrong_bits": 173,
+              "ber_percent": 3.177810433504776,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 50,
+              "gain": 0.94995,
+              "score": 0.6066621049522098
+            },
+            "max_shift": 64,
+            "direct_wrong_bits": 2711
+          },
+          "gain_0_87": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.86995,
+              "score": 0.8215860310511442
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2710
+          }
+        }
+      },
+      {
+        "file": "pop_60s_margin_0200.wav",
+        "sha256": "093f4331266179f4e535db68e40f0aabb9682b132b552289efeb026519e637cc",
+        "payload_bits": 5444,
+        "reference_gain": 0.9498316502493587,
+        "conditions": {
+          "clean": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 1.0,
+              "score": 0.8237846328592902
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 0
+          },
+          "mp3_128_kbps": {
+            "blind": {
+              "wrong_bits": 741,
+              "ber_percent": 13.61131520940485,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.94985,
+              "score": 0.4133016153201658
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2744
+          },
+          "right_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 5,
+              "gain": 1.0,
+              "score": 0.8237846328592902
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2644
+          },
+          "left_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5443,
+              "first_bit": 1,
+              "lag_samples": -5,
+              "gain": 1.0,
+              "score": 0.8237846328592902
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2654
+          },
+          "mp3_128_kbps_right_50": {
+            "blind": {
+              "wrong_bits": 741,
+              "ber_percent": 13.61131520940485,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 50,
+              "gain": 0.94985,
+              "score": 0.4133016153201658
+            },
+            "max_shift": 64,
+            "direct_wrong_bits": 2730
+          },
+          "gain_0_87": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.8700000000000001,
+              "score": 0.8239239129024476
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2673
+          }
+        }
+      },
+      {
+        "file": "rock_60s_margin_0200.wav",
+        "sha256": "089e54bf7f0205f11d8562cfe2edccc76d7f63548fb84bdf33565eff54e75641",
+        "payload_bits": 5444,
+        "reference_gain": 0.9498760102327902,
+        "conditions": {
+          "clean": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 1.0,
+              "score": 0.8249560402555269
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 0
+          },
+          "mp3_128_kbps": {
+            "blind": {
+              "wrong_bits": 731,
+              "ber_percent": 13.427626745040412,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.94955,
+              "score": 0.40104932088212364
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2736
+          },
+          "right_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 5,
+              "gain": 1.0,
+              "score": 0.8249560402555269
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2393
+          },
+          "left_5": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5443,
+              "first_bit": 1,
+              "lag_samples": -5,
+              "gain": 1.0,
+              "score": 0.8249560402555269
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2403
+          },
+          "mp3_128_kbps_right_50": {
+            "blind": {
+              "wrong_bits": 731,
+              "ber_percent": 13.427626745040412,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 50,
+              "gain": 0.94955,
+              "score": 0.40104932088212364
+            },
+            "max_shift": 64,
+            "direct_wrong_bits": 2642
+          },
+          "gain_0_87": {
+            "blind": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 5444,
+              "first_bit": 0,
+              "lag_samples": 0,
+              "gain": 0.8700000000000001,
+              "score": 0.8251302951408067
+            },
+            "max_shift": 12,
+            "direct_wrong_bits": 2725
+          }
+        }
+      }
+    ]
+  },
+  "sweep_clip_start_seconds": 15,
+  "sweep_clip_duration_seconds": 8,
+  "step_sweep": [
+    {
+      "environment": {
+        "python": "3.12.14",
+        "dtcwt": "0.14.0",
+        "numpy": "1.26.4",
+        "scipy": "1.15.3",
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      "frame_size_samples": 486,
+      "watermark_seed": 53,
+      "watermark_key": {
+        "a": 1.4,
+        "b": 0.3,
+        "c": 0.2,
+        "d": 0.4,
+        "x0": 0.3,
+        "y0": 0.5
+      },
+      "awgn_seed": 532,
+      "right_shift_samples": 5,
+      "alpha": 0.2,
+      "mp3_max_lag_samples": 2048,
+      "mp3_min_correlation": 0.8,
+      "delta": 0.2,
+      "a1": 0.16,
+      "results": [
+        {
+          "track": "jazz_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 8.426372631999811,
+          "snr_db": 45.606056052839364,
+          "output_wav": "jazz_15-23_margin_0200.wav",
+          "output_sha256": "5bdc9fc0c30b1925fd81920bab926fe87a1f3dcc62d9aef468b2f7e2d135ca8d",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 52,
+              "ber_percent": 7.172413793103448,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 359,
+              "ber_percent": 49.51724137931034,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999952900056457,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 359,
+                  "ber_percent": 49.51724137931034
+                },
+                "aligned": {
+                  "wrong_bits": 359,
+                  "ber_percent": 49.51724137931034
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 24,
+                "ber_percent": 3.310344827586207,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9500500000000001,
+                "score": 0.6139995771974625
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 302,
+              "ber_percent": 41.6551724137931,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 302,
+                  "ber_percent": 41.6551724137931
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 1.0,
+                "score": 0.8192157088094011
+              }
+            }
+          }
+        },
+        {
+          "track": "pop_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 8.032787073000009,
+          "snr_db": 48.31421334020587,
+          "output_wav": "pop_15-23_margin_0200.wav",
+          "output_sha256": "3bade47fb72cb4f3fdf7942d5e55cc3598b049cc373aa708494c882d0708226b",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 30,
+              "ber_percent": 4.137931034482759,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 32,
+                "ber_percent": 4.413793103448276,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9997,
+                "score": 0.44545974423307877
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 362,
+              "ber_percent": 49.93103448275862,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999420976113245,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 362,
+                  "ber_percent": 49.93103448275862
+                },
+                "aligned": {
+                  "wrong_bits": 362,
+                  "ber_percent": 49.93103448275862
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 39,
+                "ber_percent": 5.379310344827586,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94975,
+                "score": 0.5859062757913254
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 344,
+              "ber_percent": 47.44827586206897,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 344,
+                  "ber_percent": 47.44827586206897
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.9999,
+                "score": 0.8289502423331923
+              }
+            }
+          }
+        },
+        {
+          "track": "hip_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 8.433747003999997,
+          "snr_db": 39.85884046642318,
+          "output_wav": "hip_15-23_margin_0200.wav",
+          "output_sha256": "0d822683098265dd8c112aca2b9522bb394e1ad92410f1fdf846eee3f64f3409",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 167,
+              "ber_percent": 23.03448275862069,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 317,
+              "ber_percent": 43.724137931034484,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999871896188841,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 317,
+                  "ber_percent": 43.724137931034484
+                },
+                "aligned": {
+                  "wrong_bits": 317,
+                  "ber_percent": 43.724137931034484
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 75,
+                "ber_percent": 10.344827586206897,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.95,
+                "score": 0.4247559808798953
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 271,
+              "ber_percent": 37.37931034482759,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 271,
+                  "ber_percent": 37.37931034482759
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99995,
+                "score": 0.8309199750428133
+              }
+            }
+          }
+        },
+        {
+          "track": "rock_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 8.364881691999926,
+          "snr_db": 33.541902178218834,
+          "output_wav": "rock_15-23_margin_0200.wav",
+          "output_sha256": "f2ef77bdf5708fb510ebc0f0a7981952c127f281fdb37f56dfd49d59a359a055",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 1,
+              "ber_percent": 0.13793103448275862,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 1,
+                "ber_percent": 0.13793103448275862,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 1.0,
+                "score": 0.6449369738961697
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 352,
+              "ber_percent": 48.55172413793103,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999483245737819,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 352,
+                  "ber_percent": 48.55172413793103
+                },
+                "aligned": {
+                  "wrong_bits": 352,
+                  "ber_percent": 48.55172413793103
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 17,
+                "ber_percent": 2.3448275862068964,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9500500000000001,
+                "score": 0.5104727564258924
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 266,
+              "ber_percent": 36.689655172413794,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 266,
+                  "ber_percent": 36.689655172413794
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99995,
+                "score": 0.8224966848629905
+              }
+            }
+          }
+        },
+        {
+          "track": "dance_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 7.713022798999873,
+          "snr_db": 40.66760448096758,
+          "output_wav": "dance_15-23_margin_0200.wav",
+          "output_sha256": "d22f92d64e76426fcd8de2739ccad207ba2261bfcfb62b6c7246051eefba8abd",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 215,
+              "ber_percent": 29.655172413793103,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 329,
+              "ber_percent": 45.37931034482759,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9996280075126425,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 329,
+                  "ber_percent": 45.37931034482759
+                },
+                "aligned": {
+                  "wrong_bits": 329,
+                  "ber_percent": 45.37931034482759
+                }
+              },
+              "blind_compensation": {
+                "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 301,
+              "ber_percent": 41.51724137931034,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 301,
+                  "ber_percent": 41.51724137931034
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 1.0,
+                "score": 0.8230808548035085
+              }
+            }
+          }
+        }
+      ],
+      "blind_shift_samples": 12
+    },
+    {
+      "environment": {
+        "python": "3.12.14",
+        "dtcwt": "0.14.0",
+        "numpy": "1.26.4",
+        "scipy": "1.15.3",
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      "frame_size_samples": 486,
+      "watermark_seed": 53,
+      "watermark_key": {
+        "a": 1.4,
+        "b": 0.3,
+        "c": 0.2,
+        "d": 0.4,
+        "x0": 0.3,
+        "y0": 0.5
+      },
+      "awgn_seed": 532,
+      "right_shift_samples": 5,
+      "alpha": 0.2,
+      "mp3_max_lag_samples": 2048,
+      "mp3_min_correlation": 0.8,
+      "delta": 0.4,
+      "a1": 0.16,
+      "results": [
+        {
+          "track": "jazz_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 8.016882463999991,
+          "snr_db": 39.497331494243994,
+          "output_wav": "jazz_15-23_margin_0200.wav",
+          "output_sha256": "79aa65f5fc462ff127aa396beaf8e12a92316b4705cf1f5f977389f0698f31d1",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 1,
+              "ber_percent": 0.13793103448275862,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 1,
+                "ber_percent": 0.13793103448275862,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 1.0,
+                "score": 0.6253665736547841
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 366,
+              "ber_percent": 50.48275862068966,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999956391698318,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 366,
+                  "ber_percent": 50.48275862068966
+                },
+                "aligned": {
+                  "wrong_bits": 366,
+                  "ber_percent": 50.48275862068966
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 5,
+                "ber_percent": 0.6896551724137931,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94995,
+                "score": 0.7326254240279861
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 232,
+              "ber_percent": 32.0,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 232,
+                  "ber_percent": 32.0
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 1.0000499999999999,
+                "score": 0.8232176149235803
+              }
+            }
+          }
+        },
+        {
+          "track": "pop_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 8.272570783999981,
+          "snr_db": 42.52156140964429,
+          "output_wav": "pop_15-23_margin_0200.wav",
+          "output_sha256": "8e19cde570119a1c2c0576194e0a6b9d43f985d63df212ac051008153cd3e8cf",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 2,
+              "ber_percent": 0.27586206896551724,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 2,
+                "ber_percent": 0.27586206896551724,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.99975,
+                "score": 0.6944048902589162
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 345,
+              "ber_percent": 47.58620689655172,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.999942368892649,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 345,
+                  "ber_percent": 47.58620689655172
+                },
+                "aligned": {
+                  "wrong_bits": 345,
+                  "ber_percent": 47.58620689655172
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 6,
+                "ber_percent": 0.8275862068965517,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94985,
+                "score": 0.7123524434281977
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 324,
+              "ber_percent": 44.689655172413794,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 324,
+                  "ber_percent": 44.689655172413794
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99985,
+                "score": 0.8261234309162171
+              }
+            }
+          }
+        },
+        {
+          "track": "hip_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 12.586839369000018,
+          "snr_db": 34.27840277012736,
+          "output_wav": "hip_15-23_margin_0200.wav",
+          "output_sha256": "3e103110b46badd1b9a998dd55ac151b226a8b49ae42cd31fe6526d3c2402173",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 67,
+              "ber_percent": 9.241379310344827,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 80,
+                "ber_percent": 11.03448275862069,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.99975,
+                "score": 0.3906816115220374
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 301,
+              "ber_percent": 41.51724137931034,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.999987062147909,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 301,
+                  "ber_percent": 41.51724137931034
+                },
+                "aligned": {
+                  "wrong_bits": 301,
+                  "ber_percent": 41.51724137931034
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 32,
+                "ber_percent": 4.413793103448276,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.95,
+                "score": 0.6257758266131312
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 233,
+              "ber_percent": 32.13793103448276,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 233,
+                  "ber_percent": 32.13793103448276
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 1.0,
+                "score": 0.8221259912826041
+              }
+            }
+          }
+        },
+        {
+          "track": "rock_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 12.826492001999895,
+          "snr_db": 28.948202392125992,
+          "output_wav": "rock_15-23_margin_0200.wav",
+          "output_sha256": "5c7899ff59b91c48fc68bee2c1de2bb67564d4c8656e8138d1af71d47b93b27f",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9998,
+                "score": 0.7736647568048312
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 399,
+              "ber_percent": 55.03448275862069,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999443728816475,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 399,
+                  "ber_percent": 55.03448275862069
+                },
+                "aligned": {
+                  "wrong_bits": 399,
+                  "ber_percent": 55.03448275862069
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 4,
+                "ber_percent": 0.5517241379310345,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9498,
+                "score": 0.684105804566517
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 182,
+              "ber_percent": 25.103448275862068,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 182,
+                  "ber_percent": 25.103448275862068
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.9997,
+                "score": 0.8240645128515152
+              }
+            }
+          }
+        },
+        {
+          "track": "dance_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 7.946331098000201,
+          "snr_db": 35.49688830987579,
+          "output_wav": "dance_15-23_margin_0200.wav",
+          "output_sha256": "d96f7121c7443e0f979e5f95dde34e0f721b68c3ba78fdd49a0e0641d3b26660",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 108,
+              "ber_percent": 14.89655172413793,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 318,
+              "ber_percent": 43.86206896551724,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9996354013018794,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 318,
+                  "ber_percent": 43.86206896551724
+                },
+                "aligned": {
+                  "wrong_bits": 318,
+                  "ber_percent": 43.86206896551724
+                }
+              },
+              "blind_compensation": {
+                "unavailable": "watermark energy is too far from a quantization center for reliable compensation"
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 269,
+              "ber_percent": 37.10344827586207,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 269,
+                  "ber_percent": 37.10344827586207
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 1.0,
+                "score": 0.8211878120631961
+              }
+            }
+          }
+        }
+      ],
+      "blind_shift_samples": 12
+    },
+    {
+      "environment": {
+        "python": "3.12.14",
+        "dtcwt": "0.14.0",
+        "numpy": "1.26.4",
+        "scipy": "1.15.3",
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      "frame_size_samples": 486,
+      "watermark_seed": 53,
+      "watermark_key": {
+        "a": 1.4,
+        "b": 0.3,
+        "c": 0.2,
+        "d": 0.4,
+        "x0": 0.3,
+        "y0": 0.5
+      },
+      "awgn_seed": 532,
+      "right_shift_samples": 5,
+      "alpha": 0.2,
+      "mp3_max_lag_samples": 2048,
+      "mp3_min_correlation": 0.8,
+      "delta": 0.8,
+      "a1": 0.16,
+      "results": [
+        {
+          "track": "jazz_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "b2dcf172a9b6b7ba76bf6cd5638b246e293efd12b1bc1855a05cbcd30c199fe3",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 12.888996269000017,
+          "snr_db": 34.39598503863565,
+          "output_wav": "jazz_15-23_margin_0200.wav",
+          "output_sha256": "3247170a1b854f9810c6fd415f855d9ac00fc35b7165a3eb5353d713fe4dccdb",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.99995,
+                "score": 0.7563824966377273
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 354,
+              "ber_percent": 48.827586206896555,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999952170482141,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 354,
+                  "ber_percent": 48.827586206896555
+                },
+                "aligned": {
+                  "wrong_bits": 354,
+                  "ber_percent": 48.827586206896555
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.95,
+                "score": 0.7755526526837883
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 163,
+              "ber_percent": 22.482758620689655,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 163,
+                  "ber_percent": 22.482758620689655
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99995,
+                "score": 0.8220001265292219
+              }
+            }
+          }
+        },
+        {
+          "track": "pop_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "6b19b4c649440ff412b4dd1a2cf9b0e6a08fe5607b4540c4ac66e4c3065f4131",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 12.175505009999824,
+          "snr_db": 36.75982735130479,
+          "output_wav": "pop_15-23_margin_0200.wav",
+          "output_sha256": "b66b7805d6b6f1124a0c88d0b82504500d23337f8eaf97657581e112674084ab",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9998,
+                "score": 0.7908472457261307
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 405,
+              "ber_percent": 55.86206896551724,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999454948720672,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 405,
+                  "ber_percent": 55.86206896551724
+                },
+                "aligned": {
+                  "wrong_bits": 405,
+                  "ber_percent": 55.86206896551724
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 2,
+                "ber_percent": 0.27586206896551724,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94985,
+                "score": 0.7922957279240526
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 220,
+              "ber_percent": 30.344827586206897,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 220,
+                  "ber_percent": 30.344827586206897
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.9999,
+                "score": 0.8271914301018697
+              }
+            }
+          }
+        },
+        {
+          "track": "hip_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "71ee014785d65f1bb19118d4cd1a3f28edbfd90a8be32b56ffb111c51cc1e2ba",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 14.226622033000012,
+          "snr_db": 28.80992848397819,
+          "output_wav": "hip_15-23_margin_0200.wav",
+          "output_sha256": "bdcd69528111d90a0da0b254b196cb3474d68b227162a15c93d8352deda45be2",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 9,
+              "ber_percent": 1.2413793103448276,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 9,
+                "ber_percent": 1.2413793103448276,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9999,
+                "score": 0.6065668187305858
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 260,
+              "ber_percent": 35.86206896551724,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999876636092122,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 260,
+                  "ber_percent": 35.86206896551724
+                },
+                "aligned": {
+                  "wrong_bits": 260,
+                  "ber_percent": 35.86206896551724
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 14,
+                "ber_percent": 1.9310344827586208,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94995,
+                "score": 0.7116561606531727
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 204,
+              "ber_percent": 28.137931034482758,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 204,
+                  "ber_percent": 28.137931034482758
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99995,
+                "score": 0.822154473583935
+              }
+            }
+          }
+        },
+        {
+          "track": "rock_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "8479cf477a414b192e4b13efb34e1181736551f43a2699c15da3769461837db3",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 14.500921125999866,
+          "snr_db": 24.596455870713577,
+          "output_wav": "rock_15-23_margin_0200.wav",
+          "output_sha256": "45a0552d5f8e65414e4d2a295c309fa07e1306580080e8730831cce115dbf58e",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 0,
+              "ber_percent": 0.0,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.9996,
+                "score": 0.8097434438114829
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 434,
+              "ber_percent": 59.86206896551724,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9999492865045854,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 434,
+                  "ber_percent": 59.86206896551724
+                },
+                "aligned": {
+                  "wrong_bits": 434,
+                  "ber_percent": 59.86206896551724
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94945,
+                "score": 0.7865385709938227
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 86,
+              "ber_percent": 11.862068965517242,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 86,
+                  "ber_percent": 11.862068965517242
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99955,
+                "score": 0.8236910797992649
+              }
+            }
+          }
+        },
+        {
+          "track": "dance_15-23.wav",
+          "mode": "margin_0200",
+          "calibration_margin": 0.2,
+          "input_sha256": "aa893814e1a387deb5cd234c828c3bd86976daccd351ab56eacc53fd0212c8e6",
+          "duration_seconds": 8.0,
+          "watermark_bits": 725,
+          "embedding_seconds": 7.886452755999926,
+          "snr_db": 30.783020667001338,
+          "output_wav": "dance_15-23_margin_0200.wav",
+          "output_sha256": "ce7055d7b840259e89ea719a4381b2298b282886aa871ed2d0ca9008025c2675",
+          "wrong_bits": 0,
+          "ber_percent": 0.0,
+          "attacks": {
+            "awgn_30_db": {
+              "wrong_bits": 16,
+              "ber_percent": 2.206896551724138,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "blind_compensation": {
+                "wrong_bits": 18,
+                "ber_percent": 2.4827586206896552,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 1.0002499999999999,
+                "score": 0.5469137046808156
+              }
+            },
+            "mp3_128_kbps": {
+              "wrong_bits": 290,
+              "ber_percent": 40.0,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "reference_correlation",
+                "lag_samples": 0,
+                "correlation": 0.9995742371687557,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 290,
+                  "ber_percent": 40.0
+                },
+                "aligned": {
+                  "wrong_bits": 290,
+                  "ber_percent": 40.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 91,
+                "ber_percent": 12.551724137931034,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 0,
+                "gain": 0.94915,
+                "score": 0.4642803194008889
+              }
+            },
+            "right_shift_5_samples": {
+              "wrong_bits": 219,
+              "ber_percent": 30.20689655172414,
+              "compared_bits": 725,
+              "decoded_samples": 352800,
+              "alignment": {
+                "method": "known_shift",
+                "lag_samples": 5,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "direct": {
+                  "wrong_bits": 219,
+                  "ber_percent": 30.20689655172414
+                },
+                "aligned": {
+                  "wrong_bits": 0,
+                  "ber_percent": 0.0
+                }
+              },
+              "blind_compensation": {
+                "wrong_bits": 0,
+                "ber_percent": 0.0,
+                "compared_bits": 725,
+                "first_bit": 0,
+                "lag_samples": 5,
+                "gain": 0.99995,
+                "score": 0.8190623389975555
+              }
+            }
+          }
+        }
+      ],
+      "blind_shift_samples": 12
+    }
+  ]
+}
