@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" fill="#e2e6ec">
+<rect width="100%" height="100%" fill="#191e25"/>
+<text x="28" y="38" font-size="23" fill="#e2e6ec" text-anchor="start">10 位完整解码率   /   留出集</text>
+<text x="932" y="38" font-size="16" fill="#e2e6ec" text-anchor="end">每条路径 1,310 条 · 横轴从 0 起，各列量程不同</text>
+<text x="170" y="85" font-size="21" fill="#e2e6ec" text-anchor="start">DAC</text>
+<path d="M170 120 L170 324" stroke="#3b4552"/>
+<text x="170" y="112" font-size="15" fill="#e2e6ec" text-anchor="middle">0%</text>
+<path d="M280 120 L280 324" stroke="#3b4552"/>
+<text x="280" y="112" font-size="15" fill="#e2e6ec" text-anchor="middle">15%</text>
+<path d="M390 120 L390 324" stroke="#3b4552"/>
+<text x="390" y="112" font-size="15" fill="#e2e6ec" text-anchor="middle">30%</text>
+<text x="28" y="155" font-size="18" fill="#e2e6ec" text-anchor="start">直接解码</text>
+<rect x="170" y="139" width="143.31" height="20" fill="#aab6c5"/>
+<text x="532" y="155" font-size="18" fill="#e2e6ec" text-anchor="end">256  ·  19.54%</text>
+<text x="28" y="206" font-size="18" fill="#e2e6ec" text-anchor="start">L1 · 100%</text>
+<rect x="170" y="190" width="156.74" height="20" fill="#81b6d9"/>
+<text x="532" y="206" font-size="18" fill="#e2e6ec" text-anchor="end">280  ·  21.37%</text>
+<text x="28" y="257" font-size="18" fill="#e2e6ec" text-anchor="start">L1 · 25%</text>
+<rect x="170" y="241" width="169.06" height="20" fill="#81b6d9"/>
+<text x="532" y="257" font-size="18" fill="#e2e6ec" text-anchor="end">302  ·  23.05%</text>
+<text x="28" y="308" font-size="18" fill="#e2e6ec" text-anchor="start">联合 · 25%</text>
+<rect x="170" y="292" width="62.14" height="20" fill="#dca27b"/>
+<text x="532" y="308" font-size="18" fill="#e2e6ec" text-anchor="end">111  ·  8.47%</text>
+<text x="573" y="85" font-size="21" fill="#e2e6ec" text-anchor="start">EnCodec</text>
+<path d="M573 120 L573 324" stroke="#3b4552"/>
+<text x="573" y="112" font-size="15" fill="#e2e6ec" text-anchor="middle">0%</text>
+<path d="M683 120 L683 324" stroke="#3b4552"/>
+<text x="683" y="112" font-size="15" fill="#e2e6ec" text-anchor="middle">1%</text>
+<path d="M793 120 L793 324" stroke="#3b4552"/>
+<text x="793" y="112" font-size="15" fill="#e2e6ec" text-anchor="middle">2%</text>
+<rect x="573" y="139" width="58.78" height="20" fill="#aab6c5"/>
+<text x="935" y="155" font-size="18" fill="#e2e6ec" text-anchor="end">7  ·  0.53%</text>
+<rect x="573" y="190" width="67.18" height="20" fill="#81b6d9"/>
+<text x="935" y="206" font-size="18" fill="#e2e6ec" text-anchor="end">8  ·  0.61%</text>
+<rect x="573" y="241" width="151.15" height="20" fill="#81b6d9"/>
+<text x="935" y="257" font-size="18" fill="#e2e6ec" text-anchor="end">18  ·  1.37%</text>
+<rect x="573" y="292" width="41.98" height="20" fill="#dca27b"/>
+<text x="935" y="308" font-size="18" fill="#e2e6ec" text-anchor="end">5  ·  0.38%</text>
+</svg>

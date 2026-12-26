@@ -1,5 +1,23 @@
 # 第 N009 组 · Countering Neural Audio Codec Distortions in Watermarking with Adaptive Restorations
 
+**声印实验室 Soundprint Lab**　·　何昊东独立完成　·　[下载运行包](https://pan.quark.cn/s/133585aa89de)（QZvs）　·　[实验分析](docs/soundprint/analysis.md)　·　[逐条复核](docs/soundprint/研究记录.md)
+
+**压缩后，水印还能完整读回吗？** 在 1,310 条 LJSpeech 留出音频上，DAC 10 位第 16 轮采用 25% 混合恢复，完整读回从 **256 条增至 316 条**（19.54% → 24.12%）。其中 90 条由错变对，30 条由对变错，净增 60 条。该轮次是已观察的结果，存在选参偏差。
+
+|交付内容|如何核对|
+|---|---|
+|13,100 条音频，两个压缩器，10 位与 30 位两条路线|[数据划分与实验边界](docs/soundprint/研究记录.md)|
+|10 位全量训练累计 52 轮，12 组可切换权重|[训练曲线](docs/soundprint/validation.svg) · [权重校验表](docs/soundprint/weights.csv)|
+|同一批 1,310 条音频分别通过两种压缩器，共 2,620 条留出记录|[DAC](docs/soundprint/dac.jsonl) · [EnCodec](docs/soundprint/encodec.jsonl) · [统计复算](tests/soundprint.test.js)|
+
+### 首次运行 · Windows x64
+
+1. 安装 Python 3.12 x64（含 py 启动器）和 Node.js 24 LTS。下载本分支源码并解压，或运行 `git clone -b soundprint-submission https://github.com/hhd62409-bit/algorithm_research_frontend.git`。
+2. 将夸克中的两个原始 ZIP 放到系统下载目录或项目根目录，保留文件名。双击 [setup.cmd](setup.cmd)，首次安装需要网络获取前端依赖。安装后可用 [check.cmd](check.cmd) 复查依赖和 12 组权重。
+3. 双击 [start.cmd](start.cmd)，等浏览器打开。在课程页点「用样例试一试」→「开始处理」，或点「进入专业实验室」。保持窗口开启，按 Ctrl+C 停止。端口 5173 和 18768 需要空闲。手动安装及外部运行目录见第 5、6 节。
+
+只想复算现有数据时，在根目录运行 `npm.cmd install` 和 `npm.cmd test`，无须下载权重。
+
 ## 1. 小组与项目
 
 声印实验室 Soundprint Lab
@@ -40,7 +58,14 @@
 |实验界面|[专业工作台](algorithms/soundprint/studio/)与[课程平台入口](src/pages/MethodPage.jsx)共用 CPU 服务。平台保留原始标准流程。|
 
 - 另完成 1×1 瓶颈结构试验、纯恢复和混合恢复对照、第 14 轮起的联合损失消融及错误位迁移分析。两种压缩器各有 10 / 30 位、每种组合 3 个可选轮次。联合损失保留为研究对照，未上架。
-- 10 位 DAC 第 16 轮混合恢复在 1,310 条留出音频上从 256 条全对提升至 316 条（19.54% → 24.12%）。30 位 DAC 扩展解码为 444 条全对，EnCodec 扩展解码为 0 条。详见[逐项复核表](docs/soundprint/results.csv)、[52 个训练轮次的曲线数据](docs/soundprint/curves.csv)及[局限与负结果](docs/soundprint/研究记录.md)。
+
+### 研究演进
+
+1. **30 位探索**　对照直接解码、自动路由恢复和扩展读回。历史 DAC 扩展路径完整读回 444/1,310，EnCodec 同路径为 0/1,310。扩展解码直接读取压缩谱特征，单列统计。
+2. **10 位全量训练**　更换配套嵌入器与解码器，核查 1×1 瓶颈结构，重新生成缓存。第 14 轮后每种压缩器分别续训两条分支。每个检查点的两种恢复比例共用权重。
+3. **配对验证与交付**　逐条追踪新增和丢失，核查 CPU 与云端样例，保留真实退化案例。12 组权重覆盖两种位长及两种压缩器，每种组合 3 轮。
+
+![验证集曲线，左侧 DAC，右侧 EnCodec，纵轴量程不同](docs/soundprint/validation.svg)
 
 ## 4. 输入、输出与参数
 
@@ -107,6 +132,23 @@ npm.cmd run dev
 
 ## 7. 样例与实际结果
 
+### 同轮次对照 · 10 位留出集
+
+![第 20 轮留出集完整读回，DAC 与 EnCodec 的横轴量程不同](docs/soundprint/holdout.svg)
+
+|路径|DAC 全对条数 / 比例|EnCodec 全对条数 / 比例|
+|---|---:|---:|
+|直接解码|256 / 19.54%|7 / 0.53%|
+|L1 · 100%|280 / 21.37%|8 / 0.61%|
+|L1 · 25%|302 / 23.05%|18 / 1.37%|
+|联合损失 · 25%|111 / 8.47%|5 / 0.38%|
+
+DAC 第 20 轮降低预测谱权重后，丢失的全对样本由 147 条降至 32 条，新增全对由 171 条降至 78 条，最终多读回 22 条。联合损失在两个压缩器上均退化，未用于演示。
+
+论文表 1 报告 DAC 8 kbps 恢复后完整解码率为 96.15%，项目第 20 轮纯恢复为 21.37%。原文每个模型训练 200 轮，本项目不同分支累计 52 轮，各自最长训练至第 20 轮。实验条件不同，未达到论文报告效果。[原论文对照、成功与失败案例及局限](docs/soundprint/analysis.md)
+
+### 课程合成音样例
+
 [输入合成音](public/samples/soundprint/input.wav)取自平台自带合成样例。参数为 DAC 10 位、第 16 轮、1001111000、25%。下图从上到下为目标、嵌入后、压缩后和恢复后。压缩后 6/10，恢复后 7/10，第 5 位修正，仍有 3 位错误，单条未全对。合成音用于验证流程，不代表语音测试集效果。
 
 ![逐位对照](public/samples/soundprint/bits.png)
@@ -122,10 +164,12 @@ npm.cmd run build
 ```
 
 - [依赖](algorithms/soundprint/requirements.txt)及[真实接口测试](algorithms/soundprint/smoke.py)。服务启动后执行最后一条命令。追加 `--all` 可逐一加载 12 组权重并核对样例解码序列。详见[独立环境验收记录](docs/soundprint/N009.md)。
-- 9 项自动测试覆盖平台契约、配置、类型、样例、12 组记录和两种压缩器逐条复算。见[测试代码](tests/soundprint.test.js)、[DAC 记录](docs/soundprint/dac.jsonl)、[EnCodec 记录](docs/soundprint/encodec.jsonl)和[CPU 与云端对照](docs/soundprint/CPU-check.json)。后者属于冻结版指定样例。
+- 11 项自动测试覆盖平台契约、配置、类型、样例、12 组记录和两种压缩器逐条复算。见[测试代码](tests/soundprint.test.js)、[DAC 记录](docs/soundprint/dac.jsonl)、[EnCodec 记录](docs/soundprint/encodec.jsonl)和[CPU 与云端对照](docs/soundprint/CPU-check.json)。后者属于冻结版指定样例。
 - 已通过生产构建、浏览器载入样例和下载 JSON、错误位长、非法权重及损坏音频拒绝测试。云服务器已请求关机。服务仅在本机启动期间可用，一次一个任务；浏览器取消不会中止正在执行的推理。临时音频随请求结束删除，最近 16 组结果在内存中保存，停止服务即清空。
 
 ## 9. 附加文档
+
+- [问题、改进与对照分析](docs/soundprint/analysis.md) · [图表生成脚本](docs/soundprint/figures.py) · [安装及启动逻辑](algorithms/soundprint/launch.py)
 
 - [实验设计与负结果](docs/soundprint/研究记录.md) · [独立环境验收](docs/soundprint/N009.md) · [模型清单](docs/soundprint/weights.csv) · [留出统计](docs/soundprint/results.csv) · [课程使用说明](docs/使用说明.md)
 - [配对训练](algorithms/soundprint/research/paired/)和[留出评估](algorithms/soundprint/research/holdout/)为研究代码，训练缓存及续训断点不包含在推理包中。[原工作台源码](algorithms/soundprint/studio/)与[效果截图](docs/soundprint/studio.png)用于核对。

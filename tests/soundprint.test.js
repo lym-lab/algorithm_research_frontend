@@ -42,3 +42,30 @@ for(const codec of ['dac','encodec']) test(codec+' independent holdout, all 10-b
     assert.deepEqual([bits,exact,gained,lost],[4,6,8,9].map(i=>Number(r[i])));
   }
 });
+
+test('paired recordings, paper comparison inputs and case transitions',()=>{
+  const load = codec => read('docs/soundprint/'+codec+'.jsonl').toString().trim().split(/\r?\n/).map(s=>JSON.parse(s)).map(r=>[r.name,r]);
+  const dac=new Map(load('dac')), enc=new Map(load('encodec'));
+  assert.deepEqual(new Set(dac.keys()),new Set(enc.keys()));
+  for(const [name,before,after] of [['LJ001-0039.wav','1001011000','1001111000'],['LJ002-0301.wav','1111000000','1111000100']]){
+    const {decoded}=dac.get(name);
+    assert.deepEqual([decoded.direct,decoded.l1_16_mix25],[before,after]);
+  }
+  for(const [key,expected] of [['l1_20_pure',[883,171,147,109]],['l1_20_mix25',[976,78,32,224]]]){
+    const counts=[0,0,0,0];
+    for(const {decoded,expected:target} of dac.values()) counts[2*(decoded.direct===target)+(decoded[key]===target)]++;
+    assert.deepEqual(counts,expected);
+  }
+});
+
+test('52 training epochs, two validation views per checkpoint',()=>{
+  const rows=read('docs/soundprint/curves.csv').toString().trim().split(/\r?\n/).slice(1);
+  const keys=new Set(rows.map(s=>s.split(',').slice(0,4).join()));
+  assert.equal(keys.size,104);
+  assert.equal(rows.length,104);
+  for(const c of ['dac','encodec']) for(let epoch=1;epoch<=20;epoch++){
+    for(const b of (epoch<=14?['l1']:['l1','joint'])) for(const v of ['restored','blend25']){
+      assert.ok(keys.has([c,epoch,b,v].join()));
+    }
+  }
+});
