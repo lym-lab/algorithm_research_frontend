@@ -1,6 +1,6 @@
 # 第 N009 组 · Countering Neural Audio Codec Distortions in Watermarking with Adaptive Restorations
 
-**声印实验室 Soundprint Lab**　·　何昊东独立完成　·　[下载运行包](https://pan.quark.cn/s/133585aa89de)（QZvs）　·　[实验分析](docs/soundprint/analysis.md)　·　[逐条复核](docs/soundprint/研究记录.md)
+**声印实验室 Soundprint Lab**　·　何昊东独立完成　·　[下载运行包](https://pan.quark.cn/s/133585aa89de)（QZvs）　·　[实验分析](docs/soundprint/analysis.md)　·　[逐条复核](docs/soundprint/研究记录.md) · [五项补充研究](docs/soundprint/evidence/README.md)
 
 **30 位实验揭示了逐位准确与整条识别的差异。** DAC 扩展解码有 444/1,310 条完整读回（33.89%），EnCodec 虽读对 71.42% 的位，却没有一条全部正确。扩展解码单独评估，不归入恢复网络的收益。
 
@@ -72,6 +72,8 @@
 |CNN 结构对照|10|每种压缩器独立训练 5 轮。|
 |共享恢复模型|5|同一模型覆盖两种压缩器，只计一次。|
 |合计|**66**|47 轮主线，19 轮分支及对照。|
+
+[补充实验](docs/soundprint/evidence/README.md)另整理 12,366 条历史记录，覆盖五档码率、四条压缩链路、换消息配对和频谱诊断。跨表共 17,606 条记录，含重复音频与对照条件。64 条验证音频频谱误差均下降，其中 29 条解码退化。
 
 118 是不同模型、分支的训练轮次之和，不代表单个模型的训练长度。两种位长共 5,240 条记录，对应同一批 1,310 条语音的四种条件。[计数方法与验证边界](docs/soundprint/研究记录.md)
 
