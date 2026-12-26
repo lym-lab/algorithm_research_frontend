@@ -204,11 +204,9 @@ npm run dev
 
 ## 9. 附加文档
 
-本组全部说明文档均在根目录 README 中提供可点击入口；Word 报告、演示手册与汇报 PPT 已随本分支提交，可直接下载：
+本组全部说明文档均在根目录 README 中提供可点击入口；Word 报告已随本分支提交，可直接下载：
 
 - [项目报告（Word 交付件）](algorithms/ssvr_tfjf_speech_watermark/docs/项目报告_合并版.docx)
-- [汇报 PPT（14 页）](algorithms/ssvr_tfjf_speech_watermark/docs/SSVR-TFJF-语音水印复现汇报.pptx)
-- [线下演示与部署手册（Word 交付件）](algorithms/ssvr_tfjf_speech_watermark/docs/线下演示与部署操作手册.docx)
 - [本组算法子项目完整说明（工程结构、接口清单、实验命令）](algorithms/ssvr_tfjf_speech_watermark/README.md)
 - [项目报告（论文背景 → 方法 → 实验 → 偏差分析）](algorithms/ssvr_tfjf_speech_watermark/docs/项目报告.md)
 - [论文逐格对照复现报告](algorithms/ssvr_tfjf_speech_watermark/docs/复现报告.md)
