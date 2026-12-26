@@ -1,0 +1,36 @@
+{
+  "model": "XAttnMark PaperFast Full",
+  "threshold": 0.9938837289810181,
+  "input": {
+    "score": 0.00912175141274929,
+    "threshold": 0.9938837289810181,
+    "detected": false,
+    "raw_bits": "1101000010010011",
+    "message": null
+  },
+  "output": {
+    "score": 0.9999791979789734,
+    "threshold": 0.9938837289810181,
+    "detected": true,
+    "raw_bits": "0000011111101010",
+    "message": 2026
+  },
+  "reupload": {
+    "score": 0.9999791979789734,
+    "threshold": 0.9938837289810181,
+    "detected": true,
+    "raw_bits": "0000011111101010",
+    "message": 2026
+  },
+  "half_strength": {
+    "score": 0.9997994303703308,
+    "threshold": 0.9938837289810181,
+    "detected": true,
+    "raw_bits": "0000011111101010",
+    "message": 2026
+  },
+  "wav_and_json_download": true,
+  "case_plots": true,
+  "offline_metric_switch": true,
+  "mobile_layout": true
+}

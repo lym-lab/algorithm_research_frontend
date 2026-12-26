@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a048_xattnmark_audio",
+  "title": "XAttnMark 音频水印",
+  "english": "XAttnMark · Audio Watermarking",
+  "category": "内容水印",
+  "summary": "用 PaperFast 73k EMA 给音频嵌入 16 位消息，导出后可重新检测并核对消息。",
+  "description": "复现 Yixin Liu 等人的《XAttnMark: Learning Robust Audio Watermarking with Cross-Attention》（arXiv:2502.04230）。使用 73,000 步 EMA 权重，支持 16 kHz、单声道、PCM16 WAV，时长 1–60 秒。写入后对导出的 WAV 重新检测。现场检测使用 identity 阈值，变速后可能无法准确回读。结果链接最多保留 15 分钟。取消等待后，已开始的推理可能继续完成。",
+  "team": "A048 组",
+  "version": "1.0.0",
+  "runtime": "本地或华为云 ECS · CPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "输入 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave"
+      ],
+      "required": true,
+      "max_mb": 2
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "操作",
+      "type": "select",
+      "default": "embed",
+      "required": true,
+      "options": [
+        {
+          "value": "embed",
+          "label": "写入并回读"
+        },
+        {
+          "value": "detect",
+          "label": "仅检测"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "label": "16 位水印消息",
+      "type": "integer",
+      "default": 2026,
+      "min": 0,
+      "max": 65535,
+      "step": 1,
+      "required": false,
+      "help": "写入时使用，留空默认为 2026；仅检测时忽略。"
+    },
+    {
+      "name": "reduced_strength",
+      "label": "降低水印强度",
+      "type": "boolean",
+      "default": false,
+      "help": "关闭使用原始强度（1.0 倍），开启将水印幅度降至 0.5 倍。仅检测时忽略。较低强度在压缩、变速后的表现尚未验证。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "写入并回读消息 2026",
+      "description": "五秒原创合成音。原音频未检出，将消息 2026 写入并导出 WAV 后，可以回读并核对 16 位消息。",
+      "input": {
+        "src": "samples/group_a048_xattnmark_audio/input.wav",
+        "kind": "audio",
+        "label": "原始音频"
+      },
+      "output": {
+        "src": "samples/group_a048_xattnmark_audio/output.wav",
+        "kind": "audio",
+        "label": "带水印音频"
+      },
+      "parameters": {
+        "mode": "embed",
+        "message": 2026,
+        "reduced_strength": false
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8790/api/xattnmark/process"
+  }
+}

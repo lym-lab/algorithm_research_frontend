@@ -1,0 +1,269 @@
+{
+  "bank": "bank_v2_4100h",
+  "segments": 1168000,
+  "segment_samples": 16000,
+  "dtype": "int16",
+  "hours_manifest_pool": {
+    "librispeech": 100.59087965277777,
+    "audioset": 98.53,
+    "fma_large": 870.1267369088273,
+    "musiccaps": 9.0,
+    "voxpopuli": 3016.4299999999994
+  },
+  "source_counts": {
+    "librispeech": 28693,
+    "audioset": 28106,
+    "fma_large": 248202,
+    "musiccaps": 2567,
+    "voxpopuli": 860432
+  },
+  "sampling": "weighted uniform by source hours; item weighted by duration/use_duration; random 1s offset",
+  "voxpopuli_use_duration_cap": true,
+  "seed": 2025,
+  "parts": [
+    {
+      "name": "part_000_librispeech.npy",
+      "source": "librispeech",
+      "source_id": 0,
+      "n": 28693,
+      "done": true
+    },
+    {
+      "name": "part_001_audioset.npy",
+      "source": "audioset",
+      "source_id": 1,
+      "n": 28106,
+      "done": true
+    },
+    {
+      "name": "part_002_fma_00.npy",
+      "source": "fma_large",
+      "source_id": 2,
+      "n": 62051,
+      "done": true
+    },
+    {
+      "name": "part_003_fma_01.npy",
+      "source": "fma_large",
+      "source_id": 2,
+      "n": 62051,
+      "done": true
+    },
+    {
+      "name": "part_004_fma_02.npy",
+      "source": "fma_large",
+      "source_id": 2,
+      "n": 62050,
+      "done": true
+    },
+    {
+      "name": "part_005_fma_03.npy",
+      "source": "fma_large",
+      "source_id": 2,
+      "n": 62050,
+      "done": true
+    },
+    {
+      "name": "part_006_musiccaps.npy",
+      "source": "musiccaps",
+      "source_id": 3,
+      "n": 2567,
+      "done": true
+    },
+    {
+      "name": "part_007_vox_en.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37411,
+      "language": "en",
+      "done": true
+    },
+    {
+      "name": "part_008_vox_de.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37411,
+      "language": "de",
+      "done": true
+    },
+    {
+      "name": "part_009_vox_fr.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "fr",
+      "done": true
+    },
+    {
+      "name": "part_010_vox_es.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "es",
+      "done": true
+    },
+    {
+      "name": "part_011_vox_pl.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "pl",
+      "done": true
+    },
+    {
+      "name": "part_012_vox_it.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "it",
+      "done": true
+    },
+    {
+      "name": "part_013_vox_ro.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "ro",
+      "done": true
+    },
+    {
+      "name": "part_014_vox_hu.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "hu",
+      "done": true
+    },
+    {
+      "name": "part_015_vox_cs.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "cs",
+      "done": true
+    },
+    {
+      "name": "part_016_vox_nl.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "nl",
+      "done": true
+    },
+    {
+      "name": "part_017_vox_fi.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "fi",
+      "done": true
+    },
+    {
+      "name": "part_018_vox_hr.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "hr",
+      "done": true
+    },
+    {
+      "name": "part_019_vox_sk.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "sk",
+      "done": true
+    },
+    {
+      "name": "part_020_vox_sl.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "sl",
+      "done": true
+    },
+    {
+      "name": "part_021_vox_et.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "et",
+      "done": true
+    },
+    {
+      "name": "part_022_vox_lt.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "lt",
+      "done": true
+    },
+    {
+      "name": "part_023_vox_pt.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "pt",
+      "done": true
+    },
+    {
+      "name": "part_024_vox_bg.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "bg",
+      "done": true
+    },
+    {
+      "name": "part_025_vox_el.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "el",
+      "done": true
+    },
+    {
+      "name": "part_026_vox_lv.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "lv",
+      "done": true
+    },
+    {
+      "name": "part_027_vox_mt.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "mt",
+      "done": true
+    },
+    {
+      "name": "part_028_vox_sv.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "sv",
+      "done": true
+    },
+    {
+      "name": "part_029_vox_da.npy",
+      "source": "voxpopuli",
+      "source_id": 4,
+      "n": 37410,
+      "language": "da",
+      "done": true
+    }
+  ],
+  "bank_source_ids": "bank_source_ids.npy",
+  "source_id_map": {
+    "librispeech": 0,
+    "audioset": 1,
+    "fma_large": 2,
+    "musiccaps": 3,
+    "voxpopuli": 4
+  },
+  "total_hours": 4094.6776165616043,
+  "fma_deviation_hours": 9.163263091172666,
+  "note": "Parts are ordered bank slices; concatenate part_000..part_029 to reconstruct bank.npy. Vox raw tars may contain whole files beyond use_duration_s."
+}

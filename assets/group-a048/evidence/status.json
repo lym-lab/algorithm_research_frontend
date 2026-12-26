@@ -1,0 +1,54 @@
+{
+  "models": {
+    "full": {
+      "sha256": "81dede1ab7fd8aea25ab744468e175a515e221a944f96366c0c6279bc91bbab2",
+      "path": "returns/paper-fast-119-full.tar.gz"
+    },
+    "no_tf": {
+      "sha256": "ef41817ccacc64cbbca7c6a15857590159edc81342ec71e515b37c6afc334c9e",
+      "path": "returns/paper-fast-119-no_tf.tar.gz"
+    },
+    "no_gamma": {
+      "sha256": "d885a1120edba232083098e57a0c1b624a50bfce6a80cacb5b3908cd5a4369af",
+      "path": "returns/paper-fast-119-no_gamma.tar.gz"
+    },
+    "no_temporal": {
+      "sha256": "f32fe254d90e489d99c52adeaad59a29e678553df85c29ae4e070861a1e4d63b",
+      "path": "returns/paper-fast-119-no_temporal.tar.gz"
+    },
+    "no_crossattn": {
+      "sha256": "04985a50a39b71417a78939315976d62ef2c522c65e6b20447d4f34d1f7ff9b1",
+      "path": "returns/paper-fast-119-no_crossattn.tar.gz"
+    }
+  },
+  "started": 1797900489.4411929,
+  "audit": {
+    "full": {
+      "steps": 73000,
+      "validation": 89,
+      "shared_init": "59ddba7dc6a43072f9248dc2864a027e30f8e622770619bd0b7f85b0e11cd4ac"
+    },
+    "no_tf": {
+      "steps": 73000,
+      "validation": 89,
+      "shared_init": "59ddba7dc6a43072f9248dc2864a027e30f8e622770619bd0b7f85b0e11cd4ac"
+    },
+    "no_gamma": {
+      "steps": 73000,
+      "validation": 89,
+      "shared_init": "59ddba7dc6a43072f9248dc2864a027e30f8e622770619bd0b7f85b0e11cd4ac"
+    },
+    "no_temporal": {
+      "steps": 73000,
+      "validation": 89,
+      "shared_init": "59ddba7dc6a43072f9248dc2864a027e30f8e622770619bd0b7f85b0e11cd4ac"
+    },
+    "no_crossattn": {
+      "steps": 73000,
+      "validation": 89,
+      "shared_init": "59ddba7dc6a43072f9248dc2864a027e30f8e622770619bd0b7f85b0e11cd4ac"
+    }
+  },
+  "status": "ok",
+  "finished": 1797900499.2626224
+}

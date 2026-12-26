@@ -1,0 +1,9 @@
+/.offline/
+/.bin/
+/dataset/
+/eval_deps/
+/paper_eval/*.npy
+/returns/
+/runs/
+/weights/
+/xattnmark/assets/py310-headers.zip

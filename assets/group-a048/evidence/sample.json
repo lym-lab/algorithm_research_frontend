@@ -1,0 +1,7 @@
+{
+  "step": 1000,
+  "early": "runs/paper-fast-119/full/checkpoint_0001000.pt",
+  "sha256": "79c634a31858a922735d3b127c6cb387b705515fef96106ab8f3c88c9a4f76c1",
+  "clip": 42,
+  "user": 9562
+}

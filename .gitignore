@@ -13,3 +13,11 @@ models/
 *.pt
 *.pth
 *.safetensors
+.venv/
+__pycache__/
+*.pyc
+XAttnMark_full73k/
+XAttnMark_full73k*.tar.gz
+paper-fast-119-full-ema.tar.gz
+A048_PaperFast_119_data.tar.gz
+pwd.txt

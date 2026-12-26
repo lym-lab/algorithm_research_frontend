@@ -1,0 +1,4 @@
+# The upstream training launcher validates the original bytes with SHA256SUMS.
+* -text whitespace=cr-at-eol
+validation_index.json whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+xattnmark/assets/LICENSE_AudioSeal whitespace=cr-at-eol,-blank-at-eof

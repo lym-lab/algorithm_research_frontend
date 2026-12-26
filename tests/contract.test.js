@@ -8,11 +8,19 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 const image = await readJson('../public/methods/image_watermark.json');
 const audio = await readJson('../public/methods/audio_marker.json');
 const video = await readJson('../public/templates/video_defense.json');
+const xattnmark = await readJson('../public/methods/group_a048_xattnmark_audio.json');
 
 test('内置方法、视频模板及参数默认值符合统一契约', () => {
-  for (const method of [image, audio, video]) {
+  for (const method of [image, audio, video, xattnmark]) {
     assert.equal(validateManifest(method), method);
     assert.deepEqual(validateParameters(method, defaultsFor(method)), {});
+  }
+});
+
+test('XAttnMark 通过课程原有的完整 HTTP 地址校验', () => {
+  assert.equal(xattnmark.adapter.endpoint, 'http://127.0.0.1:8790/api/xattnmark/process');
+  for (const endpoint of ['/api/xattnmark/process', '//example.com/process']) {
+    assert.throws(() => validateManifest({ ...xattnmark, adapter: { type: 'http', endpoint } }), /完整/);
   }
 });
 

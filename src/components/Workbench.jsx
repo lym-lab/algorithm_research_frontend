@@ -37,7 +37,7 @@ function Artifact({ artifact }) {
   return <article className="artifact"><div className="field_heading"><strong>{artifact.label}</strong><span>{artifact.filename}</span></div><MediaPreview src={url} kind={artifact.kind} label={artifact.label} /><button className="button secondary" onClick={download} disabled={busy}>{busy ? <Loader2 className="spin" size={17} /> : <Download size={17} />}下载结果</button>{error && <p role="alert" className="field_error">{error}</p>}</article>;
 }
 
-export default function Workbench({ method, example }) {
+export default function Workbench({ method, example, ResultDetails }) {
   const [files, setFiles] = useState({});
   const [values, setValues] = useState(() => defaultsFor(method));
   const [errors, setErrors] = useState({});
@@ -126,6 +126,11 @@ export default function Workbench({ method, example }) {
     </form>
     {error && <div className="notice error" role="alert">{error}</div>}
     {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{method.adapter.type === 'browser' ? '正在读取并处理文件…' : '文件已提交请求，正在等待算法返回…'}</strong><p>此处显示真实等待状态，完成时间由素材和算法决定。</p><div className="indeterminate"><i /></div></div></div>}
-    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div><div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div><p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p></section>}
+    {result && <section className="result_panel" ref={resultRef}>
+      <div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div>
+      {ResultDetails && <ResultDetails artifacts={result.artifacts} />}
+      <div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div>
+      <p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p>
+    </section>}
   </section>;
 }

@@ -1,0 +1,2 @@
+# Preserve the supplied report, plots, tables and evidence byte for byte.
+* -text whitespace=cr-at-eol,-blank-at-eol
