@@ -1,0 +1,8 @@
+---- Time: 15-12-26_02:04 ----
+
+---- ASR results ----
+  dataset split       asr    WER    PER
+0    vctk  test  original  1.136  0.407
+1   libri  test  original  3.664  2.473
+2    vctk  test      anon  2.770  1.318
+3   libri  test      anon  5.934  3.330

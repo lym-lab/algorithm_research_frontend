@@ -1,0 +1,158 @@
+{
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0368.wav": {
+    "MOS_SIG": 3.063,
+    "MOS_BAK": 3.931,
+    "MOS_OVL": 2.675
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0370.wav": {
+    "MOS_SIG": 3.276,
+    "MOS_BAK": 4.189,
+    "MOS_OVL": 2.873
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0374.wav": {
+    "MOS_SIG": 2.952,
+    "MOS_BAK": 3.418,
+    "MOS_OVL": 2.358
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0379.wav": {
+    "MOS_SIG": 2.628,
+    "MOS_BAK": 3.69,
+    "MOS_OVL": 2.125
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0382.wav": {
+    "MOS_SIG": 2.688,
+    "MOS_BAK": 3.344,
+    "MOS_OVL": 2.252
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0387.wav": {
+    "MOS_SIG": 3.287,
+    "MOS_BAK": 3.986,
+    "MOS_OVL": 2.839
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0388.wav": {
+    "MOS_SIG": 3.251,
+    "MOS_BAK": 4.246,
+    "MOS_OVL": 2.816
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0396.wav": {
+    "MOS_SIG": 3.4,
+    "MOS_BAK": 3.905,
+    "MOS_OVL": 2.866
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0398.wav": {
+    "MOS_SIG": 2.622,
+    "MOS_BAK": 3.55,
+    "MOS_OVL": 2.107
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0405.wav": {
+    "MOS_SIG": 2.777,
+    "MOS_BAK": 3.903,
+    "MOS_OVL": 2.287
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0408.wav": {
+    "MOS_SIG": 2.941,
+    "MOS_BAK": 3.505,
+    "MOS_OVL": 2.356
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0409.wav": {
+    "MOS_SIG": 3.427,
+    "MOS_BAK": 3.994,
+    "MOS_OVL": 2.928
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0416.wav": {
+    "MOS_SIG": 2.866,
+    "MOS_BAK": 3.699,
+    "MOS_OVL": 2.367
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0418.wav": {
+    "MOS_SIG": 2.738,
+    "MOS_BAK": 3.192,
+    "MOS_OVL": 2.209
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0419.wav": {
+    "MOS_SIG": 3.043,
+    "MOS_BAK": 3.983,
+    "MOS_OVL": 2.689
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0420.wav": {
+    "MOS_SIG": 3.189,
+    "MOS_BAK": 3.665,
+    "MOS_OVL": 2.62
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0424.wav": {
+    "MOS_SIG": 3.028,
+    "MOS_BAK": 3.84,
+    "MOS_OVL": 2.592
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0436.wav": {
+    "MOS_SIG": 3.064,
+    "MOS_BAK": 3.54,
+    "MOS_OVL": 2.593
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0441.wav": {
+    "MOS_SIG": 2.547,
+    "MOS_BAK": 3.313,
+    "MOS_OVL": 1.923
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0446.wav": {
+    "MOS_SIG": 3.211,
+    "MOS_BAK": 4.24,
+    "MOS_OVL": 2.823
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0447.wav": {
+    "MOS_SIG": 2.942,
+    "MOS_BAK": 3.728,
+    "MOS_OVL": 2.377
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0454.wav": {
+    "MOS_SIG": 2.772,
+    "MOS_BAK": 3.041,
+    "MOS_OVL": 2.099
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0456.wav": {
+    "MOS_SIG": 3.489,
+    "MOS_BAK": 4.116,
+    "MOS_OVL": 3.04
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0463.wav": {
+    "MOS_SIG": 2.885,
+    "MOS_BAK": 3.518,
+    "MOS_OVL": 2.317
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0465.wav": {
+    "MOS_SIG": 3.108,
+    "MOS_BAK": 3.575,
+    "MOS_OVL": 2.529
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0470.wav": {
+    "MOS_SIG": 3.11,
+    "MOS_BAK": 3.55,
+    "MOS_OVL": 2.488
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0473.wav": {
+    "MOS_SIG": 3.202,
+    "MOS_BAK": 4.046,
+    "MOS_OVL": 2.681
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0483.wav": {
+    "MOS_SIG": 2.894,
+    "MOS_BAK": 3.652,
+    "MOS_OVL": 2.424
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0492.wav": {
+    "MOS_SIG": 2.753,
+    "MOS_BAK": 3.432,
+    "MOS_OVL": 2.189
+  },
+  "data/src/data_aishell/wav/train/S0002/BAC009S0002W0493.wav": {
+    "MOS_SIG": 3.05,
+    "MOS_BAK": 3.607,
+    "MOS_OVL": 2.463
+  },
+  "_summary": {
+    "n": 30,
+    "MOS_SIG_mean": 3.007,
+    "MOS_BAK_mean": 3.713,
+    "MOS_OVL_mean": 2.497
+  }
+}

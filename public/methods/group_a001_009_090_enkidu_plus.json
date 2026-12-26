@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a001_009_090_enkidu_plus",
+  "title": "Enkidu / Enkidu-Plus 实时频域通用补丁防御",
+  "english": "Enkidu & Enkidu-Plus: Real-Time Universal Frequency-Domain Patch Defense (ACM MM 2025 + Ours)",
+  "category": "主动防御",
+  "summary": "纯 CPU 毫秒级（~1000x 实时）零在线神经网络频域补丁防御（论文 A009），集成抗压缩与抗降噪的 Enkidu-Plus 增强方案。",
+  "description": "复现 ACM MM 2025 论文 Enkidu（arXiv:2507.12932）并针对有损信道退化与静音底噪泄露提出 Enkidu-Plus：通过 300–3600 Hz 共振峰频带掩码、语音能量包络静音门控与可微信道 EoT 训练，在保持零在线神经网络推理与纯 CPU 毫秒级开销（RTC < 0.0012）的前提下，将静音段补丁泄露降低 21.57 dB，并将谱门限降噪后的扰动能量存活率从 47.7% 提升至 99.9%。支持在线同步施加社交压缩与降噪信道压测。",
+  "team": "第 A001-009-090 组（王万淇、刘澜轩）",
+  "version": "1.1.0",
+  "runtime": "HTTP 算法服务 · Python 3.10 / 纯 CPU 毫秒级实时",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "待保护原始语音 (WAV/MP3/FLAC)",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "noise_level",
+      "label": "扰动强度系数 η",
+      "type": "number",
+      "default": 0.4,
+      "min": 0.05,
+      "max": 0.8,
+      "step": 0.05,
+      "required": true,
+      "help": "英文标准响度推荐 0.40；低响度语料（如 AISHELL-1 中文）建议按等响度缩放到 0.06–0.15。"
+    },
+    {
+      "name": "attack",
+      "label": "附加信道鲁棒压测（可选）",
+      "type": "select",
+      "default": "none",
+      "required": false,
+      "options": [
+        { "value": "none", "label": "不施加攻击（干净通道）" },
+        { "value": "opus_16", "label": "Opus 16 kbps（即时通讯语音压缩）" },
+        { "value": "opus_8", "label": "Opus 8 kbps（极低码率压缩）" },
+        { "value": "resample_8k", "label": "8 kHz 窄带电话重采样" },
+        { "value": "sg_denoise", "label": "谱门限降噪（克隆前去噪攻击）" }
+      ],
+      "help": "选择非 none 时，服务端会对保护后音频额外施加对应信道失真并返回攻击后音频与 ECAPA 声纹复核结果。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "LibriSpeech 4446 毫秒级 Enkidu-Plus 实时保护",
+      "description": "输入 3.50 s 16 kHz 英文语音。Enkidu-Plus 在 5 ms 内完成频域补丁叠加，静音段几乎无底噪泄露，ECAPA 余弦相似度由 1.000 降至 0.1635（低于 0.3706 拒识阈值）。",
+      "input": {
+        "src": "samples/group_a001_009_090_enkidu_plus/input.wav",
+        "kind": "audio",
+        "label": "原始干净语音 (LibriSpeech 4446)"
+      },
+      "output": {
+        "src": "samples/group_a001_009_090_enkidu_plus/output.wav",
+        "kind": "audio",
+        "label": "Enkidu-Plus 保护后语音"
+      },
+      "parameters": {
+        "noise_level": 0.4,
+        "attack": "none"
+      }
+    },
+    {
+      "title": "经谱门限降噪攻击（sg_denoise）后保护仍稳定存活",
+      "description": "对 Enkidu-Plus 保护语音施加克隆前谱门限降噪清洗后，ECAPA 余弦相似度维持在 0.1476（波动 -0.016），持续触发 ASV 拒识；原版 Enkidu 同条件下相似度由 -0.107 跳升至 +0.175。",
+      "input": {
+        "src": "samples/group_a001_009_090_enkidu_plus/input.wav",
+        "kind": "audio",
+        "label": "原始干净语音 (LibriSpeech 4446)"
+      },
+      "output": {
+        "src": "samples/group_a001_009_090_enkidu_plus/output_sg_denoise.wav",
+        "kind": "audio",
+        "label": "Enkidu-Plus 经 sg_denoise 攻击后语音"
+      },
+      "parameters": {
+        "noise_level": 0.4,
+        "attack": "sg_denoise"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/api/process"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "model": "whisper-large-v3",
+  "n": 30,
+  "wer_mean": 0.12,
+  "cer_mean": 0.0651,
+  "samples": [
+    {
+      "id": 0,
+      "wer": 0.5556,
+      "cer": 0.2045,
+      "ref": "Main Hall liked Alexander because he was an engineer.",
+      "hyp": "Name how I like Alexander because he is an engineer."
+    },
+    {
+      "id": 1,
+      "wer": 0.1538,
+      "cer": 0.0652,
+      "ref": "She saves her hand, too. She's at her best in the second act.",
+      "hyp": "She saves her hands too. She's got her best in the second act."
+    },
+    {
+      "id": 2,
+      "wer": 0.1429,
+      "cer": 0.1111,
+      "ref": "I'm glad she's held her own since.",
+      "hyp": "I'm glad she's held her own safe."
+    },
+    {
+      "id": 3,
+      "wer": 0.1538,
+      "cer": 0.0408,
+      "ref": "\"'Lamb wouldn't care a great deal about many of them, I fancy.'",
+      "hyp": "Lamb wouldn't care a great deal about many of them, I fancy."
+    },
+    {
+      "id": 4,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "i should never have asked you if molly had been here for i remember you don't like english cookery",
+      "hyp": "I should never have asked you if Molly had been here, for I remember you don't like English cookery."
+    },
+    {
+      "id": 5,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "They are all sketches made about the Villa d'Este, you see.",
+      "hyp": "They are all sketches made about the Villa d'Este, you see."
+    },
+    {
+      "id": 6,
+      "wer": 0.2,
+      "cer": 0.0488,
+      "ref": "\"'Those fellows are all very loyal, even Main Hall.'",
+      "hyp": "Those fellows are all very loyal, even Main Hall."
+    },
+    {
+      "id": 7,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "thank you but i don't like it so well as this",
+      "hyp": "Thank you, but I don't like it so well as this."
+    },
+    {
+      "id": 8,
+      "wer": 0.1,
+      "cer": 0.027,
+      "ref": "Have you been in Paris much these late years?'",
+      "hyp": "Have you been in Paris much these late years?"
+    },
+    {
+      "id": 9,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "There are a few changes in the old quarter.",
+      "hyp": "There are a few changes in the old quarter."
+    },
+    {
+      "id": 10,
+      "wer": 0.5,
+      "cer": 0.3438,
+      "ref": "\"'I think we did,' she answered demurely.",
+      "hyp": "I think we did, she answered you earlier."
+    },
+    {
+      "id": 11,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "It's really too warm in this room to sing. Don't you feel it?",
+      "hyp": "It's really too warm in this room to sing. Don't you feel it?"
+    },
+    {
+      "id": 12,
+      "wer": 0.2222,
+      "cer": 0.0769,
+      "ref": "For a long time neither Hilda nor Bartley spoke.",
+      "hyp": "For a long time, either Hilda nor Bartlett spoke."
+    },
+    {
+      "id": 13,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Alexander did not sit down.",
+      "hyp": "Alexander did not sit down."
+    },
+    {
+      "id": 14,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Bartley bent lowered over the fire.",
+      "hyp": "Bartley bent lowered over the fire."
+    },
+    {
+      "id": 15,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "i'll do anything you wish me to bartley she said tremulously",
+      "hyp": "I'll do anything you wish me to, Bartley, she said tremulously."
+    },
+    {
+      "id": 16,
+      "wer": 0.3333,
+      "cer": 0.1724,
+      "ref": "I can't stand seeing you miserable.",
+      "hyp": "I can't stand to see you miserable."
+    },
+    {
+      "id": 17,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "He pulled up a window as if the air were heavy.",
+      "hyp": "He pulled up a window as if the air were heavy."
+    },
+    {
+      "id": 18,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "The world is all there, just as it used to be, but I can't get at it anymore.",
+      "hyp": "The world is all there, just as it used to be, but I can't get at it anymore."
+    },
+    {
+      "id": 19,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "It was myself I was defying, Hilda.",
+      "hyp": "It was myself I was defying, Hilda."
+    },
+    {
+      "id": 20,
+      "wer": 0.3846,
+      "cer": 0.2982,
+      "ref": "Hilda's face quivered, but she whispered, Yes, I think it must have been.",
+      "hyp": "Lucy almost felt as quivered, but she whispered, Yes, I think it must have been that."
+    },
+    {
+      "id": 21,
+      "wer": 0.1111,
+      "cer": 0.0698,
+      "ref": "alexander groaned i meant to but somehow i couldn't",
+      "hyp": "Alexander Groves. I meant to, but somehow I couldn't."
+    },
+    {
+      "id": 22,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "She pressed his hand gently in gratitude.",
+      "hyp": "She pressed his hand gently in gratitude."
+    },
+    {
+      "id": 23,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Weren't you happy then, at all?",
+      "hyp": "Weren't you happy then, at all?"
+    },
+    {
+      "id": 24,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "yes yes she hurried pulling her hand gently away from him",
+      "hyp": "Yes, yes, she hurried, pulling her hand gently away from him."
+    },
+    {
+      "id": 25,
+      "wer": 0.125,
+      "cer": 0.2414,
+      "ref": "Yes, Hilda, I know that, he said simply.",
+      "hyp": "Yes, Hilda, I know that. He said something."
+    },
+    {
+      "id": 26,
+      "wer": 0.2857,
+      "cer": 0.069,
+      "ref": "\"'I understand, Bartley. I was wrong.'",
+      "hyp": "I understand, Bartley. I was wrong."
+    },
+    {
+      "id": 27,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "He took her roughly in his arms. Do you know what I mean?",
+      "hyp": "He took her roughly in his arms. Do you know what I mean?"
+    },
+    {
+      "id": 28,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "I must know about you.",
+      "hyp": "I must know about you."
+    },
+    {
+      "id": 29,
+      "wer": 0.3333,
+      "cer": 0.1852,
+      "ref": "don't cry don't cry he whispered",
+      "hyp": "Don't cry, don't cry, you whisper."
+    }
+  ]
+}

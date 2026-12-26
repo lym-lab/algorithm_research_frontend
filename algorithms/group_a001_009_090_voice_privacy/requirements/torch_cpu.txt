@@ -1,0 +1,5 @@
+﻿# CPU 版 torch（无 GPU 的云主机用；torch 官方 CPU 轮子只有 ~200 MB）
+# 版本必须带 +cpu，并配 --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.0+cpu
+torchaudio==2.3.0+cpu
+torchvision==0.18.0+cpu

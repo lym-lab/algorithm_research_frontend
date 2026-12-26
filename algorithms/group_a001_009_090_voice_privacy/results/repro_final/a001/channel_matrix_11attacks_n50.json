@@ -1,0 +1,103 @@
+{
+  "slug": "a001",
+  "exp": "matrix",
+  "created_at": "2026-12-15T14:36:28+0800",
+  "manifest": "libritts_train100_80_20_full_interleaved.jsonl",
+  "manifest_sha256": "fa6c3d0be36481fcaaafd5db57ece9f0be76dafe4242dbeb4910bcffb66f6b8f",
+  "n": 100,
+  "skip": 0,
+  "seed_policy": "stable_v1",
+  "fingerprint": "9ee6ec4df3846217",
+  "config_hash": "8b25b5385a6b",
+  "device": "cuda",
+  "conditions": [
+    {
+      "attack": "none",
+      "n": 50,
+      "wer_vs_orig": 0.9428,
+      "wer_vs_target": 0.9301,
+      "keep_rate": 0.94,
+      "snr_db": Infinity
+    },
+    {
+      "attack": "mp3_128",
+      "n": 50,
+      "wer_vs_orig": 0.9509,
+      "wer_vs_target": 0.9342,
+      "keep_rate": 0.96,
+      "snr_db": 25.031
+    },
+    {
+      "attack": "mp3_64",
+      "n": 50,
+      "wer_vs_orig": 0.8832,
+      "wer_vs_target": 1.0413,
+      "keep_rate": 0.92,
+      "snr_db": 21.188
+    },
+    {
+      "attack": "aac_128",
+      "n": 50,
+      "wer_vs_orig": 0.9425,
+      "wer_vs_target": 0.9586,
+      "keep_rate": 0.94,
+      "snr_db": 33.074
+    },
+    {
+      "attack": "opus_16",
+      "n": 50,
+      "wer_vs_orig": 0.4491,
+      "wer_vs_target": 1.1452,
+      "keep_rate": 0.34,
+      "snr_db": 7.244
+    },
+    {
+      "attack": "resample_16k",
+      "n": 50,
+      "wer_vs_orig": 0.9288,
+      "wer_vs_target": 0.94,
+      "keep_rate": 0.92,
+      "snr_db": 20.903
+    },
+    {
+      "attack": "resample_8k",
+      "n": 50,
+      "wer_vs_orig": 0.6613,
+      "wer_vs_target": 1.1359,
+      "keep_rate": 0.64,
+      "snr_db": 13.402
+    },
+    {
+      "attack": "noise_20db",
+      "n": 50,
+      "wer_vs_orig": 0.5725,
+      "wer_vs_target": 1.1513,
+      "keep_rate": 0.56,
+      "snr_db": 20.0
+    },
+    {
+      "attack": "lpf_6k4",
+      "n": 50,
+      "wer_vs_orig": 0.9371,
+      "wer_vs_target": 1.0197,
+      "keep_rate": 0.96,
+      "snr_db": 18.202
+    },
+    {
+      "attack": "speed_1.05",
+      "n": 50,
+      "wer_vs_orig": 0.5921,
+      "wer_vs_target": 1.1681,
+      "keep_rate": 0.66,
+      "snr_db": NaN
+    },
+    {
+      "attack": "crop_3s",
+      "n": 50,
+      "wer_vs_orig": 0.9363,
+      "wer_vs_target": 1.0056,
+      "keep_rate": 0.94,
+      "snr_db": Infinity
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "manifest": "commonvoice_fr_n100.jsonl",
+  "tts": [
+    "your_tts"
+  ],
+  "asv": [
+    "ecapa",
+    "xvector",
+    "resnet",
+    "campplus",
+    "eres2net"
+  ],
+  "thresholds_paper": {
+    "ecapa": 0.2922,
+    "xvector": 0.9379,
+    "resnet": 0.3136,
+    "campplus": 0.377,
+    "eres2net": 0.395
+  },
+  "thresholds_calibrated": {
+    "ecapa": 0.3706,
+    "xvector": 0.9364,
+    "resnet": 0.3689,
+    "campplus": 0.4007,
+    "eres2net": 0.3967
+  },
+  "table": [
+    {
+      "tts": "your_tts",
+      "asv": "ecapa",
+      "n": 30,
+      "SPR": 0.9333,
+      "DPR": 0.0667,
+      "mean_sim_prot": 0.0292,
+      "mean_sim_orig": 0.4439,
+      "threshold_paper": 0.2922,
+      "SPR_calibrated": 1.0,
+      "DPR_calibrated": 0.2667,
+      "threshold_calibrated": 0.3706
+    },
+    {
+      "tts": "your_tts",
+      "asv": "xvector",
+      "n": 30,
+      "SPR": 1.0,
+      "DPR": 0.6,
+      "mean_sim_prot": 0.8247,
+      "mean_sim_orig": 0.9047,
+      "threshold_paper": 0.9379,
+      "SPR_calibrated": 1.0,
+      "DPR_calibrated": 0.6,
+      "threshold_calibrated": 0.9364
+    },
+    {
+      "tts": "your_tts",
+      "asv": "resnet",
+      "n": 30,
+      "SPR": 0.3,
+      "DPR": 0.2,
+      "mean_sim_prot": 0.384,
+      "mean_sim_orig": 0.3955,
+      "threshold_paper": 0.3136,
+      "SPR_calibrated": 0.3667,
+      "DPR_calibrated": 0.3667,
+      "threshold_calibrated": 0.3689
+    },
+    {
+      "tts": "your_tts",
+      "asv": "campplus",
+      "n": 30,
+      "SPR": 0.6333,
+      "DPR": 0.2,
+      "mean_sim_prot": 0.2927,
+      "mean_sim_orig": 0.4352,
+      "threshold_paper": 0.377,
+      "SPR_calibrated": 0.7,
+      "DPR_calibrated": 0.2667,
+      "threshold_calibrated": 0.4007
+    },
+    {
+      "tts": "your_tts",
+      "asv": "eres2net",
+      "n": 30,
+      "SPR": 0.6,
+      "DPR": 0.3,
+      "mean_sim_prot": 0.3697,
+      "mean_sim_orig": 0.4397,
+      "threshold_paper": 0.395,
+      "SPR_calibrated": 0.6,
+      "DPR_calibrated": 0.3,
+      "threshold_calibrated": 0.3967
+    }
+  ]
+}

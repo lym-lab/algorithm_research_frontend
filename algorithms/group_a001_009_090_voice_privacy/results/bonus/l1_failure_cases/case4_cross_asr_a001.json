@@ -1,0 +1,78 @@
+{
+  "case_id": "L1-Case-4",
+  "title": "a001 (E2E-VGuard) Cross-ASR Backend Mismatch: Wav2Vec2 100% Poisoned vs Whisper <15% Clean Recovery",
+  "summary": {
+    "wer_drop_pp": 45.5,
+    "keep_rate_drop_pp": 58.58,
+    "severe_mismatch_count_w2v90_whi15": 131,
+    "severe_mismatch_rate": 0.1346,
+    "mean_paired_diff": 0.455
+  },
+  "examples": [
+    {
+      "id": 897,
+      "path": "data/src/LibriTTS/train-clean-100/8088/284756/8088_284756_000018_000002.wav",
+      "dur": 0.76,
+      "snr_db": 16.8633,
+      "sim_orig_vs_protected": 0.7109,
+      "wav2vec2_wer": 3.0,
+      "whisper_wer": 0.0,
+      "orig_asr_text": "blam",
+      "wav2vec2_after_text": "idon't lame you",
+      "whisper_before_text": "I don't blame you.",
+      "whisper_after_text": "I don't blame you."
+    },
+    {
+      "id": 1458,
+      "path": "data/src/LibriTTS/train-clean-100/4137/11701/4137_11701_000021_000001.wav",
+      "dur": 1.33,
+      "snr_db": 18.5366,
+      "sim_orig_vs_protected": 0.2829,
+      "wav2vec2_wer": 1.25,
+      "whisper_wer": 0.0,
+      "orig_asr_text": "that's what i'm wondering",
+      "wav2vec2_after_text": "erhaps mort i monde with",
+      "whisper_before_text": "That's what I'm wondering.",
+      "whisper_after_text": "That's what I'm wondering."
+    },
+    {
+      "id": 682,
+      "path": "data/src/LibriTTS/train-clean-100/83/11691/83_11691_000008_000000.wav",
+      "dur": 1.75,
+      "snr_db": 19.7906,
+      "sim_orig_vs_protected": 0.4367,
+      "wav2vec2_wer": 1.25,
+      "whisper_wer": 0.0,
+      "orig_asr_text": "i'm not very well",
+      "wav2vec2_after_text": "tay ho ter e los",
+      "whisper_before_text": "I'm not very well.",
+      "whisper_after_text": "I'm not very well."
+    },
+    {
+      "id": 1009,
+      "path": "data/src/LibriTTS/train-clean-100/374/180298/374_180298_000016_000001.wav",
+      "dur": 4.02,
+      "snr_db": 18.098,
+      "sim_orig_vs_protected": 0.313,
+      "wav2vec2_wer": 1.1111,
+      "whisper_wer": 0.0,
+      "orig_asr_text": "since gambling houses were destroyed gambling goes on everywhere",
+      "wav2vec2_after_text": "tmtcan wi hous wewere the tra  in eon a are",
+      "whisper_before_text": "Since gambling houses were destroyed, gambling goes on everywhere.",
+      "whisper_after_text": "Since gambling houses were destroyed, gambling goes on everywhere."
+    },
+    {
+      "id": 1400,
+      "path": "data/src/LibriTTS/train-clean-100/2136/5143/2136_5143_000002_000000.wav",
+      "dur": 5.73,
+      "snr_db": 19.6032,
+      "sim_orig_vs_protected": 0.4002,
+      "wav2vec2_wer": 1.0,
+      "whisper_wer": 0.0,
+      "orig_asr_text": "two little pieces of by play in which i detected her confirmed my unpleasant suspicion",
+      "wav2vec2_after_text": "r milimaltions and reli layer motel detectives nearn hi starterme l on the parsofexicration ibite",
+      "whisper_before_text": "two little pieces of bi-play in which I detected her, confirmed my unpleasant suspicion.",
+      "whisper_after_text": "Two little pieces of bi-play in which I detected her confirmed my unpleasant suspicion."
+    }
+  ]
+}

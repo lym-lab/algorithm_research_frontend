@@ -1,0 +1,51 @@
+lang: en
+root_dir: /opt/e2e/third_party/speaker-anonymization/..
+exp_dir: /opt/e2e/third_party/exp/csdialogue_fast_ganmulti_en
+models_dir: /opt/e2e/third_party/speaker-anonymization/../models
+results_summary_dir: 
+  /opt/e2e/third_party/exp/csdialogue_fast_ganmulti_en/results_summary/eval_csdialogue_en
+datasets:
+- name: csdialogue-en_test
+  data: csdialogue-en
+  set: test
+  enrolls:
+  - enrolls
+  trials:
+  - trials_f
+  - trials_m
+eval_steps:
+  utility:
+  - asr
+anon_data_suffix: anon
+eval_data_dir: 
+  /opt/e2e/third_party/results/csdialogue_fast/formatted_data/ganmulti
+privacy:
+  asv:
+    model_dir: /opt/e2e/checkpoints/a090/asv_orig/exp/asv_orig
+    vec_type: ecapa
+    evaluation:
+      results_dir: 
+        /opt/e2e/third_party/exp/csdialogue_fast_ganmulti_en/asv_orig_ecapa
+      distance: cosine
+      plda:
+        model_dir:
+        train_data_dir:
+        anon: false
+utility:
+  asr:
+    backend: whisper
+    model_name: asr_orig_whisper
+    model_dir: /opt/e2e/checkpoints/whisper/large-v3.pt
+    libri_dir:
+    evaluation:
+      model_dir: /opt/e2e/checkpoints/whisper/large-v3.pt
+      model_path: /opt/e2e/checkpoints/whisper/large-v3.pt
+      model_url: /opt/e2e/checkpoints/whisper/large-v3.pt
+      batch_size: 8
+      results_dir: 
+        /opt/e2e/third_party/exp/csdialogue_fast_ganmulti_en/asr_orig_whisper
+      recognizer: whisper
+      lang: en
+      dataset_languages:
+      - en
+      - zh

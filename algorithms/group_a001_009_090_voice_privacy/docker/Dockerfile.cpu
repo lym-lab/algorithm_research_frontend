@@ -1,0 +1,39 @@
+# CPU 版镜像：无 GPU 的云主机用（python:3.10-slim + torch CPU，镜像约 2.5 GB，构建 5-8 分钟）
+# 与 docker/Dockerfile 的区别只有基础镜像和 torch 索引；其余依赖完全一致。
+FROM python:3.10-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_DEFAULT_TIMEOUT=120 \
+    PIP_RETRIES=10 \
+    TZ=Asia/Shanghai \
+    HF_HOME=/app/checkpoints/hf \
+    PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+
+RUN sed -i 's|deb.debian.org|mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true; \
+    sed -i 's|deb.debian.org|mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list 2>/dev/null || true; \
+    apt-get update && apt-get install -y --no-install-recommends \
+        ffmpeg libsndfile1 libgomp1 curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements/ requirements/
+
+# 1) setuptools 钉到还带 pkg_resources 的版本（openai-whisper 的 setup.py 需要）
+# 2) torch 走 CPU 索引（pypi 上的 linux torch 是 CUDA 版，2.4 GB，不要装）
+# 3) 其余依赖用 --no-build-isolation；mkl/intel-openmp 是 Windows 专用，剔除
+RUN python -m pip install --upgrade pip \
+    && python -m pip install "setuptools==75.6.0" wheel \
+    && python -m pip install -r requirements/torch_cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu \
+    && grep -vE '^(mkl|intel-openmp)==' requirements/core.txt > /tmp/core.txt \
+    && python -m pip install --no-build-isolation -r /tmp/core.txt
+
+COPY . .
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=10s --start-period=300s --retries=6 \
+    CMD curl -fsS http://127.0.0.1:8000/health || exit 1
+
+CMD ["sh", "-c", "test -d third_party/E2E-VGuard || (echo '缺少 third_party/E2E-VGuard：先在宿主机跑 python3 tasks.py upstream' && exit 1); exec python -m uvicorn app.backend.main:app --host 0.0.0.0 --port 8000"]

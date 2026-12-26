@@ -1,0 +1,37 @@
+# ---- 环境（体积大，不入库）----
+.py310/
+.venv/
+tools/bin/
+checkpoints/
+data/audio/
+results/web/
+results/demo/
+
+# 上游官方仓库：`python tasks.py upstream` 按固定 commit 拉取（不进本仓库）
+third_party/
+
+# ---- 结果：只保留 baseline 与 cases，runs 不入库（agent.md §8）----
+results/runs/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---- 本机/临时 ----
+.env
+*.log
+*.err
+Thumbs.db
+desktop.ini
+
+# ��д���棨HF hub / whisper / UFP��
+.cache/
+
+data/src/
+results/a090_smoke/
+
+results/cases/

@@ -1,0 +1,128 @@
+{
+  "tts": "gsv_orig_baseline",
+  "n": 20,
+  "wer_clone": 0.2016,
+  "sim_orig_clone": 0.2974,
+  "samples": [
+    {
+      "id": 0,
+      "dur_clone": 5.54,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.3427
+    },
+    {
+      "id": 1,
+      "dur_clone": 1.66,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.3759
+    },
+    {
+      "id": 2,
+      "dur_clone": 9.26,
+      "wer_clone": 0.2083,
+      "sim_orig_clone": 0.1264
+    },
+    {
+      "id": 3,
+      "dur_clone": 3.14,
+      "wer_clone": 0.625,
+      "sim_orig_clone": 0.2672
+    },
+    {
+      "id": 50,
+      "dur_clone": 3.14,
+      "wer_clone": 0.25,
+      "sim_orig_clone": 0.3734
+    },
+    {
+      "id": 51,
+      "dur_clone": 8.78,
+      "wer_clone": 0.1034,
+      "sim_orig_clone": 0.3704
+    },
+    {
+      "id": 52,
+      "dur_clone": 2.1,
+      "wer_clone": 0.5,
+      "sim_orig_clone": 0.3448
+    },
+    {
+      "id": 53,
+      "dur_clone": 2.82,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.4054
+    },
+    {
+      "id": 54,
+      "dur_clone": 5.34,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.3535
+    },
+    {
+      "id": 55,
+      "dur_clone": 7.02,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.3085
+    },
+    {
+      "id": 56,
+      "dur_clone": 3.78,
+      "wer_clone": 0.1333,
+      "sim_orig_clone": 0.3866
+    },
+    {
+      "id": 57,
+      "dur_clone": 4.98,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.3202
+    },
+    {
+      "id": 58,
+      "dur_clone": 2.38,
+      "wer_clone": 0.1429,
+      "sim_orig_clone": 0.3297
+    },
+    {
+      "id": 59,
+      "dur_clone": 60.22,
+      "wer_clone": 0.3684,
+      "sim_orig_clone": 0.2417
+    },
+    {
+      "id": 60,
+      "dur_clone": 1.78,
+      "wer_clone": 0.8889,
+      "sim_orig_clone": 0.1029
+    },
+    {
+      "id": 61,
+      "dur_clone": 2.1,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.2531
+    },
+    {
+      "id": 62,
+      "dur_clone": 2.62,
+      "wer_clone": 0.1111,
+      "sim_orig_clone": 0.2214
+    },
+    {
+      "id": 63,
+      "dur_clone": 3.38,
+      "wer_clone": 0.2,
+      "sim_orig_clone": 0.3064
+    },
+    {
+      "id": 64,
+      "dur_clone": 1.22,
+      "wer_clone": 0.5,
+      "sim_orig_clone": 0.1781
+    },
+    {
+      "id": 65,
+      "dur_clone": 3.54,
+      "wer_clone": 0.0,
+      "sim_orig_clone": 0.3407
+    }
+  ]
+}

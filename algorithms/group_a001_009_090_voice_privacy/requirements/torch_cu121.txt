@@ -1,0 +1,5 @@
+# torch 单独走 PyTorch 官方 cu121 索引（Windows 上 pypi 默认是 CPU 轮子）
+# 三者版本必须严格对齐：torch 2.3.0 ↔ torchvision 0.18.0 ↔ torchaudio 2.3.0
+torch==2.3.0+cu121
+torchaudio==2.3.0+cu121
+torchvision==0.18.0+cu121

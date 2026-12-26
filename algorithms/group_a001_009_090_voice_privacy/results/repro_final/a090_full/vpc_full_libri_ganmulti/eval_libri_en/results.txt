@@ -1,0 +1,14 @@
+---- Time: 16-12-26_19:30 ----
+
+---- ASV results ----
+  dataset split gender enrollment     trial     EER
+0   libri  test      f   original  original   0.734
+1   libri  test      f   original      anon  51.009
+2   libri  test      f       anon      anon  50.017
+3   libri  test      m   original  original   0.068
+4   libri  test      m   original      anon  50.505
+5   libri  test      m       anon      anon  49.173
+---- ASR results ----
+  dataset split       asr    WER    PER
+0   libri  test  original  2.468  2.136
+1   libri  test      anon  4.414  2.938

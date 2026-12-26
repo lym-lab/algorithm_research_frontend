@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a001_009_090_cs_guard_anon",
+  "title": "多语混说级联语音匿名化（GANmulti & CS-Guard-Anon）",
+  "english": "Code-Switching Voice Anonymization with CS-Guard-Anon (Interspeech 2025 + Ours)",
+  "category": "主动防御",
+  "summary": "面向句内语码转换（中英/西英混说）语音的 ASR + WGAN 伪声纹 + 多语 TTS 整段重合成强匿名化（论文 A090），内置零重训双语防意译引导。",
+  "description": "复现 Interspeech 2025 论文 Code-Switching Voice Anonymization（Meyer et al.）。经 Whisper 语音识别、词级语种切分、WGAN 人工伪说话人嵌入采样与 IMS-Toucan 多语种重合成彻底替换说话人音色（四大基准 29,735 条全量评测 OA-EER 均达 50% 附近），并天然免疫有损压缩与降噪攻击。针对中英混说前端 ASR 单语化意译吞词问题，本组提出零重训 CS-Guard-Anon 解码引导，将句内语码切换清零率降低 50%。",
+  "team": "第 A001-009-090 组（王万淇、刘澜轩）",
+  "version": "1.1.0",
+  "runtime": "HTTP 算法服务 · Python 3.10 / Whisper + WGAN + IMS-Toucan",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "待匿名化原始语音（支持中英/西英混说与单语）",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/mpeg", "audio/flac", "audio/*"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "cs_enhance",
+      "label": "启用 CS-Guard-Anon 双语防意译引导 (Ours)",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "help": "开启后在中英混说场景下抑制前端 Whisper 单语先验锁死，提升句内英文词保留率。"
+    },
+    {
+      "name": "run_asr",
+      "label": "对匿名输出执行二次 ASR 复核",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "help": "开启后会额外对重合成语音运行 Whisper 识别并计算 WER（会增加数秒耗时）。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Bangor MIAMI 西英混说对话重合成匿名示例",
+      "description": "输入 3.32 s 西英句内语码转换真实对话。重合成后说话人音色彻底替换为 WGAN 伪声纹（ECAPA SECS 降至 0.05 以下，100% ASV 拒识），同时保持双语对话内容可懂。",
+      "input": {
+        "src": "samples/group_a001_009_090_cs_guard_anon/input.wav",
+        "kind": "audio",
+        "label": "原始西英混说语音 (Bangor MIAMI)"
+      },
+      "output": {
+        "src": "samples/group_a001_009_090_cs_guard_anon/output.wav",
+        "kind": "audio",
+        "label": "GANmulti 匿名重合成语音"
+      },
+      "parameters": {
+        "cs_enhance": true,
+        "run_asr": false
+      }
+    },
+    {
+      "title": "CS-Dialogue 中英混说长句 CS-Guard-Anon 防吞词匿名示例",
+      "description": "输入含 24 个语码切换点的中英自然对话。标准解码因意译吞词使切换点跌至 5；开启 CS-Guard-Anon 后保留了 hiking / camping / group 等英文切换词（切换点恢复至 15，提升 3 倍），且保持 100% 声纹拒识。",
+      "input": {
+        "src": "samples/group_a001_009_090_cs_guard_anon/input_zh_en.wav",
+        "kind": "audio",
+        "label": "原始中英混说语音 (CS-Dialogue)"
+      },
+      "output": {
+        "src": "samples/group_a001_009_090_cs_guard_anon/output_zh_en_cs_guard.wav",
+        "kind": "audio",
+        "label": "CS-Guard-Anon 匿名重合成语音"
+      },
+      "parameters": {
+        "cs_enhance": true,
+        "run_asr": false
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8000/api/process"
+  }
+}

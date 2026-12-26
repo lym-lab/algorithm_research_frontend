@@ -1,0 +1,80 @@
+{
+  "data_dir": "/opt/e2e-repro/data/src/LibriSpeech/train-clean-100",
+  "seed": 20251214,
+  "n_pos": 166,
+  "n_neg": 166,
+  "unique_utts": 115,
+  "mean_dur_s": 4.54,
+  "excluded_spks": [
+    "4446"
+  ],
+  "thresholds": {
+    "ecapa": 0.3706,
+    "xvector": 0.9364,
+    "resnet": 0.3689,
+    "campplus": 0.4007,
+    "eres2net": 0.3967
+  },
+  "details": {
+    "ecapa": {
+      "paper_threshold": 0.2922,
+      "calibrated_threshold": 0.3706,
+      "eer_pct": 0.602,
+      "pos_mean": 0.6296,
+      "pos_std": 0.1181,
+      "neg_mean": 0.0934,
+      "neg_std": 0.0934,
+      "n_pos": 166,
+      "n_neg": 166,
+      "elapsed_s": 44.6
+    },
+    "xvector": {
+      "paper_threshold": 0.9379,
+      "calibrated_threshold": 0.9364,
+      "eer_pct": 5.422,
+      "pos_mean": 0.9593,
+      "pos_std": 0.0145,
+      "neg_mean": 0.8907,
+      "neg_std": 0.0293,
+      "n_pos": 166,
+      "n_neg": 166,
+      "elapsed_s": 2.0
+    },
+    "resnet": {
+      "paper_threshold": 0.3136,
+      "calibrated_threshold": 0.3689,
+      "eer_pct": 1.205,
+      "pos_mean": 0.6521,
+      "pos_std": 0.1138,
+      "neg_mean": 0.0764,
+      "neg_std": 0.097,
+      "n_pos": 166,
+      "n_neg": 166,
+      "elapsed_s": 242.7
+    },
+    "campplus": {
+      "paper_threshold": 0.377,
+      "calibrated_threshold": 0.4007,
+      "eer_pct": 1.807,
+      "pos_mean": 0.691,
+      "pos_std": 0.1106,
+      "neg_mean": 0.1375,
+      "neg_std": 0.1011,
+      "n_pos": 166,
+      "n_neg": 166,
+      "elapsed_s": 15.1
+    },
+    "eres2net": {
+      "paper_threshold": 0.395,
+      "calibrated_threshold": 0.3967,
+      "eer_pct": 1.205,
+      "pos_mean": 0.6784,
+      "pos_std": 0.1114,
+      "neg_mean": 0.082,
+      "neg_std": 0.099,
+      "n_pos": 166,
+      "n_neg": 166,
+      "elapsed_s": 18.6
+    }
+  }
+}
