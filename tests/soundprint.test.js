@@ -69,3 +69,42 @@ test('52 training epochs, two validation views per checkpoint',()=>{
     }
   }
 });
+
+test('30-bit training ledger counts independent epochs, not evaluation passes',()=>{
+  const rows=read('docs/soundprint/epochs30.csv').toString().trim().split(/\r?\n/).slice(1);
+  const expected=new Set();
+  for(const [codec,last] of [['encodec',27],['dac',20]]){
+    for(let e=1;e<=last;e++) expected.add([codec,'l1',e].join());
+    for(let e=1;e<=5;e++) expected.add([codec,'cnn',e].join());
+    for(const e of [6,7]) expected.add([codec,'joint',e].join());
+  }
+  for(let e=1;e<=5;e++) expected.add(['both','shared',e].join());
+  assert.equal(rows.length,66);
+  for(const line of rows){
+    const [c,b,e,file,digest]=line.split(',');
+    assert.ok(expected.delete([c,b,e].join()));
+    assert.ok(file.endsWith('.json'));
+    assert.match(digest,/^[a-f0-9]{64}$/);
+  }
+  assert.equal(expected.size,0);
+});
+
+for(const codec of ['dac','encodec']) test(codec+' 30-bit holdout, eight paths',()=>{
+  const load = file=>read('docs/soundprint/'+file+'.jsonl').toString().trim().split(/\r?\n/).map(s=>JSON.parse(s));
+  const rows=load(codec+'30');
+  assert.equal(rows.length,1310);
+  assert.deepEqual(new Set(rows.map(r=>r.name)),new Set(load(codec).map(r=>r.name)));
+  const paths=read('docs/soundprint/results.csv').toString().trim().split(/\r?\n/).map(s=>s.split(',')).filter(r=>r[0]==='30'&&r[1]===codec);
+  assert.equal(paths.length,8);
+  for(const r of paths){
+    let hits=0,exact=0;
+    for(const {expected,decoded} of rows){
+      const seq=decoded[r[2]];
+      assert.match(expected,/^[01]{30}$/);
+      assert.match(seq,/^[01]{30}$/);
+      hits += [...seq].filter((v,i)=>v===expected[i]).length;
+      exact += seq===expected;
+    }
+    assert.deepEqual([hits,exact],[+r[4],+r[6]]);
+  }
+});

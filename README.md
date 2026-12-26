@@ -2,13 +2,16 @@
 
 **声印实验室 Soundprint Lab**　·　何昊东独立完成　·　[下载运行包](https://pan.quark.cn/s/133585aa89de)（QZvs）　·　[实验分析](docs/soundprint/analysis.md)　·　[逐条复核](docs/soundprint/研究记录.md)
 
+**30 位实验揭示了逐位准确与整条识别的差异。** DAC 扩展解码有 444/1,310 条完整读回（33.89%），EnCodec 虽读对 71.42% 的位，却没有一条全部正确。扩展解码单独评估，不归入恢复网络的收益。
+
 **压缩后，水印还能完整读回吗？** 在 1,310 条 LJSpeech 留出音频上，DAC 10 位第 16 轮采用 25% 混合恢复，完整读回从 **256 条增至 316 条**（19.54% → 24.12%）。其中 90 条由错变对，30 条由对变错，净增 60 条。该轮次是已观察的结果，存在选参偏差。
 
 |交付内容|如何核对|
 |---|---|
 |13,100 条音频，两个压缩器，10 位与 30 位两条路线|[数据划分与实验边界](docs/soundprint/研究记录.md)|
-|10 位全量训练累计 52 轮，12 组可切换权重|[训练曲线](docs/soundprint/validation.svg) · [权重校验表](docs/soundprint/weights.csv)|
-|同一批 1,310 条音频分别通过两种压缩器，共 2,620 条留出记录|[DAC](docs/soundprint/dac.jsonl) · [EnCodec](docs/soundprint/encodec.jsonl) · [统计复算](tests/soundprint.test.js)|
+|累计核实 118 个训练轮次，30 位 66 轮、10 位 52 轮；12 组推理权重|[30 位逐轮索引](docs/soundprint/epochs30.csv) · [训练曲线](docs/soundprint/validation.svg) · [权重校验表](docs/soundprint/weights.csv)|
+|30 位留出 2,620 条，8 条读回路径|[DAC 30 位](docs/soundprint/dac30.jsonl) · [EnCodec 30 位](docs/soundprint/encodec30.jsonl)|
+|10 位留出 2,620 条，10 条读回路径|[DAC](docs/soundprint/dac.jsonl) · [EnCodec](docs/soundprint/encodec.jsonl) · [统计复算](tests/soundprint.test.js)|
 
 ### 首次运行 · Windows x64
 
@@ -58,6 +61,19 @@
 |实验界面|[专业工作台](algorithms/soundprint/studio/)与[课程平台入口](src/pages/MethodPage.jsx)共用 CPU 服务。平台保留原始标准流程。|
 
 - 另完成 1×1 瓶颈结构试验、纯恢复和混合恢复对照、第 14 轮起的联合损失消融及错误位迁移分析。两种压缩器各有 10 / 30 位、每种组合 3 个可选轮次。联合损失保留为研究对照，未上架。
+
+### 30 位训练工作量
+
+|30 位训练路径|计入轮次|计数依据|
+|---|---:|---|
+|EnCodec 专家 · 频谱 L1|27|第 1–27 轮。最低验证损失出现在第 26 轮，工作台保留第 26 轮。|
+|DAC 专家 · 频谱 L1|20|第 1–20 轮。依据逐轮记录，不按权重文件名累计。|
+|加入解码损失的独立分支|4|各自从第 5 轮出发，仅计第 6、7 轮。|
+|CNN 结构对照|10|每种压缩器独立训练 5 轮。|
+|共享恢复模型|5|同一模型覆盖两种压缩器，只计一次。|
+|合计|**66**|47 轮主线，19 轮分支及对照。|
+
+118 是不同模型、分支的训练轮次之和，不代表单个模型的训练长度。两种位长共 5,240 条记录，对应同一批 1,310 条语音的四种条件。[计数方法与验证边界](docs/soundprint/研究记录.md)
 
 ### 研究演进
 
@@ -132,6 +148,17 @@ npm.cmd run dev
 
 ## 7. 样例与实际结果
 
+### 30 位留出集 · 同一消息的不同读回方式
+
+|30 位路径 · 每列 1,310 条|DAC 位准确率 / 全对条数|EnCodec 位准确率 / 全对条数|
+|---|---:|---:|
+|压缩后直接读回|76.14% / 0|60.56% / 0|
+|第 5 轮 L1，自动路由，25%|76.31% / 0|61.82% / 0|
+|第 7 轮加入解码损失，25%|76.84% / 0|63.51% / 0|
+|独立扩展解码|85.60% / 444|71.42% / 0|
+
+每列每条路径核对 39,300 位。EnCodec 第 7 轮比直接读回多读对 1,160 位，但未使任何一条消息全对。详见[八条路径的统计](docs/soundprint/results.csv)。
+
 ### 同轮次对照 · 10 位留出集
 
 ![第 20 轮留出集完整读回，DAC 与 EnCodec 的横轴量程不同](docs/soundprint/holdout.svg)
@@ -145,7 +172,7 @@ npm.cmd run dev
 
 DAC 第 20 轮降低预测谱权重后，丢失的全对样本由 147 条降至 32 条，新增全对由 171 条降至 78 条，最终多读回 22 条。联合损失在两个压缩器上均退化，未用于演示。
 
-论文表 1 报告 DAC 8 kbps 恢复后完整解码率为 96.15%，项目第 20 轮纯恢复为 21.37%。原文每个模型训练 200 轮，本项目不同分支累计 52 轮，各自最长训练至第 20 轮。实验条件不同，未达到论文报告效果。[原论文对照、成功与失败案例及局限](docs/soundprint/analysis.md)
+论文表 1 报告 DAC 8 kbps 恢复后完整解码率为 96.15%，项目第 20 轮纯恢复为 21.37%。原文每个模型训练 200 轮，本项目 10 位不同分支累计 52 轮，各自最长训练至第 20 轮。实验条件不同，未达到论文报告效果。[原论文对照、成功与失败案例及局限](docs/soundprint/analysis.md)
 
 ### 课程合成音样例
 
@@ -164,7 +191,7 @@ npm.cmd run build
 ```
 
 - [依赖](algorithms/soundprint/requirements.txt)及[真实接口测试](algorithms/soundprint/smoke.py)。服务启动后执行最后一条命令。追加 `--all` 可逐一加载 12 组权重并核对样例解码序列。详见[独立环境验收记录](docs/soundprint/N009.md)。
-- 11 项自动测试覆盖平台契约、配置、类型、样例、12 组记录和两种压缩器逐条复算。见[测试代码](tests/soundprint.test.js)、[DAC 记录](docs/soundprint/dac.jsonl)、[EnCodec 记录](docs/soundprint/encodec.jsonl)和[CPU 与云端对照](docs/soundprint/CPU-check.json)。后者属于冻结版指定样例。
+- 14 项自动测试覆盖平台契约、配置、类型、样例、12 组记录和两种压缩器逐条复算。见[测试代码](tests/soundprint.test.js)、[DAC 记录](docs/soundprint/dac.jsonl)、[EnCodec 记录](docs/soundprint/encodec.jsonl)和[CPU 与云端对照](docs/soundprint/CPU-check.json)。后者属于冻结版指定样例。
 - 已通过生产构建、浏览器载入样例和下载 JSON、错误位长、非法权重及损坏音频拒绝测试。云服务器已请求关机。服务仅在本机启动期间可用，一次一个任务；浏览器取消不会中止正在执行的推理。临时音频随请求结束删除，最近 16 组结果在内存中保存，停止服务即清空。
 
 ## 9. 附加文档
