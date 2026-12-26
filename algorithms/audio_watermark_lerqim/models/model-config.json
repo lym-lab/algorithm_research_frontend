@@ -1,0 +1,15 @@
+{
+  "project": "audio-watermark-assignment",
+  "modelType": "deterministic transform-domain audio watermarking; no trained neural weights",
+  "parameters": {
+    "wavelet": "Daubechies D4",
+    "frameLength": 512,
+    "dwtLevels": 4,
+    "delta": 0.2,
+    "logRatioStep": 0.45,
+    "mlncmlSites": 16,
+    "mlncmlWarmup": 160,
+    "defaultKeyHint": "course-demo-key",
+    "payload": "UTF-8 + 16-bit length + CRC-16 + key-derived padding"
+  }
+}

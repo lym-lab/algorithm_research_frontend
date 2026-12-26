@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "id": "audio_watermark_lerqim",
+  "title": "音频盲水印：DWT-DTMT-MLNCML 与 LER-QIM",
+  "english": "Blind Audio Watermarking with DWT-DTMT-MLNCML and LER-QIM",
+  "category": "内容水印",
+  "summary": "对 WAV 音频嵌入不可感知版权水印，输出带水印音频和盲提取验证报告，支持论文基线与改进 LER-QIM 两种模式。",
+  "description": "依据 Yamni 等发表于 Digital Signal Processing 120 (2022) 103251 的论文实现 DWT、DTMT、MLNCML 与能量 QIM 的等价音频盲水印流程，并加入对数能量比量化 LER-QIM 改进。每帧 512 点，仅修改 4 级 DWT 近似系数。论文基线的绝对能量量化对全局音量缩放敏感，LER-QIM 使用偶阶/奇阶矩能量比，对线性增益不变。支持 16-bit PCM WAV，最大 25 MB、时长不超过 90 秒。输出为 16-bit PCM WAV 水印音频和包含 SNR、CRC、提取文本的 JSON 报告。原论文部分参数未公开，本实现采用 D4 小波、4 级分解等显式参数；平台压缩代理为本地试验条件，不代表具体商业平台。",
+  "team": "张琦（ssssssss111-cmd，学号1120242677，单人小组）",
+  "version": "1.0.0",
+  "runtime": "远程 Node.js HTTP 服务 · CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始 WAV 音频",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "algorithm",
+      "label": "算法模式",
+      "type": "select",
+      "default": "improved",
+      "options": [
+        {
+          "value": "improved",
+          "label": "改进 LER-QIM"
+        },
+        {
+          "value": "baseline",
+          "label": "论文基线：能量 QIM"
+        }
+      ],
+      "required": true,
+      "help": "改进 LER-QIM 对全局音量增益不变；论文基线用于复现对照。"
+    },
+    {
+      "name": "watermark_text",
+      "label": "水印文本",
+      "type": "text",
+      "default": "JFK-2026",
+      "max_length": 240,
+      "required": true,
+      "help": "UTF-8 文本，实际可嵌入字节数由音频帧数决定。"
+    },
+    {
+      "name": "key",
+      "label": "密钥",
+      "type": "text",
+      "default": "course-demo-key",
+      "max_length": 128,
+      "required": true,
+      "help": "密钥用于 MLNCML 密钥流和载荷填充。"
+    },
+    {
+      "name": "frame_length",
+      "label": "帧长 / samples",
+      "type": "integer",
+      "default": 512,
+      "min": 256,
+      "max": 2048,
+      "required": true,
+      "help": "每帧采样点数，必须能被 2^dwt_levels 整除。"
+    },
+    {
+      "name": "dwt_levels",
+      "label": "DWT 层数",
+      "type": "integer",
+      "default": 4,
+      "min": 2,
+      "max": 5,
+      "required": true,
+      "help": "默认 4 级，512 点帧对应 32 维近似系数。"
+    },
+    {
+      "name": "delta",
+      "label": "基线量化步长 Δ",
+      "type": "number",
+      "default": 0.2,
+      "min": 0.05,
+      "max": 0.8,
+      "step": 0.01,
+      "required": true,
+      "help": "论文基线能量 QIM 的量化步长。"
+    },
+    {
+      "name": "log_ratio_step",
+      "label": "LER-QIM 步长 s",
+      "type": "number",
+      "default": 0.45,
+      "min": 0.15,
+      "max": 1.2,
+      "step": 0.05,
+      "required": true,
+      "help": "改进法的对数能量比量化步长。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "JFK 语音盲水印示例",
+      "description": "输入为 11 秒 JFK 语音，使用改进 LER-QIM，嵌入文本 JFK-2026。输出音频可试听，服务同时返回盲提取验证报告。",
+      "input": {
+        "src": "samples/audio_watermark_lerqim/input.wav",
+        "kind": "audio",
+        "label": "原始 JFK 语音"
+      },
+      "output": {
+        "src": "samples/audio_watermark_lerqim/output.wav",
+        "kind": "audio",
+        "label": "LER-QIM 水印音频"
+      },
+      "parameters": {
+        "algorithm": "improved",
+        "watermark_text": "JFK-2026",
+        "key": "course-demo-key",
+        "frame_length": 512,
+        "dwt_levels": 4,
+        "delta": 0.2,
+        "log_ratio_step": 0.45
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://1.95.81.132/platform/process"
+  }
+}
