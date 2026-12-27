@@ -2,13 +2,13 @@
 
 将 16 位编号写入语音，下载处理后的 WAV，再上传独立检测。若提供项目登记表，系统还会判断读出的编号是否对应唯一一条记录。
 
-[方法配置](public/methods/voicemark_a021.json) · [服务代码](algorithms/voicemark_a021/server.py) · [模型与复现实验](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/eb7a13b68427a6adab5d329279e3c88d50ab6ec7) · [匹配成功截图](algorithms/voicemark_a021/course-verified.png) · [转复核截图](algorithms/voicemark_a021/course-review.png)
+[方法配置](public/methods/voicemark_a021.json) · [服务代码](algorithms/voicemark_a021/server.py) · [模型与复现实验](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72) · [匹配成功截图](algorithms/voicemark_a021/course-verified.png) · [转复核截图](algorithms/voicemark_a021/course-review.png)
 
 **[华为云部署与验证](#华为云部署与验证)** · 课程接口写入回读和 Demo 接口独立检测均为 16/16，登记表第 2 行唯一匹配。
 
 ### 快速复核
 
-[主工程 eb7a13b](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/eb7a13b68427a6adab5d329279e3c88d50ab6ec7) 已集成当前课程页面、原八页演示和独立水印工作台。[模型与运行环境](https://pan.baidu.com/s/1ozKwF1zpKbVXbvZ5ReEwKw?pwd=8181)的提取码为 `8181`。已有 Python 环境时只需 A 组 02 核心权重。Windows 便携安装使用 A 组 02 和 03，详见[安装与核验步骤](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/RELEASE.md)。
+[主工程 08b6f38](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72) 已集成当前课程页面、原八页演示和独立水印工作台。[模型与运行环境](https://pan.baidu.com/s/1ozKwF1zpKbVXbvZ5ReEwKw?pwd=8181)的提取码为 `8181`。已有 Python 环境时只需 A 组 02 核心权重。Windows 便携安装使用 A 组 02 和 03，详见[安装与核验步骤](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/RELEASE.md)。
 
 安装完成后，从主工程根目录运行 `python -B run_course.py --open course`。在另一终端执行 `python -B check_service.py` 可核对课程表单写入、WAV 下载和独立检测。下面的第 5–7 节适合从本提交分支运行前端源码。
 
@@ -26,14 +26,14 @@
 ## 2. 论文与来源
 
 - Li 等，Interspeech 2025，[VoiceMark: Zero-Shot Voice Cloning-Resistant Watermarking Approach Leveraging Speaker-Specific Latents](https://www.isca-archive.org/interspeech_2025/li25g_interspeech.pdf)。
-- [作者公开模型与推理脚本 a22fdf3](https://huggingface.co/spaces/haiyunli/VoiceMark/tree/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274)。复现仓库保留[上游来源与 GPL 许可标记](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/code/assets/voicemark/README.md)，各第三方组件按各自许可使用。
+- [作者公开模型与推理脚本 a22fdf3](https://huggingface.co/spaces/haiyunli/VoiceMark/tree/a22fdf3a853d75ef0b7ca0096c90a5cd8ffef274)。复现仓库保留[上游来源与 GPL 许可标记](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/code/assets/voicemark/README.md)，各第三方组件按各自许可使用。
 - 样例来自 [LibriSpeech test-clean](https://www.openslr.org/12/)，© 2014 Vassil Panayotov，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。将 FLAC 转为 16 kHz 单声道 PCM16 WAV，用本组接口写入水印。录音编号见第 7 节。
 
 ## 3. 本组实现
 
 - 复现预训练 VoiceMark 的水印写入与检测，评估 4,600 对原音及水印音，另有三种克隆器的小样本对照。采用现有模型，无需重新训练。
-- 在检测分数达到 0.01 的基础上，要求 16 位编号在所给登记表中完全一致且仅出现一次，拒绝近似或并列归属。公开的[逐轮对照数据](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/results/registry/paired_seeds.csv)展示误认与拒识的取舍。
-- 将本组[推理函数](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/code/live.py)接到课程平台的表单与结果下载接口，保留原有示例和公共组件。平台可核验新录音或已有克隆录音，未提供在线克隆合成。
+- 在检测分数达到 0.01 的基础上，要求 16 位编号在所给登记表中完全一致且仅出现一次，拒绝近似或并列归属。公开的[逐轮对照数据](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/results/registry/paired_seeds.csv)展示误认与拒识的取舍。
+- 将本组[推理函数](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/code/live.py)接到课程平台的表单与结果下载接口，保留原有示例和公共组件。平台可核验新录音或已有克隆录音，未提供在线克隆合成。
 
 ## 4. 输入、参数和结果
 
@@ -48,7 +48,7 @@
 
 ### 延伸实验
 
-配音项目登记表中可能出现重号，课程接口要求唯一全匹配。独立工作台另外验证了十个固定标签的登记场景。标签两两至少相差 5 位，工作台允许最多 2 位误差且最近标签唯一。以 73 名说话人的 730 组英语录音为例，未登记水印误认从 307 次降至 21 次，已登记正确归属从 712 次降至 707 次。[逐组数据](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/VoiceMark/data/attribution.csv)与[实验设计](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/VoiceMark/lab/design.json)可独立复核。
+配音项目登记表中可能出现重号，课程接口要求唯一全匹配。独立工作台另外验证了十个固定标签的登记场景。标签两两至少相差 5 位，工作台允许最多 2 位误差且最近标签唯一。以 73 名说话人的 730 组英语录音为例，未登记水印误认从 307 次降至 21 次，已登记正确归属从 712 次降至 707 次。[逐组数据](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/VoiceMark/data/attribution.csv)与[实验设计](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/VoiceMark/lab/design.json)可独立复核。
 
 ## 5. 安装与准备权重
 
@@ -65,11 +65,11 @@ cd algorithm_research_frontend
 
 ```bash
 git clone https://github.com/xhl123XHL352/VoiceMark-BitCS.git ../VoiceMark-BitCS
-git -C ../VoiceMark-BitCS checkout --detach eb7a13b68427a6adab5d329279e3c88d50ab6ec7
+git -C ../VoiceMark-BitCS checkout --detach 08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72
 python -m venv ../vm-env
 ```
 
-在 Windows PowerShell 中执行 `..\vm-env\Scripts\Activate.ps1`，在 Linux 中执行 `source ../vm-env/bin/activate`，然后安装[推理依赖](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/code/requirements-core.txt)。
+在 Windows PowerShell 中执行 `..\vm-env\Scripts\Activate.ps1`，在 Linux 中执行 `source ../vm-env/bin/activate`，然后安装[推理依赖](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/code/requirements-core.txt)。
 
 ```bash
 python -m pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
@@ -112,21 +112,20 @@ npm run dev -- --strictPort
 
 ### 华为云部署与验证
 
-2026 年 12 月 23 日，我们在华为云 ECS 上验证了课程平台和 VoiceMark 演示之间的音频处理流程。实例使用 2 个虚拟 CPU、4 GiB 内存、Ubuntu 22.04.5 LTS 和 Python 3.10.12。云端服务加载 VoiceMark 和 SpeechTokenizer 权重。
+2026 年 12 月 28 日，课程前端、八页演示和水印工作台在同一台华为云 ECS 上完成联调。实例使用 2 个虚拟 CPU、4 GiB 内存、Ubuntu 22.04.5 LTS、Python 3.10.12。两个回环端口共用 VoiceMark 和 SpeechTokenizer，推理一次处理一段录音。
 
-测试脚本使用第 7 节第一条录音 `2300-131720-0041`，先通过课程接口写入编号，再将生成的 WAV 交给演示接口检测。
-
-| 步骤 | 云端返回结果 |
+| 步骤 | 云端实测 |
 | --- | --- |
-| `POST /process` 写入并回读 | `0000100001000001`，16/16 位正确，唯一匹配登记表第 2 行 |
-| `POST /api/process` 独立检测 | 从下载的 `marked.wav` 读出 `0000100001000001`，16/16 位正确 |
-| 脚本检查 | `A021_CHECK_PASS` |
+| 课程接口写入 | 第 7 节第一段录音写入 0000100001000001，回读 16/16 位，唯一匹配登记表第 2 行。 |
+| 演示独立检测 | 上传刚下载的 marked.wav，恢复同一编号。连续复检三次，结果与 WAV 摘要一致。 |
+| 工作台盲检 | 另一段英语录音写入 0010100011001111。仅上传 WAV，未提供正确编号，读对 16/16 位。 |
+| 三路归属 | 未登记录音的分数为 0.7658，公开示例误认 World Peace，改进规则拒绝归属。已登记录音匹配 VoiceMark。 |
 
-![华为云实例 ecs-2a36 的实际测试结果，两次读数一致](algorithms/voicemark_a021/huawei-cloud-inference.png)
+[实测原始日志](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/cloud/cloud-accepted.txt) · [连续三轮](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/cloud/rapid-checks.txt) · [工作台截图](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/cloud/studio.png) · [八页 Demo 复检](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/cloud/demo.png) · [12 月 23 日首次部署记录](algorithms/voicemark_a021/huawei-cloud-inference.png)
 
-从提交写入请求到取回音频和报告用时 **4.28 秒**，后续独立检测另计。这条记录用于验证接口功能。第 7 节中的两条样例分数均来自本地测试。
+![华为云 ECS 三路来源核验](https://raw.githubusercontent.com/xhl123XHL352/VoiceMark-BitCS/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/cloud/pair.png)
 
-云端服务通过 SSH 转发 `127.0.0.1:17861` 访问，未开放公网网页。课程方法页位于 `/#/methods/voicemark_a021`，本组八页演示位于 `/demo`。[云端复核步骤](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/main/DEPLOY.md#华为云实测)提供了访问方式。没有云主机权限时，可按第 5、6 节在本机复核。
+云端通过 SSH 转发访问，录音送往 ECS 处理。课程方法页和八页演示使用 17862，工作台使用 17863。详见[云端验证与复现步骤](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/DEPLOY.md#华为云实测)。无实例权限时，可按第 5、6 节在本机复核。克隆对照展示预先合成的语音，云端实时运行水印推理。
 
 ### 本地验证与运行限制
 
@@ -141,4 +140,4 @@ npm run build
 
 ## 9. 复查入口
 
-[方法索引](public/methods/index.json) · [平台接入规范](docs/算法接入规范.md) · [课程提交指南](docs/算法提交指南.md) · [自查清单](docs/接入自查清单.md) · [原项目运行说明与离线演示](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/eb7a13b68427a6adab5d329279e3c88d50ab6ec7) · [分阶段实验指南](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/eb7a13b68427a6adab5d329279e3c88d50ab6ec7/code/GUIDE.md)
+[方法索引](public/methods/index.json) · [平台接入规范](docs/算法接入规范.md) · [课程提交指南](docs/算法提交指南.md) · [自查清单](docs/接入自查清单.md) · [原项目运行说明与离线演示](https://github.com/xhl123XHL352/VoiceMark-BitCS/tree/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72) · [分阶段实验指南](https://github.com/xhl123XHL352/VoiceMark-BitCS/blob/08b6f38b64a3d37a8a65e8fe98aeb587fcc4fb72/code/GUIDE.md)
