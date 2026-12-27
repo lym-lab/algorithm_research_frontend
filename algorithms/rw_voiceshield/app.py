@@ -2,7 +2,6 @@
 
 import argparse
 import base64
-import io
 import json
 import logging
 import mimetypes
@@ -35,6 +34,7 @@ app.add_middleware(
     allow_credentials=False,
 )
 service: Optional[VoiceShieldService] = None
+inference_lock = Lock()
 
 
 def get_service() -> VoiceShieldService:
@@ -44,6 +44,12 @@ def get_service() -> VoiceShieldService:
     return service
 
 
+def run_inference(**inputs):
+    # Both routes share lazy model loading, random seeds and plotting state.
+    with inference_lock:
+        return get_service().run_full_demo(**inputs)
+
+
 @app.get("/")
 def index():
     return FileResponse(BASE_DIR / "static" / "index.html")
@@ -51,7 +57,10 @@ def index():
 
 @app.get("/api/health")
 def health():
-    svc = get_service()
+    svc = service
+    if svc is None:
+        with inference_lock:
+            svc = get_service()
     presets_path = BASE_DIR / "samples" / "presets.json"
     presets = json.loads(presets_path.read_text(encoding="utf-8")) if presets_path.is_file() else []
     return {
@@ -72,7 +81,7 @@ def health():
 
 
 @app.post("/api/protect")
-async def protect_endpoint(
+def protect_endpoint(
     model_id: str = Form("pcs_w"),
     snr_db: float = Form(20.0),
     channel: str = Form("clean"),
@@ -82,25 +91,22 @@ async def protect_endpoint(
     content_file: Optional[UploadFile] = File(None),
     alternate_file: Optional[UploadFile] = File(None),
 ):
-    svc = get_service()
     presets_path = BASE_DIR / "samples" / "presets.json"
     presets = {p["id"]: p for p in json.loads(presets_path.read_text(encoding="utf-8"))} if presets_path.is_file() else {}
     preset = presets.get(preset_id) if preset_id else (next(iter(presets.values())) if presets else None)
 
-    async def load_input(upload: Optional[UploadFile], fallback_key: str):
-        if upload is not None and upload.filename:
-            raw = await upload.read()
-            if raw:
-                return read_audio_16k(io.BytesIO(raw))
+    def load_input(upload: Optional[UploadFile], fallback_key: str):
+        if upload is not None and upload.filename and upload.size != 0:
+            return read_audio_16k(upload.file)
         if preset is not None:
             return read_audio_16k(BASE_DIR / preset[fallback_key])
         raise HTTPException(status_code=400, detail=f"请上传 {fallback_key} 音频或选择内置示例")
 
     try:
-        prot_wav = await load_input(protected_file, "protected")
-        cont_wav = await load_input(content_file, "content")
-        alt_wav = await load_input(alternate_file, "alternate")
-        result = svc.run_full_demo(
+        prot_wav = load_input(protected_file, "protected")
+        cont_wav = load_input(content_file, "content")
+        alt_wav = load_input(alternate_file, "alternate")
+        result = run_inference(
             model_id=model_id,
             protected_wav=prot_wav,
             content_wav=cont_wav,
@@ -126,7 +132,6 @@ ARTIFACTS = {
     "metrics.json": ("json", "音质与说话人相似度指标"),
 }
 artifact_lock = Lock()
-inference_lock = Lock()
 
 
 @app.exception_handler(RequestValidationError)
@@ -236,11 +241,9 @@ def platform_process(
         content = platform_audio(content_audio, "内容音频", "content.wav")
         alternate = platform_audio(alternate_audio, "替代音频", "alternate.wav")
         try:
-            # The engine lazily loads shared models and uses global plotting state.
-            with inference_lock:
-                result = get_service().run_full_demo(
-                    protected_wav=protected, content_wav=content, alternate_wav=alternate, **options
-                )
+            result = run_inference(
+                protected_wav=protected, content_wav=content, alternate_wav=alternate, **options
+            )
         except FileNotFoundError as exc:
             raise HTTPException(503, "模型权重缺失，请检查服务配置") from exc
         artifacts = save_artifacts(result, options["run_vc"])

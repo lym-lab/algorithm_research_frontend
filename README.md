@@ -23,7 +23,7 @@
 - **本组算法代码位置**：
   - 本仓库内置平台适配版：[algorithms/rw_voiceshield/](algorithms/rw_voiceshield/)（在原项目基础上新增 CORS 与平台规范接口 `POST /api/platform/process`、`GET /api/platform/artifacts/{run_id}/{filename}`）。
   - 本组独立源码仓库：[GFDDFDGHJ/RW-VoiceShield-Course](https://github.com/GFDDFDGHJ/RW-VoiceShield-Course)（版本提交 [`b1f191522df5d3daf19b92c27e946fba44dd93bf`](https://github.com/GFDDFDGHJ/RW-VoiceShield-Course/commit/b1f191522df5d3daf19b92c27e946fba44dd93bf)）。
-- **第三方许可证与引用说明**：第三方模型代码保留在 `algorithms/rw_voiceshield/vendor/` 中并沿用其原始开源许可；本组展示样例均来自公开 VCTK 语料库，仅用于学术研究与课程展示。
+- **第三方许可证与引用说明**：各组件的来源及许可见[第三方许可证说明](algorithms/rw_voiceshield/vendor/THIRD_PARTY_LICENSES.md)。本组展示样例均来自公开 VCTK 语料库，仅用于学术研究与课程展示。
 
 ## 3. 本组实现内容
 
@@ -134,7 +134,7 @@ python verify_weights.py
 | 样例 | 输入链接 | 输出链接 | 复现参数 | 观察重点与实测指标 |
 | --- | --- | --- | --- | --- |
 | 无损信道 P-CS-w 保护语音 | [input_protected.wav](public/samples/rw_voiceshield/input_protected.wav) | 保护后音频：[clean_pcs_w_adv_input.wav](public/samples/rw_voiceshield/clean_pcs_w_adv_input.wav)<br>克隆对照：[before](public/samples/rw_voiceshield/clean_pcs_w_before.wav) → [after](public/samples/rw_voiceshield/clean_pcs_w_after.wav)<br>诊断图：[clean_pcs_w_diagnostic.png](public/samples/rw_voiceshield/clean_pcs_w_diagnostic.png)<br>指标：[clean_pcs_w_metrics.json](public/samples/rw_voiceshield/clean_pcs_w_metrics.json) | `model_id=pcs_w`, `snr_db=20`, `channel=clean`, `run_vc=true` | 保护后原音实测 SNR 20.01 dB、PESQ-WB 1.704、eSTOI 0.739，原说话人相似度 0.4492（≥ 0.328 保持原音色）；FreeVC 克隆相似度由 **0.7900 降至 0.4109**（降幅 0.3791，该单条长音频仍略高于 0.328 阈值）。 |
-| Opus 压缩信道 EoT-P-CS-w 克隆对比 | [input_protected.wav](public/samples/rw_voiceshield/input_protected.wav) | 保护后克隆：[opus_eot_after.wav](public/samples/rw_voiceshield/opus_eot_after.wav)<br>未保护克隆：[opus_eot_before.wav](public/samples/rw_voiceshield/opus_eot_before.wav)<br>保护后原音：[opus_eot_adv_input.wav](public/samples/rw_voiceshield/opus_eot_adv_input.wav)<br>诊断图：[opus_eot_diagnostic.png](public/samples/rw_voiceshield/opus_eot_diagnostic.png)<br>指标：[opus_eot_metrics.json](public/samples/rw_voiceshield/opus_eot_metrics.json) | `model_id=eot_pcs_w`, `snr_db=20`, `channel=opus`, `run_vc=true` | 经 Opus 压缩后保护原音 SNR 20.01 dB、PESQ-WB 1.742、eSTOI 0.748，原说话人相似度 0.4201（保持原音色）；FreeVC 克隆相似度由 **0.7891 降至 0.3596**（降幅 0.4295，在压缩信道下压低幅度优于无损 P-CS-w）。 |
+| Opus 压缩信道 EoT-P-CS-w 克隆对比 | [input_protected.wav](public/samples/rw_voiceshield/input_protected.wav) | 保护后克隆：[opus_eot_after.wav](public/samples/rw_voiceshield/opus_eot_after.wav)<br>未保护克隆：[opus_eot_before.wav](public/samples/rw_voiceshield/opus_eot_before.wav)<br>保护后原音：[opus_eot_adv_input.wav](public/samples/rw_voiceshield/opus_eot_adv_input.wav)<br>诊断图：[opus_eot_diagnostic.png](public/samples/rw_voiceshield/opus_eot_diagnostic.png)<br>指标：[opus_eot_metrics.json](public/samples/rw_voiceshield/opus_eot_metrics.json) | `model_id=eot_pcs_w`, `snr_db=20`, `channel=opus`, `run_vc=true` | **Opus 压缩前**，保护音频相对原音的 SNR 为 20.01 dB、PESQ-WB 为 1.742、eSTOI 为 0.748。<br>**Opus 压缩后**，保护音频与原音的 ECAPA 说话人相似度为 0.4201。FreeVC 以未压缩原音和压缩后的保护音频分别作为参考时，克隆语音与原音的 ECAPA 相似度从 **0.7891 降至 0.3596**（下降 0.4295）。 |
 
 ### 全量复现与信道改进关键实验结果
 
@@ -179,6 +179,7 @@ python verify_weights.py
 
 ## 9. 附加文档
 
+- [第三方代码来源与许可证](algorithms/rw_voiceshield/vendor/THIRD_PARTY_LICENSES.md)
 - [算法代码与独立系统说明](algorithms/rw_voiceshield/README.md)
 - [华为云 ECS 部署指南](algorithms/rw_voiceshield/HUAWEICLOUD_DEPLOY.md)
 - [模型权重目录与校验说明](algorithms/rw_voiceshield/weights/README.md)

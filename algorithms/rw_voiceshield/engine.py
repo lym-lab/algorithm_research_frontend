@@ -70,7 +70,11 @@ def resolve_asset(rel_in_weights: str, dev_fallback: Optional[Path] = None) -> P
 
 def read_audio_16k(source) -> np.ndarray:
     """Read audio from a file path or bytes buffer and resample to mono 16 kHz float32."""
-    wav, sr = sf.read(source, dtype="float32")
+    # Bound decoding at the source rate, even for highly compressed uploads.
+    with sf.SoundFile(source) as f:
+        sr = f.samplerate
+        max_frames = int(sr * 15)
+        wav = f.read(frames=max_frames, dtype="float32")
     if wav.ndim > 1:
         wav = wav.mean(axis=1)
     if sr != RATE:
@@ -79,10 +83,6 @@ def read_audio_16k(source) -> np.ndarray:
         wav = resample_poly(wav, RATE // g, sr // g).astype(np.float32)
     if not wav.size or not np.isfinite(wav).all():
         raise ValueError("音频为空或包含无效数值")
-    # Limit single demo clip to 15 seconds for responsive cloud inference
-    max_len = RATE * 15
-    if len(wav) > max_len:
-        wav = wav[:max_len]
     return wav.astype(np.float32)
 
 
