@@ -12,7 +12,7 @@
 | 成员 | 赵佳鑫（学号后 4 位 3493）、李思衡（学号后 4 位 2609）；组内共享 GitHub 账号 `ye-0602` |
 | 方法 ID | `ssvr_tfjf_speech_watermark` |
 | 本组仓库与提交分支 | https://github.com/ye-0602/algorithm_research_frontend ，分支 `feature/group-ssvr-tfjf-speech-watermark` |
-| 资源下载 | [百度网盘](https://pan.baidu.com/s/1puZPfmpU8JdFE3iw8X8weA) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频） |
+| 资源下载 | [百度网盘](https://pan.baidu.com/s/1aeSw9S6Y9O7Muekn_D2duA) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频） |
 
 本组方法解决的是**语音合法性认证**：在语音中嵌入人耳不可感知、经得起内容保持操作（CPO）的比特信息，接收端**不需要原始音频**即可判断「这段语音是否由授权系统生成、内容是否未被篡改」。输入为 16 kHz 单声道语音，输出为嵌入水印后的语音与一份盲提取判决报告；目标效果是在保持较高信噪比与主观质量的同时，让载荷在常见攻击与失同步攻击下仍可恢复，并给出与载荷内容无关的盲判决结论。
 

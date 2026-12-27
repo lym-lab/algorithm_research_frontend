@@ -14,7 +14,7 @@
 | 本地演示 | `python start_demo.py` → `http://127.0.0.1:8000/` |
 | 项目报告 | [`docs/项目报告.md`](docs/项目报告.md) |
 | 选题编号 | **N024** —— A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
-| 资源下载 | [百度网盘](https://pan.baidu.com/s/1puZPfmpU8JdFE3iw8X8weA) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频） |
+| 资源下载 | [百度网盘](https://pan.baidu.com/s/1aeSw9S6Y9O7Muekn_D2duA) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频） |
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
 
 > **组员与分工**
