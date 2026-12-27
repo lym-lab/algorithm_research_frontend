@@ -6,10 +6,10 @@
 | --- | --- |
 | 小组名称 | 郝领强1120243355_高若涵1120243359 |
 | 选题名称 | RW-VoiceShield: Raw Waveform-based Adversarial Attack on One-shot Voice Conversion（语音防克隆主动防御） |
-| 成员与分工 | **郝领强（1120243355，组长）**：论文精读、VCTK 全量语料重建、ECAPA-TDNN 校准、白盒与基线 1,050 组复现及实验报告撰写；**高若涵（1120243359，组员）**：黑盒代理训练消融、EoT 信道鲁棒改进验证、FastAPI 后端与前端适配、华为云部署及汇报 PPT 制作 |
+| 成员与分工 | **郝领强（1120243355，GitHub: `@GFDDFDGHJ`，组长）**：论文精读、VCTK 全量语料重建、ECAPA-TDNN 校准、白盒与基线 1,050 组复现及实验报告撰写；**高若涵（1120243359，GitHub: `@Feng-0910`，组员）**：黑盒代理训练消融、EoT 信道鲁棒改进验证、FastAPI 后端与前端适配、华为云部署及汇报 PPT 制作 |
 | 方法 ID | `rw_voiceshield`（与 [public/methods/rw_voiceshield.json](public/methods/rw_voiceshield.json) 一致） |
+| 本组仓库与提交分支 | [Feng-0910/algorithm_research_frontend](https://github.com/Feng-0910/algorithm_research_frontend) · 分支 `rw_voiceshield_submission` |
 | 独立算法源码仓库 | [GFDDFDGHJ/RW-VoiceShield-Course](https://github.com/GFDDFDGHJ/RW-VoiceShield-Course)（提交 [`b1f1915`](https://github.com/GFDDFDGHJ/RW-VoiceShield-Course/commit/b1f191522df5d3daf19b92c27e946fba44dd93bf)） |
-| 平台提交分支 | `rw_voiceshield_submission` |
 
 本组针对单样本语音转换（One-shot Voice Conversion，如 FreeVC）带来的未授权音色克隆风险，完整复现 Interspeech 2024 论文 *RW-VoiceShield* 的音频主动防御任务（不含 TFG 面部生成部分）：通过 6 层 Wave-U-Net 在原始波形域直接生成零均值、固定信噪比（SNR）的微弱对抗扰动，在保留原说话人听感与声纹可用性（PSR）的前提下，显著降低目标克隆模型提取音色特征的成功率（ASR）。在此基础上，本组补做了 6 种真实传输信道下的失效机理分析，提出基于可微信道模拟的 **EoT-VoiceShield** 对抗微调方案，并完成华为云公网部署与本平台标准 HTTP 接口接入。
 
