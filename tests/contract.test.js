@@ -2,18 +2,32 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { validateManifest, validateParameters, validateFile, normalizeParameters, safeUrl, defaultsFor } from '../src/lib/contract.js';
-import { runAlgorithm, encodeWav, addAudioMarker } from '../src/services/algorithms.js';
+import { runAlgorithm, encodeWav, addAudioMarker, applyEchoMark } from '../src/services/algorithms.js';
 
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const image = await readJson('../public/methods/image_watermark.json');
 const audio = await readJson('../public/methods/audio_marker.json');
+const echoMark = await readJson('../public/methods/a022_echomark.json');
 const video = await readJson('../public/templates/video_defense.json');
 
 test('内置方法、视频模板及参数默认值符合统一契约', () => {
-  for (const method of [image, audio, video]) {
+  for (const method of [image, audio, echoMark, video]) {
     assert.equal(validateManifest(method), method);
     assert.deepEqual(validateParameters(method, defaultsFor(method)), {});
   }
+});
+
+test('EchoMark 生成可复现的四层回声并返回客观指标', () => {
+  const input = Float32Array.from({ length: 4800 }, (_, index) => 0.1 * Math.sin(2 * Math.PI * 220 * index / 24000));
+  const parameters = { base_delay_ms: 25, alpha: 1.2, noise_variance: 0.0005, jitter_samples: 50, seed: 42 };
+  const first = applyEchoMark([input], 24000, parameters);
+  const second = applyEchoMark([input], 24000, parameters);
+  assert.deepEqual(first.channels[0], second.channels[0]);
+  assert.equal(first.report.echo_layers, 4);
+  assert.equal(first.report.realized_delays_ms.length, 4);
+  assert.ok(first.channels[0].some((sample, index) => sample !== input[index]));
+  assert.ok(Number.isFinite(first.report.metrics[0].snr_db));
+  assert.ok(first.report.metrics[0].protected_peak <= 0.981);
 });
 
 test('接入配置拒绝缺失样例、字段冲突、不安全地址和无效默认值', () => {

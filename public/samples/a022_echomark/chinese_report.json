@@ -1,0 +1,37 @@
+{
+  "algorithm": "EchoMark digital reproduction",
+  "paper": "EchoMark: A Practical Audio Disruption Scheme for Anti-Synthesis Protection",
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "duration_seconds": 5.237,
+  "echo_layers": 4,
+  "base_delay_ms": 100.0,
+  "realized_delays_ms": [
+    100.0,
+    200.0,
+    97.438,
+    303.438
+  ],
+  "layer_gains": [
+    1.2,
+    0.6,
+    0.4,
+    0.3
+  ],
+  "alpha": 1.2,
+  "noise_variance": 0.0005,
+  "jitter_samples": 50,
+  "seed": 42,
+  "normalization_factor": 0.672226,
+  "metrics": [
+    {
+      "channel": 1,
+      "snr_db": 1.379,
+      "waveform_correlation": 0.64541,
+      "original_rms": 0.110776,
+      "protected_rms": 0.113617,
+      "protected_peak": 0.98
+    }
+  ],
+  "limitation": "Digital reproduction only. The paper's over-the-air setting requires physical playback and re-recording."
+}

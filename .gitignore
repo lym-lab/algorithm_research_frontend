@@ -1,4 +1,7 @@
 node_modules/
+.venv/
+__pycache__/
+*.pem
 dist/
 .env
 .env.*

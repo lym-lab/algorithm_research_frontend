@@ -1,68 +1,117 @@
-# 算法研究平台
+# A022 EchoMark 语音抗合成保护
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+> 课程：语音识别与合成课程大作业 · 成员：赵妍（选题表登记 1 人）
+>
+> 单人提交 · 选题：A022 EchoMark（非开源选题） · GitHub：Diana366
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+本项目复现论文 **EchoMark: A Practical Audio Disruption Scheme for Anti-Synthesis Protection** 的数字信号处理核心，并接入课程统一算法展示平台。用户可上传 WAV/MP3 等语音，在浏览器内完成四层随机回声与轻量高斯噪声保护，试听、下载保护音频及 JSON 指标报告。整个流程只使用 CPU，不需要模型权重或训练数据。
 
-## 文档导航
+## 已完成内容
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+- 四层随机化回声：延迟为 `d0`、`2d0`、`d0±抖动`、`3d0±抖动`，增益为 `α`、`α/2`、`α/3`、`α/4`。
+- 随时间衰减的回声包络、可调高斯噪声、峰值归一化和固定随机种子。
+- React/Vite 网页接入：素材上传、参数表单、原音/保护音试听、结果和实验报告下载。
+- Python 离线命令行版本，便于批量处理 WAV 和复现实验。
+- 一段 8.09 秒语音的项目自有样例与处理报告。
+- 契约测试与确定性算法测试。演示页已部署到华为云 ECS，使用 Nginx 提供服务，并通过 SSH 转发验证网页入口和方法配置。
+- 在华为云 ECS 复跑 AISHELL-1 扩样实验，覆盖 20 位说话人的 60 条语音和 5 种条件，共 300 条记录。EchoMark 条件的 STOI 为 0.46094 ± 0.08639（均值 ± 样本间标准差）。
+- SNRseg、STOI、PESQ 评价，以及普通噪声、普通混响、单层回声对比实验。
+- Wiener 去噪和预加重净化后的初步鲁棒性筛查。
 
-## 本地运行
+## 快速运行
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+需要 Node.js 22 或更新的 LTS 版本：
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
 npm install
 npm run dev
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+在“方法集合”中选择“EchoMark 语音抗合成保护”，或直接访问 `#/methods/a022_echomark`。
 
 ```bash
+npm test
 npm run build
-npm run preview
 ```
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+Python 离线处理：
 
-## 使用流程
+```bash
+cd algorithms/a022_echomark
+python -m pip install -r requirements.txt
+python echomark.py input.wav protected.wav --report report.json
+```
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+## 参数说明
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+| 参数 | 默认值 | 作用 |
+| --- | ---: | --- |
+| 基础延迟 `d0` | 100 ms | 控制四层回声间隔，支持 25–800 ms |
+| 回声增益 `α` | 1.2 | 论文采用值；越大，扰动越明显 |
+| 噪声方差 | 0.0005 | 默认兼顾可听性；论文标称 0.05 可做强扰动实验 |
+| 延迟抖动 | 50 samples | 打破固定周期，增加简单滤波消除难度 |
+| 随机种子 | 42 | 保证结果可复现 |
 
-## 接入方法
+## 当前样例结果
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+使用 22.05 kHz 单声道、8.09 秒英语语音，参数为 `d0=100 ms`、`α=1.2`、噪声方差 `0.0005`、抖动 `50 samples`：
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+| 指标 | 结果 |
+| --- | ---: |
+| 波形相关系数 | 0.69195 |
+| SNR | -0.737 dB |
+| 原始 RMS | 0.097437 |
+| 保护后 RMS | 0.146799 |
+| 峰值 | 0.98 |
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
+这些指标用于检查处理强度和程序正确性，不等同于论文中的防克隆成功率。论文完整结论还需扬声器播放、手机重录，再送入 MockingBird、FishSpeech 或 GPT-SoVITS 等模型进行受控对比。本次提交明确标注为数字核心复现，不虚构未完成的模型实验。
 
-## 目录
+扩展受控实验在当前样例上得到：
+
+| 条件 | SNRseg / dB | STOI | PESQ-WB | 相关系数 |
+| --- | ---: | ---: | ---: | ---: |
+| EchoMark | -1.5378 | 0.74875 | 1.04200 | 0.68445 |
+| 普通高斯噪声 | 8.6124 | 0.96897 | 1.09241 | 0.98138 |
+| 普通混响 | -0.9492 | 0.82749 | 1.10962 | 0.68767 |
+| 单层固定回声 | 3.4067 | 0.83171 | 1.09023 | 0.75962 |
+| EchoMark + Wiener 去噪 | -1.0883 | 0.66702 | 1.04767 | 0.64288 |
+
+这里的 PESQ 分数均偏低，说明当前 `α=1.2` 演示配置扰动较强；这些数字只能比较输入侧音质，不能代替克隆输出的防御成功率。
+
+## 项目结构
 
 ```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
+public/methods/a022_echomark.json       方法页面与参数配置
+public/samples/a022_echomark/           原音、保护音、指标报告
+src/services/algorithms.js              浏览器版 EchoMark 核心
+algorithms/a022_echomark/echomark.py    Python 离线版本
+tests/contract.test.js                  配置和算法测试
+docs/课程大作业报告.md                   报告正文
+docs/验收演示流程.md                     7+1+2 分钟现场流程
+docs/华为云部署.md                       部署步骤
 ```
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+## 局限与后续工作
+
+已实现论文 DSP 核心、交互演示和三组手机重录。现有指标反映输入语音质量。下游克隆模型的输出效果仍需受控对照验证。
+
+论文页面：https://www.techscience.com/cmc/v89n2/68799/html
+
+## AISHELL-1 扩样实验
+
+使用 AISHELL-1 测试集子集，20 位说话人各 3 条，共 60 条语音。五个配对条件产生 300 行输入侧指标。按顺序运行以下脚本（前两步需要网络和算法依赖，画图另需 matplotlib）：
+
+```text
+python scripts/fetch_aishell_subset.py
+python scripts/evaluate_aishell_subset.py
+python scripts/plot_aishell_subset.py
+```
+
+结果写入 `outputs/aishell-test-results/`。使用扩样部署包时，输入与校验清单已随包提供，可直接从评估脚本开始。云端流程见 [华为云部署](docs/华为云部署.md)。
+
+## 本组提交分支
+
+源代码、样例和复跑脚本位于 [Diana366 的 EchoMark 提交分支](https://github.com/Diana366/algorithm_research_frontend/tree/a022_echomark_submission)。
+
+- [课程报告](docs/课程大作业报告.md)
+- [华为云部署说明](docs/华为云部署.md)

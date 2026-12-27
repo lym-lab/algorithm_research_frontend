@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "id": "a022_echomark",
+  "title": "EchoMark 语音抗合成保护",
+  "english": "EchoMark: A Practical Audio Disruption Scheme for Anti-Synthesis Protection",
+  "category": "主动防御",
+  "summary": "通过四层随机化回声和轻量噪声扰动语音的时频结构，用于探索语音克隆防御。",
+  "description": "复现论文 EchoMark 的四层随机回声模型，引入延迟随机扰动与高斯噪声，并通过衰减包络和峰值归一化生成保护语音。实验涵盖数字加扰、背景噪声和手机重录，评价输入侧音质指标。下游语音克隆输出待验证。论文：Hung-Jr Shiu, Ming-Ya Tseng, Wei-Chung Lin, Computers, Materials & Continua, 2026。",
+  "team": "赵妍（Diana366）",
+  "version": "1.0.0",
+  "runtime": "四层随机回声",
+  "inputs": [
+    { "name": "audio", "label": "待保护语音", "kind": "audio", "accept": ["audio/wav", "audio/mpeg", "audio/mp3", "audio/*"], "required": true, "max_mb": 25 }
+  ],
+  "parameters": [
+    { "name": "base_delay_ms", "label": "基础回声延迟 / ms", "type": "select", "default": "100", "required": true, "options": [
+      { "value": "25", "label": "25 ms · 超短回声" },
+      { "value": "50", "label": "50 ms · 短回声" },
+      { "value": "100", "label": "100 ms · 中等回声（推荐）" },
+      { "value": "200", "label": "200 ms · 长回声" },
+      { "value": "400", "label": "400 ms · 超长回声" },
+      { "value": "800", "label": "800 ms · 强干扰" }
+    ], "help": "论文讨论 25–800 ms 延迟。短延迟更隐蔽，长延迟干扰更明显。" },
+    { "name": "alpha", "label": "回声增益 α", "type": "number", "default": 1.2, "min": 0.1, "max": 1.5, "step": 0.05, "required": true, "help": "论文固定 α=1.2，用于抵消物理播放和重录造成的能量损失。" },
+    { "name": "noise_variance", "label": "高斯噪声方差", "type": "number", "default": 0.0005, "min": 0, "max": 0.05, "step": 0.0005, "required": true, "help": "网页默认值优先保证可听性；论文标称方差为 0.05，可用于强干扰实验。" },
+    { "name": "jitter_samples", "label": "随机延迟抖动 / 采样点", "type": "integer", "default": 50, "min": 0, "max": 200, "step": 1, "required": true, "help": "论文对延迟加入约 ±50 采样点随机扰动。" },
+    { "name": "seed", "label": "随机种子", "type": "integer", "default": 42, "min": 0, "max": 2147483647, "step": 1, "required": true, "help": "相同种子可复现实验结果。" }
+  ],
+  "examples": [
+    {
+      "title": "AISHELL-1 中文语音实验",
+      "description": "测试语句：‘为了规避三四线城市明显过剩的市场风险。’样例采用 100 ms 基础延迟、α=1.2、噪声方差 0.0005、抖动 50 个采样点和随机种子 42。",
+      "input": { "src": "samples/a022_echomark/chinese_original_normalized.wav", "kind": "audio", "label": "中文原始语音" },
+      "output": { "src": "samples/a022_echomark/chinese_protected.wav", "kind": "audio", "label": "EchoMark 保护语音" },
+      "parameters": { "base_delay_ms": "100", "alpha": 1.2, "noise_variance": 0.0005, "jitter_samples": 50, "seed": 42 }
+    }
+  ],
+  "adapter": { "type": "browser", "handler": "echomark" }
+}

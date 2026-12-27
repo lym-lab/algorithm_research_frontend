@@ -38,6 +38,7 @@ function Artifact({ artifact }) {
 }
 
 export default function Workbench({ method, example }) {
+  const isEchoMark = method.id === 'a022_echomark';
   const [files, setFiles] = useState({});
   const [values, setValues] = useState(() => defaultsFor(method));
   const [errors, setErrors] = useState({});
@@ -111,21 +112,21 @@ export default function Workbench({ method, example }) {
     }
   }
   return <section className="workbench section_space" id="workspace">
-    <div className="section_heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>上传素材，运行你的方法</h2><p>选择文件，再填写此方法需要的参数。</p></div><span className="pill"><ShieldCheck size={15} />{method.adapter.type === 'browser' ? '素材在浏览器本地处理' : '调用该组提供的算法服务'}</span></div>
+    <div className="section_heading"><div><span className="eyebrow">{isEchoMark ? 'CONTROLLED EXPERIMENT' : 'YOUR WORKSPACE'}</span><h2>{isEchoMark ? 'EchoMark 参数实验' : '上传素材并运行方法'}</h2><p>{isEchoMark ? '控制回声延迟、增益、噪声与随机扰动，生成保护语音并记录实验结果。' : '选择文件并填写方法参数。'}</p></div><span className="pill"><ShieldCheck size={15} />{isEchoMark ? '四层随机回声模型' : method.adapter.type === 'browser' ? '本地处理' : '算法服务'}</span></div>
     <form onSubmit={run} noValidate>
       <div className="workspace_grid">
-        <div className="panel upload_panel"><div className="panel_title"><span className="step_number">01</span><h3>输入素材</h3><button type="button" className="text_button" disabled={processing || loadingSample} onClick={useSample}>{loadingSample ? <Loader2 size={15} className="spin" /> : <Play size={15} />}用样例试一试</button></div>
+        <div className="panel upload_panel"><div className="panel_title"><span className="step_number">01</span><h3>{isEchoMark ? '实验语音' : '输入素材'}</h3><button type="button" className="text_button" disabled={processing || loadingSample} onClick={useSample}>{loadingSample ? <Loader2 size={15} className="spin" /> : <Play size={15} />}{isEchoMark ? '载入中文样例' : '载入样例'}</button></div>
           {method.inputs.map(input => <FileInput key={input.name} input={input} file={files[input.name]} onChange={file => chooseFile(input.name, file)} disabled={processing || loadingSample} error={errors[input.name]} />)}
-          <p className="input_note">{method.adapter.type === 'browser' ? '这个基础样例不会将文件上传到服务器；刷新或清空后会释放本页素材。' : '点击开始后，文件将发送到该方法的接口。请使用获准处理的素材。'}</p>
+          <p className="input_note">{isEchoMark ? '语料来源：AISHELL-1 测试集；16 kHz 单声道中文普通话。' : method.adapter.type === 'browser' ? '输入文件将在当前页面完成处理。' : '点击开始后，文件将发送到该方法接口。'}</p>
         </div>
-        <div className="panel parameters_panel"><div className="panel_title"><span className="step_number">02</span><h3>方法参数</h3><SlidersHorizontal size={18} /></div><p className="muted">以下输入框由当前方法自行定义。</p>
+        <div className="panel parameters_panel"><div className="panel_title"><span className="step_number">02</span><h3>{isEchoMark ? '实验变量' : '方法参数'}</h3><SlidersHorizontal size={18} /></div><p className="muted">{isEchoMark ? '固定其他变量后，可进行单参数对比实验。' : '设置运行参数。'}</p>
           {method.parameters.length ? method.parameters.map(parameter => <ParameterField key={parameter.name} parameter={parameter} value={values[parameter.name]} error={errors[parameter.name]} disabled={processing || loadingSample} onChange={value => { clearResult(); setValues(previous => ({ ...previous, [parameter.name]: value })); }} />) : <p className="empty_parameters">此方法无需额外参数，选择素材即可开始。</p>}
         </div>
       </div>
-      <div className="run_bar"><div><strong>{processing ? '算法正在处理素材' : status === 'completed' ? '处理已完成，可下载结果' : '准备好后，即可开始'}</strong><span>{processing ? `已等待 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={processing || loadingSample}><RotateCcw size={17} />清空本页</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消等待</button> : <button key="submit" className="button primary" type="submit" disabled={loadingSample}>开始处理<ArrowUpRight size={18} /></button>}</div></div>
+      <div className="run_bar"><div><strong>{processing ? (isEchoMark ? '正在构造保护语音' : '算法正在处理素材') : status === 'completed' ? '实验完成，可下载结果' : (isEchoMark ? '配置实验参数并生成保护语音' : '准备开始')}</strong><span>{processing ? `已运行 ${elapsed.toFixed(1)} 秒 · ${method.runtime || '独立算法服务'}` : `${method.title} · v${method.version}`}</span></div><div className="actions"><button className="button quiet" type="button" onClick={reset} disabled={processing || loadingSample}><RotateCcw size={17} />重置实验</button>{processing ? <button key="cancel" className="button secondary" type="button" onClick={event => { event.preventDefault(); controller.current?.abort(); }}>取消</button> : <button key="submit" className="button primary" type="submit" disabled={loadingSample}>{isEchoMark ? '生成保护语音' : '开始处理'}<ArrowUpRight size={18} /></button>}</div></div>
     </form>
     {error && <div className="notice error" role="alert">{error}</div>}
-    {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{method.adapter.type === 'browser' ? '正在读取并处理文件…' : '文件已提交请求，正在等待算法返回…'}</strong><p>此处显示真实等待状态，完成时间由素材和算法决定。</p><div className="indeterminate"><i /></div></div></div>}
-    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>处理结果</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div><div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div><p className="muted">本次耗时 {elapsed.toFixed(1)} 秒。清空本页会移除浏览器引用；外部服务的文件保留与删除由该算法服务负责。</p></section>}
+    {processing && <div className="processing" role="status"><Loader2 size={25} className="spin" /><div><strong>{isEchoMark ? '正在叠加四层随机回声并计算指标…' : method.adapter.type === 'browser' ? '正在处理文件…' : '正在等待算法返回…'}</strong><p>{isEchoMark ? '输出包括保护语音和实验报告。' : '完成时间由素材和算法决定。'}</p><div className="indeterminate"><i /></div></div></div>}
+    {result && <section className="result_panel" ref={resultRef}><div className="section_heading"><div><span className="eyebrow"><CheckCircle2 size={15} /> RESULT</span><h2>{isEchoMark ? '实验结果' : '处理结果'}</h2><p>{result.message}</p></div><button className="button secondary" onClick={() => downloadJson({ method_id: method.id, version: method.version, parameters: normalizeParameters(method, values), inputs: Object.fromEntries(Object.entries(files).filter(([, file]) => file).map(([name, file]) => [name, file.name])) }, `${method.id}_parameters.json`)}><Download size={16} />下载参数记录</button></div><div className="artifact_grid">{result.artifacts.map((artifact, index) => <Artifact key={index} artifact={artifact} />)}</div><p className="muted">{isEchoMark ? `实验耗时 ${elapsed.toFixed(1)} 秒；JSON 报告记录四层实际延迟、增益、归一化系数和输入侧指标。` : `本次耗时 ${elapsed.toFixed(1)} 秒。`}</p></section>}
   </section>;
 }

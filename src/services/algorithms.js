@@ -36,6 +36,101 @@ export function addAudioMarker(channels, sampleRate, parameters) {
   }));
 }
 
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state += 0x6d2b79f5;
+    let value = state;
+    value = Math.imul(value ^ value >>> 15, value | 1);
+    value ^= value + Math.imul(value ^ value >>> 7, value | 61);
+    return ((value ^ value >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function gaussian(random) {
+  const first = Math.max(random(), Number.EPSILON);
+  return Math.sqrt(-2 * Math.log(first)) * Math.cos(2 * Math.PI * random());
+}
+
+function audioStats(original, protectedAudio) {
+  let signal = 0;
+  let noise = 0;
+  let dot = 0;
+  let originalSquare = 0;
+  let protectedSquare = 0;
+  let peak = 0;
+  for (let index = 0; index < original.length; index++) {
+    const clean = original[index];
+    const changed = protectedAudio[index];
+    const difference = clean - changed;
+    signal += clean * clean;
+    noise += difference * difference;
+    dot += clean * changed;
+    originalSquare += clean * clean;
+    protectedSquare += changed * changed;
+    peak = Math.max(peak, Math.abs(changed));
+  }
+  return {
+    snr_db: Number((10 * Math.log10((signal + 1e-12) / (noise + 1e-12))).toFixed(3)),
+    waveform_correlation: Number((dot / Math.sqrt((originalSquare + 1e-12) * (protectedSquare + 1e-12))).toFixed(5)),
+    original_rms: Number(Math.sqrt(originalSquare / original.length).toFixed(6)),
+    protected_rms: Number(Math.sqrt(protectedSquare / protectedAudio.length).toFixed(6)),
+    protected_peak: Number(peak.toFixed(6))
+  };
+}
+
+export function applyEchoMark(channels, sampleRate, parameters) {
+  const baseDelay = Math.max(1, Math.round(sampleRate * parameters.base_delay_ms / 1000));
+  const random = seededRandom(parameters.seed);
+  const jitter = () => Math.round((random() * 2 - 1) * parameters.jitter_samples);
+  const delays = [baseDelay, baseDelay * 2, Math.max(1, baseDelay + jitter()), Math.max(1, baseDelay * 3 + jitter() * 2)];
+  const gains = [parameters.alpha, parameters.alpha / 2, parameters.alpha / 3, parameters.alpha / 4];
+  let preNormalizePeak = 0;
+  const processed = channels.map((channel, channelIndex) => {
+    const channelRandom = seededRandom(parameters.seed + channelIndex * 7919);
+    const output = new Float32Array(channel.length);
+    for (let frame = 0; frame < channel.length; frame++) {
+      const fade = 1 - 0.5 * frame / Math.max(1, channel.length - 1);
+      let echo = 0;
+      for (let layer = 0; layer < delays.length; layer++) {
+        const sourceIndex = frame - delays[layer];
+        if (sourceIndex >= 0) echo += gains[layer] * channel[sourceIndex];
+      }
+      const noise = gaussian(channelRandom) * Math.sqrt(parameters.noise_variance);
+      output[frame] = channel[frame] + echo * fade + noise;
+      preNormalizePeak = Math.max(preNormalizePeak, Math.abs(output[frame]));
+    }
+    return output;
+  });
+  const normalization = preNormalizePeak > 0.98 ? 0.98 / preNormalizePeak : 1;
+  if (normalization < 1) {
+    for (const channel of processed) {
+      for (let frame = 0; frame < channel.length; frame++) channel[frame] *= normalization;
+    }
+  }
+  return {
+    channels: processed,
+    report: {
+      algorithm: 'EchoMark digital reproduction',
+      paper: 'EchoMark: A Practical Audio Disruption Scheme for Anti-Synthesis Protection',
+      sample_rate_hz: sampleRate,
+      channels: channels.length,
+      duration_seconds: Number((channels[0].length / sampleRate).toFixed(3)),
+      echo_layers: 4,
+      base_delay_ms: parameters.base_delay_ms,
+      realized_delays_ms: delays.map(delay => Number((delay * 1000 / sampleRate).toFixed(3))),
+      layer_gains: gains.map(gain => Number(gain.toFixed(6))),
+      alpha: parameters.alpha,
+      noise_variance: parameters.noise_variance,
+      jitter_samples: parameters.jitter_samples,
+      seed: parameters.seed,
+      normalization_factor: Number(normalization.toFixed(6)),
+      metrics: channels.map((channel, index) => ({ channel: index + 1, ...audioStats(channel, processed[index]) })),
+      limitation: 'This browser implementation reproduces digital multi-layer echo injection. Physical playback and re-recording must be performed separately for the paper\'s over-the-air setting.'
+    }
+  };
+}
+
 async function watermarkImage(file, parameters, signal) {
   const image = await createImageBitmap(file);
   try {
@@ -83,10 +178,33 @@ async function markAudio(file, parameters, signal) {
   } finally { await context.close(); }
 }
 
+async function protectWithEchoMark(file, parameters, signal) {
+  const context = new AudioContext();
+  try {
+    const audio = await context.decodeAudioData(await file.arrayBuffer());
+    signal.throwIfAborted();
+    if (audio.duration > 180) throw new Error('EchoMark 演示最多处理 3 分钟音频，请截取片段后重试。');
+    const channels = Array.from({ length: audio.numberOfChannels }, (_, index) => audio.getChannelData(index));
+    const result = applyEchoMark(channels, audio.sampleRate, parameters);
+    const report = JSON.stringify(result.report, null, 2);
+    return {
+      artifacts: [
+        { blob: new Blob([encodeWav(result.channels, audio.sampleRate)], { type: 'audio/wav' }), kind: 'audio', label: 'EchoMark 保护后音频', filename: 'echomark_protected.wav' },
+        { blob: new Blob([report], { type: 'application/json' }), kind: 'json', label: '处理参数与客观指标报告', filename: 'echomark_report.json' }
+      ],
+      message: `四层随机回声处理完成：输入侧 SNR 为 ${result.report.metrics[0].snr_db} dB，波形相关系数为 ${result.report.metrics[0].waveform_correlation}。`
+    };
+  } catch (error) {
+    if (error.name === 'EncodingError') throw new Error('浏览器无法解码此音频，请转换为 WAV 或 MP3 后重试。');
+    throw error;
+  } finally { await context.close(); }
+}
+
 export async function runAlgorithm(method, files, values, signal) {
   const parameters = normalizeParameters(method, values);
   if (method.adapter.type === 'browser') {
     if (method.adapter.handler === 'image_watermark') return watermarkImage(files.image, parameters, signal);
+    if (method.adapter.handler === 'echomark') return protectWithEchoMark(files.audio, parameters, signal);
     return markAudio(files.audio, parameters, signal);
   }
   const body = new FormData();
