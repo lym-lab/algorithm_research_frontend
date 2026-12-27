@@ -1,0 +1,82 @@
+{
+  "new_extract_calls": 25,
+  "reused_existing_cases": 5,
+  "total_paired_cases": 30,
+  "total": {
+    "cases": 30,
+    "original_full_recovery": 0,
+    "candidate_full_recovery": 24,
+    "candidate_zero_ber": 24
+  },
+  "by_crop": {
+    "T01": {
+      "cases": 5,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 4,
+      "candidate_zero_ber": 4
+    },
+    "T02": {
+      "cases": 5,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 4,
+      "candidate_zero_ber": 4
+    },
+    "T03": {
+      "cases": 5,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 4,
+      "candidate_zero_ber": 4
+    },
+    "T04": {
+      "cases": 5,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 4,
+      "candidate_zero_ber": 4
+    },
+    "T05": {
+      "cases": 5,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 4,
+      "candidate_zero_ber": 4
+    },
+    "T06": {
+      "cases": 5,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 4,
+      "candidate_zero_ber": 4
+    }
+  },
+  "by_sample": {
+    "a01_speech": {
+      "cases": 6,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 6,
+      "candidate_zero_ber": 6
+    },
+    "a02_music_vocal": {
+      "cases": 6,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 0,
+      "candidate_zero_ber": 0
+    },
+    "a03_instrumental": {
+      "cases": 6,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 6,
+      "candidate_zero_ber": 6
+    },
+    "a04_rain": {
+      "cases": 6,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 6,
+      "candidate_zero_ber": 6
+    },
+    "a05_cafe": {
+      "cases": 6,
+      "original_full_recovery": 0,
+      "candidate_full_recovery": 6,
+      "candidate_zero_ber": 6
+    }
+  },
+  "scope": "MP3 320 kbps, same five inputs, T01-T06, exploratory, no held-out audio or deployment"
+}

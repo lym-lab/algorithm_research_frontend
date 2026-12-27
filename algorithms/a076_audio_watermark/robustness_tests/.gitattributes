@@ -1,0 +1,3 @@
+# Unified diffs contain single-space context lines; preserve their format.
+*.patch -whitespace
+*.py text eol=lf

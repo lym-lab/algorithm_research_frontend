@@ -1,0 +1,71 @@
+{
+  "adapter": "scripts/adapter_tolerance.py",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "codec_timeout_seconds": 300,
+  "location_tolerance_samples": 0,
+  "diagnostic_offsets_samples": [
+    0
+  ],
+  "conditions": [
+    "baseline",
+    "mp3_320",
+    "mp3_128"
+  ],
+  "samples": [
+    {
+      "id": "a01_speech",
+      "reference": "audio_real/a01_speech.wav",
+      "marked": "audio_real/a01_speech_marked.wav",
+      "key": "audio_real/a01_speech_key.txt",
+      "watermark_bits": "audio_real/smoke_watermark.txt"
+    },
+    {
+      "id": "a02_music_vocal",
+      "reference": "audio_real/a02_music_vocal.wav",
+      "marked": "audio_real/a02_music_vocal_marked.wav",
+      "key": "audio_real/a02_music_vocal_key.txt",
+      "watermark_bits": "audio_real/smoke_watermark.txt"
+    },
+    {
+      "id": "a03_instrumental",
+      "reference": "audio_real/a03_instrumental.wav",
+      "marked": "audio_real/a03_instrumental_marked.wav",
+      "key": "audio_real/a03_instrumental_key.txt",
+      "watermark_bits": "audio_real/smoke_watermark.txt"
+    },
+    {
+      "id": "a04_rain",
+      "reference": "audio_real/a04_rain.wav",
+      "marked": "audio_real/a04_rain_marked.wav",
+      "key": "audio_real/a04_rain_key.txt",
+      "watermark_bits": "audio_real/smoke_watermark.txt"
+    },
+    {
+      "id": "a05_cafe",
+      "reference": "audio_real/a05_cafe.wav",
+      "marked": "audio_real/a05_cafe_marked.wav",
+      "key": "audio_real/a05_cafe_key.txt",
+      "watermark_bits": "audio_real/smoke_watermark.txt"
+    }
+  ],
+  "crops": [
+    {
+      "id": "T04",
+      "start_sample": 441000,
+      "end_sample": 882000
+    }
+  ],
+  "output": "runs_variant",
+  "retain_intermediate_wavs": false,
+  "retain_crop_conditions": [
+    "baseline",
+    "mp3_320",
+    "mp3_128"
+  ],
+  "retain_crop_ids": [
+    "T04"
+  ],
+  "minimum_free_bytes": 33554432,
+  "variant": "residual_tolerance_0.3"
+}

@@ -1,0 +1,11 @@
+{
+  "formal_cases": 330,
+  "audio_input_files": 5,
+  "unique_cases": 330,
+  "processing_errors": 0,
+  "evidence_csv_agreement": true,
+  "ber_recomputed_from_saved_bits": true,
+  "input_hashes_unchanged": true,
+  "baseline_full_recovery": 30,
+  "baseline_cases": 30
+}

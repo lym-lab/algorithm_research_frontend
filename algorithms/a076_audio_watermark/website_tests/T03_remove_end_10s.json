@@ -1,0 +1,440 @@
+{
+  "operation": "extract",
+  "implementation": "simplified_phase2",
+  "matched_segments": 86,
+  "extracted_bits": 2752,
+  "restored_bits": 4096,
+  "matches": [
+    {
+      "segment": 0,
+      "sample": 0,
+      "correlation": 0.9988981914742585
+    },
+    {
+      "segment": 1,
+      "sample": 10240,
+      "correlation": 0.999846142648272
+    },
+    {
+      "segment": 2,
+      "sample": 20480,
+      "correlation": 0.9994844260712594
+    },
+    {
+      "segment": 3,
+      "sample": 30720,
+      "correlation": 0.9967702708895112
+    },
+    {
+      "segment": 4,
+      "sample": 40960,
+      "correlation": 0.9998146796334578
+    },
+    {
+      "segment": 5,
+      "sample": 51200,
+      "correlation": 0.9997087338761711
+    },
+    {
+      "segment": 6,
+      "sample": 61440,
+      "correlation": 0.9922244272868482
+    },
+    {
+      "segment": 7,
+      "sample": 71680,
+      "correlation": 0.9997500116780885
+    },
+    {
+      "segment": 8,
+      "sample": 81920,
+      "correlation": 0.9997984868239981
+    },
+    {
+      "segment": 9,
+      "sample": 92160,
+      "correlation": 0.9954049222749808
+    },
+    {
+      "segment": 10,
+      "sample": 102400,
+      "correlation": 0.999583959085357
+    },
+    {
+      "segment": 11,
+      "sample": 112640,
+      "correlation": 0.999836252473089
+    },
+    {
+      "segment": 12,
+      "sample": 122880,
+      "correlation": 0.9984780664256407
+    },
+    {
+      "segment": 13,
+      "sample": 133120,
+      "correlation": 0.9991778517476485
+    },
+    {
+      "segment": 14,
+      "sample": 143360,
+      "correlation": 0.9998462046243132
+    },
+    {
+      "segment": 15,
+      "sample": 153600,
+      "correlation": 0.9993610986700712
+    },
+    {
+      "segment": 16,
+      "sample": 163840,
+      "correlation": 0.997868289126529
+    },
+    {
+      "segment": 17,
+      "sample": 174080,
+      "correlation": 0.9998278437888045
+    },
+    {
+      "segment": 18,
+      "sample": 184320,
+      "correlation": 0.9996524863317753
+    },
+    {
+      "segment": 19,
+      "sample": 194560,
+      "correlation": 0.9938109938653329
+    },
+    {
+      "segment": 20,
+      "sample": 204800,
+      "correlation": 0.9997779027595401
+    },
+    {
+      "segment": 21,
+      "sample": 215040,
+      "correlation": 0.9997761279573524
+    },
+    {
+      "segment": 22,
+      "sample": 225280,
+      "correlation": 0.9936265754132779
+    },
+    {
+      "segment": 23,
+      "sample": 235520,
+      "correlation": 0.9996654410337782
+    },
+    {
+      "segment": 24,
+      "sample": 245760,
+      "correlation": 0.9998269189722802
+    },
+    {
+      "segment": 25,
+      "sample": 256000,
+      "correlation": 0.9977899098608085
+    },
+    {
+      "segment": 26,
+      "sample": 266240,
+      "correlation": 0.9993768755802517
+    },
+    {
+      "segment": 27,
+      "sample": 276480,
+      "correlation": 0.9998455025513007
+    },
+    {
+      "segment": 28,
+      "sample": 286720,
+      "correlation": 0.9991479370060008
+    },
+    {
+      "segment": 29,
+      "sample": 296960,
+      "correlation": 0.9985252790550992
+    },
+    {
+      "segment": 30,
+      "sample": 307200,
+      "correlation": 0.9998377550345026
+    },
+    {
+      "segment": 31,
+      "sample": 317440,
+      "correlation": 0.9995809816595478
+    },
+    {
+      "segment": 32,
+      "sample": 327680,
+      "correlation": 0.9956603144372423
+    },
+    {
+      "segment": 33,
+      "sample": 337920,
+      "correlation": 0.9998027122609608
+    },
+    {
+      "segment": 34,
+      "sample": 348160,
+      "correlation": 0.9997435225620921
+    },
+    {
+      "segment": 35,
+      "sample": 358400,
+      "correlation": 0.9923177326664464
+    },
+    {
+      "segment": 36,
+      "sample": 368640,
+      "correlation": 0.9997143262241501
+    },
+    {
+      "segment": 37,
+      "sample": 378880,
+      "correlation": 0.9998134245384033
+    },
+    {
+      "segment": 38,
+      "sample": 389120,
+      "correlation": 0.9968187337249683
+    },
+    {
+      "segment": 39,
+      "sample": 399360,
+      "correlation": 0.9995029387108522
+    },
+    {
+      "segment": 40,
+      "sample": 409600,
+      "correlation": 0.999841365186481
+    },
+    {
+      "segment": 41,
+      "sample": 419840,
+      "correlation": 0.9988758477779686
+    },
+    {
+      "segment": 42,
+      "sample": 430080,
+      "correlation": 0.9989308977552835
+    },
+    {
+      "segment": 43,
+      "sample": 440320,
+      "correlation": 0.9998442265623458
+    },
+    {
+      "segment": 44,
+      "sample": 450560,
+      "correlation": 0.9994699727070345
+    },
+    {
+      "segment": 45,
+      "sample": 460800,
+      "correlation": 0.9970812863961527
+    },
+    {
+      "segment": 46,
+      "sample": 471040,
+      "correlation": 0.99981923477327
+    },
+    {
+      "segment": 47,
+      "sample": 481280,
+      "correlation": 0.9997004497660579
+    },
+    {
+      "segment": 48,
+      "sample": 491520,
+      "correlation": 0.9925286367760634
+    },
+    {
+      "segment": 49,
+      "sample": 501760,
+      "correlation": 0.9997559705319002
+    },
+    {
+      "segment": 50,
+      "sample": 512000,
+      "correlation": 0.9997963580024352
+    },
+    {
+      "segment": 51,
+      "sample": 522240,
+      "correlation": 0.995374551938773
+    },
+    {
+      "segment": 52,
+      "sample": 532480,
+      "correlation": 0.9996041565420934
+    },
+    {
+      "segment": 53,
+      "sample": 542720,
+      "correlation": 0.9998374071809818
+    },
+    {
+      "segment": 54,
+      "sample": 552960,
+      "correlation": 0.9983825172353177
+    },
+    {
+      "segment": 55,
+      "sample": 563200,
+      "correlation": 0.9991955968243611
+    },
+    {
+      "segment": 56,
+      "sample": 573440,
+      "correlation": 0.9998462423798812
+    },
+    {
+      "segment": 57,
+      "sample": 583680,
+      "correlation": 0.9993217676090819
+    },
+    {
+      "segment": 58,
+      "sample": 593920,
+      "correlation": 0.9980158944231818
+    },
+    {
+      "segment": 59,
+      "sample": 604160,
+      "correlation": 0.9998297409616622
+    },
+    {
+      "segment": 60,
+      "sample": 614400,
+      "correlation": 0.9996463540097398
+    },
+    {
+      "segment": 61,
+      "sample": 624640,
+      "correlation": 0.9939914717049452
+    },
+    {
+      "segment": 62,
+      "sample": 634880,
+      "correlation": 0.999781861481211
+    },
+    {
+      "segment": 63,
+      "sample": 645120,
+      "correlation": 0.9997744405951683
+    },
+    {
+      "segment": 64,
+      "sample": 655360,
+      "correlation": 0.9937247761195417
+    },
+    {
+      "segment": 65,
+      "sample": 665600,
+      "correlation": 0.9996691032134551
+    },
+    {
+      "segment": 66,
+      "sample": 675840,
+      "correlation": 0.9998266676963139
+    },
+    {
+      "segment": 67,
+      "sample": 686080,
+      "correlation": 0.9977003606621424
+    },
+    {
+      "segment": 68,
+      "sample": 696320,
+      "correlation": 0.9993941159390791
+    },
+    {
+      "segment": 69,
+      "sample": 706560,
+      "correlation": 0.9998461660183968
+    },
+    {
+      "segment": 70,
+      "sample": 716800,
+      "correlation": 0.9991162378017765
+    },
+    {
+      "segment": 71,
+      "sample": 727040,
+      "correlation": 0.9985945293159009
+    },
+    {
+      "segment": 72,
+      "sample": 737280,
+      "correlation": 0.9998379856637928
+    },
+    {
+      "segment": 73,
+      "sample": 747520,
+      "correlation": 0.9995679421763618
+    },
+    {
+      "segment": 74,
+      "sample": 757760,
+      "correlation": 0.9959199029687982
+    },
+    {
+      "segment": 75,
+      "sample": 768000,
+      "correlation": 0.999805219648301
+    },
+    {
+      "segment": 76,
+      "sample": 778240,
+      "correlation": 0.9997393568604431
+    },
+    {
+      "segment": 77,
+      "sample": 788480,
+      "correlation": 0.9928513329886104
+    },
+    {
+      "segment": 78,
+      "sample": 798720,
+      "correlation": 0.9997251093646199
+    },
+    {
+      "segment": 79,
+      "sample": 808960,
+      "correlation": 0.9998120956207197
+    },
+    {
+      "segment": 80,
+      "sample": 819200,
+      "correlation": 0.9965374455605382
+    },
+    {
+      "segment": 81,
+      "sample": 829440,
+      "correlation": 0.9995191625958926
+    },
+    {
+      "segment": 82,
+      "sample": 839680,
+      "correlation": 0.9998415084819401
+    },
+    {
+      "segment": 83,
+      "sample": 849920,
+      "correlation": 0.9987775386882515
+    },
+    {
+      "segment": 84,
+      "sample": 860160,
+      "correlation": 0.9989829840603217
+    },
+    {
+      "segment": 85,
+      "sample": 870400,
+      "correlation": 0.9998444656200102
+    }
+  ],
+  "elapsed_seconds": 4.27
+}

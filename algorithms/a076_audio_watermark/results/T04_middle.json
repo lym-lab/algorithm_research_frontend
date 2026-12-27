@@ -1,0 +1,218 @@
+{
+  "matched_segments": 42,
+  "extracted_bits": 1344,
+  "matches": [
+    {
+      "segment": 44,
+      "sample": 9560,
+      "correlation": 0.9994699727070344
+    },
+    {
+      "segment": 45,
+      "sample": 19800,
+      "correlation": 0.9970812863961527
+    },
+    {
+      "segment": 46,
+      "sample": 30040,
+      "correlation": 0.99981923477327
+    },
+    {
+      "segment": 47,
+      "sample": 40280,
+      "correlation": 0.9997004497660578
+    },
+    {
+      "segment": 48,
+      "sample": 50520,
+      "correlation": 0.9925286367760637
+    },
+    {
+      "segment": 49,
+      "sample": 60760,
+      "correlation": 0.9997559705319
+    },
+    {
+      "segment": 50,
+      "sample": 71000,
+      "correlation": 0.9997963580024347
+    },
+    {
+      "segment": 51,
+      "sample": 81240,
+      "correlation": 0.9953745519387724
+    },
+    {
+      "segment": 52,
+      "sample": 91480,
+      "correlation": 0.9996041565420938
+    },
+    {
+      "segment": 53,
+      "sample": 101720,
+      "correlation": 0.9998374071809816
+    },
+    {
+      "segment": 54,
+      "sample": 111960,
+      "correlation": 0.9983825172353179
+    },
+    {
+      "segment": 55,
+      "sample": 122200,
+      "correlation": 0.9991955968243613
+    },
+    {
+      "segment": 56,
+      "sample": 132440,
+      "correlation": 0.9998462423798812
+    },
+    {
+      "segment": 57,
+      "sample": 142680,
+      "correlation": 0.9993217676090818
+    },
+    {
+      "segment": 58,
+      "sample": 152920,
+      "correlation": 0.9980158944231818
+    },
+    {
+      "segment": 59,
+      "sample": 163160,
+      "correlation": 0.9998297409616622
+    },
+    {
+      "segment": 60,
+      "sample": 173400,
+      "correlation": 0.99964635400974
+    },
+    {
+      "segment": 61,
+      "sample": 183640,
+      "correlation": 0.9939914717049456
+    },
+    {
+      "segment": 62,
+      "sample": 193880,
+      "correlation": 0.999781861481211
+    },
+    {
+      "segment": 63,
+      "sample": 204120,
+      "correlation": 0.9997744405951681
+    },
+    {
+      "segment": 64,
+      "sample": 214360,
+      "correlation": 0.9937247761195409
+    },
+    {
+      "segment": 65,
+      "sample": 224600,
+      "correlation": 0.9996691032134551
+    },
+    {
+      "segment": 66,
+      "sample": 234840,
+      "correlation": 0.9998266676963138
+    },
+    {
+      "segment": 67,
+      "sample": 245080,
+      "correlation": 0.9977003606621424
+    },
+    {
+      "segment": 68,
+      "sample": 255320,
+      "correlation": 0.9993941159390791
+    },
+    {
+      "segment": 69,
+      "sample": 265560,
+      "correlation": 0.9998461660183968
+    },
+    {
+      "segment": 70,
+      "sample": 275800,
+      "correlation": 0.9991162378017765
+    },
+    {
+      "segment": 71,
+      "sample": 286040,
+      "correlation": 0.9985945293159003
+    },
+    {
+      "segment": 72,
+      "sample": 296280,
+      "correlation": 0.9998379856637929
+    },
+    {
+      "segment": 73,
+      "sample": 306520,
+      "correlation": 0.9995679421763618
+    },
+    {
+      "segment": 74,
+      "sample": 316760,
+      "correlation": 0.9959199029687984
+    },
+    {
+      "segment": 75,
+      "sample": 327000,
+      "correlation": 0.9998052196483007
+    },
+    {
+      "segment": 76,
+      "sample": 337240,
+      "correlation": 0.9997393568604432
+    },
+    {
+      "segment": 77,
+      "sample": 347480,
+      "correlation": 0.9928513329886111
+    },
+    {
+      "segment": 78,
+      "sample": 357720,
+      "correlation": 0.9997251093646198
+    },
+    {
+      "segment": 79,
+      "sample": 367960,
+      "correlation": 0.9998120956207195
+    },
+    {
+      "segment": 80,
+      "sample": 378200,
+      "correlation": 0.9965374455605385
+    },
+    {
+      "segment": 81,
+      "sample": 388440,
+      "correlation": 0.9995191625958926
+    },
+    {
+      "segment": 82,
+      "sample": 398680,
+      "correlation": 0.9998415084819399
+    },
+    {
+      "segment": 83,
+      "sample": 408920,
+      "correlation": 0.9987775386882511
+    },
+    {
+      "segment": 84,
+      "sample": 419160,
+      "correlation": 0.9989829840603215
+    },
+    {
+      "segment": 85,
+      "sample": 429400,
+      "correlation": 0.9998444656200101
+    }
+  ],
+  "errors": 0,
+  "ber": 0.0
+}

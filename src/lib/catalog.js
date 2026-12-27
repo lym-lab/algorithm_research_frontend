@@ -1,4 +1,5 @@
 import { validateManifest } from './contract.js';
+import { withRuntimeEndpoint } from './runtimeConfig.js';
 
 export const assetUrl = path => new URL(path, new URL(import.meta.env.BASE_URL, location.href)).href;
 const storageKey = 'algorithm_frontend_methods_v1';
@@ -27,7 +28,9 @@ export async function loadCatalog(signal) {
   const settled = await Promise.allSettled(filenames.map(async filename => {
     const result = await fetch(assetUrl(`methods/${filename}`), { signal });
     if (!result.ok) throw new Error(`${filename} 加载失败。`);
-    return validateManifest(await result.json());
+    const endpoint = import.meta.env.VITE_A076_API_URL ||
+      (import.meta.env.MODE === 'a076-local' ? 'http://127.0.0.1:8000/process' : '');
+    return validateManifest(withRuntimeEndpoint(await result.json(), endpoint));
   }));
   const methods = settled.filter(item => item.status === 'fulfilled').map(item => item.value);
   const warnings = settled.filter(item => item.status === 'rejected').map(item => item.reason.message);

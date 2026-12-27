@@ -1,0 +1,66 @@
+{
+  "adapter": "scripts/adapter_local.py",
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe",
+  "codec_timeout_seconds": 300,
+  "location_tolerance_samples": 0,
+  "diagnostic_offsets_samples": [
+    0
+  ],
+  "conditions": [
+    "baseline",
+    "aac_64"
+  ],
+  "samples": [
+    {
+      "id": "wechat_public_demo",
+      "reference": "platform_tests/wechat_public_demo_20261220/original.wav",
+      "marked": "platform_tests/wechat_public_demo_20261220/marked_reference.wav",
+      "key": "platform_tests/wechat_public_demo_20261220/crop_key.txt",
+      "watermark_bits": "platform_tests/wechat_public_demo_20261220/expected_watermark.txt",
+      "platform_wav": "platform_tests/wechat_public_demo_20261220/sample_from_wechat.wav"
+    }
+  ],
+  "crops": [
+    {
+      "id": "T01",
+      "start_sample": 0,
+      "end_sample": 1323000
+    },
+    {
+      "id": "T02",
+      "start_sample": 441000,
+      "end_sample": 1323000
+    },
+    {
+      "id": "T03",
+      "start_sample": 0,
+      "end_sample": 882000
+    },
+    {
+      "id": "T04",
+      "start_sample": 441000,
+      "end_sample": 882000
+    },
+    {
+      "id": "T05",
+      "start_sample": 0,
+      "end_sample": 441000
+    },
+    {
+      "id": "T06",
+      "start_sample": 882000,
+      "end_sample": 1323000
+    }
+  ],
+  "output": "platform_tests/wechat_public_demo_20261220/same_sample_controls",
+  "retain_intermediate_wavs": true,
+  "retain_crop_conditions": [
+    "baseline",
+    "mp3_128"
+  ],
+  "retain_crop_ids": [
+    "T04"
+  ],
+  "minimum_free_bytes": 33554432
+}

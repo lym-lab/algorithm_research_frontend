@@ -1,0 +1,31 @@
+--- upstream/crop_extract.py
++++ diagnostic/crop_extract.py
+@@ -30,7 +30,9 @@
+     return sequence
+ 
+ 
+-def recover(original, attacked, key):
++def recover(original, attacked, key, diagnostics=None):
++    if diagnostics is not None:
++        diagnostics.update(correlation_candidates=[], matches=[], direct_bits=0)
+     length = segment_length(original)
+     if len(attacked) < length:
+         raise ValueError("剩余音频短于一个完整嵌入段，无法恢复")
+@@ -54,6 +56,8 @@
+         denominator = np.sqrt(np.maximum(energy, 0) * np.sum(centered ** 2))
+         scores = np.divide(correlation, denominator, out=np.zeros(count), where=denominator > 1e-12)
+         position = int(np.argmax(scores))
++        if diagnostics is not None:
++            diagnostics['correlation_candidates'].append({'segment': index, 'sample': position, 'correlation': float(scores[position])})
+         if scores[position] < 0.98:
+             continue
+         coefficients, _ = transform(clean, basis)
+@@ -68,6 +72,8 @@
+         extracted[span] = delta >= 0.5
+         known[span] = True
+         matches.append({"segment": index, "sample": position, "correlation": float(scores[position])})
++    if diagnostics is not None:
++        diagnostics.update(matches=matches, direct_bits=int(known.sum()))
+     if not matches:
+         raise ValueError("没有找到达到阈值的完整音频段")
+     # Each intact 32-bit segment supplies a 13-bit LFSR seed. Select the candidate

@@ -1,0 +1,20 @@
+--- original_residual_0.1
++++ configurable_residual_threshold
+@@ -30,7 +30,7 @@
+     return sequence
+ 
+ 
+-def recover(original, attacked, key, diagnostics=None):
++def recover(original, attacked, key, diagnostics=None, residual_tolerance=0.1):
+     if diagnostics is not None:
+         diagnostics.update(correlation_candidates=[], matches=[], direct_bits=0)
+     length = segment_length(original)
+@@ -66,7 +66,7 @@
+             np.linalg.svd(marked_coefficients, compute_uv=False)
+             - np.linalg.svd(coefficients, compute_uv=False)
+         ) / STRENGTH - 2 * np.arange(BITS_PER_SEGMENT - 1, -1, -1)
+-        if np.max(np.minimum(np.abs(delta), np.abs(delta - 1))) > 0.1:
++        if np.max(np.minimum(np.abs(delta), np.abs(delta - 1))) > residual_tolerance:
+             continue
+         span = slice(index * BITS_PER_SEGMENT, (index + 1) * BITS_PER_SEGMENT)
+         extracted[span] = delta >= 0.5

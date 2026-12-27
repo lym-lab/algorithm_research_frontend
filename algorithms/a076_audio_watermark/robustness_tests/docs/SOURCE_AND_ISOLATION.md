@@ -1,0 +1,9 @@
+# 代码来源和隔离方式
+
+基础项目是VitaminC-123/algorithm_research_frontend的group_a076_submission分支。新增实验的原始测试使用e33b3dfb450422da307dee88549aed3c68bf1a52代码；本次上传以分支当前版本为父提交，仅新增robustness_tests目录。
+
+algorithm_source/watermark.py是既有嵌入及对齐提取实现的独立快照；upstream_crop_extract.py保留原裁剪恢复实现。crop_extract.py仅添加候选和匹配诊断，见diagnostics.patch。crop_extract_tolerance.py增加可选残差容差参数，见tolerance.patch；adapter_tolerance.py明确使用0.3，原方法adapter_local.py仍使用0.1。
+
+这些副本仅由本目录实验脚本导入。没有修改上一级算法、HTTP服务、systemd、Docker或课程前端。实验文件没有被注册为线上处理入口。
+
+运行时数据和本机绝对路径不提交。复跑应使用portable配置生成本机配置，不直接依赖原执行机器路径。代码与实验整理使用AI辅助，汇报应如实说明部分复现、失败条件及数据范围。
