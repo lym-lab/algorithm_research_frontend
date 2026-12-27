@@ -1,0 +1,242 @@
+{
+  "DU-nt-nt-42-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      743,
+      739
+    ],
+    "selected_index": 1,
+    "candidate_ids": [
+      "8536",
+      "1495"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-nt-42-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      743,
+      739,
+      643,
+      671
+    ],
+    "selected_index": 1,
+    "candidate_ids": [
+      "8536",
+      "1495",
+      "3196",
+      "1614"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-nt-73-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      675,
+      780
+    ],
+    "selected_index": 0,
+    "candidate_ids": [
+      "1569",
+      "6735"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-nt-73-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      675,
+      780,
+      755,
+      693
+    ],
+    "selected_index": 3,
+    "candidate_ids": [
+      "1569",
+      "6735",
+      "7823",
+      "4964"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-nt-42-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      773,
+      744
+    ],
+    "selected_index": 1,
+    "candidate_ids": [
+      "8536",
+      "1495"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-nt-42-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      773,
+      744,
+      718,
+      730
+    ],
+    "selected_index": 2,
+    "candidate_ids": [
+      "8536",
+      "1495",
+      "3196",
+      "1614"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-nt-73-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      714,
+      713
+    ],
+    "selected_index": 0,
+    "candidate_ids": [
+      "1569",
+      "6735"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-nt-73-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      714,
+      713,
+      730,
+      728
+    ],
+    "selected_index": 0,
+    "candidate_ids": [
+      "1569",
+      "6735",
+      "7823",
+      "4964"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-ecapa-42-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      743,
+      739
+    ],
+    "selected_index": 1,
+    "candidate_ids": [
+      "8536",
+      "1495"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-ecapa-42-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      743,
+      739,
+      643,
+      671
+    ],
+    "selected_index": 1,
+    "candidate_ids": [
+      "8536",
+      "1495",
+      "3196",
+      "1614"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-ecapa-73-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      675,
+      780
+    ],
+    "selected_index": 0,
+    "candidate_ids": [
+      "1569",
+      "6735"
+    ],
+    "frame_ms": 20
+  },
+  "DU-nt-ecapa-73-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      675,
+      780,
+      755,
+      693
+    ],
+    "selected_index": 3,
+    "candidate_ids": [
+      "1569",
+      "6735",
+      "7823",
+      "4964"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-ecapa-42-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      773,
+      744
+    ],
+    "selected_index": 1,
+    "candidate_ids": [
+      "8536",
+      "1495"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-ecapa-42-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      773,
+      744,
+      718,
+      730
+    ],
+    "selected_index": 2,
+    "candidate_ids": [
+      "8536",
+      "1495",
+      "3196",
+      "1614"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-ecapa-73-k2.wav": {
+    "reference_frames": 720,
+    "frames": [
+      714,
+      713
+    ],
+    "selected_index": 0,
+    "candidate_ids": [
+      "1569",
+      "6735"
+    ],
+    "frame_ms": 20
+  },
+  "DU-ecapa-ecapa-73-k4.wav": {
+    "reference_frames": 720,
+    "frames": [
+      714,
+      713,
+      730,
+      728
+    ],
+    "selected_index": 0,
+    "candidate_ids": [
+      "1569",
+      "6735",
+      "7823",
+      "4964"
+    ],
+    "frame_ms": 20
+  }
+}

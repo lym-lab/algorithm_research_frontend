@@ -80,6 +80,11 @@ export function validateParameters(method, values) {
     else if (parameter.type === 'boolean' && typeof value !== 'boolean') errors[parameter.name] = '此参数必须为布尔值。';
     else if (['text', 'textarea'].includes(parameter.type) && (typeof value !== 'string' || value.length > (parameter.max_length ?? 2000) || parameter.required && !value.trim())) errors[parameter.name] = '文字为空或超过长度限制。';
   }
+  if (method.id === 'n019' && !errors.candidates) {
+    const count = Number(values.candidates);
+    if (![1, 2, 4].includes(count)) errors.candidates = '候选人数只能是 1、2 或 4。';
+    else if (count > 1 && !/^DU-(nt|ecapa)-/.test(values.scenario)) errors.candidates = '该场景只支持一名候选人。';
+  }
   return errors;
 }
 

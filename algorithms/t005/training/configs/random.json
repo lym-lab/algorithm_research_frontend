@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "mask": "random",
+  "seed": 10,
+  "batch": 8,
+  "steps": 10000,
+  "channel_order": "rgb",
+  "resize": "area",
+  "audio_sampling": "aligned",
+  "index_sha256": "dc609876993516cb20025eb659a452bbc1502cc61ab3d77265c17d6c785b5bd9",
+  "reduction": "mean",
+  "mapping": "paper",
+  "weights": {
+    "watermark": 10.0,
+    "audio": 10.0,
+    "visual": 0.1,
+    "contrastive": 1.0
+  },
+  "blocks": 6,
+  "lr": 0.0001,
+  "adam_betas": [
+    0.9,
+    0.5
+  ],
+  "frame_pixel_size": 256,
+  "segment_samples": 640,
+  "sample_rate": 16000,
+  "fps": 25,
+  "feature_samples": 160,
+  "gradient_clip_generator": 10.0,
+  "probe": false,
+  "random_style": "geometric"
+}

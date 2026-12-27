@@ -1,0 +1,42 @@
+{
+  "input": "91be67705df752d175a7d07f2da13f75090e98a08f70b9f5bd2beb453a8e5d89",
+  "model": {
+    "hubert_pytorch_model_bin": "062249fffb353eab67547a2fbc129f7c31a2f459faf641b19e8fb007cc5c48ad",
+    "codebook": "a5cc08f707301a1c05da4ab4b00cd280dec66533796a976c3ac4743287eaf446",
+    "vocoder": "f758e0508a4900e8be8ca85120a29a9764027e83c125abc30fad27611fbd6f95",
+    "target_bank": "28ffbaec9516cd8f5abbc752b40315b9fe958f7d37dc6b6f4a58bcd28c2540a7",
+    "nt_duration.pt": "5fb1383660f738051f77b5dd6b4dd2fd52444be96803912d25ec8f5247c53be7",
+    "ecapa_duration.pt": "562f8d292b22b39e05a94cf2d2c21b170e3f3834e0d355d2dca33d934a15f87e",
+    "ecapa_target_bank.npz": "74172a3a9a7d9020959954785a58f363f917a092322e458517951f9cfce0e389",
+    "ecapa_vocoder.pt": "f4d720097e20448bdd597a2c98f2afcb5cc2f9f653aa7442bd53a39555ca9730",
+    "nt_vocoder.pt": "f758e0508a4900e8be8ca85120a29a9764027e83c125abc30fad27611fbd6f95",
+    "pred_duration.pt": "8d5153c920058204fe13ebb75b0744703bc0523e70f3a83fbd8b194245a3ba1c",
+    "nt_target_bank.npz": "28ffbaec9516cd8f5abbc752b40315b9fe958f7d37dc6b6f4a58bcd28c2540a7"
+  },
+  "outputs": [
+    {
+      "scenario": "DU-orig-nt",
+      "seed": 42,
+      "sha256": "b0eb3206c9dda2e2a7348b7cebfe165fa28b72eac2786f2a829b776d3a33b4ae",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.82,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-orig-nt",
+      "seed": 73,
+      "sha256": "47b3a35a70c594850c2b29677d86f3d3ecc0e4c3e513182b996cf9742e90c383",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.82,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    }
+  ]
+}

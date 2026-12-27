@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "t005_recover",
+  "title": "语音恢复与音轨篡改定位",
+  "category": "内容水印",
+  "team": "李昊芃、何宇轩",
+  "version": "1.0.0",
+  "english": "CMW · Recover",
+  "runtime": "华为云 CPU · 0.4–12 秒 MP4",
+  "summary": "从带水印的画面重建语音，对照当前音轨定位替换片段。",
+  "description": "Kim 等，Interspeech 2025，Cross-Modal Watermarking for Authentic Audio Recovery and Tamper Localization in Synthesized Audiovisual Forgeries。仅处理有权使用的带声音 MP4，最长边 4096 像素。普通视频无法恢复。公网使用 HTTP，仅处理获授权的非敏感视频。单任务串行，取消等待后计算可能继续。临时文件在处理结束时清理，内存保留最近四次结果，链接 30 分钟有效。",
+  "inputs": [
+    {
+      "name": "input_file",
+      "kind": "video",
+      "label": "已嵌入 CMW 的 MP4",
+      "accept": [
+        "video/mp4"
+      ],
+      "max_mb": 24,
+      "required": true
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "五秒合成语音 · 局部替换",
+      "description": "1.50–3.00 秒的音轨已替换。比较视频中听到的句子与从画面恢复的原声。",
+      "input": {
+        "kind": "video",
+        "src": "samples/t005_recover/changed.mp4",
+        "label": "已替换音轨"
+      },
+      "output": {
+        "kind": "audio",
+        "src": "samples/t005_recover/recovered.wav",
+        "label": "从画面恢复的原声"
+      },
+      "parameters": {}
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://139.9.39.125/cmw/api/process"
+  }
+}

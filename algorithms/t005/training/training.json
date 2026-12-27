@@ -1,0 +1,129 @@
+{
+  "facial": {
+    "step": 10000,
+    "sha256": "fb6e35a66221ad9fb101750d6be310735cfb89faa96c55d57619c40996c3838a",
+    "config": {
+      "version": 2,
+      "mask": "facial",
+      "seed": 10,
+      "batch": 8,
+      "steps": 10000,
+      "channel_order": "rgb",
+      "resize": "area",
+      "audio_sampling": "aligned",
+      "index_sha256": "dc609876993516cb20025eb659a452bbc1502cc61ab3d77265c17d6c785b5bd9",
+      "reduction": "mean",
+      "mapping": "paper",
+      "weights": {
+        "watermark": 10.0,
+        "audio": 10.0,
+        "visual": 0.1,
+        "contrastive": 1.0
+      },
+      "blocks": 6,
+      "lr": 0.0001,
+      "adam_betas": [
+        0.9,
+        0.5
+      ],
+      "frame_pixel_size": 256,
+      "segment_samples": 640,
+      "sample_rate": 16000,
+      "fps": 25,
+      "feature_samples": 160,
+      "gradient_clip_generator": 10.0,
+      "probe": false,
+      "face_detector": "author",
+      "padding_px": 10,
+      "detector_packages": {
+        "face-recognition": "1.3.0",
+        "dlib": "19.24.6"
+      }
+    },
+    "coverage": 0.28978748321533204,
+    "zero_frames": 25,
+    "logged_frames": 800,
+    "sample_sha256": "f4ef99b69cfe8911b7f45fb386ec925628d71bc9841b12a2b06d1445de55aa9f"
+  },
+  "random": {
+    "step": 10000,
+    "sha256": "9bd61befb73bd5f352ed80d62ac4d4dfe3a32dfd33ab79adadf4f651fc326131",
+    "config": {
+      "version": 2,
+      "mask": "random",
+      "seed": 10,
+      "batch": 8,
+      "steps": 10000,
+      "channel_order": "rgb",
+      "resize": "area",
+      "audio_sampling": "aligned",
+      "index_sha256": "dc609876993516cb20025eb659a452bbc1502cc61ab3d77265c17d6c785b5bd9",
+      "reduction": "mean",
+      "mapping": "paper",
+      "weights": {
+        "watermark": 10.0,
+        "audio": 10.0,
+        "visual": 0.1,
+        "contrastive": 1.0
+      },
+      "blocks": 6,
+      "lr": 0.0001,
+      "adam_betas": [
+        0.9,
+        0.5
+      ],
+      "frame_pixel_size": 256,
+      "segment_samples": 640,
+      "sample_rate": 16000,
+      "fps": 25,
+      "feature_samples": 160,
+      "gradient_clip_generator": 10.0,
+      "probe": false,
+      "random_style": "geometric"
+    },
+    "coverage": 0.15496772766113281,
+    "zero_frames": 0,
+    "logged_frames": 800,
+    "sample_sha256": "f4ef99b69cfe8911b7f45fb386ec925628d71bc9841b12a2b06d1445de55aa9f"
+  },
+  "none": {
+    "step": 10000,
+    "sha256": "9fc2a003686c18d68e9ce9423419144a33622c46d1af6c9a91aa9744c0e1736b",
+    "config": {
+      "version": 2,
+      "mask": "none",
+      "seed": 10,
+      "batch": 8,
+      "steps": 10000,
+      "channel_order": "rgb",
+      "resize": "area",
+      "audio_sampling": "aligned",
+      "index_sha256": "dc609876993516cb20025eb659a452bbc1502cc61ab3d77265c17d6c785b5bd9",
+      "reduction": "mean",
+      "mapping": "paper",
+      "weights": {
+        "watermark": 10.0,
+        "audio": 10.0,
+        "visual": 0.1,
+        "contrastive": 1.0
+      },
+      "blocks": 6,
+      "lr": 0.0001,
+      "adam_betas": [
+        0.9,
+        0.5
+      ],
+      "frame_pixel_size": 256,
+      "segment_samples": 640,
+      "sample_rate": 16000,
+      "fps": 25,
+      "feature_samples": 160,
+      "gradient_clip_generator": 10.0,
+      "probe": false
+    },
+    "coverage": 0.0,
+    "zero_frames": 800,
+    "logged_frames": 800,
+    "sample_sha256": "f4ef99b69cfe8911b7f45fb386ec925628d71bc9841b12a2b06d1445de55aa9f"
+  }
+}

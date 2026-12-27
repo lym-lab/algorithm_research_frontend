@@ -26,8 +26,12 @@ export async function loadCatalog(signal) {
   const filenames = await response.json();
   const settled = await Promise.allSettled(filenames.map(async filename => {
     const result = await fetch(assetUrl(`methods/${filename}`), { signal });
-    if (!result.ok) throw new Error(`${filename} 加载失败。`);
-    return validateManifest(await result.json());
+    if (!result.ok) throw new Error(`${filename === 'n019.json' ? 'DU-orig-nt' : filename} 加载失败。`);
+    const method = validateManifest(await result.json());
+    if (['localhost','127.0.0.1'].includes(location.hostname) && method.id.startsWith('t005_')) {
+      method.adapter.endpoint = 'http://127.0.0.1:8765/api/process';
+    }
+    return method;
   }));
   const methods = settled.filter(item => item.status === 'fulfilled').map(item => item.value);
   const warnings = settled.filter(item => item.status === 'rejected').map(item => item.reason.message);

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "id": "t005_embed",
+  "title": "跨模态水印嵌入",
+  "category": "内容水印",
+  "team": "李昊芃、何宇轩",
+  "version": "1.0.0",
+  "english": "CMW · Embed",
+  "runtime": "华为云 CPU · 0.4–12 秒 MP4",
+  "summary": "把同步语音写入视频画面。比较嵌入前后的画面，再用恢复功能读取语音。",
+  "description": "Kim 等，Interspeech 2025，Cross-Modal Watermarking for Authentic Audio Recovery and Tamper Localization in Synthesized Audiovisual Forgeries。仅处理有权使用的带声音 MP4，最长边 4096 像素。普通视频无法恢复。公网使用 HTTP，仅处理获授权的非敏感视频。单任务串行，取消等待后计算可能继续。临时文件在处理结束时清理，内存保留最近四次结果，链接 30 分钟有效。",
+  "inputs": [
+    {
+      "name": "input_file",
+      "kind": "video",
+      "label": "带音轨的 MP4",
+      "accept": [
+        "video/mp4"
+      ],
+      "max_mb": 24,
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "codec",
+      "label": "视频编码",
+      "type": "select",
+      "required": true,
+      "default": "web",
+      "options": [
+        {
+          "value": "web",
+          "label": "H.264 · 浏览器播放"
+        },
+        {
+          "value": "rgb",
+          "label": "RGB 无损 · 优先保留水印"
+        }
+      ],
+      "help": "有损压缩可能降低恢复质量。RGB 文件较大，部分浏览器无法预览。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "五秒合成语音 · 水印嵌入",
+      "description": "同一段语音，输出画面以 H.264 编码，原音轨保留。",
+      "input": {
+        "kind": "video",
+        "src": "samples/t005_embed/source.mp4",
+        "label": "原始视频"
+      },
+      "output": {
+        "kind": "video",
+        "src": "samples/t005_embed/protected.mp4",
+        "label": "带水印视频"
+      },
+      "parameters": {
+        "codec": "web"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://139.9.39.125/cmw/api/process"
+  }
+}

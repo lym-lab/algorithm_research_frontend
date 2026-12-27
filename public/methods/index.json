@@ -1,4 +1,7 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "n019.json",
+  "t005_embed.json",
+  "t005_recover.json"
 ]

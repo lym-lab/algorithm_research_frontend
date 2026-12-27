@@ -6,6 +6,11 @@ import { defaultsFor, kindLabels, validateFile, validateParameters, normalizePar
 import { assetUrl, downloadFile, downloadJson } from '../lib/catalog.js';
 import { runAlgorithm } from '../services/algorithms.js';
 
+function VoicePreview({ file }) {
+  const url = useFileUrl(file);
+  return url ? <audio controls preload="metadata" src={url} aria-label="输入录音预览"/> : null;
+}
+
 function FileInput({ input, file, onChange, disabled, error }) {
   const url = useFileUrl(file);
   const Icon = mediaIcons[input.kind];
@@ -51,6 +56,43 @@ export default function Workbench({ method, example }) {
   const started = useRef(0);
   const resultRef = useRef(null);
   const processing = status === 'processing';
+  const voice = method.id === 'n019';
+  const cleartext = voice && method.adapter.endpoint.startsWith('http:');
+  const blocked = cleartext && location.protocol === 'https:' && !['localhost','127.0.0.1'].includes(new URL(method.adapter.endpoint).hostname);
+  const [duration, setDuration] = useState(null);
+  const [custom,setCustom] = useState(false);
+  const [sampleFile, setSampleFile] = useState(null);
+  const sampleSeed = example?.parameters?.seed;
+  const previousSeed = useRef(sampleSeed);
+  useEffect(() => {
+    if (voice && !custom && !result && (!files.input_file || (sampleFile && sampleFile === files.input_file)) && previousSeed.current !== sampleSeed &&
+        !processing && Number(values.seed) === previousSeed.current) {
+      setValues(previous => ({ ...previous, seed: sampleSeed }));
+      setResult(null);
+      setErrors({});
+      setError('');
+      setStatus('uploaded');
+    }
+    previousSeed.current = sampleSeed;
+  }, [voice, sampleSeed, sampleFile, files.input_file, processing, values.seed, custom, result]);
+  useEffect(() => {
+    setDuration(null);
+    if (!voice || !files.input_file || validateFile(method.inputs[0],files.input_file)) return;
+    const audio = new Audio();
+    const url = URL.createObjectURL(files.input_file);
+    audio.onloadedmetadata = () => setDuration(audio.duration);
+    audio.onerror = () => setDuration(NaN);
+    audio.preload = 'metadata';
+    audio.src = url;
+    return () => {
+      audio.onerror = audio.onloadedmetadata = null;
+      audio.removeAttribute('src');
+      URL.revokeObjectURL(url);
+    };
+  }, [voice, files.input_file, method]);
+  const seedError = voice ? validateParameters(method, values).seed : null;
+  const badLength = voice && Number.isFinite(duration) && (duration < 1 || duration > 30);
+
   useEffect(() => () => { controller.current?.abort(); sampleController.current?.abort(); }, []);
   useEffect(() => {
     if (!processing) return;
@@ -58,8 +100,8 @@ export default function Workbench({ method, example }) {
     return () => clearInterval(interval);
   }, [processing]);
   function clearResult() { setResult(null); setErrors({}); setError(''); setStatus('uploaded'); }
-  function chooseFile(name, file) { clearResult(); setFiles(previous => ({ ...previous, [name]: file })); }
-  function reset() { controller.current?.abort(); sampleController.current?.abort(); setFiles({}); setValues(defaultsFor(method)); setResult(null); setErrors({}); setError(''); setStatus('idle'); setElapsed(0); }
+  function chooseFile(name, file) { setSampleFile(null); clearResult(); setFiles(previous => ({ ...previous, [name]: file })); }
+  function reset() { setCustom(false); setSampleFile(null); controller.current?.abort(); sampleController.current?.abort(); setFiles({}); setValues(voice ? {...defaultsFor(method), ...example.parameters} : defaultsFor(method)); setResult(null); setErrors({}); setError(''); setStatus('idle'); setElapsed(0); }
   async function useSample() {
     const active = new AbortController();
     sampleController.current?.abort(); sampleController.current = active;
@@ -86,15 +128,21 @@ export default function Workbench({ method, example }) {
       }
       active.signal.throwIfAborted();
       clearResult();
-      setFiles({ [input.name]: new File([blob], filename, { type: blob.type }) });
+      const sample = new File([blob], filename, { type: blob.type });
+      if (voice) {setSampleFile(sample);setCustom(false);}
+      setFiles({ [input.name]: sample });
       setValues({ ...defaultsFor(method), ...example.parameters });
     } catch (problem) { if (problem.name !== 'AbortError') setError(problem.message); }
     finally { if (sampleController.current === active) setLoadingSample(false); }
   }
   async function run(event) {
     event.preventDefault();
+    if (blocked || processing || loadingSample) return;
+    if (voice && files.input_file && duration === null && !validateFile(method.inputs[0], files.input_file)) return;
     const nextErrors = validateParameters(method, values);
     for (const input of method.inputs) { const message = validateFile(input, files[input.name]); if (message) nextErrors[input.name] = message; }
+    if (voice && files.input_file && !/\.(wav|flac)$/i.test(files.input_file.name)) nextErrors.input_file='请选择 WAV 或 FLAC 文件。';
+    if (badLength) nextErrors.input_file = '请选择 1 至 30 秒的语音。';
     setErrors(nextErrors); setError('');
     if (Object.keys(nextErrors).length) { setError('请检查素材和参数后再开始处理。'); return; }
     controller.current?.abort();
@@ -104,11 +152,73 @@ export default function Workbench({ method, example }) {
       const next = await runAlgorithm(method, files, values, active.signal);
       active.signal.throwIfAborted();
       setElapsed((performance.now() - started.current) / 1000); setResult(next); setStatus('completed');
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      requestAnimationFrame(() => {
+        const panel = resultRef.current;
+        if (!panel || panel.closest('[hidden]')) return;
+        if (voice) panel.querySelector('h3')?.focus({preventScroll:true});
+        panel.scrollIntoView({behavior: 'smooth',block:'start'});
+      });
     } catch (problem) {
       if (active.signal.aborted) { setStatus('uploaded'); setError('已取消等待。外部算法是否停止执行，由其服务端决定。'); }
       else { setStatus('failed'); setError(problem.message || '处理失败，请重试。'); }
     }
+  }
+  if (voice) {
+    const file = files.input_file;
+    const locked = processing || loadingSample;
+    const problem = file && (validateFile(method.inputs[0], file) ||
+      (!/\.(wav|flac)$/i.test(file.name) ? '文件扩展名必须为 WAV 或 FLAC。' : ''));
+    return <section id="workspace" className="n19-work">
+      <h2>选择一段单人录音</h2>
+      <p className="n19-privacy">{blocked?'HTTPS 页面无法调用当前 HTTP 服务，请从本地 HTTP 页面运行。':cleartext?'仅点击「开始匿名化」才会通过明文 HTTP 发送音频，请勿使用私人录音。':'点击「开始匿名化」后音频将发送到服务端。'} 结果保留约 24 小时，取消等待后处理可能继续。</p>
+      <form onSubmit={run} noValidate>
+        <div className="n19-files">
+          <div className="n19-between"><strong>输入音频</strong><button type="button" onClick={useSample} disabled={locked}>{loadingSample?'载入中…':'载入样例 '+(example.parameters.seed===42?'A':'B')}</button></div>
+          <label className="n19-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{
+            e.preventDefault();
+            if(locked)return;
+            if(e.dataTransfer.files.length!==1){setError('一次请选择一个音频文件。');return;}
+            chooseFile('input_file',e.dataTransfer.files[0]);
+          }}>
+            <input type="file" disabled={locked} accept=".wav,.flac" aria-label="选择 WAV 或 FLAC 文件" onChange={e=>{
+              if(e.target.files[0])chooseFile('input_file',e.target.files[0]);e.target.value='';
+            }}/>
+            <Upload size={21}/><strong>{file?file.name:'拖入录音或点击选择文件'}</strong>
+            <span>{file?'重新选择 · '+(file.size/1048576).toFixed(2)+' MiB':'WAV / FLAC　1–30 秒　最多 20 MiB'}</span>
+          </label>
+          {file && <><div className="n19-between"><span>{problem ? file.type : Number.isFinite(duration)?duration.toFixed(2)+' 秒':duration===null?'读取时长中…':'浏览器无法预览，请检查格式'}</span><button type="button" disabled={locked} onClick={()=>chooseFile('input_file',null)}>移除</button></div>
+            {!problem && <VoicePreview file={file}/>}</>}
+          {(problem || badLength || errors.input_file) && <p role="alert">{problem || (badLength?'录音时长应在 1 至 30 秒之间。':errors.input_file)}</p>}
+        </div>
+        <div className="n19-options">
+          <strong>声音预设</strong>
+          <div className="n19-seeds">
+            {method.examples.map((e,i)=><button type="button" key={i} disabled={locked}
+              aria-pressed={!custom && String(values.seed)===String(e.parameters.seed)}
+              onClick={()=>{
+                setCustom(false);
+                if(String(values.seed)===String(e.parameters.seed))return;
+                clearResult();setValues(e.parameters);
+              }}>声音 {i?'B':'A'}</button>)}
+            <button type="button" disabled={locked} aria-pressed={custom} onClick={()=>setCustom(true)}>自定义</button>
+          </div>
+          {custom && <label className="seed-field">随机种子
+            <input type="number" id="parameter_seed" aria-invalid={!!seedError} disabled={locked} min="0" max="2147483647" step="1" value={values.seed} onChange={e=>{clearResult();setValues({seed:e.target.value});}}/>
+          </label>}
+          {seedError && <p role="alert">{seedError}</p>}
+          <p>{custom?'可输入 0–2147483647 的整数。':'当前种子为 '+values.seed+'。'}相同文件与种子会选中同一个声音，换一段录音后可能不同。</p>
+          <div className="n19-actions"><button type="button" disabled={locked} onClick={reset}>重置</button>
+          {processing?<button type="button" key="stop" onClick={()=>controller.current?.abort()}>取消等待 · {elapsed.toFixed(1)} 秒</button>:
+          <button type="submit" key="run" disabled={blocked||locked||badLength||!!seedError||!!problem||!!(file && duration===null)}>开始匿名化 <ArrowUpRight size={16}/></button>}</div>
+        </div>
+      </form>
+
+      {error && <p role="alert">{error}</p>}
+      <div className="v-announcement" role="status">{result?'匿名化完成，可以试听和下载结果。':processing?'正在处理录音。':''}</div>
+      {result && <div ref={resultRef} className="n19-result"><h3 tabIndex={-1}>处理结果 · 种子 {values.seed}</h3>
+        <div>{result.artifacts.map((artifact,i)=><Artifact key={i} artifact={artifact}/>)}</div>
+        <button onClick={()=>downloadJson({method_id:method.id,parameters:normalizeParameters(method,values),result},'du-orig-nt-result.json')}>下载运行记录</button></div>}
+    </section>;
   }
   return <section className="workbench section_space" id="workspace">
     <div className="section_heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>上传素材，运行你的方法</h2><p>选择文件，再填写此方法需要的参数。</p></div><span className="pill"><ShieldCheck size={15} />{method.adapter.type === 'browser' ? '素材在浏览器本地处理' : '调用该组提供的算法服务'}</span></div>
