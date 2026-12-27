@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a083_lpc_anonymization",
+  "title": "LPC 语音说话人匿名化",
+  "english": "LPC Speaker Anonymization",
+  "category": "主动防御",
+  "summary": "修改语音的 LPC 极点与残差以隐藏说话人身份，同时尽量保留语言内容。",
+  "description": "复现论文《Enhancing Speech Privacy with LPC Modifications》(Pohlhausen et al., SPSC 2024)。纯信号处理、无需训练、CPU 可运行。隐私与效用存在固有权衡：匿名化越强，身份相似度越低但语音越难懂。不保证在 semi-informed 攻击下不可逆。",
+  "team": "第a083组",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CPU",
+  "inputs": [
+    { "name": "input_file", "label": "原始语音", "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp4", "audio/x-m4a"],
+      "required": true, "max_mb": 20 }
+  ],
+  "parameters": [
+    { "name": "method", "label": "匿名化方法", "type": "select", "default": "mcadams", "required": true,
+      "help": "选择四类 LPC 修改方法之一。",
+      "options": [
+        { "value": "mcadams", "label": "麦卡丹（极点角度 θ^m）" },
+        { "value": "quantize", "label": "极点量化" },
+        { "value": "residual", "label": "残差修改" },
+        { "value": "pole_noise", "label": "极点扰动" } ] },
+    { "name": "mc_coeff", "label": "麦卡丹系数 m", "type": "number", "default": 0.8, "min": 0.3, "max": 0.9, "step": 0.01,
+      "help": "仅 mcadams 使用。越小匿名化越强、可懂度越低。" },
+    { "name": "a_bits", "label": "角度量化比特", "type": "integer", "default": 3, "min": 2, "max": 4,
+      "help": "仅 quantize 使用。" },
+    { "name": "r_bits", "label": "半径量化比特", "type": "integer", "default": 2, "min": 2, "max": 4,
+      "help": "仅 quantize 使用。" },
+    { "name": "residual_mode", "label": "残差模式", "type": "select", "default": "noise", "help": "仅 residual 使用。",
+      "options": [ { "value": "noise", "label": "加噪" }, { "value": "pulse", "label": "150Hz 脉冲" } ] },
+    { "name": "snr_db", "label": "加噪信噪比 (dB)", "type": "number", "default": 0, "min": -20, "max": 30, "step": 1,
+      "help": "仅 residual_mode=noise 使用。" },
+    { "name": "pulse_freq", "label": "脉冲频率 (Hz)", "type": "integer", "default": 150, "min": 50, "max": 400,
+      "help": "仅 residual_mode=pulse 使用。" },
+    { "name": "seed", "label": "随机种子", "type": "integer", "default": 42, "min": 0, "max": 2147483647,
+      "help": "保证结果可复现。" }
+  ],
+  "examples": [ {
+    "title": "麦卡丹 m=0.8 弱匿名化",
+    "description": "对比原始与匿名化语音：身份相似度约 0.47，语言内容基本保留（WER 0.722）。",
+    "input":  { "src": "samples/group_a083_lpc_anonymization/sample.wav",        "kind": "audio", "label": "原始语音（TTS）" },
+    "output": { "src": "samples/group_a083_lpc_anonymization/sample_mcadams.wav", "kind": "audio", "label": "匿名化语音" },
+    "parameters": { "method": "mcadams", "mc_coeff": 0.8, "seed": 42 } } ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/process" }
+}
