@@ -11,7 +11,7 @@
   "runtime": "算法服务 · CPU",
   "inputs": [
     { "name": "input_file", "label": "原始语音", "kind": "audio",
-      "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp4", "audio/x-m4a"],
+      "accept": ["audio/wav", "audio/x-wav", "audio/flac", "audio/ogg"],
       "required": true, "max_mb": 20 }
   ],
   "parameters": [
