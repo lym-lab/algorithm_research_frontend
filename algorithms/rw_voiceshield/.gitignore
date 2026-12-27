@@ -1,0 +1,17 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Outputs & logs
+outputs/
+server.log
+*.log
+
+# Model weights (downloaded from Baidu Netdisk into ./weights/)
+weights/*.pt
+weights/*.pth
+weights/*.ckpt
+weights/ecapa_source/
+!weights/README.md

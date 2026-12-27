@@ -1,0 +1,18 @@
+{
+  "model_id": "eot_pcs_w",
+  "channel": "opus",
+  "snr_target_db": 20.0,
+  "asv_threshold": 0.328,
+  "metrics": {
+    "snr_db": 20.01,
+    "author_snr_db": 19.96,
+    "pesq_wb": 1.742,
+    "estoi": 0.748,
+    "similarity_protected": 0.4201,
+    "speaker_preserved": true,
+    "similarity_before": 0.7891,
+    "similarity_after": 0.3596,
+    "eligible": true,
+    "attack_success": false
+  }
+}

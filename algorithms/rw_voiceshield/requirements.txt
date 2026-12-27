@@ -1,0 +1,15 @@
+torch>=2.1.0
+torchaudio>=2.1.0
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.1
+librosa>=0.10.0
+nnAudio>=0.3.3
+speechbrain>=1.0.0
+matplotlib>=3.7.0
+pesq>=0.0.4
+pystoi>=0.4.1
+webrtcvad-wheels>=2.0.14
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9

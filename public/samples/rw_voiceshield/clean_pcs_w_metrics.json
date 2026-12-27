@@ -1,0 +1,18 @@
+{
+  "model_id": "pcs_w",
+  "channel": "clean",
+  "snr_target_db": 20.0,
+  "asv_threshold": 0.328,
+  "metrics": {
+    "snr_db": 20.01,
+    "author_snr_db": 19.96,
+    "pesq_wb": 1.704,
+    "estoi": 0.739,
+    "similarity_protected": 0.4492,
+    "speaker_preserved": true,
+    "similarity_before": 0.79,
+    "similarity_after": 0.4109,
+    "eligible": true,
+    "attack_success": false
+  }
+}

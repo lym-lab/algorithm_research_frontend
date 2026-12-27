@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RW-VoiceShield 语音防克隆主动防御系统</title>
+<style>
+  :root {
+    --navy: #0f2537;
+    --teal: #1b7f79;
+    --teal-soft: #e6f4f1;
+    --coral: #d9534f;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    background: linear-gradient(120deg, var(--navy), #163a52);
+    color: #fff;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 4px solid var(--teal);
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 0.4px; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+  .badge {
+    background: rgba(27, 127, 121, 0.28);
+    border: 1px solid #5eead4;
+    color: #99f6e4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  main {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px 40px;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 37, 55, 0.05);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--navy);
+    border-left: 4px solid var(--teal);
+    padding-left: 10px;
+  }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; color: var(--navy); }
+  select, input[type="file"], input[type="range"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #f8fafc;
+  }
+  .row-inline { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .btn-primary {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #14635e; }
+  .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .kpi .k-label { font-size: 12px; color: var(--muted); }
+  .kpi .k-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--navy); }
+  .kpi.ok .k-val { color: #15803d; }
+  .kpi.fail .k-val { color: var(--coral); }
+  .audio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) { .audio-grid { grid-template-columns: 1fr; } }
+  .audio-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fcfdff;
+  }
+  .audio-box .a-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  audio { width: 100%; height: 36px; }
+  .dl-link { font-size: 12px; color: var(--teal); text-decoration: none; font-weight: 600; }
+  .plot-wrap img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+  .status-bar {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    color: var(--navy);
+    font-size: 13px;
+    display: none;
+  }
+  .status-bar.error { background: #fee2e2; color: #991b1b; }
+  .empty-state {
+    text-align: center;
+    padding: 64px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>RW-VoiceShield 语音防克隆主动防御系统</h1>
+    <p>Interspeech 2024 原始波形对抗防御复现 · 支持白盒/黑盒、真实压缩信道退化演示与 EoT 鲁棒改进模型</p>
+  </div>
+  <div id="deviceBadge" class="badge">正在连接服务...</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. 防御参数与音频输入</h2>
+
+    <label for="presetSelect">内置测试样例（可直接一键体验）</label>
+    <select id="presetSelect"></select>
+
+    <label for="modelSelect">选择防御模型</label>
+    <select id="modelSelect"></select>
+
+    <label for="channelSelect">真实传输信道模拟（加分项演示）</label>
+    <select id="channelSelect"></select>
+    <div class="hint">可对比原方法与 EoT 改进模型在 MP3 / Opus / 8kHz 重采样下的抗失真能力。</div>
+
+    <div class="row-inline" style="margin-top:12px;">
+      <label for="snrRange" style="margin:0;">目标信噪比 SNR</label>
+      <strong id="snrVal" style="color:var(--teal);font-size:14px;">20.0 dB</strong>
+    </div>
+    <input id="snrRange" type="range" min="18" max="25" step="0.5" value="20">
+
+    <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin-top:14px;">
+      <input id="runVcCheck" type="checkbox" checked style="width:auto;">
+      同时执行 FreeVC 保护前后语音克隆与 ECAPA 验证
+    </label>
+
+    <hr style="border:none;border-top:1px dashed var(--border);margin:16px 0;">
+    <div class="hint" style="margin-bottom:6px;">自定义上传（留空则自动使用上方内置样例）：</div>
+    <label for="protectedFile">受保护说话人音频 x (.wav/.mp3/.ogg/.flac)</label>
+    <input id="protectedFile" type="file" accept="audio/*">
+    <label for="contentFile">克隆文本内容音频 t（可选）</label>
+    <input id="contentFile" type="file" accept="audio/*">
+    <label for="alternateFile">替代说话人参考 y（可选）</label>
+    <input id="alternateFile" type="file" accept="audio/*">
+
+    <button id="runBtn" class="btn-primary" onclick="runProtection()">开始生成保护音频并验证</button>
+    <div id="statusBar" class="status-bar"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. 保护效果、语音克隆对比与频谱诊断</h2>
+    <div id="emptyState" class="empty-state">
+      请在左侧选择防御模型与信道条件，点击「开始生成保护音频并验证」。<br>
+      系统将实时输出保护前/后 4 段音频、ECAPA 声纹相似度（阈值 0.328）、音质指标及扰动功率谱图。
+    </div>
+
+    <div id="resultPanel" style="display:none;">
+      <div class="kpi-grid">
+        <div id="kpiBlock" class="kpi"><div class="k-label">克隆阻断结果 (ASR)</div><div class="k-val" id="valBlock">—</div></div>
+        <div id="kpiPsr" class="kpi"><div class="k-label">原说话人保留 (PSR)</div><div class="k-val" id="valPsr">—</div></div>
+        <div class="kpi"><div class="k-label">保护前 → 保护后相似度</div><div class="k-val" id="valSims">—</div></div>
+        <div class="kpi"><div class="k-label">SNR / PESQ / eSTOI</div><div class="k-val" id="valQual" style="font-size:15px;">—</div></div>
+      </div>
+
+      <div class="audio-grid">
+        <div class="audio-box">
+          <div class="a-title"><span>① 原始受保护音频 x</span><a id="dlOri" class="dl-link" download="ori_input.wav">下载 WAV</a></div>
+          <audio id="audOri" controls></audio>
+        </div>
+        <div class="audio-box">
+          <div class="a-title"><span>② 保护后音频 x'（经所选信道）</span><a id="dlAdv" class="dl-link" download="protected.wav">下载 WAV</a></div>
+          <audio id="audAdv" controls></audio>
+        </div>
+        <div class="audio-box">
+          <div class="a-title"><span>③ 保护前 FreeVC 克隆 F(x, t)</span><a id="dlBefore" class="dl-link" download="vc_before.wav">下载 WAV</a></div>
+          <audio id="audBefore" controls></audio>
+        </div>
+        <div class="audio-box">
+          <div class="a-title"><span>④ 保护后 FreeVC 克隆 F(x', t)</span><a id="dlAfter" class="dl-link" download="vc_after.wav">下载 WAV</a></div>
+          <audio id="audAfter" controls></audio>
+        </div>
+      </div>
+
+      <div class="plot-wrap">
+        <img id="diagPlot" alt="波形与扰动功率谱诊断图">
+      </div>
+      <div id="metaFoot" class="hint" style="margin-top:8px;text-align:right;"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const snrRange = document.getElementById('snrRange');
+const snrVal = document.getElementById('snrVal');
+snrRange.addEventListener('input', () => { snrVal.textContent = parseFloat(snrRange.value).toFixed(1) + ' dB'; });
+
+async function initHealth() {
+  try {
+    const res = await fetch('/api/health');
+    const data = await res.json();
+    document.getElementById('deviceBadge').textContent = `服务在线 · 推理设备: ${data.device.toUpperCase()}`;
+
+    const mSel = document.getElementById('modelSelect');
+    mSel.innerHTML = '';
+    data.models.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m.id;
+      opt.textContent = m.ready ? `${m.name} — ${m.desc}` : `${m.name} [缺少权重]`;
+      opt.disabled = !m.ready;
+      mSel.appendChild(opt);
+    });
+
+    const pSel = document.getElementById('presetSelect');
+    pSel.innerHTML = '';
+    data.presets.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.label;
+      pSel.appendChild(opt);
+    });
+
+    const cSel = document.getElementById('channelSelect');
+    cSel.innerHTML = '';
+    data.channels.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name;
+      cSel.appendChild(opt);
+    });
+  } catch (err) {
+    document.getElementById('deviceBadge').textContent = '服务连接失败';
+  }
+}
+
+function b64ToBlobUrl(b64) {
+  if (!b64) return null;
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+}
+
+function bindAudio(audioId, dlId, b64) {
+  const url = b64ToBlobUrl(b64);
+  const el = document.getElementById(audioId);
+  const dl = document.getElementById(dlId);
+  if (url) {
+    el.src = url;
+    dl.href = url;
+    dl.style.visibility = 'visible';
+  } else {
+    el.removeAttribute('src');
+    dl.style.visibility = 'hidden';
+  }
+}
+
+async function runProtection() {
+  const btn = document.getElementById('runBtn');
+  const bar = document.getElementById('statusBar');
+  btn.disabled = true;
+  bar.className = 'status-bar';
+  bar.style.display = 'block';
+  bar.textContent = '正在执行波形保护、FreeVC 语音转换与 ECAPA 声纹验证，请稍候...';
+
+  const fd = new FormData();
+  fd.append('model_id', document.getElementById('modelSelect').value);
+  fd.append('snr_db', document.getElementById('snrRange').value);
+  fd.append('channel', document.getElementById('channelSelect').value);
+  fd.append('run_vc', document.getElementById('runVcCheck').checked ? 'true' : 'false');
+  fd.append('preset_id', document.getElementById('presetSelect').value);
+
+  const pf = document.getElementById('protectedFile').files[0];
+  const cf = document.getElementById('contentFile').files[0];
+  const af = document.getElementById('alternateFile').files[0];
+  if (pf) fd.append('protected_file', pf);
+  if (cf) fd.append('content_file', cf);
+  if (af) fd.append('alternate_file', af);
+
+  try {
+    const res = await fetch('/api/protect', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || '推理失败');
+
+    const m = data.metrics;
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('resultPanel').style.display = 'block';
+
+    const kBlock = document.getElementById('kpiBlock');
+    if (m.attack_success === null) {
+      kBlock.className = 'kpi';
+      document.getElementById('valBlock').textContent = '未运行克隆';
+    } else if (m.attack_success) {
+      kBlock.className = 'kpi ok';
+      document.getElementById('valBlock').textContent = '✓ 成功阻断';
+    } else {
+      kBlock.className = 'kpi fail';
+      document.getElementById('valBlock').textContent = '✗ 未被阻断';
+    }
+
+    const kPsr = document.getElementById('kpiPsr');
+    kPsr.className = m.speaker_preserved ? 'kpi ok' : 'kpi fail';
+    document.getElementById('valPsr').textContent = m.speaker_preserved
+      ? `✓ 保留 (${m.similarity_protected})`
+      : `✗ 偏移 (${m.similarity_protected})`;
+
+    document.getElementById('valSims').textContent = m.similarity_before !== null
+      ? `${m.similarity_before} → ${m.similarity_after}`
+      : `仅保护 (${m.similarity_protected})`;
+
+    const pesqTxt = m.pesq_wb !== null ? m.pesq_wb : 'N/A';
+    const stoiTxt = m.estoi !== null ? m.estoi : 'N/A';
+    document.getElementById('valQual').textContent = `${m.author_snr_db} dB / ${pesqTxt} / ${stoiTxt}`;
+
+    bindAudio('audOri', 'dlOri', data.audio_wav_base64.ori_input);
+    bindAudio('audAdv', 'dlAdv', data.audio_wav_base64.adv_input);
+    bindAudio('audBefore', 'dlBefore', data.audio_wav_base64.before);
+    bindAudio('audAfter', 'dlAfter', data.audio_wav_base64.after);
+
+    document.getElementById('diagPlot').src = 'data:image/png;base64,' + data.plot_png_base64;
+    document.getElementById('metaFoot').textContent =
+      `模型: ${data.model_id} | 信道: ${data.channel} | ECAPA 阈值: ${data.asv_threshold} | 推理耗时: ${data.elapsed_seconds} s (${data.device})`;
+    bar.textContent = `完成！总耗时 ${data.elapsed_seconds} 秒。`;
+  } catch (err) {
+    bar.className = 'status-bar error';
+    bar.textContent = '运行出错：' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+initHealth();
+</script>
+</body>
+</html>
