@@ -8,11 +8,23 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 const image = await readJson('../public/methods/image_watermark.json');
 const audio = await readJson('../public/methods/audio_marker.json');
 const video = await readJson('../public/templates/video_defense.json');
+const indexList = await readJson('../public/methods/index.json');
+const catalogMethods = await Promise.all(indexList.map(name => readJson(`../public/methods/${name}`)));
 
-test('内置方法、视频模板及参数默认值符合统一契约', () => {
-  for (const method of [image, audio, video]) {
+test('内置方法、目录索引全部方法、视频模板及参数默认值符合统一契约且本地样例存在', async () => {
+  for (const method of [image, audio, video, ...catalogMethods]) {
     assert.equal(validateManifest(method), method);
     assert.deepEqual(validateParameters(method, defaultsFor(method)), {});
+  }
+  for (const method of catalogMethods) {
+    for (const ex of method.examples) {
+      for (const item of [ex.input, ex.output]) {
+        if (!/^https?:\/\//.test(item.src)) {
+          const buf = await readFile(new URL(`../public/${item.src}`, import.meta.url));
+          assert.ok(buf.byteLength > 44, `${item.src} 应为非空有效媒体文件`);
+        }
+      }
+    }
   }
 });
 

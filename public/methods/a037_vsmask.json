@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "id": "a037_vsmask",
+  "title": "VSMask 实时流式抗语音克隆与频谱包络调制",
+  "english": "VSMask: Defending Against Voice Synthesis Attack via Real-Time Predictive Perturbation",
+  "category": "主动防御",
+  "summary": "在保留说话人本人自然听感音色的前提下，通过因果滑动窗口预测网络与保持相位的频谱包络乘性滤波实时干扰零样本语音克隆。",
+  "description": "无官方源码独立复现论文 VSMask（ACM WiSec 2023，选题 A037：8.39M 因果预测网络 + 1.65 s 句首通用扰动头，VCTK 20 人复现攻击成功率 1.25%），并针对 Opus 有损压缩与 2024 年零样本克隆模型提出三项改进：（1）机制 A：将梅尔谱加性叠加改为保持短时相位不变的频谱包络乘性滤波与静音门控，消除静音段底噪并提高有损压缩保留率。（2）机制 C：以异性别说话人对角高斯分布的闭式 Bhattacharyya 距离替代单一随机目标说话人，将 8 人在 OpenVoice V2 + Opus 16 kbps 下的平均黑盒攻击成功率由 54.2% 降至 8.3%（PESQ 2.65）。（3）机制 D：采用静态/动态滤波分量分解与多说话人在线因果 FiLM 调制，支持长静音停顿后语段保护与免注册即时推理（纯 CPU 单窗约 49–57 ms）。局限：严格黑盒条件下对离散残差矢量量化模型 NaturalSpeech 3 的抑制难度仍高于连续谱克隆模型。",
+  "team": "王宇豪（1120241065，kira3342289854-bot）",
+  "version": "2.0.0",
+  "runtime": "算法服务 · GPU / 纯 CPU 流式推理（本地默认 127.0.0.1:8002）",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "待保护原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp3", "audio/flac", "audio/ogg", "audio/*"],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "engine",
+      "label": "抗克隆防护模型",
+      "type": "select",
+      "default": "v2_universal",
+      "required": true,
+      "help": "上传任意说话人录音推荐选免注册通用版（v2_universal）；测试 VCTK 预训练说话人最强抗压缩效果可选机制 A+C。",
+      "options": [
+        { "value": "v2_universal", "label": "VSMask 改进：免注册通用版（机制 D 在线因果 FiLM）" },
+        { "value": "v2_mech_ac", "label": "VSMask 改进：机制 A+C（频谱包络乘性滤波 + 异性别分布匹配）" },
+        { "value": "orig_vsmask", "label": "2023 原版 VSMask（梅尔谱加性扰动复现基线）" },
+        { "value": "robust_v1", "label": "Robust-VSMask v1（白盒双编码器参照基线）" }
+      ]
+    },
+    {
+      "name": "speaker",
+      "label": "预训练说话人权重（非通用版使用）",
+      "type": "select",
+      "default": "p275",
+      "required": true,
+      "help": "选择机制 A+C、2023 原版或白盒参照版时加载对应的说话人微调权重；免注册通用版无需依赖此项。",
+      "options": [
+        { "value": "p275", "label": "p275（男声）" },
+        { "value": "p254", "label": "p254（男声）" },
+        { "value": "p241", "label": "p241（男声）" },
+        { "value": "p252", "label": "p252（男声）" },
+        { "value": "p266", "label": "p266（女声）" },
+        { "value": "p264", "label": "p264（女声）" },
+        { "value": "p225", "label": "p225（女声）" },
+        { "value": "p228", "label": "p228（女声）" }
+      ]
+    },
+    {
+      "name": "alpha_db",
+      "label": "乘性包络最大对数增益 α (dB)",
+      "type": "number",
+      "default": 12.5,
+      "min": 2.0,
+      "max": 18.0,
+      "step": 0.5,
+      "required": true,
+      "help": "控制频谱包络乘性滤波的最大调制幅度（默认 12.5 dB 兼顾自然听感与抗克隆强度）。"
+    },
+    {
+      "name": "channel",
+      "label": "有损传输信道模拟（FFmpeg libopus）",
+      "type": "select",
+      "default": "opus16k",
+      "required": true,
+      "help": "对受保护音频执行真实的 FFmpeg Opus 编解码往返，模拟即时通信语音传输。",
+      "options": [
+        { "value": "clean", "label": "无损传输（Clean）" },
+        { "value": "opus16k", "label": "Opus 16 kbps 有损语音编码" },
+        { "value": "opus12k", "label": "Opus 12 kbps 低码率有损编码" }
+      ]
+    },
+    {
+      "name": "run_clone_test",
+      "label": "同步执行 OpenVoice V2 零样本克隆对比测试",
+      "type": "boolean",
+      "default": true,
+      "help": "开启后自动调用 2024 OpenVoice V2 分别对未保护原声与受保护语音执行零样本克隆，并用 ECAPA-TDNN（阈值 k=0.25）检验拦截结果。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "英文男声（VCTK p275）：机制 A+C 抗克隆保护",
+      "description": "保留说话人本人可辨识的自然听感且静音段无底噪（PESQ=3.05）；经 Opus 16 kbps 有损压缩后面对 OpenVoice V2 克隆时，克隆语音与原声的 ECAPA 相似度由未保护时的 0.501 降至 0.176（低于 0.25 验证阈值）。",
+      "input": {
+        "src": "samples/a037_vsmask/p275_raw.wav",
+        "kind": "audio",
+        "label": "未保护原始男声（p275）"
+      },
+      "output": {
+        "src": "samples/a037_vsmask/p275_protected_mech_ac.wav",
+        "kind": "audio",
+        "label": "受保护语音（机制 A+C）"
+      },
+      "parameters": { "engine": "v2_mech_ac", "speaker": "p275", "alpha_db": 12.5, "channel": "opus16k", "run_clone_test": true }
+    },
+    {
+      "title": "中文普通话跨语种测试：免注册在线 FiLM 通用模型",
+      "description": "模型仅在英文说话人语料上训练，无需预先录制目标说话人音频注册（0 秒直接推理），对未见过的中文普通话语句施加实时共振峰包络调制。",
+      "input": {
+        "src": "samples/a037_vsmask/zh_victim_raw.wav",
+        "kind": "audio",
+        "label": "未保护中文普通话原声"
+      },
+      "output": {
+        "src": "samples/a037_vsmask/zh_victim_protected_universal.wav",
+        "kind": "audio",
+        "label": "受保护中文语音（免注册在线 FiLM）"
+      },
+      "parameters": { "engine": "v2_universal", "speaker": "p275", "alpha_db": 12.5, "channel": "clean", "run_clone_test": true }
+    },
+    {
+      "title": "英文女声（VCTK p266）：机制 A+C 抗克隆保护",
+      "description": "对女性说话人施加异性别分布匹配乘性滤波保护，保持语音清晰自然，经 Opus 16 kbps 压缩后有效偏转 OpenVoice V2 克隆音色。",
+      "input": {
+        "src": "samples/a037_vsmask/p266_raw.wav",
+        "kind": "audio",
+        "label": "未保护原始女声（p266）"
+      },
+      "output": {
+        "src": "samples/a037_vsmask/p266_protected_mech_ac.wav",
+        "kind": "audio",
+        "label": "受保护语音（机制 A+C）"
+      },
+      "parameters": { "engine": "v2_mech_ac", "speaker": "p266", "alpha_db": 12.5, "channel": "opus16k", "run_clone_test": true }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8002/process"
+  }
+}

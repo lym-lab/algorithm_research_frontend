@@ -1,4 +1,6 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "n007_dp_voxlet.json",
+  "a037_vsmask.json"
 ]

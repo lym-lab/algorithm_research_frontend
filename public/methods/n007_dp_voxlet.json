@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "id": "n007_dp_voxlet",
+  "title": "DP-VOXLET 可证明说话人匿名化与潜空间校正",
+  "english": "DP-VOXLET: Provable Speaker Anonymization for Disentangled Speech Representations",
+  "category": "主动防御",
+  "summary": "基于解耦语音转换、6 维 β-DP-VAE 潜空间高斯差分隐私扰动与半音基频平移的离线说话人匿名化方法。",
+  "description": "复现论文 DP-VOXLET（Interspeech 2026 / arXiv:2608.30969，选题 N007）并完成两项改进：（1）修复官方代码中重构项与 KL 散度归约尺度不一致（相差 1536 倍）问题，并将 ±1 区间硬截断替换为满足差分隐私后处理不变性的先验方差匹配线性缩放，消除迁移至离散编解码模型 NaturalSpeech 3（FACodec）时的合成失真（σ=5.0 下词错误率由 26.43% 降至 5.79%）。（2）修正原论文全局 L2 敏感度直径 2U 计算偏差，在解耦编码前增加半音尺度基频高斯差分隐私扰动（DP-Pitch），将 3 句与 5 句嵌入平均验证下的等错误率分别提高至 26.67% 与 13.67%。适用范围：1–20 秒单人语音脱敏发布，输出语音会改变原说话人音色以隐藏身份，不适用于需要保留本人真实音色的实时通话场景。",
+  "team": "王宇豪（1120241065，kira3342289854-bot）",
+  "version": "1.0.0",
+  "runtime": "算法服务 · GPU / CPU（本地默认 127.0.0.1:8001）",
+  "inputs": [
+    {
+      "name": "input_audio",
+      "label": "待匿名化原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp3", "audio/flac", "audio/ogg", "audio/*"],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "匿名化模型配置",
+      "type": "select",
+      "default": "ns3_ext1",
+      "required": true,
+      "help": "推荐选择 NS3 + 改进一（低词错误率与高匿名度）或叠加基频差分隐私扰动的 DP-Pitch 模式。",
+      "options": [
+        { "value": "ns3_ext1", "label": "NS3 + 改进一（ELBO 修正 + 方差匹配缩放，推荐）" },
+        { "value": "ns3_ext1_dppitch", "label": "NS3 + 改进一 + DP-Pitch（含基频差分隐私扰动）" },
+        { "value": "openvoice_official", "label": "OpenVoice v2 官方基线（原论文主实验）" },
+        { "value": "ns3_official", "label": "NS3 官方原版（未修改截断失真对照）" }
+      ]
+    },
+    {
+      "name": "sigma",
+      "label": "高斯噪声尺度 σ",
+      "type": "number",
+      "default": 5.0,
+      "min": 0,
+      "max": 20,
+      "step": 0.5,
+      "required": true,
+      "help": "潜空间高斯噪声倍数（σ 越大，隐私参数 μ=2/σ 越小，理论等错误率下界越高，常用范围 2.0–5.0）。"
+    },
+    {
+      "name": "mu_pitch",
+      "label": "基频隐私参数 μ_F0",
+      "type": "number",
+      "default": 0.4,
+      "min": 0.1,
+      "max": 5.0,
+      "step": 0.1,
+      "required": true,
+      "help": "仅在启用 DP-Pitch 模式时生效，值越小表示基频半音随机平移幅度越大。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "required": true,
+      "help": "固定随机种子可复现相同的匿名目标音色。"
+    },
+    {
+      "name": "run_analysis",
+      "label": "输出声纹相似度、Whisper 转写与声谱对比图",
+      "type": "boolean",
+      "default": true,
+      "help": "开启后同步计算原声与匿名语音的 ECAPA-TDNN 余弦相似度、基频相关性并生成四联对比图（纯 CPU 下会增加约 15–30 秒评测耗时）。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "男声个案（LibriSpeech 1188）：NS3 + 改进一匿名化",
+      "description": "在 σ=5.0 下，原声与匿名语音的 ECAPA-TDNN 声纹余弦相似度降至 0.200，对数基频语调相关性保持 0.987，单句词错误率 WER 为 0.0%。",
+      "input": {
+        "src": "samples/n007_dp_voxlet/male_1188_original.wav",
+        "kind": "audio",
+        "label": "原始男声语音（1188-133604-0017）"
+      },
+      "output": {
+        "src": "samples/n007_dp_voxlet/male_1188_ns3_ext1_s5.wav",
+        "kind": "audio",
+        "label": "匿名化语音（NS3 + 改进一，σ=5.0）"
+      },
+      "parameters": { "mode": "ns3_ext1", "sigma": 5.0, "mu_pitch": 0.4, "seed": 42, "run_analysis": true }
+    },
+    {
+      "title": "女声个案（LibriSpeech 1580）：NS3 + 改进一 + DP-Pitch",
+      "description": "同时启用潜空间方差匹配缩放与半音基频高斯差分隐私平移（σ=5.0, μ_F0=0.4），满足修正 2U 组合预算 μ_total=0.566（单句理论 EER 下界 38.86%），转换后音色与基频均脱离原说话人且语义清晰。",
+      "input": {
+        "src": "samples/n007_dp_voxlet/female_1580_original.wav",
+        "kind": "audio",
+        "label": "原始女声语音（1580-141083-0010）"
+      },
+      "output": {
+        "src": "samples/n007_dp_voxlet/female_1580_ns3_ext1_dppitch_s5.wav",
+        "kind": "audio",
+        "label": "匿名化语音（NS3 + 改进一 + DP-Pitch）"
+      },
+      "parameters": { "mode": "ns3_ext1_dppitch", "sigma": 5.0, "mu_pitch": 0.4, "seed": 42, "run_analysis": true }
+    },
+    {
+      "title": "问题对照：官方未修改 NS3 硬截断失真现象",
+      "description": "对比同一句男声在官方原版 NS3 权重与 ±1 区间硬截断（σ=5.0）下的输出：73.3% 潜变量分量聚集在截断边界，导致合成波形出现明显爆音与失真（单句 WER 升至 46.7%）。",
+      "input": {
+        "src": "samples/n007_dp_voxlet/male_1188_original.wav",
+        "kind": "audio",
+        "label": "原始男声语音（1188-133604-0017）"
+      },
+      "output": {
+        "src": "samples/n007_dp_voxlet/male_1188_ns3_official_s5.wav",
+        "kind": "audio",
+        "label": "未修改官方 NS3 失真对照音频"
+      },
+      "parameters": { "mode": "ns3_official", "sigma": 5.0, "mu_pitch": 0.4, "seed": 42, "run_analysis": true }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8001/process"
+  }
+}
