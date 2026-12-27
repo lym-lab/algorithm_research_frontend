@@ -1,0 +1,46 @@
+{
+  "pitch_transfer": "dtw",
+  "transcript": "我说过几次了不要动我的东西，你怎么就是不听",
+  "tts_text": "我说过几次了不要动我的东西，你怎么就是不听。",
+  "reference_emotion": "angry",
+  "emotion_estimated_before": "angry",
+  "emotion_after": "angry",
+  "emotion_preserved": true,
+  "matches_reference": true,
+  "emotion_distance": 0.5422,
+  "duration_error_pct": 0.1,
+  "source": {
+    "duration_sec": 3.947,
+    "f0_mean_hz": 120.67,
+    "f0_std_semitones": 2.777,
+    "f0_range_semitones": 8.775,
+    "energy_std_db": 7.965,
+    "voiced_ratio": 0.752,
+    "emotion_estimate": "angry",
+    "emotion_method": "emotion2vec",
+    "emotion_scores": {
+      "angry": 0.4119,
+      "happy": 0.3296,
+      "neutral": 0.2583,
+      "sad": 0.0002
+    },
+    "emotion_heuristic": "happy"
+  },
+  "anonymized": {
+    "duration_sec": 3.943,
+    "f0_mean_hz": 224.13,
+    "f0_std_semitones": 2.896,
+    "f0_range_semitones": 8.694,
+    "energy_std_db": 7.212,
+    "voiced_ratio": 0.792,
+    "emotion_estimate": "angry",
+    "emotion_method": "emotion2vec",
+    "emotion_scores": {
+      "angry": 0.9539,
+      "happy": 0.0206,
+      "neutral": 0.0251,
+      "sad": 0.0004
+    },
+    "emotion_heuristic": "happy"
+  }
+}

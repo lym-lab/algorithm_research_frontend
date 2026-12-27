@@ -1,68 +1,139 @@
-# 算法研究平台
+# A081：情感保持的语音匿名化
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+## 1. 小组与项目
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
-
-## 文档导航
-
-| 你要做什么 | 阅读文档 |
+| 信息 | 本组填写 |
 | --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+| 组号 | 课程未分组；个人组，以论文选题编号 **A081** 作为提交标识 |
+| 选题名称 | 情感保持的语音匿名化 |
+| 成员 | 个人组，GitHub 用户名 [jie671](https://github.com/jie671)，独立完成论文复现、算法实现、平台接入与测试 |
+| 方法 ID | `emotional_speech_anonymization` |
+| 本组仓库与提交分支 | <https://github.com/jie671/algorithm_research_frontend>，分支 `a081_submission` |
 
-## 本地运行
+本方法解决"隐藏说话人身份但保留情感表达"的问题：输入一段单人中文语音，输出由随机种子决定的伪说话人语音，音色与原说话人无关，同时尽量保留原句的情绪类别、音高起伏、语速、停顿与轻重音。适用于语音隐私保护场景（如语音助手数据脱敏、公开语料发布前的说话人匿名化），属于主动防御方向。
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+## 2. 论文与代码来源
+
+- 论文：*Emotional Speech Anonymization: Preserving Emotion Characteristics in Pseudo-speaker Speech Generation*（VPC 2024，作者 Anemone 等）。论文提出 wav2vec/GST 两条情感编码路线、Yaapt F0 编码、HiFiGAN 声码器与多 VC 权重融合，在 VPC2024 上将说话人验证 EER 从 17.60% 提升到 31.55%，情感识别率保持 49.96%（原始 70.07%）。
+- 本组实现为**工程化复现**：未直接使用论文闭源模型，改用开源组件搭建同构流水线——Whisper（ASR）+ ChatTTS（伪说话人生成）+ 信号处理韵律迁移（语速/音高/能量）+ emotion2vec（情绪评估）。取舍对照详见[项目报告](docs/项目报告.docx)第二章。
+- 使用的开源项目：[ChatTTS](https://github.com/2noise/ChatTTS)（v0.2.5）、[faster-whisper](https://github.com/SYSTRAN/faster-whisper)（1.2.1，模型 small）、[FunASR / emotion2vec](https://github.com/modelscope/FunASR)（1.4.30，模型 `iic/emotion2vec_base_finetuned`）、[librosa](https://github.com/librosa/librosa)、[Parselmouth](https://github.com/YannickJadoul/Parselmouth)。
+- 本组算法代码位置：[algorithms/emotional_speech_anonymization/](algorithms/emotional_speech_anonymization/README.md)。
+- 第三方许可证与引用：ChatTTS 权重遵循其官方许可（代码 AGPL-3.0，权重 CC BY-NC 4.0，仅限非商业研究用途）；emotion2vec 模型遵循 ModelScope 页面许可；本仓库不随库分发任何模型权重。测试数据使用 [ESD 情感语音数据集](https://github.com/HLTSingapore/Emotional-Speech-Data)（仅限研究用途，未随库分发）。
+
+## 3. 本组实现内容
+
+| 功能 | 完成状态 | 实现位置与验证方式 |
+| --- | --- | --- |
+| ASR 转写（faster-whisper small，中文） | 已完成 | `emotional_voice_anonymizer.py` `transcribe_audio()`；500 条 ESD 测试全部转写成功 |
+| ChatTTS 伪说话人生成（种子控制音色） | 已完成 | 同上 `synthesize()`；固定种子可复现同一音色 |
+| 语速/停顿迁移（按字对齐 + 停顿位置精修） | 已完成 | 同上 `transfer_rate()`；时长误差 1.4–4.2%（500 条实测） |
+| 音高轮廓迁移（Parselmouth 半音域重塑） | 已完成 | 同上 `transfer_pitch()`；音高起伏保留比 0.96–0.98 |
+| 能量包络迁移（±6 dB 限幅） | 已完成 | 同上 `transfer_energy()`；修复轻音字与音量突变 |
+| emotion2vec 情绪评估 + 规则法后备 | 已完成 | 同上 `estimate_emotion_model()` / `estimate_emotion()`；ESD 源标签判对率 100% |
+| 平台 HTTP 接入（FastAPI，规范 multipart 协议） | 已完成 | `server.py`；本地实测见第 8 节 |
+| Gradio 独立界面（离线使用入口） | 已完成 | `python emotional_voice_anonymizer.py` |
+| 论文原版 wav2vec/GST 情感编码器与 HiFiGAN | 未复现 | 以 ChatTTS + 韵律迁移替代，差异与影响见项目报告 2.2/4.1 |
+
+相对 baseline 的主要修改：断句位置按原音频停顿精修（避免在"东西"前或"你"后错误切分）、逗号边界裁剪防止字音粘连、轻音字能量下限保护、音高怪音修复、默认强度调优（pitch 1.0 / rate 0.9 / energy 0.9）、接入 emotion2vec 替代纯规则情绪判断。
+
+## 4. 输入、输出与参数
+
+| 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
+| --- | --- | --- | --- |
+| `source_audio` | 音频 WAV/MP3/FLAC/OGG/M4A | 是 | ≤50 MB；建议 3–15 秒单人中文语音；MP3/M4A 需本机安装 ffmpeg |
+
+| 参数字段 | 类型 | 默认值与范围 | 作用 |
+| --- | --- | --- | --- |
+| `reference_emotion` | select | 平静（平静/开心/悲伤/生气） | 源音频情绪标签，用于报告对照 |
+| `transcript` | text | 空（≤500 字符） | 留空自动 ASR；填写可避免识别误差 |
+| `seed` | integer | 42（0–2147483647） | 伪说话人音色种子 |
+| `pitch_strength` | number | 1.0（0–1，步长 0.1） | 音高轮廓迁移强度 |
+| `rate_strength` | number | 0.9（0–1，步长 0.1） | 语速/停顿迁移强度 |
+| `energy_strength` | number | 0.9（0–1，步长 0.1） | 轻重音包络迁移强度 |
+
+| 输出 | 文件类型 | 含义 |
+| --- | --- | --- |
+| 匿名化语音 | WAV | 伪说话人语音，保留原句韵律与情绪 |
+| 处理报告 | JSON | 识别文本、前后音高/能量/时长统计、emotion2vec 情绪对比与分布距离 |
+
+## 5. 环境与安装
+
+- 已验证环境：Windows 11，Python 3.10，CPU 推理（无需 GPU）；内存建议 ≥8 GB（模型加载峰值约 4 GB）。
+- 依赖文件：[algorithms/emotional_speech_anonymization/requirements.txt](algorithms/emotional_speech_anonymization/requirements.txt)（含实测版本号）。
+- 权重下载（不随仓库分发，共约 2.5 GB）：
+  - ChatTTS：从 [HuggingFace 2Noise/ChatTTS](https://huggingface.co/2Noise/ChatTTS) 或 [ModelScope](https://modelscope.cn/models/AI-ModelScope/ChatTTS) 下载完整快照，放到 `algorithms/emotional_speech_anonymization/ChatTTS/`（含 `asset/`、`config/`、`configuration.json`）。
+  - faster-whisper small 与 emotion2vec：首次运行自动下载到本机缓存；国内网络可设 `HF_ENDPOINT=https://hf-mirror.com`。
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
+cd algorithms/emotional_speech_anonymization
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
+pip install torch torchaudio          # 按 pytorch.org 选择平台版本
+pip install -r requirements.txt
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+前端另需 Node.js 22+（已验证 v26.15.1 / npm 11.21.3）。
 
-```bash
-npm run build
-npm run preview
-```
+## 6. 启动与运行
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+1. 启动算法服务（首次请求加载模型约 1–2 分钟）：
 
-## 使用流程
+   ```bash
+   cd algorithms/emotional_speech_anonymization
+   python server.py                  # http://127.0.0.1:8000
+   ```
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+   方法配置中的接口地址为 `http://127.0.0.1:8000/process`，换端口时同步修改
+   [public/methods/emotional_speech_anonymization.json](public/methods/emotional_speech_anonymization.json) 的 `adapter.endpoint`。
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+2. 启动前端：
 
-## 接入方法
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+   打开终端打印的地址，在"方法集合"中找到"情感保持语音匿名化"（路径 `#/methods/emotional_speech_anonymization`）。
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+3. 第一次运行：使用方法详情页自带样例（合成语音"我说过几次了不要动我的东西，你怎么就是不听"），点击"用样例试一试"自动载入素材与参数（生气 / seed 42 / 1.0 / 0.9 / 0.9），再点击"开始处理"。首次请求加载模型约 1–2 分钟；模型就绪后实测单条 12.6 秒（CPU）。
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
+4. 结果在页面内试听/下载；服务端文件位于 `algorithms/emotional_speech_anonymization/anonymizer_outputs/<时间戳>/`（`anonymized.wav` + `report.json`），该目录已被 .gitignore 排除，可整目录删除清理。
 
-## 目录
+离线入口（不经前端）：`python emotional_voice_anonymizer.py` 启动 Gradio 界面；或按 [算法目录 README](algorithms/emotional_speech_anonymization/README.md) 中的 curl 命令直接调接口。
 
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
+## 7. 样例与实际结果
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+| 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
+| --- | --- | --- | --- | --- |
+| 生气语气匿名化（合成音演示） | [source_synthetic.wav](public/samples/emotional_speech_anonymization/source_synthetic.wav) | [anonymized_synthetic.wav](public/samples/emotional_speech_anonymization/anonymized_synthetic.wav) | 生气 / seed 42 / pitch 1.0 / rate 0.9 / energy 0.9 | 音色完全更换；逗号处停顿保留；愤怒的重音与语调起伏保留 |
+
+对应处理报告：[report_synthetic.json](public/samples/emotional_speech_anonymization/report_synthetic.json)。样例输入为 ChatTTS 合成语音，不含任何真人录音。
+
+批量测试（ESD 中文子集，每类情绪 100 条、共 500 条，全部处理成功）：
+
+| 情绪 | 源标签判对率 | 匿名化后情绪保持率 | 音高起伏保留比 | 平均时长误差 |
+| --- | --- | --- | --- | --- |
+| neutral | 100% | 55% | 0.97 | 2.74% |
+| happy | 100% | 23% | 0.96 | 1.95% |
+| angry | 100% | 25% | 0.96 | 1.40% |
+| sad | 100% | 63% | 0.98 | 4.17% |
+| surprise | 100% | 17% | 0.98 | 3.04% |
+
+总体保持率 36.6%（183/500）。surprise 偏低部分源于评估口径：emotion2vec 四类映射不含"惊讶"。完整实验设计与分析见[项目报告](docs/项目报告.docx)。
+
+## 8. 验证与已知限制
+
+- 已执行：500 条 ESD 中文批量测试（零失败）；`npm test`（6/6 通过）与 `npm run build` 通过；本地起服务后按平台 multipart 协议实测完整处理，并在前端页面用样例完成一次端到端运行（12.6 秒，结果可试听/下载）；参数非法（情绪标签、种子、格式、JSON）均返回明确错误信息；强度置 0 时对应迁移正确关闭。
+- 接口状态：本地服务，需按第 6 节自行启动；无公网常驻部署。
+- 已知限制：
+  - 情绪保持率与论文 SER 49.96% 尚有差距，瓶颈在 ChatTTS 中性嗓音质感对情绪音色的稀释（详见报告 4.1）；
+  - 仅支持中文；惊讶/恐惧等超出四类标签的情绪评估口径受限；
+  - 未做说话人验证 EER 的对抗测试，匿名强度未量化验证；
+  - CPU 单条 30–60 秒，无异步取消协议，处理中请勿重复提交。
+
+## 9. 附加文档
+
+- [项目报告（论文背景、方法对照、实验与分析）](docs/项目报告.docx)
+- [算法代码与运行说明](algorithms/emotional_speech_anonymization/README.md)
+- [平台原始 README（保留）](docs/平台原始README.md)
+- [算法提交指南](docs/算法提交指南.md) ｜ [算法接入规范](docs/算法接入规范.md) ｜ [接入自查清单](docs/接入自查清单.md)

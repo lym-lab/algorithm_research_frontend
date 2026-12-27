@@ -1,0 +1,18 @@
+# Python 3.10 实测可用版本（Windows / CPU）
+# torch / torchaudio 建议先按官网指引安装对应平台版本：
+#   https://pytorch.org/get-started/locally/
+chattts==0.2.5
+torch==2.14.1
+torchaudio==2.11.1
+librosa==0.11.0
+numpy==2.2.6
+scipy==1.15.3
+soundfile==0.14.0
+praat-parselmouth==0.4.7
+gradio==6.34.0
+faster-whisper==1.2.1
+funasr==1.4.30
+modelscope==1.40.3
+fastapi==0.162.5
+uvicorn==0.54.0
+python-multipart==0.0.32

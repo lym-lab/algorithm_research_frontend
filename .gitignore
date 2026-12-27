@@ -13,3 +13,7 @@ models/
 *.pt
 *.pth
 *.safetensors
+__pycache__/
+.venv*/
+algorithms/*/ChatTTS/
+algorithms/*/anonymizer_outputs/
