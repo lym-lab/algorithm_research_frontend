@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "id": "a092_diffvc_plus",
+  "title": "DiffVC+ 说话人匿名化",
+  "english": "DiffVC+ Speaker Anonymization",
+  "category": "主动防御",
+  "summary": "基于冻结 ContentVec 连续内容表示与零均值扩散模型的说话人匿名化方法，保留原句语义与韵律同时替换说话人声纹身份（含云端 100 轮 Base 与 Light 正式模型）。",
+  "description": "复现 Interspeech 2024 论文《DiffVC+: Improving Diffusion-based Voice Conversion for Speaker Anonymization》（Huang, Zeng, Zhu, DOI: 10.21437/Interspeech.2024-502）。模型将源语音经冻结 ContentVec 第 12 层提取连续内容特征，目标身份来自参考录音的 GE2E 声纹嵌入或 VAE 随机生成嵌入，经零均值 VP 扩散解码器（30 步最大似然采样）与 HiFi-GAN 声码器合成 22.05 kHz 单声道 WAV。线上正式服务仅部署三套完整/官方权重（不含任何本机短训模型）：① Base 云端 100 轮（117.18M 参数，450 组 WER-txt 2.38%、FRR 99.33%、ρF0 0.792、UTMOS 3.889）；② Light 云端 100 轮（26.39M，参数减少 77.5%，50 组整句/分块 WER-txt 3.62% / 2.32%、ρF0 0.790 / 0.821、FRR 100%、UTMOS 3.712 / 3.542）；③ 官方预训练原版 DiffVC 基线（450 组 WER-txt 22.91%、ρF0 0.401、UTMOS 3.809）。适用范围：英语清晰语音（WAV/FLAC/OGG，最长 15 秒，最大 20 MB）。同步 HTTP 单任务处理（忙时 429），结果缓存 30 分钟或 64 组后自动清理。",
+  "team": "A092 单人组 · 宋昊润",
+  "version": "1.1.0",
+  "runtime": "PyTorch 2.5 · CUDA GPU / CPU",
+  "inputs": [
+    {
+      "name": "source",
+      "label": "源语音（待匿名化）",
+      "kind": "audio",
+      "accept": ["audio/*"],
+      "required": true,
+      "max_mb": 20
+    },
+    {
+      "name": "reference",
+      "label": "目标参考语音（VAE 随机身份模式可留空）",
+      "kind": "audio",
+      "accept": ["audio/*"],
+      "required": false,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "转换模式与模型权重",
+      "type": "select",
+      "default": "cloud-reference",
+      "required": true,
+      "options": [
+        { "value": "cloud-reference", "label": "DiffVC+ 基础版（云端 100 轮） · 参考说话人音色" },
+        { "value": "cloud-generated", "label": "DiffVC+ 基础版（云端 100 轮） · VAE 随机身份（无需参考音）" },
+        { "value": "light-reference", "label": "DiffVC+ Light（云端 100 轮） · 整句转换（快约 2 倍）" },
+        { "value": "light-stream", "label": "DiffVC+ Light（云端 100 轮） · 分块转换（chunk=128）" },
+        { "value": "baseline", "label": "原版 DiffVC · 官方预训练基线（参考音）" }
+      ],
+      "help": "线上仅部署正式训练与官方预训练模型（5 种模式）。追求最佳自然度选 Base，追求更快响应选 Light，仅传源语音请选「VAE 随机身份」。"
+    },
+    {
+      "name": "steps",
+      "label": "逆扩散采样步数",
+      "type": "integer",
+      "default": 30,
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "required": true,
+      "help": "论文默认 30 步最大似然采样（质量最佳）。线上 CPU（4C8G，3.94 秒音频）：Light 10 步约 15 秒，Base 10 步约 32 秒、30 步约 89 秒。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子",
+      "type": "integer",
+      "default": 3700,
+      "min": 0,
+      "max": 2147483647,
+      "step": 1,
+      "required": true,
+      "help": "控制扩散初值噪声与 VAE 随机身份采样，固定种子可复现结果。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "DiffVC+ Base 参考匿名化（p225 → p228，云端 100 轮）",
+      "description": "输入 VCTK 未见女声 p225_002（\"Ask her to bring these things with her from the store.\"），搭配参考女声 p228_006（reference_p228_006.wav）。30 步采样后 Whisper 识别 0 词错（WER 0%）、ρF0 0.957、UTMOS 4.004，原说话人声纹被 ECAPA 拒识。",
+      "input": {
+        "src": "samples/a092_diffvc_plus/source_p225_002.wav",
+        "kind": "audio",
+        "label": "源语音 p225_002"
+      },
+      "output": {
+        "src": "samples/a092_diffvc_plus/output_cloud_reference.wav",
+        "kind": "audio",
+        "label": "Base 匿名化输出（目标 p228）"
+      },
+      "parameters": {
+        "mode": "cloud-reference",
+        "steps": 30,
+        "seed": 3700
+      }
+    },
+    {
+      "title": "VAE 随机伪身份匿名化（p225，无需参考语音）",
+      "description": "仅输入源语音 p225_002，目标声纹由 LibriTTS 训练的 64 维潜变量身份 VAE 随机生成，无需真实参考说话人录音。",
+      "input": {
+        "src": "samples/a092_diffvc_plus/source_p225_002.wav",
+        "kind": "audio",
+        "label": "源语音 p225_002"
+      },
+      "output": {
+        "src": "samples/a092_diffvc_plus/output_cloud_generated.wav",
+        "kind": "audio",
+        "label": "匿名化输出（VAE 随机身份）"
+      },
+      "parameters": {
+        "mode": "cloud-generated",
+        "steps": 30,
+        "seed": 3700
+      }
+    },
+    {
+      "title": "DiffVC+ Light 分块转换（p225 → p228，云端 100 轮）",
+      "description": "使用参数减少 77.5%（26.39M）的云端 100 轮 Light 正式权重，按 128 帧窗口 + 8 帧重叠分块解码。本样例 Whisper 识别 0 词错（WER 0%）、ρF0 0.773、UTMOS 3.561，ECAPA 成功拒识原人，CPU 推理提速约 2 倍。",
+      "input": {
+        "src": "samples/a092_diffvc_plus/source_p225_002.wav",
+        "kind": "audio",
+        "label": "源语音 p225_002"
+      },
+      "output": {
+        "src": "samples/a092_diffvc_plus/output_light_cloud_stream.wav",
+        "kind": "audio",
+        "label": "Light 分块输出（云端 100 轮）"
+      },
+      "parameters": {
+        "mode": "light-stream",
+        "steps": 30,
+        "seed": 3700
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://124.70.82.125:7860/api/platform/process"
+  }
+}
