@@ -1,0 +1,644 @@
+{
+  "input": "91be67705df752d175a7d07f2da13f75090e98a08f70b9f5bd2beb453a8e5d89",
+  "model": {
+    "hubert_pytorch_model_bin": "062249fffb353eab67547a2fbc129f7c31a2f459faf641b19e8fb007cc5c48ad",
+    "codebook": "a5cc08f707301a1c05da4ab4b00cd280dec66533796a976c3ac4743287eaf446",
+    "vocoder": "f758e0508a4900e8be8ca85120a29a9764027e83c125abc30fad27611fbd6f95",
+    "target_bank": "28ffbaec9516cd8f5abbc752b40315b9fe958f7d37dc6b6f4a58bcd28c2540a7",
+    "nt_duration.pt": "5fb1383660f738051f77b5dd6b4dd2fd52444be96803912d25ec8f5247c53be7",
+    "ecapa_duration.pt": "562f8d292b22b39e05a94cf2d2c21b170e3f3834e0d355d2dca33d934a15f87e",
+    "ecapa_target_bank.npz": "74172a3a9a7d9020959954785a58f363f917a092322e458517951f9cfce0e389",
+    "ecapa_vocoder.pt": "f4d720097e20448bdd597a2c98f2afcb5cc2f9f653aa7442bd53a39555ca9730",
+    "nt_vocoder.pt": "f758e0508a4900e8be8ca85120a29a9764027e83c125abc30fad27611fbd6f95",
+    "pred_duration.pt": "8d5153c920058204fe13ebb75b0744703bc0523e70f3a83fbd8b194245a3ba1c",
+    "nt_target_bank.npz": "28ffbaec9516cd8f5abbc752b40315b9fe958f7d37dc6b6f4a58bcd28c2540a7"
+  },
+  "outputs": [
+    {
+      "scenario": "DU-orig-nt",
+      "seed": 42,
+      "sha256": "b0eb3206c9dda2e2a7348b7cebfe165fa28b72eac2786f2a829b776d3a33b4ae",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.82,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-orig-nt",
+      "seed": 73,
+      "sha256": "47b3a35a70c594850c2b29677d86f3d3ecc0e4c3e513182b996cf9742e90c383",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.82,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-pred-nt",
+      "seed": 42,
+      "sha256": "8514991673e9c692e14979123e79a205fef74dcd2027e962b886a5e26b5b1f54",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.4,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-pred-nt",
+      "seed": 73,
+      "sha256": "d728d831b02a1df3fbccf5ebe82fa522fcc901f1311ddce689fde20f2fa80e14",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.4,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-nt-nt",
+      "seed": 42,
+      "sha256": "a055ce8457be83ade3900af507c66857361258f0176b8d003846763ba40ae363",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.86,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-nt-nt",
+      "seed": 73,
+      "sha256": "d6a59c4d951b2c21e8745a85e4172132ea911ce7627e6dc67d364f00db9d1263",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 13.5,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-ecapa-nt",
+      "seed": 42,
+      "sha256": "64bd491f2b0645d7e99dddeb823854fd1298cc18fa35ac9feae1b34c9599a8c0",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 15.46,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-ecapa-nt",
+      "seed": 73,
+      "sha256": "10485b2ac5e07098bd3a13490d449ead57906eb7cc5e0ac9f75ee7b7cb257469",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.28,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-orig-ecapa",
+      "seed": 42,
+      "sha256": "92f3fdc3182bc87e16c2ae0486b48d29ade141752c5940c4240bf3257f075795",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.82,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-orig-ecapa",
+      "seed": 73,
+      "sha256": "139d18c6f3ac7d93d91f16a3532b3b3f0b2692528b4f47796c0459edcf8a46b8",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.82,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-pred-ecapa",
+      "seed": 42,
+      "sha256": "5b70843651a874d872e04b178cae53b5522584ff926dc6d791610016b3006096",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.4,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-pred-ecapa",
+      "seed": 73,
+      "sha256": "09d16b19456af7e3b2f7d5ea084d11a9c40d9b5cf78dcdb0b87133feb9ebd919",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.4,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-nt-ecapa",
+      "seed": 42,
+      "sha256": "75f1d4e40659fe06ddcdb2d0b26c2b8001cec742be825a4971750cc0d5af1b92",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.86,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-nt-ecapa",
+      "seed": 73,
+      "sha256": "2e2498d73f0692b13b643ecd0497be96d0bb2d98aab4e4e57d4c44e451a2f610",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 13.5,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-ecapa-ecapa",
+      "seed": 42,
+      "sha256": "8434487d9f5100ae9bacbedabce7fbd90a685ec31da2d32650658f0f46545534",
+      "target_speaker": "8536",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 15.46,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    },
+    {
+      "scenario": "DU-ecapa-ecapa",
+      "seed": 73,
+      "sha256": "972c014be1243eedc9792b2191f25f339f30db5714ab64e609917b8b53ba42e0",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.28,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": null
+    }
+  ],
+  "enhanced": [
+    {
+      "scenario": "DU-nt-nt",
+      "seed": 42,
+      "candidates": 2,
+      "sha256": "a1ae6f75a2c022e3219e72397b191cb04b45b26b7edb6a5cab2df3d2d70a0491",
+      "target_speaker": "1495",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.78,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          743,
+          739
+        ],
+        "selected_index": 1,
+        "candidate_ids": [
+          "8536",
+          "1495"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-nt",
+      "seed": 42,
+      "candidates": 4,
+      "sha256": "a1ae6f75a2c022e3219e72397b191cb04b45b26b7edb6a5cab2df3d2d70a0491",
+      "target_speaker": "1495",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.78,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          743,
+          739,
+          643,
+          671
+        ],
+        "selected_index": 1,
+        "candidate_ids": [
+          "8536",
+          "1495",
+          "3196",
+          "1614"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-nt",
+      "seed": 73,
+      "candidates": 2,
+      "sha256": "d6a59c4d951b2c21e8745a85e4172132ea911ce7627e6dc67d364f00db9d1263",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 13.5,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          675,
+          780
+        ],
+        "selected_index": 0,
+        "candidate_ids": [
+          "1569",
+          "6735"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-nt",
+      "seed": 73,
+      "candidates": 4,
+      "sha256": "aed7cce7b9a1fb8fdb88d8c30b884f528a2763a6447eb2a9dc0b9ada82854714",
+      "target_speaker": "4964",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 13.86,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          675,
+          780,
+          755,
+          693
+        ],
+        "selected_index": 3,
+        "candidate_ids": [
+          "1569",
+          "6735",
+          "7823",
+          "4964"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-nt",
+      "seed": 42,
+      "candidates": 2,
+      "sha256": "fc1fc368adcdc6b1e1dd21441ddd843a67a650e14f7e8952b5fab16395331e46",
+      "target_speaker": "1495",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.88,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          773,
+          744
+        ],
+        "selected_index": 1,
+        "candidate_ids": [
+          "8536",
+          "1495"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-nt",
+      "seed": 42,
+      "candidates": 4,
+      "sha256": "0334cdcf610d150ee5609f7b13a3cb76ac09bac0cdbc5c62bea725405cf606c3",
+      "target_speaker": "3196",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.36,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          773,
+          744,
+          718,
+          730
+        ],
+        "selected_index": 2,
+        "candidate_ids": [
+          "8536",
+          "1495",
+          "3196",
+          "1614"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-nt",
+      "seed": 73,
+      "candidates": 2,
+      "sha256": "10485b2ac5e07098bd3a13490d449ead57906eb7cc5e0ac9f75ee7b7cb257469",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.28,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          714,
+          713
+        ],
+        "selected_index": 0,
+        "candidate_ids": [
+          "1569",
+          "6735"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-nt",
+      "seed": 73,
+      "candidates": 4,
+      "sha256": "10485b2ac5e07098bd3a13490d449ead57906eb7cc5e0ac9f75ee7b7cb257469",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.28,
+      "device": "cpu",
+      "generator_step": 6000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          714,
+          713,
+          730,
+          728
+        ],
+        "selected_index": 0,
+        "candidate_ids": [
+          "1569",
+          "6735",
+          "7823",
+          "4964"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-ecapa",
+      "seed": 42,
+      "candidates": 2,
+      "sha256": "1bfe1cf3451ef9bb70fc677db5bce9968d8664618924c20e0383579a8717cd61",
+      "target_speaker": "1495",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.78,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          743,
+          739
+        ],
+        "selected_index": 1,
+        "candidate_ids": [
+          "8536",
+          "1495"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-ecapa",
+      "seed": 42,
+      "candidates": 4,
+      "sha256": "1bfe1cf3451ef9bb70fc677db5bce9968d8664618924c20e0383579a8717cd61",
+      "target_speaker": "1495",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.78,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          743,
+          739,
+          643,
+          671
+        ],
+        "selected_index": 1,
+        "candidate_ids": [
+          "8536",
+          "1495",
+          "3196",
+          "1614"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-ecapa",
+      "seed": 73,
+      "candidates": 2,
+      "sha256": "2e2498d73f0692b13b643ecd0497be96d0bb2d98aab4e4e57d4c44e451a2f610",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 13.5,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          675,
+          780
+        ],
+        "selected_index": 0,
+        "candidate_ids": [
+          "1569",
+          "6735"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-nt-ecapa",
+      "seed": 73,
+      "candidates": 4,
+      "sha256": "1c01c823e94285ef0e0d6262eedccb0f7ab5697a8998db2ce2540e178d3d0287",
+      "target_speaker": "4964",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 13.86,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          675,
+          780,
+          755,
+          693
+        ],
+        "selected_index": 3,
+        "candidate_ids": [
+          "1569",
+          "6735",
+          "7823",
+          "4964"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-ecapa",
+      "seed": 42,
+      "candidates": 2,
+      "sha256": "c211cdb24c1a2d750acc462eb3e2921708ec1326e1545a8c26f84ddbaf02da5a",
+      "target_speaker": "1495",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.88,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          773,
+          744
+        ],
+        "selected_index": 1,
+        "candidate_ids": [
+          "8536",
+          "1495"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-ecapa",
+      "seed": 42,
+      "candidates": 4,
+      "sha256": "708df60d5cbf3fc284688139d35c2ccd9f1e994ee42429cefcb2a4ad04b0fd8e",
+      "target_speaker": "3196",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.36,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          773,
+          744,
+          718,
+          730
+        ],
+        "selected_index": 2,
+        "candidate_ids": [
+          "8536",
+          "1495",
+          "3196",
+          "1614"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-ecapa",
+      "seed": 73,
+      "candidates": 2,
+      "sha256": "972c014be1243eedc9792b2191f25f339f30db5714ab64e609917b8b53ba42e0",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.28,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          714,
+          713
+        ],
+        "selected_index": 0,
+        "candidate_ids": [
+          "1569",
+          "6735"
+        ],
+        "frame_ms": 20
+      }
+    },
+    {
+      "scenario": "DU-ecapa-ecapa",
+      "seed": 73,
+      "candidates": 4,
+      "sha256": "972c014be1243eedc9792b2191f25f339f30db5714ab64e609917b8b53ba42e0",
+      "target_speaker": "1569",
+      "hubert_frames": 741,
+      "collapsed_units": 414,
+      "output_duration_seconds": 14.28,
+      "device": "cpu",
+      "generator_step": 410000,
+      "selection": {
+        "reference_frames": 720,
+        "frames": [
+          714,
+          713,
+          730,
+          728
+        ],
+        "selected_index": 0,
+        "candidate_ids": [
+          "1569",
+          "6735",
+          "7823",
+          "4964"
+        ],
+        "frame_ms": 20
+      }
+    }
+  ]
+}

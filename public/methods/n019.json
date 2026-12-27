@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "id": "n019",
+  "title": "联合音色与非音色特征的语音匿名化",
+  "category": "主动防御",
+  "summary": "比较八种时长与声码器组合对英语朗读音色、语速和停顿的影响。",
+  "description": "复现 Bakari 等在 Odyssey 2026 提出的 Joint Timbral and Non-Timbral Speaker Anonymisation 中的八种 DU 组合，默认 DU-orig-nt。另提供基于预测总帧数的目标筛选。适合清晰英语单人语音，节奏仍可能暴露身份。仅用已授权非敏感录音。公网使用 HTTP。CPU 串行推理，取消等待后任务可能继续。正常完成即删除输入，结果满 24 小时后按小时清理。",
+  "team": "李昊芃、何宇轩",
+  "version": "1.0.0",
+  "runtime": "华为云 CPU · 单次 1–30 秒音频",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始语音（WAV / FLAC，1–30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "required": true,
+      "max_mb": 20
+    }
+  ],
+  "parameters": [
+    {
+      "name": "seed",
+      "label": "目标声音随机种子",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "step": 1,
+      "required": true,
+      "help": "相同文件和种子选择同一个目标。改变种子可换声，数值大小不代表匿名强度。"
+    },
+    {
+      "name": "scenario",
+      "type": "select",
+      "label": "匿名化场景",
+      "default": "DU-orig-nt",
+      "required": true,
+      "options": [
+        {
+          "label": "DU-orig-nt",
+          "value": "DU-orig-nt"
+        },
+        {
+          "label": "DU-pred-nt",
+          "value": "DU-pred-nt"
+        },
+        {
+          "label": "DU-nt-nt",
+          "value": "DU-nt-nt"
+        },
+        {
+          "label": "DU-ecapa-nt",
+          "value": "DU-ecapa-nt"
+        },
+        {
+          "label": "DU-orig-ecapa",
+          "value": "DU-orig-ecapa"
+        },
+        {
+          "label": "DU-pred-ecapa",
+          "value": "DU-pred-ecapa"
+        },
+        {
+          "label": "DU-nt-ecapa",
+          "value": "DU-nt-ecapa"
+        },
+        {
+          "label": "DU-ecapa-ecapa",
+          "value": "DU-ecapa-ecapa"
+        }
+      ],
+      "help": "中间一项指定时长来源，最后一项指定声码器使用的向量。"
+    },
+    {
+      "name": "candidates",
+      "type": "integer",
+      "label": "候选人数",
+      "default": 1,
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "required": true,
+      "help": "仅接受 1、2、4。原始时长和无条件时长只支持 1。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "英语朗读 · 种子 42",
+      "description": "同一段朗读，比较元音音色、停顿和词句清晰度。Garth Comira 朗读，LibriSpeech 5703-47212-0000，CC BY 4.0，已转码并匿名化。",
+      "input": {
+        "kind": "audio",
+        "src": "samples/n019/input.wav",
+        "label": "原始朗读"
+      },
+      "output": {
+        "kind": "audio",
+        "src": "samples/n019/DU-orig-nt-42.wav",
+        "label": "匿名化朗读"
+      },
+      "parameters": {
+        "seed": 42,
+        "scenario": "DU-orig-nt",
+        "candidates": 1
+      }
+    },
+    {
+      "title": "英语朗读 · 种子 73",
+      "description": "同一段朗读，比较元音音色、停顿和词句清晰度。Garth Comira 朗读，LibriSpeech 5703-47212-0000，CC BY 4.0，已转码并匿名化。",
+      "input": {
+        "kind": "audio",
+        "src": "samples/n019/input.wav",
+        "label": "原始朗读"
+      },
+      "output": {
+        "kind": "audio",
+        "src": "samples/n019/DU-orig-nt-73.wav",
+        "label": "匿名化朗读"
+      },
+      "parameters": {
+        "seed": 73,
+        "scenario": "DU-orig-nt",
+        "candidates": 1
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://139.9.39.125/process"
+  },
+  "english": "DU-orig-nt"
+}
