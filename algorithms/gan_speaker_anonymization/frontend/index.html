@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAN 语音匿名化演示</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #172033;
+            --muted: #5f6b7a;
+            --line: #e3e8f0;
+            --primary: #2457d6;
+            --primary-dark: #1c45ad;
+            --success: #177245;
+            --warning: #9a5b00;
+            --danger: #b42318;
+            --shadow: 0 10px 30px rgba(23, 32, 51, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #172a56, #2457d6);
+            color: #ffffff;
+            padding: 28px 20px;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        main {
+            padding: 28px 0 48px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+
+        .upload-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .file-picker {
+            flex: 1 1 260px;
+            border: 1px dashed var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            background: #fafbfe;
+        }
+
+        .file-picker input {
+            width: 100%;
+        }
+
+        .meta-note {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .meta-note a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 13px 22px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #eef4ff;
+            color: var(--primary-dark);
+            display: none;
+        }
+
+        .status.visible {
+            display: block;
+        }
+
+        .status.error {
+            background: #fef3f2;
+            color: var(--danger);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .audio-card {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            background: #fafbfe;
+        }
+
+        .audio-card h3 {
+            margin: 0 0 12px;
+            font-size: 17px;
+        }
+
+        audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .info-table th,
+        .info-table td {
+            border-top: 1px solid var(--line);
+            padding: 8px 6px;
+            text-align: left;
+        }
+
+        .info-table th {
+            color: var(--muted);
+            width: 42%;
+            font-weight: 500;
+        }
+
+        .phoneme-box {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #f3f7ff;
+            word-break: break-all;
+        }
+
+        .phoneme-box label {
+            display: block;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .actions {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        a.download-link {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 12px;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .limit-note {
+            color: var(--warning);
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>GAN 语音匿名化演示</h1>
+            <p>ASR 音素识别 → 说话人向量提取 → GAN 匿名化 → FastSpeech2 / HiFiGAN 合成</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>上传待匿名化的 WAV 音频</h2>
+            <div class="upload-row">
+                <div class="file-picker">
+                    <input id="audioFile" type="file" accept=".wav" />
+                    <div class="meta-note">
+                        演示版本仅接收单声道 16 kHz 附近的 WAV 文件；推理耗时约几十秒到一两分钟。
+                        <a href="/sample.wav" download="sample.wav">下载示例 WAV</a>
+                    </div>
+                </div>
+                <button id="anonymizeBtn" type="button">开始匿名化</button>
+            </div>
+            <div id="status" class="status">准备中...</div>
+        </section>
+
+        <section id="resultCard" class="card hidden">
+            <h2>匿名化结果</h2>
+            <div class="result-grid">
+                <div class="audio-card">
+                    <h3>原始音频</h3>
+                    <audio id="originalAudio" controls></audio>
+                    <table class="info-table">
+                        <tbody>
+                            <tr><th>采样率</th><td id="originalRate"></td></tr>
+                            <tr><th>声道数</th><td id="originalChannels"></td></tr>
+                            <tr><th>时长（秒）</th><td id="originalDuration"></td></tr>
+                            <tr><th>文件大小</th><td id="originalSize"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="audio-card">
+                    <h3>匿名化音频</h3>
+                    <audio id="anonymizedAudio" controls></audio>
+                    <table class="info-table">
+                        <tbody>
+                            <tr><th>采样率</th><td id="anonymizedRate"></td></tr>
+                            <tr><th>声道数</th><td id="anonymizedChannels"></td></tr>
+                            <tr><th>时长（秒）</th><td id="anonymizedDuration"></td></tr>
+                            <tr><th>文件大小</th><td id="anonymizedSize"></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="actions">
+                        <a id="downloadLink" class="download-link" href="#" download="output.wav">下载匿名化音频</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phoneme-box">
+                <label>ASR 输出音素序列</label>
+                <span id="phonemes"></span>
+            </div>
+
+            <p class="limit-note">
+                注意：当前样例仅用于链路演示。本页面不展示 EER、WER、MOS 等正式评测结论；样本不足时不能据此判断身份已完全消除或音质已达到正式主观评测水平。
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const audioFile = document.getElementById("audioFile");
+        const anonymizeBtn = document.getElementById("anonymizeBtn");
+        const statusBox = document.getElementById("status");
+        const resultCard = document.getElementById("resultCard");
+
+        function setStatus(message, isError = false) {
+            statusBox.textContent = message;
+            statusBox.classList.add("visible");
+            statusBox.classList.toggle("error", isError);
+        }
+
+        function formatBytes(bytes) {
+            return `${bytes} B`;
+        }
+
+        function renderResult(data) {
+            const original = data.original_audio;
+            const anonymized = data.anonymized_audio;
+
+            document.getElementById("originalAudio").src = original.audio_url;
+            document.getElementById("anonymizedAudio").src = data.output_audio_url;
+
+            document.getElementById("originalRate").textContent = `${original.sample_rate} Hz`;
+            document.getElementById("originalChannels").textContent = original.channels;
+            document.getElementById("originalDuration").textContent = original.duration_s;
+            document.getElementById("originalSize").textContent = formatBytes(original.size_bytes);
+
+            document.getElementById("anonymizedRate").textContent = `${anonymized.sample_rate} Hz`;
+            document.getElementById("anonymizedChannels").textContent = anonymized.channels;
+            document.getElementById("anonymizedDuration").textContent = anonymized.duration_s;
+            document.getElementById("anonymizedSize").textContent = formatBytes(anonymized.size_bytes);
+
+            document.getElementById("phonemes").textContent = data.asr_phonemes || "无";
+
+            const downloadLink = document.getElementById("downloadLink");
+            downloadLink.href = data.output_audio_url;
+            downloadLink.download = "output.wav";
+
+            resultCard.classList.remove("hidden");
+        }
+
+        async function anonymizeAudio() {
+            const file = audioFile.files[0];
+            if (!file) {
+                setStatus("请先选择一个 WAV 文件。", true);
+                return;
+            }
+
+            anonymizeBtn.disabled = true;
+            setStatus("正在上传并运行 GAN 匿名化，请不要关闭页面...");
+
+            try {
+                const formData = new FormData();
+                formData.append("file", file);
+
+                const response = await fetch("/api/anonymize", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const error = await response.json().catch(() => ({ detail: response.statusText }));
+                    throw new Error(error.detail || `请求失败：${response.status}`);
+                }
+
+                const data = await response.json();
+                renderResult(data);
+                setStatus("匿名化完成。", false);
+            } catch (error) {
+                setStatus(`处理失败：${error.message}`, true);
+            } finally {
+                anonymizeBtn.disabled = false;
+            }
+        }
+
+        anonymizeBtn.addEventListener("click", anonymizeAudio);
+    </script>
+</body>
+</html>
