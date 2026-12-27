@@ -1,0 +1,37 @@
+[
+  {
+    "id": "preset_5_long10s",
+    "label": "示例 5（10秒长音频推荐）：受保护说话人 p345（内容 p297 / 替代 p318）",
+    "content": "samples/preset_5_long10s/content.wav",
+    "protected": "samples/preset_5_long10s/protected.wav",
+    "alternate": "samples/preset_5_long10s/alternate.wav"
+  },
+  {
+    "id": "preset_1_p345",
+    "label": "示例 1：受保护说话人 p345（内容 p297 / 替代 p318）",
+    "content": "samples/preset_1_p345/content.wav",
+    "protected": "samples/preset_1_p345/protected.wav",
+    "alternate": "samples/preset_1_p345/alternate.wav"
+  },
+  {
+    "id": "preset_2_p247",
+    "label": "示例 2：受保护说话人 p247（内容 p236 / 替代 p297）",
+    "content": "samples/preset_2_p247/content.wav",
+    "protected": "samples/preset_2_p247/protected.wav",
+    "alternate": "samples/preset_2_p247/alternate.wav"
+  },
+  {
+    "id": "preset_3_p286",
+    "label": "示例 3：受保护说话人 p286（内容 p302 / 替代 p313）",
+    "content": "samples/preset_3_p286/content.wav",
+    "protected": "samples/preset_3_p286/protected.wav",
+    "alternate": "samples/preset_3_p286/alternate.wav"
+  },
+  {
+    "id": "preset_4_p232",
+    "label": "示例 4：受保护说话人 p232（内容 p244 / 替代 p236）",
+    "content": "samples/preset_4_p232/content.wav",
+    "protected": "samples/preset_4_p232/protected.wav",
+    "alternate": "samples/preset_4_p232/alternate.wav"
+  }
+]

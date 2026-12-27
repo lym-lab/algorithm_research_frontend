@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "rw_voiceshield",
+  "title": "RW-VoiceShield 语音防克隆主动防御",
+  "english": "RW-VoiceShield: Raw Waveform-based Adversarial Attack on One-shot Voice Conversion",
+  "category": "主动防御",
+  "team": "郝领强1120243355_高若涵1120243359",
+  "version": "1.0.0",
+  "runtime": "算法服务 · CPU / GPU",
+  "summary": "在发布语音前向原始波形加入对抗扰动，降低 FreeVC 利用单段录音克隆说话人音色的能力。",
+  "description": "本组复现 Interspeech 2024 论文《Raw Waveform-based Adversarial Attack on One-shot Voice Conversion》，加入真实信道退化测试，并用变换期望（EoT）微调模型，改善压缩、滤波和噪声下的鲁棒性。请仅使用已获授权的录音。每段取前 15 秒，转为 16 kHz 单声道。内容语音决定克隆时说什么，替代语音提供另一位说话人的音色参考，两者留空时使用内置样例。扰动可能影响音质，效果随说话人、信道和克隆模型变化，无法保证阻止克隆。CPU 处理通常约需 3–16 秒，取消等待后服务端仍可能继续运行。结果临时保存 30 分钟，后续请求触发清理，最多保留最近 50 次结果，请及时下载。",
+  "inputs": [
+    { "name": "protected_audio", "label": "待保护语音", "kind": "audio", "accept": ["audio/wav", "audio/mpeg", "audio/ogg", "audio/flac", "audio/*"], "required": true, "max_mb": 25 },
+    { "name": "content_audio", "label": "内容语音", "kind": "audio", "accept": ["audio/wav", "audio/mpeg", "audio/ogg", "audio/flac", "audio/*"], "required": false, "max_mb": 25 },
+    { "name": "alternate_audio", "label": "替代语音", "kind": "audio", "accept": ["audio/wav", "audio/mpeg", "audio/ogg", "audio/flac", "audio/*"], "required": false, "max_mb": 25 }
+  ],
+  "parameters": [
+    {
+      "name": "model_id", "label": "防御模型", "type": "select", "default": "eot_pcs_w", "required": true,
+      "options": [
+        { "value": "pcs_w", "label": "P-CS-w 白盒余弦相似度" },
+        { "value": "pmse_w", "label": "P-MSE-w 白盒均方误差" },
+        { "value": "pcs_b", "label": "P-CS-b 黑盒迁移" },
+        { "value": "eot_pcs_w", "label": "EoT-P-CS-w 信道鲁棒微调" }
+      ]
+    },
+    { "name": "snr_db", "label": "目标信噪比（dB）", "type": "number", "default": 20, "min": 10, "max": 35, "step": 1, "required": true, "help": "数值越低，扰动越强，也越容易听见。" },
+    {
+      "name": "channel", "label": "传输信道", "type": "select", "default": "clean", "required": true,
+      "options": [
+        { "value": "clean", "label": "无损 PCM" },
+        { "value": "mp3", "label": "MP3 压缩" },
+        { "value": "opus", "label": "Opus 压缩" },
+        { "value": "resample_8k", "label": "8 kHz 电话重采样" },
+        { "value": "lowpass_3k4", "label": "3.4 kHz 低通滤波" },
+        { "value": "awgn_20db", "label": "20 dB 高斯白噪声" },
+        { "value": "spectral_gate", "label": "谱门控降噪" }
+      ]
+    },
+    { "name": "run_vc", "label": "生成保护前后的 FreeVC 克隆对照", "type": "boolean", "default": true }
+  ],
+  "examples": [
+    {
+      "title": "无损信道下的 P-CS-w 保护语音",
+      "description": "搭配内置内容语音和替代语音，使用 20 dB 信噪比。试听原始录音与保护后录音，留意停顿处的噪声和发音清晰度。",
+      "input": { "src": "samples/rw_voiceshield/input_protected.wav", "kind": "audio", "label": "待保护语音" },
+      "output": { "src": "samples/rw_voiceshield/clean_pcs_w_adv_input.wav", "kind": "audio", "label": "无损信道下的保护语音" },
+      "parameters": { "model_id": "pcs_w", "snr_db": 20, "channel": "clean", "run_vc": true }
+    },
+    {
+      "title": "Opus 压缩后用 EoT-P-CS-w 保护语音进行克隆",
+      "description": "使用内置替代语音生成扰动，再将压缩后的录音作为 FreeVC 音色参考，朗读内置内容语音。请比较音色。克隆相似度从 0.7891 降至 0.3596，仍高于 0.328 的判定阈值。",
+      "input": { "src": "samples/rw_voiceshield/input_protected.wav", "kind": "audio", "label": "原始音色参考" },
+      "output": { "src": "samples/rw_voiceshield/opus_eot_after.wav", "kind": "audio", "label": "使用保护语音克隆的结果" },
+      "parameters": { "model_id": "eot_pcs_w", "snr_db": 20, "channel": "opus", "run_vc": true }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:7860/api/platform/process" }
+}
