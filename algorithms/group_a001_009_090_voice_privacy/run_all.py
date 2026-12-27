@@ -187,10 +187,10 @@ def _venv_ready(py_exe: Path, expected_fp: str) -> bool:
     return res.returncode == 0
 
 
-def ensure_third_party() -> None:
+def _third_party_ready() -> bool:
     expected = (
-        ALG_ROOT / "third_party" / "E2E-VGuard",
-        ALG_ROOT / "third_party" / "Enkidu",
+        ALG_ROOT / "third_party" / "E2E-VGuard" / "E2E_VGuard.py",
+        ALG_ROOT / "third_party" / "Enkidu" / "core" / "enkidu.py",
         ALG_ROOT
         / "third_party"
         / "speaker-anonymization"
@@ -201,7 +201,11 @@ def ensure_third_party() -> None:
         / "Preprocessing"
         / "TextFrontend.py",
     )
-    if not all(p.exists() for p in expected):
+    return all(p.is_file() for p in expected)
+
+
+def ensure_third_party() -> None:
+    if not _third_party_ready():
         if not shutil.which("git"):
             raise RuntimeError("未检测到 git，请先安装 Git 后重试。")
         _info("拉取三篇论文官方上游源码到 third_party/ ...")
@@ -357,7 +361,7 @@ def print_check_summary(device: str, explicit_py: str | None) -> int:
     node = shutil.which("node")
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm") or shutil.which("npm")
     git = shutil.which("git")
-    tp_ok = (ALG_ROOT / "third_party" / "E2E-VGuard").is_dir() and (ALG_ROOT / "third_party" / "Enkidu").is_dir()
+    tp_ok = _third_party_ready()
     weights_ok = all(p.is_dir() and any(p.iterdir()) for _, p in KEY_WEIGHT_DIRS)
 
     print("=== Group A001-009-090 环境就绪自检 ===")

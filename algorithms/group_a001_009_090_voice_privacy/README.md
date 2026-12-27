@@ -32,12 +32,19 @@ algorithms/group_a001_009_090_voice_privacy/
 
 ### 方式 A（推荐）：一键初始化并同时启动前后端
 
-前提：本机已安装 `Git`、`Python 3.10`、`Node.js >= 22`，并已按仓库根目录 `README.md` 将百度网盘 12.33 GB 离线权重包（提取码 `xsnq`）解压合并至本目录。
+前提：本机已安装 `Git`、`Python 3.10`、`Node.js >= 22`。
 
 在**仓库根目录**执行：
 
 ```bash
-python algorithms/group_a001_009_090_voice_privacy/run_all.py --mirror
+# 1. 拉取上游源码并一键安装前后端依赖（国内网络推荐加 --mirror）
+python algorithms/group_a001_009_090_voice_privacy/run_all.py --setup-only --mirror
+
+# 2. 按仓库根目录 README.md 将百度网盘 12.33 GB 离线权重包（提取码 xsnq）解压合并至本目录
+#    （若已提前解压权重，setup_third_party.py 也会自动保留已有权重并合并上游源码）
+
+# 3. 同时启动后端（127.0.0.1:8000）与前端（127.0.0.1:5173）
+python algorithms/group_a001_009_090_voice_privacy/run_all.py
 ```
 
 脚本会自动完成：拉取 `third_party/` 与建立 `checkpoints` 链接 → 创建 `.venv` 并按本机是否有 GPU 自动安装 CUDA/CPU 版 PyTorch 与全部锁定依赖 → 自动修正 StyleTTS2 相对路径 → 执行前端 `npm install` → 同时启动后端（`127.0.0.1:8000`）与前端（`127.0.0.1:5173`）。常用参数：`--check-only`、`--setup-only`、`--device cpu|cuda`、`--python <Python3.10路径>`、`--frontend-only`。

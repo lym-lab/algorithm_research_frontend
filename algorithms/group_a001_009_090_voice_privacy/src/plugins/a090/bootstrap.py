@@ -195,8 +195,9 @@ def prepare_ecapa_dir(ckpt_ecapa: Path, out_dir: Path) -> Path:
     dst = out_dir / "label_encoder.txt"
     if not dst.exists():
         cand = [Path(ckpt_ecapa) / "label_encoder.txt"]
-        hf = Path(__file__).resolve().parents[3] / ".cache" / "hf" / "hub"
-        cand += sorted(hf.glob("models--speechbrain--spkrec-ecapa-voxceleb/snapshots/*/label_encoder.txt"))
+        root_dir = Path(__file__).resolve().parents[3]
+        for hf_hub in (root_dir / ".cache" / "hf" / "hub", root_dir / "checkpoints" / "hf" / "hub"):
+            cand += sorted(hf_hub.glob("models--speechbrain--spkrec-ecapa-voxceleb/snapshots/*/label_encoder.txt"))
         src = next((p for p in cand if p.exists()), None)
         if src is None:
             raise FileNotFoundError(

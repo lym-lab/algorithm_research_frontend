@@ -87,10 +87,14 @@
 git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git
 cd algorithm_research_frontend
 
-# 2. （手动步骤）将百度网盘离线权重包（提取码 xsnq）解压合并至 algorithms/group_a001_009_090_voice_privacy/
+# 2. 一键拉取三篇官方上游源码并安装全部前后端依赖（自动检测 NVIDIA GPU / CPU；国内网络推荐加 --mirror）
+python algorithms/group_a001_009_090_voice_privacy/run_all.py --setup-only --mirror
 
-# 3. 一键安装全部依赖并同时启动前后端（自动检测 NVIDIA GPU / CPU；国内网络推荐加 --mirror）
-python algorithms/group_a001_009_090_voice_privacy/run_all.py --mirror
+# 3. （手动步骤）将百度网盘离线权重包（提取码 xsnq）解压合并至 algorithms/group_a001_009_090_voice_privacy/
+#    （注：若已先解压权重再运行 run_all.py，setup_third_party.py 也会自动保留已有权重并合并上游源码）
+
+# 4. 一键同时启动后端（8000）与前端（5173）（自动校验并修正 StyleTTS2 相对配置路径）
+python algorithms/group_a001_009_090_voice_privacy/run_all.py
 ```
 
 常用一键参数：
@@ -199,7 +203,7 @@ python algorithms/group_a001_009_090_voice_privacy/run_all.py
 
 - **已执行测试与结果**：
   - 前端契约与本组清单校验：`npm test` 全量通过（含内置 6 项契约测试及 `tests/group_a001_009_090_manifest.test.js` 2 项本组专项校验）；`npm run build` 0 报错。
-  - 后端与算法单测：`pytest -q algorithms/group_a001_009_090_voice_privacy/tests` 通过 `52 passed, 2 deselected`。
+  - 后端与算法单测：`pytest -q algorithms/group_a001_009_090_voice_privacy/tests` 在离线权重就位时通过 `53 passed, 2 deselected`（未放置离线权重时 `test_gsv_backend_paths` 会自动 skip，其余非权重用例全部通过）。
   - 课程官方前端全链路实测：已通过本 Fork 预览前端直连本地后端（`127.0.0.1:8000/api/process`）逐一跑通 `a009_plus + sg_denoise`（`964.6 ms`，ECAPA `0.1633 -> 0.1474`）、`a090`（ECAPA `0.1467` 拒识）与 `a001`（30 steps，`SNR 14.37 dB`、`STOI 0.9248`）。
   - 云端全栈实测：2026-12-21 在华为云 ECS（`x1.8u.32g`，8 vCPU / 32 GiB，Ubuntu 22.04，纯 CPU 离线权重模式）完成四模型同进程热加载实测，内存占用 `7.8 GiB / 30 GiB`。
 - **接口可用性与访问条件**：

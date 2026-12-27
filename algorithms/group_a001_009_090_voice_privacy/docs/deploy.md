@@ -90,7 +90,6 @@ apt-get update && apt-get install -y git python3 python3-yaml curl ca-certificat
 ```bash
 git clone -b group_a001_009_090_submission https://github.com/nothing-4413/algorithm_research_frontend.git /opt/algorithm_research_frontend
 cd /opt/algorithm_research_frontend/algorithms/group_a001_009_090_voice_privacy
-cd /opt/e2e
 sudo bash deploy/install_docker.sh
 ```
 
@@ -126,7 +125,7 @@ python3 tools/download_weights.py
 ```powershell
 # Windows PowerShell
 ssh root@<EIP> "mkdir -p /opt/e2e/checkpoints/VITS"
-scp "C:\Users\20106\Desktop\语音识别\e2e-vguard\checkpoints\VITS\pretrained_ljs.pth" root@<EIP>:/opt/e2e/checkpoints/VITS/
+scp ".\checkpoints\VITS\pretrained_ljs.pth" root@<EIP>:/opt/e2e/checkpoints/VITS/
 ```
 
 ```bash

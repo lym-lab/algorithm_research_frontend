@@ -7,6 +7,7 @@ Run from repository root or inside algorithms/group_a001_009_090_voice_privacy/:
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +25,81 @@ REPOS = [
 def run(cmd: list[str], cwd: Path | None = None) -> None:
     print("+", " ".join(cmd))
     subprocess.run(cmd, cwd=str(cwd) if cwd else None, check=True)
+
+
+def _merge_tree_preserve_existing(src_root: Path, dst_root: Path) -> None:
+    """Merge cloned repository files into dst_root without clobbering pre-extracted weights."""
+    for item in src_root.iterdir():
+        dst_item = dst_root / item.name
+        if item.name == ".git":
+            if dst_item.exists():
+                shutil.rmtree(dst_item)
+            shutil.move(str(item), str(dst_item))
+            continue
+        if item.is_dir() and not item.is_symlink():
+            if not dst_item.exists():
+                shutil.move(str(item), str(dst_item))
+            else:
+                _merge_tree_preserve_existing(item, dst_item)
+        else:
+            if not dst_item.exists():
+                dst_item.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(item), str(dst_item))
+
+
+def clone_or_sync_repo(
+    tp_dir: Path,
+    name: str,
+    url: str,
+    branch: str | None,
+    sha: str,
+    recursive: bool,
+) -> Path:
+    """Clone upstream repo at locked commit, safely merging if weights were pre-extracted into dst."""
+    tp_dir.mkdir(parents=True, exist_ok=True)
+    dst = tp_dir / name
+    git_marker = dst / ".git"
+
+    if not dst.exists():
+        cmd = ["git", "clone"]
+        if branch:
+            cmd += ["-b", branch]
+        if recursive:
+            cmd += ["--recursive"]
+        cmd += [url, str(dst)]
+        run(cmd)
+        run(["git", "checkout", sha], cwd=dst)
+        if recursive:
+            run(["git", "submodule", "update", "--init", "--recursive"], cwd=dst)
+        return dst
+
+    if git_marker.exists():
+        run(["git", "checkout", sha], cwd=dst)
+        if recursive:
+            run(["git", "submodule", "update", "--init", "--recursive"], cwd=dst)
+        return dst
+
+    # dst already exists without .git (e.g. user extracted offline weights into third_party/<name> first)
+    print(f"[info] {dst} exists without .git (likely pre-extracted weights); cloning to temp dir and merging...")
+    tmp_dst = tp_dir / f".{name}.clone_tmp"
+    if tmp_dst.exists():
+        shutil.rmtree(tmp_dst)
+    try:
+        cmd = ["git", "clone"]
+        if branch:
+            cmd += ["-b", branch]
+        if recursive:
+            cmd += ["--recursive"]
+        cmd += [url, str(tmp_dst)]
+        run(cmd)
+        run(["git", "checkout", sha], cwd=tmp_dst)
+        if recursive:
+            run(["git", "submodule", "update", "--init", "--recursive"], cwd=tmp_dst)
+        _merge_tree_preserve_existing(tmp_dst, dst)
+    finally:
+        if tmp_dst.exists():
+            shutil.rmtree(tmp_dst, ignore_errors=True)
+    return dst
 
 
 def ensure_checkpoints_link(alg_root: Path | None = None) -> None:
@@ -50,18 +126,7 @@ def ensure_checkpoints_link(alg_root: Path | None = None) -> None:
 def main() -> None:
     TP.mkdir(parents=True, exist_ok=True)
     for name, url, branch, sha, recursive in REPOS:
-        dst = TP / name
-        if not dst.exists():
-            cmd = ["git", "clone"]
-            if branch:
-                cmd += ["-b", branch]
-            if recursive:
-                cmd += ["--recursive"]
-            cmd += [url, str(dst)]
-            run(cmd)
-        run(["git", "checkout", sha], cwd=dst)
-        if recursive:
-            run(["git", "submodule", "update", "--init", "--recursive"], cwd=dst)
+        clone_or_sync_repo(TP, name, url, branch, sha, recursive)
     ensure_checkpoints_link(ALG_ROOT)
     print("\nAll three upstream repositories are ready under:", TP)
 
