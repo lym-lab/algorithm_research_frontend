@@ -1,0 +1,29 @@
+{
+  "slug": "a001",
+  "exp": "ablation",
+  "created_at": "2026-12-15T14:36:22+0800",
+  "manifest": "libritts_train100_80_20_full_interleaved.jsonl",
+  "manifest_sha256": "fa6c3d0be36481fcaaafd5db57ece9f0be76dafe4242dbeb4910bcffb66f6b8f",
+  "n": 50,
+  "skip": 0,
+  "seed_policy": "stable_v1",
+  "fingerprint": "9ee6ec4df3846217",
+  "config_hash": "8b25b5385a6b",
+  "device": "cuda",
+  "metrics": {
+    "full": {
+      "snr_db": 16.4958,
+      "pesq": 1.5186,
+      "stoi": 0.9029,
+      "asr_wer": 0.9043,
+      "sim_orig_vs_protected": 0.4755
+    },
+    "no_fea": {
+      "snr_db": 20.2759,
+      "pesq": 2.4259,
+      "stoi": 0.9623,
+      "asr_wer": 0.9509,
+      "sim_orig_vs_protected": 0.897
+    }
+  }
+}

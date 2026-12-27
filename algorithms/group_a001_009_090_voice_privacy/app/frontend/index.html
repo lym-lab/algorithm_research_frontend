@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoiceShield Studio · 主动语音隐私保护三篇论文复现与加分项实验室</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🛡️</div>
+        <div>
+          <h1>VoiceShield Studio · 主动语音隐私保护实验室</h1>
+          <span class="sub">a001 E2E-VGuard (NeurIPS'25) · a009 Enkidu / Enkidu-Plus (ACM MM'25) · a090 CS-Anon / CS-Guard (Interspeech'25)</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="lab">🎙️ 在线实战工作台</button>
+        <button class="nav-tab" data-tab="repro">📊 三篇全量复现看板</button>
+        <button class="nav-tab" data-tab="bonus">🏆 +15分加分项展厅</button>
+      </nav>
+
+      <div id="healthPill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="healthText">连接后端服务中…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 在线实战工作台 ==================== -->
+    <section id="tab-lab" class="tab-panel active">
+      <div class="hero">
+        <div>
+          <h2>上传本地音频或现场录音，实时体验三大语音隐私保护流派与 12 信道压测</h2>
+          <p>支持 <b>WAV / MP3 / FLAC / M4A / OGG / OPUS / WebM</b> 本地上传与麦克风即录即测；可同音频一键对比 <b>Enkidu 原版</b> 与 <b>Enkidu-Plus (Ours)</b>，实时可视化 <b>波形残差</b> 与 <b>STFT 频谱热力图</b>，并检验微信 Opus 压缩与谱门限降噪下的 ECAPA 声纹拦截率。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">~4 ms</div><div class="lbl">Enkidu-Plus 实时耗时</div></div>
+          <div class="hero-stat"><div class="num">29,735</div><div class="lbl">a090 全量评测语料</div></div>
+          <div class="hero-stat"><div class="num">12 信道</div><div class="lbl">真实压缩/降噪压测</div></div>
+        </div>
+      </div>
+
+      <!-- Step 1: Audio Upload + Mic Record + Built-in Presets -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="step-num">1</span> 输入音频源：本地上传 / 现场录音 / 一键内置样音</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnRecord" class="btn btn-ghost btn-sm">🎤 麦克风现场录音</button>
+            <span id="recTimer" class="tag" style="display:none;">00:00</span>
+          </div>
+        </div>
+
+        <div class="input-split">
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg,.opus,.webm" />
+            <div class="drop-icon">🎧</div>
+            <div class="drop-title">拖拽本地音频文件到这里，或点击选择文件</div>
+            <div class="drop-meta">支持 WAV / MP3 / FLAC / M4A / OGG / OPUS（最大 30 MB，自动转码为浏览器兼容波形）</div>
+            <div id="activeFileChip" class="file-chip" style="display:none;"></div>
+          </div>
+
+          <div class="quick-box">
+            <h4>⚡ 或一键载入内置标准样音（零等待体验）</h4>
+            <div id="presetList" class="preset-list">
+              <div class="card-sub">加载内置样音中…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Model Selector + Parameters -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="step-num">2</span> 选择保护流派与运行参数</h3>
+          <span id="modelHint" class="card-sub">推荐先体验 Enkidu-Plus（~5 ms 极速出结果）</span>
+        </div>
+
+        <div class="grid4" id="modelCards">
+          <button type="button" class="model-card active" data-slug="a009_plus">
+            <div class="mc-top">
+              <span class="mc-name">Enkidu-Plus</span>
+              <span class="tag green">推荐 · L4 主线</span>
+            </div>
+            <div class="mc-desc">共振峰掩码 (300–3600 Hz) + 静音能量门控 + 可微 EoT，静音底噪 -21.57 dB，抗降噪与窄带压缩。</div>
+            <div class="mc-speed">⚡ 实时 ~5 ms · 0 在线神经网络</div>
+          </button>
+
+          <button type="button" class="model-card" data-slug="a009">
+            <div class="mc-top">
+              <span class="mc-name">Enkidu 原版</span>
+              <span class="tag cyan">ACM MM'25</span>
+            </div>
+            <div class="mc-desc">单说话人全频带通用频域补丁 (UFP) 周期平铺，极速保护声纹但静音段暴露模板。</div>
+            <div class="mc-speed">⚡ 实时 ~4 ms · 适合与 Plus 对照</div>
+          </button>
+
+          <button type="button" class="model-card" data-slug="a001">
+            <div class="mc-top">
+              <span class="mc-name">E2E-VGuard</span>
+              <span class="tag">NeurIPS'25</span>
+            </div>
+            <div class="mc-desc">逐条音频 PGD 波形对抗优化（6 编码器 + Wav2Vec2 发音投毒 + 心理声学掩蔽）。</div>
+            <div class="mc-speed">🐢 离线重算力 · 建议演示设 30–80 步</div>
+          </button>
+
+          <button type="button" class="model-card" data-slug="a090">
+            <div class="mc-top">
+              <span class="mc-name">CS Voice Anon</span>
+              <span class="tag amber">Interspeech'25</span>
+            </div>
+            <div class="mc-desc">Whisper ASR → GAN 伪声纹 → ToucanTTS 重合成匿名，天然免疫压缩降噪，支持中英混说。</div>
+            <div class="mc-speed">🔄 级联重合成 · 可开 CS-Guard-Anon</div>
+          </button>
+        </div>
+
+        <div class="param-bar">
+          <div class="param-group">
+            <!-- a009 / a009_plus params -->
+            <div class="field param-a009">
+              <label for="noiseLevel">扰动强度 η</label>
+              <input id="noiseLevel" type="range" min="0.05" max="0.80" step="0.01" value="0.40" style="width:130px" />
+              <span id="noiseLevelVal" class="num-cell" style="min-width:36px;color:var(--accent)">0.40</span>
+            </div>
+
+            <!-- a001 params -->
+            <div class="field param-a001" style="display:none;">
+              <label for="timbreMode">音色模式</label>
+              <select id="timbreMode">
+                <option value="untargeted">untargeted（远离本人）</option>
+                <option value="targeted">targeted（推向目标人）</option>
+              </select>
+            </div>
+            <div class="field param-a001" style="display:none;">
+              <label for="epochsInput">迭代步数</label>
+              <input id="epochsInput" type="number" value="60" min="10" max="500" step="10" style="width:82px" />
+            </div>
+            <div class="field param-a001" style="display:none;">
+              <label for="chunkInput">切片(s)</label>
+              <input id="chunkInput" type="number" value="-1" step="1" style="width:72px" title="-1 表示不切片" />
+            </div>
+
+            <!-- a090 params -->
+            <div class="field param-a090" style="display:none;">
+              <input id="csEnhance" type="checkbox" checked />
+              <label for="csEnhance" style="color:#7dd3fc;font-weight:600;cursor:pointer;">开启 CS-Guard-Anon（L4 双语防意译引导）</label>
+            </div>
+
+            <!-- shared ASR option -->
+            <div class="field">
+              <input id="runAsr" type="checkbox" />
+              <label for="runAsr" style="cursor:pointer;">同时运行 ASR 转写对照（略增耗时）</label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="btnCompareEnkidu" class="btn btn-emerald" title="用当前音频同时运行 Enkidu 原版与 Enkidu-Plus，并实测 5 种真实信道">
+              ⚔️ 一键对比 Enkidu 原版 vs Plus
+            </button>
+            <button id="btnProtect" class="btn btn-primary">
+              🛡️ 开始运行保护
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Live Acoustic Waveform & STFT Spectrogram Visualizer -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title"><span class="step-num">3</span> 声学可视化引擎：波形残差 &amp; STFT 语谱热力图</h3>
+          <div class="viz-tabs">
+            <button class="viz-tab active" data-viz="spec">🔥 STFT 频谱热力图（看 3.9 kHz 频带与静音区）</button>
+            <button class="viz-tab" data-viz="wave">〰️ 时域波形 &amp; 5× 扰动残差</button>
+          </div>
+        </div>
+        <div class="canvas-grid">
+          <div class="canvas-box">
+            <div class="cb-head"><span>原始音频（Original）</span><span id="vizOrigInfo" class="card-sub">—</span></div>
+            <canvas id="cvOrig" width="520" height="170"></canvas>
+          </div>
+          <div class="canvas-box">
+            <div class="cb-head"><span>受保护音频（Protected）</span><span id="vizProtInfo" class="card-sub">等待运行…</span></div>
+            <canvas id="cvProt" width="520" height="170"></canvas>
+          </div>
+          <div class="canvas-box">
+            <div class="cb-head"><span id="vizDiffTitle">扰动差值谱（Protected − Original）</span><span id="vizDiffInfo" class="card-sub">虚线 = 3.9 kHz</span></div>
+            <canvas id="cvDiff" width="520" height="170"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: A/B Playback + Real-time KPI Gauges + ASR Diff -->
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><span class="step-num">4</span> A/B 实时试听与核心指标仪表盘</h3>
+            <a id="dlProt" class="btn btn-ghost btn-sm" href="#" download style="display:none;">⬇️ 下载保护音频</a>
+          </div>
+
+          <div style="display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-bottom:14px;">
+            <div class="audio-slot">
+              <div class="as-label"><span>原始语音</span><span id="origDurTag" class="tag">—</span></div>
+              <audio id="aOrig" controls></audio>
+            </div>
+            <div class="audio-slot">
+              <div class="as-label"><span id="protLabel">受保护语音</span><span id="asvBadge" class="tag">待运行</span></div>
+              <audio id="aProt" controls></audio>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k"><span>ECAPA 余弦 SECS</span><span>↓ 越低越安全</span></div>
+              <div class="v" id="mSim">—</div>
+              <div class="d">标定拒识阈值 &lt; 0.3706</div>
+            </div>
+            <div class="kpi">
+              <div class="k"><span>信噪比 SNR</span><span>↑ dB</span></div>
+              <div class="v" id="mSnr">—</div>
+              <div class="d">波形保真度</div>
+            </div>
+            <div class="kpi">
+              <div class="k"><span>可懂度 STOI</span><span>↑ 0–1</span></div>
+              <div class="v" id="mStoi">—</div>
+              <div class="d">语音清晰度</div>
+            </div>
+            <div class="kpi">
+              <div class="k"><span>听感 PESQ</span><span>↑ 1–4.5</span></div>
+              <div class="v" id="mPesq">—</div>
+              <div class="d">P.862 客观质量</div>
+            </div>
+            <div class="kpi">
+              <div class="k"><span>转写 WER</span><span>内容变化</span></div>
+              <div class="v" id="mWer">—</div>
+              <div class="d">a001 越高 / a090 越低</div>
+            </div>
+            <div class="kpi">
+              <div class="k"><span>运行耗时 &amp; 实时率</span><span>RTC / RTF</span></div>
+              <div class="v" id="mTime">—</div>
+              <div class="d" id="mRtf">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title"><span class="step-num">5</span> 实时信道攻击与 5 信道抗压体检</h3>
+            <button id="btnBatchAttack" class="btn btn-emerald btn-sm" disabled>🚀 一键 5 信道体检</button>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <select id="attackSelect" style="flex:1; min-width:200px;"></select>
+            <button id="btnAttack" class="btn btn-ghost btn-sm" disabled>⚡ 施加单项攻击</button>
+            <button id="btnRecheck" class="btn btn-ghost btn-sm" disabled>📝 攻击后 ASR 复核</button>
+          </div>
+
+          <div class="audio-slot" style="margin-bottom:12px;">
+            <div class="as-label">
+              <span id="atkAudioLabel">信道攻击后试听</span>
+              <span id="atkSevBadge" class="tag">待压测</span>
+            </div>
+            <audio id="aAtk" controls></audio>
+          </div>
+
+          <div id="batchBarsWrap" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+              <span>实时多信道 ECAPA SECS（红线 = 0.3706 拒识阈值，越短越安全）</span>
+              <span id="batchMeta"></span>
+            </div>
+            <div id="batchBars" class="bar-list"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="card-sub" style="margin-bottom:6px;">ASR 转写前后对照（勾选上方“同时运行 ASR”或点击“攻击后复核”更新）</div>
+            <div class="grid2" style="gap:10px;">
+              <div>
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">原始转写</div>
+                <div class="transcript-box" id="tBefore">—</div>
+              </div>
+              <div>
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">保护 / 攻击后转写</div>
+                <div class="transcript-box" id="tAfter">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live M0 vs M3 Comparison Card (appears on click) -->
+      <div id="compareCard" class="card" style="display:none;">
+        <div class="card-head">
+          <h3 class="card-title">⚔️ 实时实测：当前上传音频上的 Enkidu 原版 (M0) vs Enkidu-Plus (M3) 5 信道对决</h3>
+          <span class="tag green">真实实时推理 · 非预录数据</span>
+        </div>
+        <div class="grid2" style="margin-bottom:14px;">
+          <div class="audio-slot">
+            <div class="as-label"><span>M0: Enkidu 原版</span><span id="cmpM0Meta" class="tag cyan">—</span></div>
+            <audio id="aCmpM0" controls></audio>
+          </div>
+          <div class="audio-slot">
+            <div class="as-label"><span>M3: Enkidu-Plus (Ours)</span><span id="cmpM3Meta" class="tag green">—</span></div>
+            <audio id="aCmpM3" controls></audio>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>真实信道</th>
+                <th>M0 原版 SECS (↓)</th>
+                <th>M0 拦截状态</th>
+                <th>M3 Enkidu-Plus SECS (↓)</th>
+                <th>M3 拦截状态</th>
+                <th>抗干扰优胜</th>
+              </tr>
+            </thead>
+            <tbody id="cmpTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Console Log -->
+      <div class="card" style="padding:14px 18px;">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h3 class="card-title" style="font-size:13.5px;">🖥️ 运行追踪日志</h3>
+          <button id="btnClearLog" class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:11.5px;">清空日志</button>
+        </div>
+        <div id="logBox" class="log-box"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 三篇全量复现看板 ==================== -->
+    <section id="tab-repro" class="tab-panel">
+      <div class="hero">
+        <div>
+          <h2>三篇主动语音隐私保护论文全量复现成果总览（100% 实测达标）</h2>
+          <p>所有指标直接从仓库冻结基线 JSON（<code>results/baseline/*.json</code>）实时读取，零硬编码、零修改官方 <code>third_party/</code> 源码，全部支持百度网盘权重（提取码 <code>xsnq</code>）离线复现。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">243 / 243</div><div class="lbl">a001 说话人 100% 覆盖</div></div>
+          <div class="hero-stat"><div class="num">6 × 5</div><div class="lbl">a009 异构克隆评测矩阵</div></div>
+          <div class="hero-stat"><div class="num">29,735</div><div class="lbl">a090 四大全量基准条数</div></div>
+        </div>
+      </div>
+
+      <div class="grid3" id="reproKpiCards"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">⚡ 三篇论文工程效率与算力定位横向对比（单条 ~5–6 s 语音）</h3>
+          <span class="tag cyan">results/bonus/cross_efficiency_table.json</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>论文 / 方法</th>
+                <th>核心范式</th>
+                <th>离线准备</th>
+                <th>5s GPU 耗时</th>
+                <th>5s CPU 耗时</th>
+                <th>RTF / RTC</th>
+                <th>峰值显存</th>
+                <th>在线实时</th>
+                <th>保留原音色</th>
+              </tr>
+            </thead>
+            <tbody id="effTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">🌐 a090 四大全量基准（29,735 条）+ GANmono 单语崩塌消融</h3>
+          <span class="tag green">RTX 4090 全量实测 · 15 份官方 results.txt</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>全量基准数据集</th>
+                <th>样本量</th>
+                <th>原始 EER</th>
+                <th>B2 OA-EER</th>
+                <th>GANmulti OA-EER (↑)</th>
+                <th>GANmulti AA-EER (↑)</th>
+                <th>原始 WER/MER</th>
+                <th>B2 WER/MER</th>
+                <th>GANmulti WER/MER (↓)</th>
+                <th>GANmono 单语消融</th>
+              </tr>
+            </thead>
+            <tbody id="a090FullTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">🖼️ 三篇论文复现高清图集（点击任意图表全屏放大）</h3>
+          <span class="card-sub">160 dpi 科研出图，可直接用于答辩 PPT 与课程结题报告</span>
+        </div>
+        <div class="grid3" id="reproFigGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: +15 分加分项专题展厅 ==================== -->
+    <section id="tab-bonus" class="tab-panel">
+      <div class="hero">
+        <div>
+          <h2>+15 分加分项完整闭环（L1 业务失效 → L2 剪刀差 → L3 双层机理 → L4 双路改进）</h2>
+          <p>揭示微扰派（a001 / a009）与重合成派（a090）在社交 Opus 压缩、攻击者谱减降噪与中英混说场景下的物理本质差异，提出零在线神经网络开销的 <b>Enkidu-Plus</b> 与零重训的 <b>CS-Guard-Anon</b>。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">-21.57 dB</div><div class="lbl">Enkidu-Plus 静音泄露骤降</div></div>
+          <div class="hero-stat"><div class="num">99.9%</div><div class="lbl">sg_denoise 扰动存活率</div></div>
+          <div class="hero-stat"><div class="num">-50%</div><div class="lbl">CS-Guard 混说清零砍半</div></div>
+        </div>
+      </div>
+
+      <!-- L1 Audio Failure Gallery -->
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">🎧 L1 试听墙 · Case 1 &amp; 2：微信压缩 &amp; 克隆前降噪（M0 vs M3）</h3>
+            <span class="tag green">9 条真实 WAV 对比</span>
+          </div>
+          <p class="card-sub" style="margin:0 0 12px;">同一测试音 <code>4446-2271-0000</code>：原版 <code>M0</code> 经 <code>sg_denoise</code> 后 SECS 从 <b>-0.107 飙升至 +0.175 (+0.282)</b>；而 <code>Enkidu-Plus (M3)</code> 在 <code>opus_16</code> 波动 <b>0.000</b>、<code>sg_denoise</code> 波动 <b>-0.016</b>。</p>
+          <div id="case12Wall" style="display:grid; grid-template-columns:minmax(0,1fr); gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">🎧 L1 试听墙 · Case 3：中英混说吞词清零 vs CS-Guard-Anon 救活</h3>
+            <span class="tag amber">5 条真实 WAV + 文本高亮</span>
+          </div>
+          <p class="card-sub" style="margin:0 0 12px;">样本 <code>ZH-CN_U0043_S0_693</code>（原句 <b>CSP=24</b>）：标准流程把 <code>hiking / camping / activity</code> 意译吞词至 <b>CSP=5</b>，开启 <b>CS-Guard-Anon</b> 恢复至 <b>CSP=15（3× 回升）</b>！</p>
+          <div id="case3Wall" style="display:grid; grid-template-columns:minmax(0,1fr); gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- L2 12-Channel Matrix -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">📉 L2（BX-2）：三大流派 × 12 信道控制变量矩阵（n = 30，ECAPA 拒识率 / SECS）</h3>
+          <span class="tag cyan">标定阈值 &lt; 0.3706</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="matrixThead"></thead>
+            <tbody id="matrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- L4 Enkidu-Plus + CS-Guard Tables -->
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">🔬 L4 主线（BX-6）：Enkidu-Plus 四级递进消融 + 中文 AISHELL-1</h3>
+            <span class="tag green">0 在线神经网络</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>消融配置</th>
+                  <th>&gt;4kHz 浪费</th>
+                  <th>8k 存活</th>
+                  <th>降噪存活</th>
+                  <th>静音泄露</th>
+                  <th>PESQ / STOI</th>
+                  <th>opus8 / 8k 拒识</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>M0 原版 (paper)</b></td><td class="num-cell bad">43.0%</td><td class="num-cell">52.7%</td><td class="num-cell bad">47.7%</td><td class="num-cell bad">+0.28 dB</td><td class="num-cell">1.074 / 0.801</td><td class="num-cell">86.7% / 90.0%</td></tr>
+                <tr><td><b>M1 +共振峰掩码</b></td><td class="num-cell ok">0.0%</td><td class="num-cell ok">93.5%</td><td class="num-cell bad">45.6%</td><td class="num-cell">-0.19 dB</td><td class="num-cell">1.097 / 0.661</td><td class="num-cell ok">100% / 100%</td></tr>
+                <tr><td><b>M2 +频带+门控</b></td><td class="num-cell ok">0.0%</td><td class="num-cell ok">95.1%</td><td class="num-cell ok">99.9%</td><td class="num-cell ok">-21.47 dB</td><td class="num-cell ok">1.171 / 0.815</td><td class="num-cell ok">100% / 96.7%</td></tr>
+                <tr><td><b>M3 Enkidu-Plus</b></td><td class="num-cell ok">0.0%</td><td class="num-cell ok">96.3%</td><td class="num-cell ok">99.9%</td><td class="num-cell ok">-21.57 dB</td><td class="num-cell ok">1.157 / 0.803</td><td class="num-cell ok">100% / 100%</td></tr>
+                <tr><td><b>中文 M0 → M3</b></td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell">—</td><td class="num-cell ok">STOI 0.308→0.500 (+62%)</td><td class="num-cell ok">ECAPA 100%→100%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">🌐 L3/L4 辅线（BX-5/7）：Oracle 误差拆解 &amp; CS-Guard-Anon（n = 50）</h3>
+            <span class="tag amber">前端 ASR 占 72.8% 损失</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>解码模式</th>
+                  <th>CSP(ASR)</th>
+                  <th>CSP(Anon)</th>
+                  <th>CSP 清零率 (↓)</th>
+                  <th>EN 召回 (↑)</th>
+                  <th>ASV 拒识</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>G0a Standard (Auto)</b></td><td class="num-cell">10.18</td><td class="num-cell">9.74</td><td class="num-cell bad">8.0%</td><td class="num-cell">48.70%</td><td class="num-cell ok">100.0%</td></tr>
+                <tr><td><b>G0b Standard (ZH 先验)</b></td><td class="num-cell">10.72</td><td class="num-cell">10.08</td><td class="num-cell warn">6.0%</td><td class="num-cell">51.90%</td><td class="num-cell ok">100.0%</td></tr>
+                <tr><td><b>G1 CS-Guard-Anon (Ours)</b></td><td class="num-cell ok">12.54</td><td class="num-cell ok">10.12</td><td class="num-cell ok">4.0% (-50%)</td><td class="num-cell ok">53.44% (+4.7pp)</td><td class="num-cell ok">100.0%</td></tr>
+                <tr><td><b>G2 Oracle Gold (上限)</b></td><td class="num-cell">13.42</td><td class="num-cell">12.42</td><td class="num-cell ok">0.0%</td><td class="num-cell">84.60%</td><td class="num-cell ok">100.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonus Figure Gallery -->
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">📈 加分项高清科研图集（Figure B1 – B4，点击放大）</h3>
+          <span class="card-sub">全部由真实服务器实验数据自动生成</span>
+        </div>
+        <div class="grid3" id="bonusFigGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Preview" />
+    <div id="lightboxCap" class="lightbox-cap"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

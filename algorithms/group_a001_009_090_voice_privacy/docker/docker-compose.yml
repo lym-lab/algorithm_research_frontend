@@ -1,0 +1,27 @@
+# 基础编排：GPU 用 docker-compose.gpu.yml 叠加，CPU 用 docker-compose.cpu.yml 叠加
+#   GPU: docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml up -d --build
+#   CPU: docker compose -f docker/docker-compose.yml -f docker/docker-compose.cpu.yml up -d --build
+# compose 文件在 docker/ 下，所以 build.context 与 volumes 的相对路径都相对 docker/
+services:
+  e2e:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: e2e-app:latest
+    container_name: e2e-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      E2E_DEVICE: "auto"          # auto|cpu|cuda
+      E2E_CHUNK_SECONDS: "0"      # 0=不切片；显存 <12 GB 建议 8~12
+      HF_HOME: "/app/checkpoints/hf"
+      HF_ENDPOINT: "https://hf-mirror.com"   # 国内直连用 HF 镜像，境外可删
+      TQDM_DISABLE: "1"
+    volumes:
+      # 权重与上游代码都在宿主机上（不进镜像）
+      - ../checkpoints:/app/checkpoints:rw
+      - ../third_party:/app/third_party:rw
+      - ../results/web:/app/results/web:rw
+      - ../data:/app/data:rw
+    shm_size: "2gb"

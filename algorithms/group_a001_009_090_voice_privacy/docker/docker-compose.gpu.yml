@@ -1,0 +1,11 @@
+# GPU 叠加层：把 NVIDIA GPU 直通给容器
+#   docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml up -d --build
+services:
+  e2e:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

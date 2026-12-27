@@ -1,0 +1,19 @@
+# 构建上下文排除项：仓库里 11 GB 的东西不能进 Docker 上下文
+.py310/
+.venv/
+tools/bin/
+checkpoints/
+third_party/
+results/runs/
+results/web/
+results/demo/
+data/audio/
+.git/
+.gitignore
+docs/*.pdf
+docs/paper_*_raw.txt
+**/__pycache__/
+*.pyc
+*.log
+*.err
+*.wav

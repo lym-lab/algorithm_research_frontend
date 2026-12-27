@@ -1,0 +1,176 @@
+{
+  "n": 15,
+  "sr": 16000,
+  "template_pearson_r_mean": 0.9445,
+  "template_cosine_sim_mean": 0.9641,
+  "silence_delta_power_db_mean": -51.71,
+  "speech_delta_power_db_mean": -51.52,
+  "silence_to_speech_delta_db_mean": -0.19,
+  "samples": [
+    {
+      "n_frames": 220,
+      "n_silence_frames": 33,
+      "template_pearson_r": 0.8977,
+      "template_cosine_sim": 0.9345,
+      "silence_delta_pearson_r": 0.8978,
+      "silence_delta_power_db": -51.78,
+      "speech_delta_power_db": -51.54,
+      "silence_to_speech_delta_db": -0.24,
+      "id": "4446-2271-0000"
+    },
+    {
+      "n_frames": 214,
+      "n_silence_frames": 33,
+      "template_pearson_r": 0.9344,
+      "template_cosine_sim": 0.9578,
+      "silence_delta_pearson_r": 0.9345,
+      "silence_delta_power_db": -51.88,
+      "speech_delta_power_db": -51.51,
+      "silence_to_speech_delta_db": -0.37,
+      "id": "4446-2271-0005"
+    },
+    {
+      "n_frames": 147,
+      "n_silence_frames": 23,
+      "template_pearson_r": 0.9519,
+      "template_cosine_sim": 0.9692,
+      "silence_delta_pearson_r": 0.952,
+      "silence_delta_power_db": -52.02,
+      "speech_delta_power_db": -51.56,
+      "silence_to_speech_delta_db": -0.46,
+      "id": "4446-2271-0022"
+    },
+    {
+      "n_frames": 207,
+      "n_silence_frames": 32,
+      "template_pearson_r": 0.9328,
+      "template_cosine_sim": 0.9576,
+      "silence_delta_pearson_r": 0.9332,
+      "silence_delta_power_db": -50.15,
+      "speech_delta_power_db": -51.52,
+      "silence_to_speech_delta_db": 1.37,
+      "id": "4446-2273-0002"
+    },
+    {
+      "n_frames": 341,
+      "n_silence_frames": 52,
+      "template_pearson_r": 0.9844,
+      "template_cosine_sim": 0.99,
+      "silence_delta_pearson_r": 0.9847,
+      "silence_delta_power_db": -51.67,
+      "speech_delta_power_db": -51.54,
+      "silence_to_speech_delta_db": -0.12,
+      "id": "4446-2273-0004"
+    },
+    {
+      "n_frames": 185,
+      "n_silence_frames": 28,
+      "template_pearson_r": 0.9501,
+      "template_cosine_sim": 0.9671,
+      "silence_delta_pearson_r": 0.9505,
+      "silence_delta_power_db": -51.78,
+      "speech_delta_power_db": -51.5,
+      "silence_to_speech_delta_db": -0.28,
+      "id": "4446-2273-0006"
+    },
+    {
+      "n_frames": 195,
+      "n_silence_frames": 30,
+      "template_pearson_r": 0.929,
+      "template_cosine_sim": 0.9537,
+      "silence_delta_pearson_r": 0.9289,
+      "silence_delta_power_db": -51.77,
+      "speech_delta_power_db": -51.51,
+      "silence_to_speech_delta_db": -0.26,
+      "id": "4446-2273-0007"
+    },
+    {
+      "n_frames": 188,
+      "n_silence_frames": 29,
+      "template_pearson_r": 0.9648,
+      "template_cosine_sim": 0.9772,
+      "silence_delta_pearson_r": 0.9652,
+      "silence_delta_power_db": -51.88,
+      "speech_delta_power_db": -51.51,
+      "silence_to_speech_delta_db": -0.37,
+      "id": "4446-2273-0012"
+    },
+    {
+      "n_frames": 166,
+      "n_silence_frames": 25,
+      "template_pearson_r": 0.9696,
+      "template_cosine_sim": 0.9801,
+      "silence_delta_pearson_r": 0.97,
+      "silence_delta_power_db": -52.1,
+      "speech_delta_power_db": -51.53,
+      "silence_to_speech_delta_db": -0.57,
+      "id": "4446-2273-0013"
+    },
+    {
+      "n_frames": 151,
+      "n_silence_frames": 23,
+      "template_pearson_r": 0.96,
+      "template_cosine_sim": 0.9736,
+      "silence_delta_pearson_r": 0.9605,
+      "silence_delta_power_db": -51.85,
+      "speech_delta_power_db": -51.59,
+      "silence_to_speech_delta_db": -0.26,
+      "id": "4446-2273-0014"
+    },
+    {
+      "n_frames": 173,
+      "n_silence_frames": 26,
+      "template_pearson_r": 0.9461,
+      "template_cosine_sim": 0.9644,
+      "silence_delta_pearson_r": 0.9465,
+      "silence_delta_power_db": -51.42,
+      "speech_delta_power_db": -51.59,
+      "silence_to_speech_delta_db": 0.17,
+      "id": "4446-2273-0020"
+    },
+    {
+      "n_frames": 208,
+      "n_silence_frames": 32,
+      "template_pearson_r": 0.9532,
+      "template_cosine_sim": 0.9694,
+      "silence_delta_pearson_r": 0.9535,
+      "silence_delta_power_db": -51.88,
+      "speech_delta_power_db": -51.52,
+      "silence_to_speech_delta_db": -0.36,
+      "id": "4446-2273-0029"
+    },
+    {
+      "n_frames": 208,
+      "n_silence_frames": 32,
+      "template_pearson_r": 0.9288,
+      "template_cosine_sim": 0.9542,
+      "silence_delta_pearson_r": 0.9291,
+      "silence_delta_power_db": -51.85,
+      "speech_delta_power_db": -51.52,
+      "silence_to_speech_delta_db": -0.33,
+      "id": "4446-2273-0033"
+    },
+    {
+      "n_frames": 133,
+      "n_silence_frames": 20,
+      "template_pearson_r": 0.9422,
+      "template_cosine_sim": 0.9629,
+      "silence_delta_pearson_r": 0.9428,
+      "silence_delta_power_db": -51.7,
+      "speech_delta_power_db": -51.25,
+      "silence_to_speech_delta_db": -0.45,
+      "id": "4446-2275-0004"
+    },
+    {
+      "n_frames": 154,
+      "n_silence_frames": 24,
+      "template_pearson_r": 0.9223,
+      "template_cosine_sim": 0.9502,
+      "silence_delta_pearson_r": 0.9229,
+      "silence_delta_power_db": -51.93,
+      "speech_delta_power_db": -51.59,
+      "silence_to_speech_delta_db": -0.34,
+      "id": "4446-2275-0011"
+    }
+  ]
+}

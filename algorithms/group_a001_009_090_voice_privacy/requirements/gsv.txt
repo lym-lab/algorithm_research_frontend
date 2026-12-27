@@ -1,0 +1,14 @@
+# GSV（GPT-SoVITS）克隆后端额外依赖 —— 给 a001 Table 2 用
+# 安装：python -m pip install -r requirements/gsv.txt
+# 说明：以下三个不在 PyPI / 装不上，代码里用 shim 代替（src/plugins/a001/shims/）：
+#   * LangSegment  —— 只有 import，text_language=auto 时才用；PyPI 包会拉 numpy 2.x
+#   * jieba_fast   —— 只有 sdist、本机无 MSVC；用 jieba 代替
+#   * gradio       —— 只用到 gr.Warning，装真包会顶掉 fastapi/pydantic
+pytorch_lightning>=2.0
+ffmpeg-python>=0.2
+g2p_en>=2.1
+jieba>=0.42
+cn2an>=0.5
+wordsegment>=1.3
+pypinyin>=0.50
+nltk>=3.8

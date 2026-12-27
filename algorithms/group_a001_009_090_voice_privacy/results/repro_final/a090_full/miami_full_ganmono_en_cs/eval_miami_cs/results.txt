@@ -1,0 +1,14 @@
+---- Time: 17-12-26_01:13 ----
+
+---- ASV results ----
+    dataset split gender enrollment     trial     EER
+0  miami-cs  test      f   original  original   9.299
+1  miami-cs  test      f   original      anon  47.159
+2  miami-cs  test      f       anon      anon  49.596
+3  miami-cs  test      m   original  original   3.472
+4  miami-cs  test      m   original      anon  51.042
+5  miami-cs  test      m       anon      anon  47.569
+---- ASR results ----
+    dataset split       asr     WER     PER
+0  miami-cs  test  original  40.837  31.838
+1  miami-cs  test      anon  79.699  65.519

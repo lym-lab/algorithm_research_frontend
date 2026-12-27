@@ -1,0 +1,44 @@
+{
+  "title": "Cross-Paper Engineering Efficiency & Resource Comparison (per ~5-6s utterance)",
+  "methods": [
+    {
+      "slug": "a001",
+      "name": "E2E-VGuard (NeurIPS 2025)",
+      "paradigm": "Per-utterance waveform PGD adversarial perturbation (500 steps)",
+      "offline_prep_time": "0 s (no speaker training required)",
+      "online_latency_5s_gpu": "152.8 s (V100, 500 steps)",
+      "online_latency_5s_cpu": "~420 s (CPU infeasible for real-time)",
+      "rtf_or_rtc": "RTF = 58.0x (offline only)",
+      "peak_vram_est": "~4.5 GB (VITS + Wav2Vec2 + psychoacoustic backprop)",
+      "realtime_capable": false,
+      "preserves_original_timbre_for_human": true,
+      "lossy_channel_resilience": "Vulnerable (Opus 16k keep-rate 94% -> 34%)"
+    },
+    {
+      "slug": "a009",
+      "name": "Enkidu / Enkidu-Plus (ACM MM 2025)",
+      "paradigm": "Offline universal frequency-domain patch (UFP) + online STFT tiling",
+      "offline_prep_time": "~3.5 min on CPU / ~35 s on GPU (70 utts, 40-50 steps per speaker)",
+      "online_latency_5s_gpu": "4.77 ms",
+      "online_latency_5s_cpu": "3.87 ms",
+      "rtf_or_rtc": "RTC_cpu = 0.000773 (~1300x faster than real-time!)",
+      "peak_vram_est": "~4 MB online (0 neural network inference)",
+      "realtime_capable": true,
+      "preserves_original_timbre_for_human": true,
+      "lossy_channel_resilience": "Baseline vulnerable to 8k/Opus/SG -> Enkidu-Plus repairs via Band+Gate+EoT"
+    },
+    {
+      "slug": "a090",
+      "name": "GANmulti / CS-Guard-Anon (Interspeech 2025)",
+      "paradigm": "Cascaded ASR (Whisper-large-v3) -> GAN pseudo-speaker -> ToucanTTS resynthesis",
+      "offline_prep_time": "0 s (pre-trained universal models)",
+      "online_latency_5s_gpu": "~1.2 s (RTX 4090 w/ faster-whisper FP16 + ToucanTTS)",
+      "online_latency_5s_cpu": "~12-18 s (CPU batch pipeline)",
+      "rtf_or_rtc": "RTF ~ 0.24 (RTX 4090) / ~2.8 (CPU)",
+      "peak_vram_est": "~5.5 GB (Whisper-large-v3 FP16 + ToucanTTS + HiFi-GAN)",
+      "realtime_capable": false,
+      "preserves_original_timbre_for_human": false,
+      "lossy_channel_resilience": "Naturally immune to all codecs & denoisers (waveform fully resynthesized)"
+    }
+  ]
+}

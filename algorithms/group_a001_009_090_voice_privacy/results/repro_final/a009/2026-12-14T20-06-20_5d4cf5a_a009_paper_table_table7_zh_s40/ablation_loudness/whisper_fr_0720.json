@@ -1,0 +1,219 @@
+{
+  "tag": "fr_0720",
+  "lang": "fr",
+  "n": 30,
+  "wer_mean": 0.5738,
+  "cer_mean": 0.41,
+  "samples": [
+    {
+      "id": 0,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Ça ne la rend pas plus agréable pour ça.",
+      "hyp": "Ça ne la rend pas plus agréable pour ça ?"
+    },
+    {
+      "id": 1,
+      "wer": 0.3333,
+      "cer": 0.0606,
+      "ref": "De quelle chanson viennent ces paroles ?",
+      "hyp": "De quelles chansons viennent ces paroles ?"
+    },
+    {
+      "id": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Abat les Bourbons !",
+      "hyp": "Abat les Bourbons"
+    },
+    {
+      "id": 3,
+      "wer": 1.0,
+      "cer": 0.9778,
+      "ref": "La parole est à M. Arnaud Robinet, inscrit sur l'article.",
+      "hyp": "vu"
+    },
+    {
+      "id": 4,
+      "wer": 1.0,
+      "cer": 0.8222,
+      "ref": "Sur le sable, un grand seau retourné est avalé par la mer.",
+      "hyp": "Sous-titrage ST' 501"
+    },
+    {
+      "id": 5,
+      "wer": 1.0,
+      "cer": 0.7857,
+      "ref": "Elle sort plus tard à minuit sur la plateforme de streaming Spotify.",
+      "hyp": "Sous-titrage ST' 501"
+    },
+    {
+      "id": 6,
+      "wer": 1.0,
+      "cer": 0.7959,
+      "ref": "Ce cépage est constitué de baies noires, moyennes et rondes.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 7,
+      "wer": 1.0,
+      "cer": 0.7959,
+      "ref": "Il est finalement retrouvé échoué sur une plage amnésique.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 8,
+      "wer": 1.25,
+      "cer": 0.8571,
+      "ref": "Sean White est quatrième.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 9,
+      "wer": 0.25,
+      "cer": 0.0759,
+      "ref": "Ces dernières constituent l'écrasante majorité des plantes terrestres avec plus de espèces.",
+      "hyp": "Ce dernier constitue l'écrasante majorité des plantes terrestres avec plus de espèces."
+    },
+    {
+      "id": 10,
+      "wer": 0.6667,
+      "cer": 0.2407,
+      "ref": "Il a écrit de nombreux romans autobiographiques et historiques.",
+      "hyp": "Il a écrit de nombreux romans, autour de lui par tous ses historiques."
+    },
+    {
+      "id": 11,
+      "wer": 0.6364,
+      "cer": 0.3962,
+      "ref": "Stan et Randy construisent une voiture pour le derby de Pinwood.",
+      "hyp": "A peine avant le début construire une voiture pour le derby de Pinochet"
+    },
+    {
+      "id": 12,
+      "wer": 0.1111,
+      "cer": 0.0769,
+      "ref": "Elles ont donné leur nom au quartier des Arènes.",
+      "hyp": "Ils ont donné leur nom au quartier des arènes."
+    },
+    {
+      "id": 13,
+      "wer": 0.8571,
+      "cer": 0.7083,
+      "ref": "Il y a eu plusieurs sous-types.",
+      "hyp": "Il est est本"
+    },
+    {
+      "id": 14,
+      "wer": 0.9091,
+      "cer": 0.4333,
+      "ref": "L'abeille à miel l'apprécie en complément ou en remplacement du nectar.",
+      "hyp": "La veille à miel, la sortie au complément sien, la source de l'extra."
+    },
+    {
+      "id": 15,
+      "wer": 0.2222,
+      "cer": 0.2037,
+      "ref": "La plupart des programmes seront récupérés par ses concurrents.",
+      "hyp": "La plupart des programmes seront récupérés par six ensembles."
+    },
+    {
+      "id": 16,
+      "wer": 0.25,
+      "cer": 0.1852,
+      "ref": "Son portrait figuré dans la salle de spectacle de sa ville natale.",
+      "hyp": "Son portrait figuré dans la salle de spectacle de St-Loupa."
+    },
+    {
+      "id": 17,
+      "wer": 0.8333,
+      "cer": 0.7143,
+      "ref": "Le pape Pie X les béatifia.",
+      "hyp": "le père le père"
+    },
+    {
+      "id": 18,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Cette sépulture a été restaurée par Armando Faria Ribeiro.",
+      "hyp": "Cette sépulture a été restaurée par Armando Faria Ribeiro."
+    },
+    {
+      "id": 19,
+      "wer": 1.0,
+      "cer": 0.873,
+      "ref": "L'orthographe complexe de ce genre entraîne une variabilité dans celle-ci.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 20,
+      "wer": 1.0,
+      "cer": 0.8793,
+      "ref": "Il naît le à Niigata et grandit à Kounosu dans la préfecture de Saitama.",
+      "hyp": "Sous-titrage ST' 501"
+    },
+    {
+      "id": 21,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Il terminera comme commandant de l'artillerie du corps d'armée.",
+      "hyp": "Il terminera comme commandant de l'artillerie du corps d'armée."
+    },
+    {
+      "id": 22,
+      "wer": 0.1538,
+      "cer": 0.087,
+      "ref": "Des fissures volcaniques en partent vers le nord en direction de l'océan Arctique.",
+      "hyp": "Des fissures volcaniques enfin vers le nord en direction de l'océan Arctique."
+    },
+    {
+      "id": 23,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Cela s'améliorera largement.",
+      "hyp": "Cela s'améliorera largement."
+    },
+    {
+      "id": 24,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Plusieurs boutiques et restaurants y sont installés.",
+      "hyp": "Plusieurs boutiques et restaurants y sont installés."
+    },
+    {
+      "id": 25,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Rendez-vous dans cinq ans.",
+      "hyp": "rendez vous dans cinq ans"
+    },
+    {
+      "id": 26,
+      "wer": 0.3,
+      "cer": 0.0952,
+      "ref": "Paul David Gustave Dubois-Raymond s'entendait bien avec Carl Weierstrass.",
+      "hyp": "Paul David Gustave du Bois-Raymond s'entendait bien avec Carl Weirth."
+    },
+    {
+      "id": 27,
+      "wer": 1.0,
+      "cer": 0.8049,
+      "ref": "Il démissionne et se retire alors de la politique.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 28,
+      "wer": 0.6923,
+      "cer": 0.48,
+      "ref": "Le musée voit passer environ par an, dont des scolaires chiffrant constante augmentation.",
+      "hyp": "Le musée va passer en débranlant par un brésil colère jusqu'à sa centrale augmentation."
+    },
+    {
+      "id": 29,
+      "wer": 1.75,
+      "cer": 0.95,
+      "ref": "C'était une zone humide.",
+      "hyp": "C'est ça, il faut qu'il vous laisse."
+    }
+  ]
+}

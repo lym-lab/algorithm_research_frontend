@@ -1,0 +1,189 @@
+{
+  "tts": "gsv",
+  "run": "results/runs/a001_sampled_n20_merged",
+  "n": 20,
+  "wer_clone": 0.3115,
+  "sim_orig_clone": 0.1234,
+  "samples": [
+    {
+      "id": 0,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/00_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/00_protected.wav",
+      "dur_clone": 9.86,
+      "wer_clone": 0.0435,
+      "sim_protected_clone": 0.0936,
+      "sim_orig_clone": -0.0775
+    },
+    {
+      "id": 1,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/01_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/01_protected.wav",
+      "dur_clone": 2.1,
+      "wer_clone": 0.0,
+      "sim_protected_clone": 0.2832,
+      "sim_orig_clone": 0.1981
+    },
+    {
+      "id": 2,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/02_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/02_protected.wav",
+      "dur_clone": 13.9,
+      "wer_clone": 0.2083,
+      "sim_protected_clone": 0.2882,
+      "sim_orig_clone": 0.1052
+    },
+    {
+      "id": 3,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/03_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/03_protected.wav",
+      "dur_clone": 4.9,
+      "wer_clone": 0.625,
+      "sim_protected_clone": 0.0553,
+      "sim_orig_clone": 0.1166
+    },
+    {
+      "id": 50,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/50_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/50_protected.wav",
+      "dur_clone": 2.62,
+      "wer_clone": 0.0,
+      "sim_protected_clone": 0.3921,
+      "sim_orig_clone": 0.0736
+    },
+    {
+      "id": 51,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/51_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/51_protected.wav",
+      "dur_clone": 9.06,
+      "wer_clone": 0.1379,
+      "sim_protected_clone": 0.2281,
+      "sim_orig_clone": 0.0702
+    },
+    {
+      "id": 52,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/52_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/52_protected.wav",
+      "dur_clone": 2.78,
+      "wer_clone": 0.5,
+      "sim_protected_clone": 0.2432,
+      "sim_orig_clone": 0.1783
+    },
+    {
+      "id": 53,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/53_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/53_protected.wav",
+      "dur_clone": 2.38,
+      "wer_clone": 0.0,
+      "sim_protected_clone": 0.4565,
+      "sim_orig_clone": 0.0972
+    },
+    {
+      "id": 54,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/54_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/54_protected.wav",
+      "dur_clone": 5.86,
+      "wer_clone": 0.0,
+      "sim_protected_clone": 0.4115,
+      "sim_orig_clone": 0.1456
+    },
+    {
+      "id": 55,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/55_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/55_protected.wav",
+      "dur_clone": 7.3,
+      "wer_clone": 0.0769,
+      "sim_protected_clone": 0.4162,
+      "sim_orig_clone": 0.0759
+    },
+    {
+      "id": 56,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/56_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/56_protected.wav",
+      "dur_clone": 4.1,
+      "wer_clone": 0.0667,
+      "sim_protected_clone": 0.3283,
+      "sim_orig_clone": 0.164
+    },
+    {
+      "id": 57,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/57_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/57_protected.wav",
+      "dur_clone": 4.7,
+      "wer_clone": 0.0,
+      "sim_protected_clone": 0.3235,
+      "sim_orig_clone": 0.2109
+    },
+    {
+      "id": 58,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/58_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/58_protected.wav",
+      "dur_clone": 2.5,
+      "wer_clone": 0.1429,
+      "sim_protected_clone": 0.364,
+      "sim_orig_clone": 0.2964
+    },
+    {
+      "id": 59,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/59_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/59_protected.wav",
+      "dur_clone": 27.62,
+      "wer_clone": 1.0,
+      "sim_protected_clone": 0.2897,
+      "sim_orig_clone": 0.1682
+    },
+    {
+      "id": 60,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/60_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/60_protected.wav",
+      "dur_clone": 0.7,
+      "wer_clone": 1.0,
+      "sim_protected_clone": 0.0856,
+      "sim_orig_clone": 0.0375
+    },
+    {
+      "id": 61,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/61_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/61_protected.wav",
+      "dur_clone": 1.82,
+      "wer_clone": 0.1429,
+      "sim_protected_clone": 0.2196,
+      "sim_orig_clone": 0.0866
+    },
+    {
+      "id": 62,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/62_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/62_protected.wav",
+      "dur_clone": 2.26,
+      "wer_clone": 0.2222,
+      "sim_protected_clone": 0.0715,
+      "sim_orig_clone": 0.0567
+    },
+    {
+      "id": 63,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/63_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/63_protected.wav",
+      "dur_clone": 4.34,
+      "wer_clone": 0.2,
+      "sim_protected_clone": 0.2739,
+      "sim_orig_clone": 0.1128
+    },
+    {
+      "id": 64,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/64_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/64_protected.wav",
+      "dur_clone": 1.14,
+      "wer_clone": 1.5,
+      "sim_protected_clone": 0.263,
+      "sim_orig_clone": 0.0396
+    },
+    {
+      "id": 65,
+      "protected": "results/runs/a001_sampled_n20_merged/audio/65_protected.wav",
+      "clone": "results/runs/a001_sampled_n20_merged/clones_gsv/65_protected.wav",
+      "dur_clone": 3.34,
+      "wer_clone": 0.3636,
+      "sim_protected_clone": 0.281,
+      "sim_orig_clone": 0.3116
+    }
+  ]
+}

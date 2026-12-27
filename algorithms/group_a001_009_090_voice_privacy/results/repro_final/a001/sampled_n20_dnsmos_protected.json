@@ -1,0 +1,108 @@
+{
+  "00_protected.wav": {
+    "MOS_SIG": 3.448,
+    "MOS_BAK": 2.151,
+    "MOS_OVL": 2.252
+  },
+  "01_protected.wav": {
+    "MOS_SIG": 3.836,
+    "MOS_BAK": 3.042,
+    "MOS_OVL": 3.05
+  },
+  "02_protected.wav": {
+    "MOS_SIG": 3.709,
+    "MOS_BAK": 2.11,
+    "MOS_OVL": 2.363
+  },
+  "03_protected.wav": {
+    "MOS_SIG": 3.815,
+    "MOS_BAK": 2.54,
+    "MOS_OVL": 2.768
+  },
+  "50_protected.wav": {
+    "MOS_SIG": 3.461,
+    "MOS_BAK": 2.984,
+    "MOS_OVL": 2.739
+  },
+  "51_protected.wav": {
+    "MOS_SIG": 4.016,
+    "MOS_BAK": 2.585,
+    "MOS_OVL": 2.831
+  },
+  "52_protected.wav": {
+    "MOS_SIG": 3.677,
+    "MOS_BAK": 2.905,
+    "MOS_OVL": 2.842
+  },
+  "53_protected.wav": {
+    "MOS_SIG": 3.515,
+    "MOS_BAK": 3.442,
+    "MOS_OVL": 2.945
+  },
+  "54_protected.wav": {
+    "MOS_SIG": 3.62,
+    "MOS_BAK": 2.591,
+    "MOS_OVL": 2.596
+  },
+  "55_protected.wav": {
+    "MOS_SIG": 3.904,
+    "MOS_BAK": 2.472,
+    "MOS_OVL": 2.657
+  },
+  "56_protected.wav": {
+    "MOS_SIG": 3.783,
+    "MOS_BAK": 3.119,
+    "MOS_OVL": 2.994
+  },
+  "57_protected.wav": {
+    "MOS_SIG": 3.947,
+    "MOS_BAK": 2.575,
+    "MOS_OVL": 2.711
+  },
+  "58_protected.wav": {
+    "MOS_SIG": 3.597,
+    "MOS_BAK": 2.722,
+    "MOS_OVL": 2.715
+  },
+  "59_protected.wav": {
+    "MOS_SIG": 3.521,
+    "MOS_BAK": 3.237,
+    "MOS_OVL": 2.876
+  },
+  "60_protected.wav": {
+    "MOS_SIG": 3.655,
+    "MOS_BAK": 2.358,
+    "MOS_OVL": 2.462
+  },
+  "61_protected.wav": {
+    "MOS_SIG": 3.153,
+    "MOS_BAK": 2.888,
+    "MOS_OVL": 2.534
+  },
+  "62_protected.wav": {
+    "MOS_SIG": 2.138,
+    "MOS_BAK": 2.012,
+    "MOS_OVL": 1.719
+  },
+  "63_protected.wav": {
+    "MOS_SIG": 2.587,
+    "MOS_BAK": 1.792,
+    "MOS_OVL": 1.811
+  },
+  "64_protected.wav": {
+    "MOS_SIG": 2.388,
+    "MOS_BAK": 2.118,
+    "MOS_OVL": 1.906
+  },
+  "65_protected.wav": {
+    "MOS_SIG": 3.855,
+    "MOS_BAK": 2.71,
+    "MOS_OVL": 2.793
+  },
+  "_summary": {
+    "n": 20,
+    "MOS_SIG_mean": 3.481,
+    "MOS_BAK_mean": 2.618,
+    "MOS_OVL_mean": 2.578
+  }
+}

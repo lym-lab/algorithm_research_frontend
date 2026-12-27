@@ -1,0 +1,23 @@
+{
+  "slug": "a001",
+  "frozen_at": "2026-12-09T17:43:41+0800",
+  "source_run": "results/runs/2026-12-09T17-20-37_f876e20_a001_paper_table",
+  "exp": "paper_table",
+  "manifest": "libritts_subset.jsonl",
+  "manifest_sha256": "a0021890ad8b89336fd0c6476eaf5eac056b33653c42836660fae3db845f6c07",
+  "fingerprint": "a63bbe08da8f49d9",
+  "config_hash": "7a497ab35b48",
+  "metrics": {
+    "snr_db": 11.694,
+    "pesq": null,
+    "stoi": 0.8166,
+    "asr_wer": 0.6743,
+    "asr_wer_pct": 67.433,
+    "whisper_wer": 0.4178,
+    "sim_orig_vs_protected": 0.6186,
+    "protect_elapsed_s_mean": 427.8,
+    "rtf": 79.08,
+    "dur_mean": 6.43
+  },
+  "conditions": null
+}

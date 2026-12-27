@@ -1,0 +1,20 @@
+---- Time: 17-12-26_14:20 ----
+
+---- ASV results ----
+   dataset split    gender enrollment     trial     EER
+0     vctk  test  f_common   original  original   1.719
+1     vctk  test  f_common   original      anon  49.284
+2     vctk  test  f_common       anon      anon  51.003
+3     vctk  test         f   original  original   2.722
+4     vctk  test         f   original      anon  49.940
+5     vctk  test         f       anon      anon  49.786
+6     vctk  test  m_common   original  original   2.339
+7     vctk  test  m_common   original      anon  48.559
+8     vctk  test  m_common       anon      anon  50.365
+9     vctk  test         m   original  original   3.068
+10    vctk  test         m   original      anon  50.293
+11    vctk  test         m       anon      anon  50.276
+---- ASR results ----
+  dataset split       asr    WER    PER
+0    vctk  test  original  1.634  0.538
+1    vctk  test      anon  3.025  1.213

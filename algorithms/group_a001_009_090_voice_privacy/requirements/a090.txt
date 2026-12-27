@@ -1,0 +1,22 @@
+# a090（Voice Anonymization for Code-Switching）专用环境（/opt/e2e-a090-venv）
+# 先安装 torch 2.3.0（CPU: -r requirements/torch_cpu.txt；GPU: -r requirements/torch_cu121.txt）
+# 系统需安装 espeak-ng 1.50 与 ffmpeg；再执行：pip install -r requirements/a090.txt
+# 关键锁定：speechbrain==1.0.0（新版与 torch 2.3 不兼容）
+speechbrain==1.0.0
+espnet==202511
+transformers==4.47.0
+huggingface-hub==0.24.7
+openai-whisper==20250625
+HyperPyYAML==1.2.3
+phonemizer==3.6.0
+resampy==0.4.3
+pyloudnorm==0.2.0
+dragonmapper==0.3.0
+pypinyin==0.44.0
+chinese-converter==1.1.1
+librosa==0.11.0
+soundfile==0.14.0
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+PyYAML==6.0.4

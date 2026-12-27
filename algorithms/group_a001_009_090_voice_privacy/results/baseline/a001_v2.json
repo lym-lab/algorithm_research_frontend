@@ -1,0 +1,299 @@
+{
+  "slug": "a001",
+  "paper": "E2E-VGuard (NeurIPS 2025)",
+  "version": "v2_repro_final",
+  "libritts_main": {
+    "n": 973,
+    "speakers_covered": "243/243 (100.0%)",
+    "metrics": {
+      "snr_db": 17.4069,
+      "pesq": 1.458,
+      "stoi": 0.9095,
+      "asr_wer": 0.9502,
+      "asr_wer_pct": 95.0236,
+      "whisper_wer": 0.4953,
+      "sim_orig_vs_protected": 0.4526,
+      "protect_elapsed_s_mean": 197.1023,
+      "rtf": 58.0205,
+      "dur_mean": 6.4484
+    },
+    "dnsmos_p835": {
+      "n": 973,
+      "orig": {
+        "MOS_SIG": {
+          "mean": 3.8952,
+          "ci95": 0.0269,
+          "std": 0.4279,
+          "n": 973
+        },
+        "MOS_BAK": {
+          "mean": 4.0472,
+          "ci95": 0.0302,
+          "std": 0.4803,
+          "n": 973
+        },
+        "MOS_OVL": {
+          "mean": 3.5654,
+          "ci95": 0.0308,
+          "std": 0.49,
+          "n": 973
+        }
+      },
+      "protected": {
+        "MOS_SIG": {
+          "mean": 3.6569,
+          "ci95": 0.033,
+          "std": 0.526,
+          "n": 973
+        },
+        "MOS_BAK": {
+          "mean": 2.4718,
+          "ci95": 0.028,
+          "std": 0.4451,
+          "n": 973
+        },
+        "MOS_OVL": {
+          "mean": 2.5745,
+          "ci95": 0.0233,
+          "std": 0.3707,
+          "n": 973
+        }
+      }
+    }
+  },
+  "cross_corpus": {
+    "cmu_arctic_n60": {
+      "n": 60,
+      "metrics": {
+        "snr_db": 20.3605,
+        "pesq": 1.4237,
+        "stoi": 0.9303,
+        "asr_wer": 0.9531,
+        "asr_wer_pct": 95.315,
+        "whisper_wer": 0.4527,
+        "sim_orig_vs_protected": 0.4484,
+        "protect_elapsed_s_mean": 168.9,
+        "rtf": 60.05,
+        "dur_mean": 3.05
+      },
+      "dnsmos_p835": {
+        "n": 60,
+        "orig": {
+          "MOS_SIG": {
+            "mean": 3.7721,
+            "ci95": 0.0644,
+            "std": 0.2545,
+            "n": 60
+          },
+          "MOS_BAK": {
+            "mean": 4.159,
+            "ci95": 0.0535,
+            "std": 0.2115,
+            "n": 60
+          },
+          "MOS_OVL": {
+            "mean": 3.5144,
+            "ci95": 0.0697,
+            "std": 0.2753,
+            "n": 60
+          }
+        },
+        "protected": {
+          "MOS_SIG": {
+            "mean": 3.688,
+            "ci95": 0.0504,
+            "std": 0.1993,
+            "n": 60
+          },
+          "MOS_BAK": {
+            "mean": 2.7745,
+            "ci95": 0.0718,
+            "std": 0.2837,
+            "n": 60
+          },
+          "MOS_OVL": {
+            "mean": 2.7565,
+            "ci95": 0.0558,
+            "std": 0.2204,
+            "n": 60
+          }
+        }
+      }
+    },
+    "thchs30_n100": {
+      "n": 100,
+      "metrics": {
+        "snr_db": 17.554,
+        "pesq": 1.5056,
+        "stoi": 0.853,
+        "asr_wer": 0.993,
+        "asr_wer_pct": 99.301,
+        "whisper_wer": 1.2265,
+        "sim_orig_vs_protected": 0.5247,
+        "protect_elapsed_s_mean": 179.5,
+        "rtf": 20.3,
+        "dur_mean": 9.03
+      },
+      "dnsmos_p835": {
+        "n": 100,
+        "orig": {
+          "MOS_SIG": {
+            "mean": 4.0873,
+            "ci95": 0.0374,
+            "std": 0.1908,
+            "n": 100
+          },
+          "MOS_BAK": {
+            "mean": 3.9578,
+            "ci95": 0.0869,
+            "std": 0.4433,
+            "n": 100
+          },
+          "MOS_OVL": {
+            "mean": 3.6532,
+            "ci95": 0.061,
+            "std": 0.3111,
+            "n": 100
+          }
+        },
+        "protected": {
+          "MOS_SIG": {
+            "mean": 3.8752,
+            "ci95": 0.0659,
+            "std": 0.3365,
+            "n": 100
+          },
+          "MOS_BAK": {
+            "mean": 2.293,
+            "ci95": 0.0754,
+            "std": 0.3847,
+            "n": 100
+          },
+          "MOS_OVL": {
+            "mean": 2.5577,
+            "ci95": 0.0557,
+            "std": 0.2842,
+            "n": 100
+          }
+        }
+      }
+    }
+  },
+  "table2_gsv_v2_n20": {
+    "n": 20,
+    "orig_clone_sim": 0.2974,
+    "orig_clone_wer": 0.2016,
+    "protected_clone_sim": 0.1234,
+    "protected_clone_wer": 0.3115,
+    "sim_drop": 0.174
+  },
+  "table4_ablation_n50": {
+    "full": {
+      "snr_db": 16.4958,
+      "pesq": 1.5186,
+      "stoi": 0.9029,
+      "asr_wer": 0.9043,
+      "sim_orig_vs_protected": 0.4755
+    },
+    "no_fea": {
+      "snr_db": 20.2759,
+      "pesq": 2.4259,
+      "stoi": 0.9623,
+      "asr_wer": 0.9509,
+      "sim_orig_vs_protected": 0.897
+    },
+    "no_asr": {
+      "snr_db": 17.1188,
+      "pesq": 1.5434,
+      "stoi": 0.9088,
+      "asr_wer": 0.4997,
+      "sim_orig_vs_protected": 0.4562
+    },
+    "no_psy_l2": {
+      "snr_db": 8.8988,
+      "pesq": 1.1012,
+      "stoi": 0.7677,
+      "asr_wer": 0.9837,
+      "sim_orig_vs_protected": 0.2674
+    }
+  },
+  "channel_matrix_11attacks_n50": [
+    {
+      "attack": "none",
+      "n": 50,
+      "wer_vs_orig": 0.9428,
+      "keep_rate": 0.94,
+      "snr_db": null
+    },
+    {
+      "attack": "mp3_128",
+      "n": 50,
+      "wer_vs_orig": 0.9509,
+      "keep_rate": 0.96,
+      "snr_db": 25.031
+    },
+    {
+      "attack": "mp3_64",
+      "n": 50,
+      "wer_vs_orig": 0.8832,
+      "keep_rate": 0.92,
+      "snr_db": 21.188
+    },
+    {
+      "attack": "aac_128",
+      "n": 50,
+      "wer_vs_orig": 0.9425,
+      "keep_rate": 0.94,
+      "snr_db": 33.074
+    },
+    {
+      "attack": "opus_16",
+      "n": 50,
+      "wer_vs_orig": 0.4491,
+      "keep_rate": 0.34,
+      "snr_db": 7.244
+    },
+    {
+      "attack": "resample_16k",
+      "n": 50,
+      "wer_vs_orig": 0.9288,
+      "keep_rate": 0.92,
+      "snr_db": 20.903
+    },
+    {
+      "attack": "resample_8k",
+      "n": 50,
+      "wer_vs_orig": 0.6613,
+      "keep_rate": 0.64,
+      "snr_db": 13.402
+    },
+    {
+      "attack": "noise_20db",
+      "n": 50,
+      "wer_vs_orig": 0.5725,
+      "keep_rate": 0.56,
+      "snr_db": 20.0
+    },
+    {
+      "attack": "lpf_6k4",
+      "n": 50,
+      "wer_vs_orig": 0.9371,
+      "keep_rate": 0.96,
+      "snr_db": 18.202
+    },
+    {
+      "attack": "speed_1.05",
+      "n": 50,
+      "wer_vs_orig": 0.5921,
+      "keep_rate": 0.66,
+      "snr_db": null
+    },
+    {
+      "attack": "crop_3s",
+      "n": 50,
+      "wer_vs_orig": 0.9363,
+      "keep_rate": 0.94,
+      "snr_db": null
+    }
+  ]
+}

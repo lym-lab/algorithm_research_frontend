@@ -1,0 +1,2000 @@
+{
+  "slug": "a090",
+  "paper": "Code-Switching Voice Anonymization (Interspeech 2025)",
+  "version": "repro_final_full_29735_utts",
+  "total_utterances": 29735,
+  "summary": [
+    {
+      "benchmark": "LibriSpeech Full (3,519 utts, EN)",
+      "utterances": 3519,
+      "orig_eer": 0.4,
+      "b2_oa_eer": 14.66,
+      "ganmulti_oa_eer": 50.76,
+      "ganmulti_aa_eer": 49.59,
+      "orig_wer": 2.47,
+      "b2_wer": 2.84,
+      "ganmulti_wer": 4.41,
+      "ganmulti_per": 2.94
+    },
+    {
+      "benchmark": "VCTK Full (12,471 utts, EN)",
+      "utterances": 12471,
+      "orig_eer": 2.9,
+      "b2_oa_eer": 16.04,
+      "ganmulti_oa_eer": 50.12,
+      "ganmulti_aa_eer": 50.03,
+      "orig_wer": 1.63,
+      "b2_wer": 3.57,
+      "ganmulti_wer": 3.02,
+      "ganmulti_per": 1.21
+    },
+    {
+      "benchmark": "MIAMI Full CS (7,524 utts, EN-ES)",
+      "utterances": 7524,
+      "orig_eer": 6.39,
+      "b2_oa_eer": 18.8,
+      "ganmulti_oa_eer": 50.08,
+      "ganmulti_aa_eer": 49.68,
+      "orig_wer": 40.84,
+      "b2_wer": 46.36,
+      "ganmulti_wer": 43.22,
+      "ganmulti_per": 32.92,
+      "ganmono_en_wer": 79.7,
+      "ganmono_es_wer": 69.87
+    },
+    {
+      "benchmark": "CS-Dialogue Full CS (6,221 utts, ZH-EN)",
+      "utterances": 6221,
+      "orig_eer": 5.4,
+      "b2_oa_eer": 16.26,
+      "ganmulti_oa_eer": 53.74,
+      "ganmulti_aa_eer": 48.55,
+      "orig_wer": 21.97,
+      "b2_wer": 26.89,
+      "ganmulti_wer": 25.73,
+      "ganmulti_per": 22.28,
+      "ganmono_en_wer": 125.48,
+      "ganmono_zh_note": "Crashes in monolingual ZH G2P (ValueError: Not a valid syllable: nv on embedded EN abbreviations)"
+    }
+  ],
+  "raw_tables_full": {
+    "csdialogue_full_b2_cs": {
+      "asv": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 8.01
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 24.022
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 10.078
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.789
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 8.499
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 3.966
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 21.973,
+          "per_pct": 19.671
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 26.89,
+          "per_pct": 23.912
+        }
+      ]
+    },
+    "csdialogue_full_b2_en": {
+      "asv": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 15.043
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 24.408
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 20.261
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.671
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 12.677
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 12.96
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 18.02,
+          "per_pct": 13.161
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 21.528,
+          "per_pct": 15.944
+        }
+      ]
+    },
+    "csdialogue_full_b2_zh": {
+      "asv": [
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 16.818
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 23.152
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 20.875
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 4.889
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 11.727
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 12.044
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 9.764,
+          "per_pct": 8.162
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 12.868,
+          "per_pct": 10.507
+        }
+      ]
+    },
+    "csdialogue_full_ganmono_en_cs": {
+      "asv": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 8.01
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 51.214
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.638
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.789
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 50.568
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 48.328
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 21.973,
+          "per_pct": 19.671
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 125.476,
+          "per_pct": 124.96
+        }
+      ]
+    },
+    "csdialogue_full_ganmulti_cs": {
+      "asv": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 8.01
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 52.455
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 50.388
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.789
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 55.023
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 46.72
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 21.973,
+          "per_pct": 19.671
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 25.727,
+          "per_pct": 22.28
+        }
+      ]
+    },
+    "csdialogue_full_ganmulti_en": {
+      "asv": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 15.043
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 47.622
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 47.642
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.671
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 48.605
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.599
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 18.02,
+          "per_pct": 13.161
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 20.535,
+          "per_pct": 14.428
+        }
+      ]
+    },
+    "csdialogue_full_ganmulti_zh": {
+      "asv": [
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 16.818
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 49.485
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 48.743
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 4.889
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 47.37
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.012
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 9.764,
+          "per_pct": 8.162
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 18.855,
+          "per_pct": 13.825
+        }
+      ]
+    },
+    "miami_full_b2": {
+      "asv": [
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 11.041
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 31.36
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 20.811
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 5.34
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 12.832
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 10.955
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 9.47
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 23.913
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 15.364
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 5.881
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 13.254
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 11.689
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 9.299
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 25.14
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 16.334
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.472
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 12.461
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 9.375
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 28.565,
+          "per_pct": 19.357
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 40.837,
+          "per_pct": 31.838
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 20.249,
+          "per_pct": 16.38
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 40.285,
+          "per_pct": 29.025
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 46.357,
+          "per_pct": 35.315
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 27.98,
+          "per_pct": 23.607
+        }
+      ]
+    },
+    "miami_full_ganmono_en_cs": {
+      "asv": [
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 9.299
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 47.159
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.596
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.472
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 51.042
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 47.569
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 40.837,
+          "per_pct": 31.838
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 79.699,
+          "per_pct": 65.519
+        }
+      ]
+    },
+    "miami_full_ganmono_es_cs": {
+      "asv": [
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 9.299
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 47.471
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 50.284
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.472
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 52.083
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 46.47
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 40.837,
+          "per_pct": 31.838
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 69.873,
+          "per_pct": 59.293
+        }
+      ]
+    },
+    "miami_full_ganmulti": {
+      "asv": [
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 11.041
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 50.688
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 51.93
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 5.34
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 50.194
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.903
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 9.47
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 53.576
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 48.675
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 5.881
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 51.229
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 51.04
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 9.299
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 47.798
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.631
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.472
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 52.353
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.73
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 40.837,
+          "per_pct": 31.838
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 28.565,
+          "per_pct": 19.357
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 20.249,
+          "per_pct": 16.38
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 43.22,
+          "per_pct": 32.92
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 33.564,
+          "per_pct": 21.764
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 21.84,
+          "per_pct": 16.559
+        }
+      ]
+    },
+    "vpc_full_libri_b2": {
+      "asv": [
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 0.734
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 19.144
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 5.19
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 0.068
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 10.171
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 1.894
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 2.468,
+          "per_pct": 2.136
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 2.844,
+          "per_pct": 2.344
+        }
+      ]
+    },
+    "vpc_full_libri_ganmulti": {
+      "asv": [
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 0.734
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 51.009
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 50.017
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 0.068
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 50.505
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.173
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 2.468,
+          "per_pct": 2.136
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 4.414,
+          "per_pct": 2.938
+        }
+      ]
+    },
+    "vpc_full_vctk_b2": {
+      "asv": [
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f_common",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 1.719
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f_common",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 14.327
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f_common",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 5.229
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.722
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 16.418
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 7.824
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m_common",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.339
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m_common",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 11.699
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m_common",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 4.724
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.068
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 15.658
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 7.395
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 1.634,
+          "per_pct": 0.538
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 3.567,
+          "per_pct": 1.555
+        }
+      ]
+    },
+    "vpc_full_vctk_ganmulti": {
+      "asv": [
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f_common",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 1.719
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f_common",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 49.284
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f_common",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 51.003
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.722
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 49.94
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 49.786
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m_common",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 2.339
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m_common",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 48.559
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m_common",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 50.365
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 3.068
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 50.293
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 50.276
+        }
+      ],
+      "asr": [
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 1.634,
+          "per_pct": 0.538
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 3.025,
+          "per_pct": 1.213
+        }
+      ]
+    }
+  },
+  "raw_tables_fast_5f5m": {
+    "csdialogue_fast_b2": {
+      "asv": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 27.75
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 38.0
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 40.0
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 10.459
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 14.286
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 14.286
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 36.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 40.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 38.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 12.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 16.25
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 20.0
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 14.0
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 38.25
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 25.5
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 7.5
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 13.75
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 8.0
+        }
+      ],
+      "asr": []
+    },
+    "csdialogue_fast_b2_cs": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 14.202,
+          "per_pct": 11.742
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 20.522,
+          "per_pct": 17.51
+        }
+      ]
+    },
+    "csdialogue_fast_b2_en": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 17.969,
+          "per_pct": 13.595
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 23.753,
+          "per_pct": 17.526
+        }
+      ]
+    },
+    "csdialogue_fast_b2_zh": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 6.326,
+          "per_pct": 5.264
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 9.335,
+          "per_pct": 8.008
+        }
+      ]
+    },
+    "csdialogue_fast_ganmulti": {
+      "asv": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 27.75
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 47.75
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 46.0
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 10.459
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 46.939
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 50.765
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 36.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 46.5
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 44.5
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 12.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 48.0
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 48.25
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 14.0
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 52.0
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "f",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 46.0
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "original",
+          "eer_pct": 7.5
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "original",
+          "trial": "anon",
+          "eer_pct": 52.0
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "gender": "m",
+          "enrollment": "anon",
+          "trial": "anon",
+          "eer_pct": 46.0
+        }
+      ],
+      "asr": []
+    },
+    "csdialogue_fast_ganmulti_cs": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 14.646,
+          "per_pct": 12.146
+        },
+        {
+          "dataset": "csdialogue-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 18.859,
+          "per_pct": 14.838
+        }
+      ]
+    },
+    "csdialogue_fast_ganmulti_en": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 17.925,
+          "per_pct": 13.571
+        },
+        {
+          "dataset": "csdialogue-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 19.956,
+          "per_pct": 14.148
+        }
+      ]
+    },
+    "csdialogue_fast_ganmulti_zh": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 6.326,
+          "per_pct": 5.264
+        },
+        {
+          "dataset": "csdialogue-zh",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 12.833,
+          "per_pct": 9.03
+        }
+      ]
+    },
+    "miami_fast_b2": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 26.788,
+          "per_pct": 19.143
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 35.688,
+          "per_pct": 27.882
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 29.061,
+          "per_pct": 20.322
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 30.76,
+          "per_pct": 24.967
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 43.112,
+          "per_pct": 34.989
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 36.596,
+          "per_pct": 21.852
+        }
+      ]
+    },
+    "miami_fast_ganmulti": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 26.788,
+          "per_pct": 19.143
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 29.061,
+          "per_pct": 20.747
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 35.781,
+          "per_pct": 28.812
+        },
+        {
+          "dataset": "miami-en",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 27.242,
+          "per_pct": 19.846
+        },
+        {
+          "dataset": "miami-es",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 34.254,
+          "per_pct": 24.666
+        },
+        {
+          "dataset": "miami-cs",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 47.75,
+          "per_pct": 38.322
+        }
+      ]
+    },
+    "vpc_fast_b2": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 1.136,
+          "per_pct": 0.407
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 3.664,
+          "per_pct": 2.473
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 2.486,
+          "per_pct": 1.008
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 4.54,
+          "per_pct": 3.182
+        }
+      ]
+    },
+    "vpc_fast_ganmulti": {
+      "asv": [],
+      "asr": [
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 1.136,
+          "per_pct": 0.407
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "original",
+          "wer_pct": 3.664,
+          "per_pct": 2.473
+        },
+        {
+          "dataset": "vctk",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 2.77,
+          "per_pct": 1.318
+        },
+        {
+          "dataset": "libri",
+          "split": "test",
+          "asr": "anon",
+          "wer_pct": 5.934,
+          "per_pct": 3.33
+        }
+      ]
+    }
+  }
+}

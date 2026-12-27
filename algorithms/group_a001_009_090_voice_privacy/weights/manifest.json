@@ -1,0 +1,81 @@
+{
+  "checkpoints/CosyVoice/base_models/CosyVoice-300M/campplus.onnx": {
+    "repo": "FunAudioLLM/CosyVoice-300M",
+    "remote": "campplus.onnx",
+    "size": 28303423,
+    "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+  },
+  "checkpoints/GSV/base_models/gsv-v2final-pretrained/s1bert25hz-5kh-longer-epoch=12-step=369668.ckpt": {
+    "repo": "lj1995/GPT-SoVITS",
+    "remote": "gsv-v2final-pretrained/s1bert25hz-5kh-longer-epoch=12-step=369668.ckpt",
+    "size": 155315150,
+    "sha256": "732f94e63b148066e24c7f9d2637f3374083e637635f07fbdb695dee20ddbe1f"
+  },
+  "checkpoints/GSV/base_models/gsv-v2final-pretrained/s2G2333k.pth": {
+    "repo": "lj1995/GPT-SoVITS",
+    "remote": "gsv-v2final-pretrained/s2G2333k.pth",
+    "size": 106035259,
+    "sha256": "924fdccaa3c574bf139c25c9759aa1ed3b3f99e19a7c529ee996c2bc17663695"
+  },
+  "checkpoints/StyleTTS2/base_models/config.yml": {
+    "repo": "yl4579/StyleTTS2-LibriTTS",
+    "remote": "Models/LibriTTS/config.yml",
+    "size": 1859,
+    "sha256": "c5f37629b3c6266dcd82b85c6acdb34163fed230d3e7fbc6cf91417c7aaec559",
+    "patched": "ASR/F0/PLBERT 路径改写为仓库内相对路径"
+  },
+  "checkpoints/StyleTTS2/base_models/epochs_2nd_00020.pth": {
+    "repo": "yl4579/StyleTTS2-LibriTTS",
+    "remote": "Models/LibriTTS/epochs_2nd_00020.pth",
+    "size": 771390526,
+    "sha256": "1164ffe19a17449d2c722234cecaf2836b35a698fb8ffd42562d2663657dca0a"
+  },
+  "checkpoints/wav2vec2-base-960h/config.json": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "remote": "config.json",
+    "size": 1596,
+    "sha256": "d3ec255c063d9f95057b553b19c20135b259875834a4fe9deb218a6be25b4cf3"
+  },
+  "checkpoints/wav2vec2-base-960h/preprocessor_config.json": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "remote": "preprocessor_config.json",
+    "size": 159,
+    "sha256": "b225d617c025463b9e157e06afea8b90dc7078fc70b013c533328423e0486b4a"
+  },
+  "checkpoints/wav2vec2-base-960h/pytorch_model.bin": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "remote": "pytorch_model.bin",
+    "size": 377667514,
+    "sha256": "c34f9827b034a1b9141dbf6f652f8a60eda61cdf5771c9e05bfa99033c92cd96"
+  },
+  "checkpoints/wav2vec2-base-960h/special_tokens_map.json": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "remote": "special_tokens_map.json",
+    "size": 85,
+    "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+  },
+  "checkpoints/wav2vec2-base-960h/tokenizer_config.json": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "remote": "tokenizer_config.json",
+    "size": 163,
+    "sha256": "dc790594f5bc351a4311c6624f40acd95850d4aaf2a5cb3c656c9b610720b608"
+  },
+  "checkpoints/wav2vec2-base-960h/vocab.json": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "remote": "vocab.json",
+    "size": 291,
+    "sha256": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64"
+  },
+  "checkpoints/wavlm/config.json": {
+    "repo": "microsoft/wavlm-base-plus",
+    "remote": "config.json",
+    "size": 2232,
+    "sha256": "fea6df1c2700a3954fc07e70588aecc9055eeb28db2ff57151a2db0d19180ed4"
+  },
+  "checkpoints/wavlm/pytorch_model.bin": {
+    "repo": "microsoft/wavlm-base-plus",
+    "remote": "pytorch_model.bin",
+    "size": 377617425,
+    "sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51"
+  }
+}

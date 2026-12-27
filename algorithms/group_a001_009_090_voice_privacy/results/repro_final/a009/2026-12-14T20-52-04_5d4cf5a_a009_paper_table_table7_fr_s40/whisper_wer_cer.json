@@ -1,0 +1,219 @@
+{
+  "model": "whisper-large-v3",
+  "lang": "fr",
+  "n": 30,
+  "wer_mean": 0.4136,
+  "cer_mean": 0.3009,
+  "samples": [
+    {
+      "id": 0,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Ça ne la rend pas plus agréable pour ça.",
+      "hyp": "ça ne la rend pas plus agréable pour ça."
+    },
+    {
+      "id": 1,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "De quelle chanson viennent ces paroles ?",
+      "hyp": "De quelle chanson viennent ces paroles ?"
+    },
+    {
+      "id": 2,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Abat les Bourbons !",
+      "hyp": "Abat les bourbons."
+    },
+    {
+      "id": 3,
+      "wer": 0.6,
+      "cer": 0.4667,
+      "ref": "La parole est à M. Arnaud Robinet, inscrit sur l'article.",
+      "hyp": "La parole est à monsieur Arnaud Robinot, un petit Jean-Marc."
+    },
+    {
+      "id": 4,
+      "wer": 1.0,
+      "cer": 0.7111,
+      "ref": "Sur le sable, un grand seau retourné est avalé par la mer.",
+      "hyp": "Alors le flamme a grandit, un grand saut retourne et le casal est en l'air."
+    },
+    {
+      "id": 5,
+      "wer": 1.0,
+      "cer": 0.75,
+      "ref": "Elle sort plus tard à minuit sur la plateforme de streaming Spotify.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 6,
+      "wer": 1.0,
+      "cer": 0.7347,
+      "ref": "Ce cépage est constitué de baies noires, moyennes et rondes.",
+      "hyp": "C'est très bien. C'est très bien."
+    },
+    {
+      "id": 7,
+      "wer": 1.0,
+      "cer": 0.7959,
+      "ref": "Il est finalement retrouvé échoué sur une plage amnésique.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 8,
+      "wer": 1.0,
+      "cer": 0.8095,
+      "ref": "Sean White est quatrième.",
+      "hyp": "Je vous remercie."
+    },
+    {
+      "id": 9,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Ces dernières constituent l'écrasante majorité des plantes terrestres avec plus de espèces.",
+      "hyp": "Ces dernières constituent l'écrasante majorité des plantes terrestres avec plus de espèces."
+    },
+    {
+      "id": 10,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Il a écrit de nombreux romans autobiographiques et historiques.",
+      "hyp": "Il a écrit de nombreux romans autobiographiques et historiques."
+    },
+    {
+      "id": 11,
+      "wer": 0.1818,
+      "cer": 0.0943,
+      "ref": "Stan et Randy construisent une voiture pour le derby de Pinwood.",
+      "hyp": "Tan et Randy construisent une voiture pour le derby de pinball."
+    },
+    {
+      "id": 12,
+      "wer": 0.1111,
+      "cer": 0.0769,
+      "ref": "Elles ont donné leur nom au quartier des Arènes.",
+      "hyp": "Ils ont donné leur nom au quartier des arènes."
+    },
+    {
+      "id": 13,
+      "wer": 0.8571,
+      "cer": 0.4167,
+      "ref": "Il y a eu plusieurs sous-types.",
+      "hyp": "et plusieurs outils."
+    },
+    {
+      "id": 14,
+      "wer": 0.0909,
+      "cer": 0.0333,
+      "ref": "L'abeille à miel l'apprécie en complément ou en remplacement du nectar.",
+      "hyp": "L'abeille à miel l'apprécie en complément et en remplacement du nectar."
+    },
+    {
+      "id": 15,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "La plupart des programmes seront récupérés par ses concurrents.",
+      "hyp": "La plupart des programmes seront récupérés par ses concurrents."
+    },
+    {
+      "id": 16,
+      "wer": 0.25,
+      "cer": 0.1296,
+      "ref": "Son portrait figuré dans la salle de spectacle de sa ville natale.",
+      "hyp": "Son portrait figuré dans la salle de spectacle de Sabinita."
+    },
+    {
+      "id": 17,
+      "wer": 0.5,
+      "cer": 0.381,
+      "ref": "Le pape Pie X les béatifia.",
+      "hyp": "Le pape, il dit les béatifiants."
+    },
+    {
+      "id": 18,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Cette sépulture a été restaurée par Armando Faria Ribeiro.",
+      "hyp": "Cette sépulture a été restaurée par Armando Faria Ribeiro."
+    },
+    {
+      "id": 19,
+      "wer": 1.0,
+      "cer": 0.873,
+      "ref": "L'orthographe complexe de ce genre entraîne une variabilité dans celle-ci.",
+      "hyp": "Sous-titres par Jérémy Diaz"
+    },
+    {
+      "id": 20,
+      "wer": 1.0714,
+      "cer": 0.8793,
+      "ref": "Il naît le à Niigata et grandit à Kounosu dans la préfecture de Saitama.",
+      "hyp": "On s'est battus, on s'est quittés, où est-on? Genre là on s'est tué après?"
+    },
+    {
+      "id": 21,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Il terminera comme commandant de l'artillerie du corps d'armée.",
+      "hyp": "Il terminera comme commandant de l'artillerie du corps d'armée."
+    },
+    {
+      "id": 22,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Des fissures volcaniques en partent vers le nord en direction de l'océan Arctique.",
+      "hyp": "Des fissures volcaniques en partent vers le nord en direction de l'océan Arctique."
+    },
+    {
+      "id": 23,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Cela s'améliorera largement.",
+      "hyp": "Cela s'améliorera largement."
+    },
+    {
+      "id": 24,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Plusieurs boutiques et restaurants y sont installés.",
+      "hyp": "Plusieurs boutiques et restaurants y sont installés."
+    },
+    {
+      "id": 25,
+      "wer": 0.0,
+      "cer": 0.0,
+      "ref": "Rendez-vous dans cinq ans.",
+      "hyp": "rendez vous dans cinq ans"
+    },
+    {
+      "id": 26,
+      "wer": 0.2,
+      "cer": 0.1111,
+      "ref": "Paul David Gustave Dubois-Raymond s'entendait bien avec Carl Weierstrass.",
+      "hyp": "Paul, David, Gustave, Dubois, Raymond, s'entendez bien avec Carl Weirthras."
+    },
+    {
+      "id": 27,
+      "wer": 0.7778,
+      "cer": 0.4634,
+      "ref": "Il démissionne et se retire alors de la politique.",
+      "hyp": "Une démission de... Des surroutes sur l'ordre de la politique."
+    },
+    {
+      "id": 28,
+      "wer": 0.7692,
+      "cer": 0.4,
+      "ref": "Le musée voit passer environ par an, dont des scolaires chiffrant constante augmentation.",
+      "hyp": "Le musée voit passer en grand barrage dans des scolaires jusqu'à ce que je rencontre un augmentation."
+    },
+    {
+      "id": 29,
+      "wer": 1.0,
+      "cer": 0.9,
+      "ref": "C'était une zone humide.",
+      "hyp": "Merci."
+    }
+  ]
+}

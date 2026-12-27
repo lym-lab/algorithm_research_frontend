@@ -1,0 +1,13 @@
+{
+  "protocol": "paper 80/20 random split (a001 §4.1)",
+  "pool": "data/src/LibriTTS/train-clean-100",
+  "pool_n": 33236,
+  "seed": 20251209,
+  "train_n": 23930,
+  "val_n": 2659,
+  "test_n": 6647,
+  "test_sample_n": 100,
+  "test_manifest": "data/manifests/libritts_train100_80_20_test.jsonl",
+  "test_manifest_sha256": "45daacd313574f78d0329b86d6ec305c08a79448ec0cb75bcfe2fac63f371df6",
+  "note": "划分对全量池子做；只对抽样出的 N 条计算 sha256/duration"
+}

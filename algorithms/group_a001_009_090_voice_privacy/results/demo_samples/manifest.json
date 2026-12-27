@@ -1,0 +1,278 @@
+{
+  "methods": {
+    "a001": {
+      "total_mb": 3.028,
+      "file_count": 10,
+      "files": [
+        {
+          "path": "a001/gsv_clone_attack_pair/02_protected_ref_libritts1089.wav",
+          "size_bytes": 286604,
+          "sr": 24000,
+          "channels": 1,
+          "duration_s": 5.97,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a001/gsv_clone_attack_pair/03_clone_from_original.wav",
+          "size_bytes": 209324,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 6.54,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a001/gsv_clone_attack_pair/04_clone_from_protected.wav",
+          "size_bytes": 201644,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 6.3,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a001/gsv_clone_attack_pair/meta.json",
+          "size_bytes": 389
+        },
+        {
+          "path": "a001/sample1_libritts5339/01_original.wav",
+          "size_bytes": 278444,
+          "sr": 24000,
+          "channels": 1,
+          "duration_s": 5.8,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a001/sample1_libritts5339/02_protected.wav",
+          "size_bytes": 278444,
+          "sr": 24000,
+          "channels": 1,
+          "duration_s": 5.8,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a001/sample1_libritts5339/case.png",
+          "size_bytes": 1656725
+        },
+        {
+          "path": "a001/sample1_libritts5339/report.json",
+          "size_bytes": 1405
+        },
+        {
+          "path": "a001/sample2_librispeech1089/01_original.wav",
+          "size_bytes": 104880,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.28,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a001/sample2_librispeech1089/02_protected.wav",
+          "size_bytes": 157248,
+          "sr": 24000,
+          "channels": 1,
+          "duration_s": 3.28,
+          "subtype": "PCM_16"
+        }
+      ]
+    },
+    "a009": {
+      "total_mb": 3.32,
+      "file_count": 13,
+      "files": [
+        {
+          "path": "a009/sample1_en_spk4446/01_original.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/02_protected_m0_baseline.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/03_protected_m3_enkidu_plus.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/04_m0_after_opus16.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/05_m3_after_opus16.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/06_m0_after_resample8k.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/07_m3_after_resample8k.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/08_m0_after_sg_denoise.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/09_m3_after_sg_denoise.wav",
+          "size_bytes": 111884,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.5,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample1_en_spk4446/case_card.json",
+          "size_bytes": 465
+        },
+        {
+          "path": "a009/sample2_zh_en_cs/01_original.wav",
+          "size_bytes": 1237004,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 38.66,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample2_zh_en_cs/02_protected_m3_enkidu_plus_zh.wav",
+          "size_bytes": 1237004,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 38.66,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a009/sample2_zh_en_cs/meta.json",
+          "size_bytes": 221
+        }
+      ]
+    },
+    "a090": {
+      "total_mb": 8.59,
+      "file_count": 12,
+      "files": [
+        {
+          "path": "a090/cs_guard_case/01_original.wav",
+          "size_bytes": 1628012,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 50.87,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/cs_guard_case/02_standard_zh_prior.wav",
+          "size_bytes": 1044012,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 32.62,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/cs_guard_case/03_standard_auto.wav",
+          "size_bytes": 1049132,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 32.78,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/cs_guard_case/04_cs_guard_anon.wav",
+          "size_bytes": 641068,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 20.03,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/cs_guard_case/05_oracle_gold.wav",
+          "size_bytes": 1114156,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 34.82,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/cs_guard_case/case_card.json",
+          "size_bytes": 19732
+        },
+        {
+          "path": "a090/csdialogue_cs_ZH-CN_U0017_S0_109_b2.wav",
+          "size_bytes": 1237004,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 38.66,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/csdialogue_cs_ZH-CN_U0017_S0_109_ganmulti.wav",
+          "size_bytes": 718380,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 22.45,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/csdialogue_cs_ZH-CN_U0017_S0_109_orig.wav",
+          "size_bytes": 1237004,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 38.66,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/miami_cs_ABI_zeledon06_1003285-1006605_b2.wav",
+          "size_bytes": 106286,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.32,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/miami_cs_ABI_zeledon06_1003285-1006605_ganmulti.wav",
+          "size_bytes": 106540,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.33,
+          "subtype": "PCM_16"
+        },
+        {
+          "path": "a090/miami_cs_ABI_zeledon06_1003285-1006605_orig.wav",
+          "size_bytes": 106286,
+          "sr": 16000,
+          "channels": 1,
+          "duration_s": 3.32,
+          "subtype": "PCM_16"
+        }
+      ]
+    }
+  }
+}

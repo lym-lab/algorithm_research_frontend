@@ -1,0 +1,6 @@
+---- Time: 15-12-26_10:50 ----
+
+---- ASR results ----
+         dataset split       asr     WER     PER
+0  csdialogue-cs  test  original  14.646  12.146
+1  csdialogue-cs  test      anon  18.859  14.838

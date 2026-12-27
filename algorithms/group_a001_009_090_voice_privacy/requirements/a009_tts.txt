@@ -1,0 +1,13 @@
+# a009（Enkidu）6 个 Coqui TTS 克隆与微调专用环境（/opt/e2e-tts-venv）
+# 先安装 torch 2.3.0（CPU: -r requirements/torch_cpu.txt；GPU: -r requirements/torch_cu121.txt）
+# 再执行：pip install -r requirements/a009_tts.txt
+TTS==0.22.0
+coqpit==0.0.17
+trainer==0.0.36
+numpy==1.22.0
+scipy==1.11.4
+librosa==0.10.0
+soundfile==0.14.0
+pandas==1.5.3
+PyYAML==6.0.4
+pypinyin==0.55.0

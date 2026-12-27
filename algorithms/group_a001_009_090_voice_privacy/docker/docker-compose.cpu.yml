@@ -1,0 +1,10 @@
+# 无 GPU 的 CPU 版（2C8G 起即可；a009 实时，a001 建议 20–50 步）
+#   启动：docker compose -f docker/docker-compose.yml -f docker/docker-compose.cpu.yml up -d --build
+services:
+  e2e:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cpu
+    environment:
+      E2E_DEVICE: "cpu"
+      E2E_CHUNK_SECONDS: "8"
