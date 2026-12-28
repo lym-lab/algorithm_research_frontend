@@ -1,0 +1,32 @@
+{
+  "mode": "embed",
+  "checkpoint": "wake_toy.pt",
+  "checkpoint_step": 100,
+  "sample_rate": 16000,
+  "seconds": 3.0,
+  "chunks": 3,
+  "payload": "10110011100011110000111100001111",
+  "key": [
+    1,
+    9,
+    3,
+    4,
+    5,
+    6,
+    2,
+    8
+  ],
+  "attack": "clean",
+  "double_watermark": false,
+  "snr": 32.62,
+  "pesq": 2.453122138977051,
+  "decoded_bits": "00000000000000000000000000000000",
+  "ber": 0.5625,
+  "elapsed": 2.08,
+  "note": "当前随仓库提供的是 CPU 冒烟权重（step=100），解码 BER 接近随机水平，指标仅用于验证链路；训练充分权重的结果以官方论文为准。",
+  "sample_files": [
+    "input.wav",
+    "marked.wav",
+    "spectrogram_compare.png"
+  ]
+}

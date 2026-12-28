@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "team": "语音内容保护课程项目组",
+  "version": "1.0.0",
+  "runtime": "本机 Python · CPU",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "语音片段（最长约 30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave",
+        "audio/mpeg",
+        "audio/mp3",
+        "audio/flac",
+        "audio/x-flac",
+        "audio/ogg"
+      ],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8766/api/course/process"
+  },
+  "id": "audio_wake_watermark",
+  "title": "WAKE 音频后置水印（密钥增强）",
+  "english": "WAKE: Watermarking Audio with Key Enrichment",
+  "category": "内容水印",
+  "summary": "复现 Interspeech 2025 论文 WAKE 的音频后置水印链路：在波形 STFT 域经可逆网络写入 32 bit 消息，用 8 位密钥逐块控制嵌入强度，并可对嵌入结果施加编辑攻击后提取核对 BER。",
+  "description": "对应论文 WAKE: Watermarking Audio with Key Enrichment（Interspeech 2025，arXiv:2506.05891），官方仓库 thuhcsi/WAKE。模型结构与官方实现对齐：n_fft=1000、hop=400、8 个可逆 INN 块、Predictive Module 与 32→16000 采样映射。音频统一重采样到 16 kHz、单声道，按 1 秒分块处理。注意：本次接入使用的是 CPU 冒烟权重（step=100），解码 BER 接近随机水平，SNR/PESQ 仅反映扰动幅度，不代表论文水印鲁棒性；完整规模实验、GPU 与显存指标未在本次验证，论文 TFG 实验不在复现范围。仅处理获准使用的音频，单文件最大 12 MiB。服务端结果只存内存，最长 15 分钟、最近 16 批，关闭服务即清空。",
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "操作",
+      "type": "select",
+      "default": "embed",
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入并提取核对"
+        },
+        {
+          "value": "extract",
+          "label": "仅提取已有音频"
+        }
+      ],
+      "required": true,
+      "help": "嵌入模式生成水印音频；提取模式读取上传音频中的消息。"
+    },
+    {
+      "name": "payload",
+      "label": "32 位二进制消息",
+      "type": "text",
+      "required": false,
+      "default": "10110011100011110000111100001111",
+      "max_length": 32,
+      "help": "嵌入时填写 32 个 0 或 1；仅提取时留空为盲检，填写可核对匹配位数。"
+    },
+    {
+      "name": "key",
+      "label": "8 位密钥（1~9，逗号分隔）",
+      "type": "text",
+      "required": true,
+      "default": "1,9,3,4,5,6,2,8",
+      "help": "8 个 1 到 9 的整数，分别控制 8 个可逆块的嵌入强度；提取须使用同一密钥。"
+    },
+    {
+      "name": "attack",
+      "label": "嵌入后施加的编辑攻击",
+      "type": "select",
+      "default": "clean",
+      "options": [
+        {
+          "value": "clean",
+          "label": "不攻击"
+        },
+        {
+          "value": "NA",
+          "label": "原始对照"
+        },
+        {
+          "value": "UD",
+          "label": "下采样再上采样"
+        },
+        {
+          "value": "RN",
+          "label": "加性高斯噪声"
+        },
+        {
+          "value": "PN",
+          "label": "粉红噪声"
+        },
+        {
+          "value": "LF",
+          "label": "低通平滑"
+        },
+        {
+          "value": "HF",
+          "label": "高通差分"
+        },
+        {
+          "value": "BF",
+          "label": "带宽受限"
+        },
+        {
+          "value": "BA",
+          "label": "增益上抬"
+        },
+        {
+          "value": "DA",
+          "label": "增益下压"
+        },
+        {
+          "value": "SA",
+          "label": "局部片段噪声替换"
+        }
+      ],
+      "required": true,
+      "help": "嵌入模式下在水印音频上施加攻击后再提取，用于观察 BER 变化。"
+    },
+    {
+      "name": "double_watermark",
+      "label": "双水印二次嵌入",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "help": "开启后在第一条水印上再随机嵌入第二条水印，对应论文双水印场景。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "单水印嵌入示例",
+      "description": "3 秒英文朗读，写入 32 位消息 10110011100011110000111100001111，密钥 1,9,3,4,5,6,2,8，不施加攻击。报告记录 SNR、PESQ 与提取 BER；当前冒烟权重 BER 接近随机，仅用于核对链路。",
+      "input": {
+        "src": "samples/audio_wake_watermark/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/audio_wake_watermark/marked.wav",
+        "kind": "audio",
+        "label": "嵌入单水印后的音频"
+      },
+      "parameters": {
+        "mode": "embed",
+        "payload": "10110011100011110000111100001111",
+        "key": "1,9,3,4,5,6,2,8",
+        "attack": "clean",
+        "double_watermark": false
+      }
+    },
+    {
+      "title": "提取核对与频谱对比",
+      "description": "上传上一步的水印音频，用同一密钥提取消息；右侧频谱图依次为原始、单水印、双水印，可对比嵌入前后的时频分布。报告见同目录 report.json。",
+      "input": {
+        "src": "samples/audio_wake_watermark/marked.wav",
+        "kind": "audio",
+        "label": "水印音频"
+      },
+      "output": {
+        "src": "samples/audio_wake_watermark/spectrogram_compare.png",
+        "kind": "image",
+        "label": "原始 / 单水印 / 双水印频谱对比"
+      },
+      "parameters": {
+        "mode": "extract",
+        "payload": "10110011100011110000111100001111",
+        "key": "1,9,3,4,5,6,2,8",
+        "attack": "clean",
+        "double_watermark": false
+      }
+    }
+  ]
+}

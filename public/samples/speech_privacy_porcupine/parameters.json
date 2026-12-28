@@ -1,0 +1,10 @@
+{
+  "method_id": "speech_privacy_porcupine",
+  "version": "1.0.0",
+  "parameters": {
+    "depth": "5"
+  },
+  "inputs": {
+    "input_file": "input.wav"
+  }
+}

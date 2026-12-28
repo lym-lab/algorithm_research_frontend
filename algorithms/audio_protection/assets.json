@@ -1,0 +1,192 @@
+{
+  "weights/calibration.npz": {
+    "sha256": "5cd7ffec7f463eeb727dc14da7cec49919adc9baeec7e7fdfc80a772223ff0f3",
+    "bytes": 91702
+  },
+  "weights/codebooks_sfvq/codebook_4bit_r1.npy": {
+    "sha256": "3321776a3208697fac8e17c3c4bc33aeaa747c8521a78263edaa7018b76fa0b7",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_4bit_r1.npy"
+  },
+  "weights/codebooks_sfvq/codebook_4bit_r2.npy": {
+    "sha256": "e0218d4c6890d4a19453cae7e0e73c218637e4ef0e6e04b06a151e0a62d1c0ea",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_4bit_r2.npy"
+  },
+  "weights/codebooks_sfvq/codebook_4bit_r3.npy": {
+    "sha256": "05ae6c5ee55b2df57e6283d117096538987b13351ad0c5b0e5c853499a0af204",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_4bit_r3.npy"
+  },
+  "weights/codebooks_sfvq/codebook_4bit_r4.npy": {
+    "sha256": "53d4d5e8c5e2e7da515487a018c0cd91589e3af0a8f8c893769b8c02b45464dd",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_4bit_r4.npy"
+  },
+  "weights/codebooks_sfvq/codebook_4bit_r5.npy": {
+    "sha256": "1d44a4d6da72202770156be8ef4de3f8dad74c9dc3f9ff58d56f84ce2ed4c87e",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_4bit_r5.npy"
+  },
+  "weights/codebooks_sfvq/codebook_5bit_r1.npy": {
+    "sha256": "c1cf20f8e2af1f0ca49efb25f19ddef22afdab95959c8ba9a237d0da818c9554",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_5bit_r1.npy"
+  },
+  "weights/codebooks_sfvq/codebook_5bit_r2.npy": {
+    "sha256": "62cd4661015807062903ecde25a47931045a363972d26285c1132eb145180ab0",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_5bit_r2.npy"
+  },
+  "weights/codebooks_sfvq/codebook_5bit_r3.npy": {
+    "sha256": "526ce9468b8b9d2d0ab4c7b96cfbc12fc8ef088cd58ba3205b0c4fb0c6de1444",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_5bit_r3.npy"
+  },
+  "weights/codebooks_sfvq/codebook_5bit_r4.npy": {
+    "sha256": "d3d6208e43a85bb3de7891b0360e4ee16b3843fc1afdd3ea241cd1670093362d",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_5bit_r4.npy"
+  },
+  "weights/codebooks_sfvq/codebook_5bit_r5.npy": {
+    "sha256": "32813cef72b321867fd904a216f5e99c9f69f9bc3a4ec52231c8e6ec3bc41dd2",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_5bit_r5.npy"
+  },
+  "weights/codebooks_sfvq/codebook_6bit_r1.npy": {
+    "sha256": "3b7628055e12faaea3ca3f6b4b46f66af4a9862466db3ebe7564ae8fc14c21be",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_6bit_r1.npy"
+  },
+  "weights/codebooks_sfvq/codebook_6bit_r2.npy": {
+    "sha256": "1341e5dfaf576cfb2bfbfc96d7b05377846ee93fdbaf0531fffdebad897cc247",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_6bit_r2.npy"
+  },
+  "weights/codebooks_sfvq/codebook_6bit_r3.npy": {
+    "sha256": "bfaed979dd2c4d1cae85b8c1885d8abbb67b3b4ff5483f084737115e4a13a059",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_6bit_r3.npy"
+  },
+  "weights/codebooks_sfvq/codebook_6bit_r4.npy": {
+    "sha256": "9890691d16bd87488e9829f12cb7763e68b4493f66ee1dfb546baa5171e91fa4",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_6bit_r4.npy"
+  },
+  "weights/codebooks_sfvq/codebook_6bit_r5.npy": {
+    "sha256": "d5143043c91ca92cda6221023b151545dbbf8746ad9363d7da283d5c6dbabfc4",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_sfvq/codebook_6bit_r5.npy"
+  },
+  "weights/codebooks_vq/codebook_4bit_r1.npy": {
+    "sha256": "8da3c92f1b206dd72e047e284dfc2565c769d96da8a50f4b5adede6995051159",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_4bit_r1.npy"
+  },
+  "weights/codebooks_vq/codebook_4bit_r2.npy": {
+    "sha256": "03e415df227acd1cbedc0743168a1646e67a3a2c7d1cc86c5d8aa4c9588a7aa5",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_4bit_r2.npy"
+  },
+  "weights/codebooks_vq/codebook_4bit_r3.npy": {
+    "sha256": "eaa65db25c119fddafc903c9d9ef678453021b308b5d96f8ca50750300dd71f1",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_4bit_r3.npy"
+  },
+  "weights/codebooks_vq/codebook_4bit_r4.npy": {
+    "sha256": "11b021ecb60fd7b537887192e7a686882df23918c7694c3c7686ba78dcec310a",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_4bit_r4.npy"
+  },
+  "weights/codebooks_vq/codebook_4bit_r5.npy": {
+    "sha256": "e69bf8b206b67554f185099cd850eeb6cb9c6c29d9356efaf720b58a096928c5",
+    "bytes": 12416,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_4bit_r5.npy"
+  },
+  "weights/codebooks_vq/codebook_5bit_r1.npy": {
+    "sha256": "06d7d7bc3202ee884bf9c975455612a9afa7c5d9847257571ffb5ad50c3d8d49",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_5bit_r1.npy"
+  },
+  "weights/codebooks_vq/codebook_5bit_r2.npy": {
+    "sha256": "0e1e30d01ba57406ef6140cad1e441fbfbbfa5d4460c5c63635e505963d8a57c",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_5bit_r2.npy"
+  },
+  "weights/codebooks_vq/codebook_5bit_r3.npy": {
+    "sha256": "71e229b415d0302963d67099081678202cba1cafe3d90acf83d50a4865ad03b3",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_5bit_r3.npy"
+  },
+  "weights/codebooks_vq/codebook_5bit_r4.npy": {
+    "sha256": "89903b0495a8b66cdda2e99e54789c43a979fb9e19d705f4e3afc64ef9b90a5c",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_5bit_r4.npy"
+  },
+  "weights/codebooks_vq/codebook_5bit_r5.npy": {
+    "sha256": "9159c329b8d93df796ab3885b8605995827f63902e6bc9bc6ca2d423a766f4f2",
+    "bytes": 24704,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_5bit_r5.npy"
+  },
+  "weights/codebooks_vq/codebook_6bit_r1.npy": {
+    "sha256": "220e75cf05bbd51b8baa4a4c7acdf23a889f336408643bc69a1bd9ea657503f7",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_6bit_r1.npy"
+  },
+  "weights/codebooks_vq/codebook_6bit_r2.npy": {
+    "sha256": "cda2032aac6da886311e5e56396551283d686d06557f0a03e29bf9de760a3ace",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_6bit_r2.npy"
+  },
+  "weights/codebooks_vq/codebook_6bit_r3.npy": {
+    "sha256": "0d3b2e526b402c8a82f5104cf3b95efd6dcc15f1b93435e94b787d6ffccfbc1f",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_6bit_r3.npy"
+  },
+  "weights/codebooks_vq/codebook_6bit_r4.npy": {
+    "sha256": "12cf612ffd63c1981994989bfcc39b78fdf949d6dbd9aa59563caa1ab774c7dd",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_6bit_r4.npy"
+  },
+  "weights/codebooks_vq/codebook_6bit_r5.npy": {
+    "sha256": "3ed218fa752cc2eae3f15742324890be9a04208c540c0eae848aa86c60287f9c",
+    "bytes": 49280,
+    "url": "https://raw.githubusercontent.com/MHVali/Privacy-PORCUPINE/6b5ffa816c3bfd3313451c568d22cf0349cf9ee8/Metrics%20Evaluation/codebooks_vq/codebook_6bit_r5.npy"
+  },
+  "weights/detector.pt": {
+    "sha256": "836d723d5ab8c8d8877225fe752613cb5eec584da6b33fb89201f899563aff8f",
+    "bytes": 141124,
+    "url": "https://raw.githubusercontent.com/Munich-Music-Labs/latent-audio-watermarking/59cecf7d7cbefdddff716f843e9343e9c6ee0d00/weights/latent/detector.pt"
+  },
+  "weights/embedding_model.ckpt": {
+    "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+    "bytes": 83316686,
+    "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/main/embedding_model.ckpt"
+  },
+  "weights/encodec_24khz-d7cc33bc.th": {
+    "sha256": "d7cc33bcf1aad7f2dad9836f36431530744abeace3ca033005e3290ed4fa47bf",
+    "bytes": 93171529,
+    "url": "https://dl.fbaipublicfiles.com/encodec/v0/encodec_24khz-d7cc33bc.th"
+  },
+  "weights/model.pt": {
+    "sha256": "d774e118717939189b997774903342c99aef6db518d34c72ce90c7742f6dcf06",
+    "bytes": 37844986,
+    "url": "https://raw.githubusercontent.com/Munich-Music-Labs/latent-audio-watermarking/59cecf7d7cbefdddff716f843e9343e9c6ee0d00/weights/latent/model.pt"
+  },
+  "weights/PORCUPINE-LICENSE.txt": {
+    "sha256": "32277f65d28ee0be285c9e2d12970d92bd1331ae9fad490801c3a79243fdb21b",
+    "bytes": 1095
+  },
+  "samples/1089-134686-0000.wav": {
+    "sha256": "494238bc547d0bce291d5cc4414fefb2dbe560e66e0e984435cb72b566e255b8",
+    "bytes": 432044
+  },
+  "samples/1188-133604-0000.wav": {
+    "sha256": "c337d505299a65d8940b20f294dc6f81dea63aea0ba873b7328b6012c9f6ecfa",
+    "bytes": 432044
+  },
+  "samples/121-121726-0010.wav": {
+    "sha256": "14e30e3ed5a12fc20836681c8aa9f9640e24ebc174511ff39aa9e8a11ea7940f",
+    "bytes": 432044
+  }
+}

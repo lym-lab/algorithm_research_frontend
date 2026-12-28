@@ -13,3 +13,17 @@ models/
 *.pt
 *.pth
 *.safetensors
+*.ckpt
+*.th
+*.npy
+*.npz
+*.zip
+*.tar.gz
+*.pyc
+__pycache__/
+.venv/
+.lab-cpu/
+win312/
+recomputed/
+algorithms/audio_protection/weights/*
+!algorithms/audio_protection/weights/PORCUPINE-LICENSE.txt

@@ -1,0 +1,11 @@
+{
+  "method_id": "speech_latent_watermark",
+  "version": "1.0.0",
+  "parameters": {
+    "mode": "detect",
+    "attack": "clean"
+  },
+  "inputs": {
+    "input_file": "ec6.wav"
+  }
+}

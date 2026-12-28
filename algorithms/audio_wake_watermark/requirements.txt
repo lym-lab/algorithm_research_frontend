@@ -1,0 +1,8 @@
+# 仅需 CPU 即可跑通；GPU 训练时把 torch 换成对应 CUDA 版本
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+soundfile>=0.12
+pesq>=0.0.4
+matplotlib>=3.7
+flask>=3.0

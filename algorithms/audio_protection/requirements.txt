@@ -1,0 +1,13 @@
+# Python 3.12, PyTorch 与 torchaudio 必须来自同一发行渠道。
+torch==2.11.0
+torchaudio==2.11.0
+encodec==0.1.1
+speechbrain==1.1.0
+hyperpyyaml==1.2.3
+soundfile==0.14.0
+numpy==1.26.4
+scipy==1.16.3
+imageio-ffmpeg==0.6.0
+Flask==3.0.0
+waitress==3.0.2
+einops==0.8.2

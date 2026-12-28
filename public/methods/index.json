@@ -1,4 +1,7 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "speech_latent_watermark.json",
+  "speech_privacy_porcupine.json",
+  "audio_wake_watermark.json"
 ]

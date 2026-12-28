@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "team": "语音内容保护课程项目组",
+  "version": "1.0.0",
+  "runtime": "本机 Python · CPU / CUDA",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "语音片段（1 至 30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave",
+        "audio/mpeg",
+        "audio/mp3",
+        "audio/flac",
+        "audio/x-flac",
+        "audio/ogg"
+      ],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/api/course/process"
+  },
+  "id": "speech_privacy_porcupine",
+  "title": "说话人特征量化保护",
+  "english": "Privacy PORCUPINE",
+  "category": "主动防御",
+  "summary": "把说话人特征转换成 4、5 或 6 位码字，观察出现次数归一化前后的码字人数分布。输出码字和报告，不产生变声音频。",
+  "description": "复现 Vali 与 Bäckström（Interspeech 2024）的 Privacy PORCUPINE。使用 ECAPA-TDNN 提取特征，用空间填充向量量化与出现次数归一化生成码本。对照图来自独立的 1,024 人留出集。索引分布更均匀并不能证明说话人身份无法被识别。仅处理获准使用的单、双声道录音，1 至 30 秒，最大 12 MiB。取消等待后服务端可能继续完成本次计算。结果仅在内存保留，最多 15 分钟或最近 16 次请求，以先到者为准。",
+  "parameters": [
+    {
+      "name": "depth",
+      "label": "量化位数",
+      "type": "select",
+      "default": "5",
+      "options": [
+        {
+          "value": "4",
+          "label": "4 位（容量 16）"
+        },
+        {
+          "value": "5",
+          "label": "5 位（容量 32）"
+        },
+        {
+          "value": "6",
+          "label": "6 位（容量 64）"
+        }
+      ],
+      "required": true,
+      "help": "使用各位宽的第 1 套码本。4 位码本有 14 个不同中心，容量与实际使用数量可能不同。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "用 5 位码字表示这段语音",
+      "description": "同一段录音在第 1 套 5 位码本上得到 01010。右图是独立实验台的实测截图，课程接口返回码字与完整对照报告两份 JSON。",
+      "input": {
+        "src": "samples/speech_privacy_porcupine/input.wav",
+        "kind": "audio",
+        "label": "英文朗读 01"
+      },
+      "output": {
+        "src": "samples/speech_privacy_porcupine/privacy.png",
+        "kind": "image",
+        "label": "5 位码字与留出集分布"
+      },
+      "parameters": {
+        "depth": "5"
+      }
+    }
+  ]
+}

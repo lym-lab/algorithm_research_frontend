@@ -1,0 +1,12 @@
+{
+  "method_id": "speech_latent_watermark",
+  "version": "1.0.0",
+  "parameters": {
+    "mode": "embed",
+    "bits": "1100010000100110",
+    "attack": "ec6"
+  },
+  "inputs": {
+    "input_file": "input.wav"
+  }
+}

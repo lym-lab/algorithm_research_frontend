@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "team": "语音内容保护课程项目组",
+  "version": "1.0.0",
+  "runtime": "本机 Python · CPU / CUDA",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "语音片段（1 至 30 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/vnd.wave",
+        "audio/mpeg",
+        "audio/mp3",
+        "audio/flac",
+        "audio/x-flac",
+        "audio/ogg"
+      ],
+      "required": true,
+      "max_mb": 12
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/api/course/process"
+  },
+  "id": "speech_latent_watermark",
+  "title": "潜空间音频水印",
+  "english": "Latent Audio Watermarking",
+  "category": "内容水印",
+  "summary": "在语音中写入 16 位消息，比较不同重编码条件下的检出分数和逐位恢复情况。也可上传已有水印的音频独立检测。",
+  "description": "复现 Brulec、Karawade 与 Kinzinger（2026）的 Latent Audio Watermarking for Robustness to Neural Codec Resynthesis。水印写入 EnCodec 连续潜变量。对长录音重复同一条消息，按完整 3 秒窗平均检测分数和逐位 logit。检出不保证消息全部正确，低码率、过短音频或起点错位都可能影响结果。仅处理获准使用的单、双声道录音，1 至 30 秒，最大 12 MiB。取消等待后服务端可能继续完成本次计算。结果仅在内存保留，最多 15 分钟或最近 16 次请求，以先到者为准。",
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "操作",
+      "type": "select",
+      "default": "embed",
+      "options": [
+        {
+          "value": "embed",
+          "label": "嵌入并检测"
+        },
+        {
+          "value": "detect",
+          "label": "仅检测"
+        }
+      ],
+      "required": true,
+      "help": "仅检测时请将重编码设为“不重编码”。"
+    },
+    {
+      "name": "bits",
+      "label": "16 位二进制消息",
+      "type": "text",
+      "required": false,
+      "default": "1100010000100110",
+      "max_length": 16,
+      "help": "嵌入时必须填写 16 个 0 或 1。仅检测时留空即盲检，填写可核对匹配数。"
+    },
+    {
+      "name": "attack",
+      "label": "重编码",
+      "type": "select",
+      "default": "clean",
+      "options": [
+        {
+          "value": "clean",
+          "label": "不重编码"
+        },
+        {
+          "value": "mp3",
+          "label": "MP3 32 kbps"
+        },
+        {
+          "value": "ec24",
+          "label": "EnCodec 24 kbps"
+        },
+        {
+          "value": "ec12",
+          "label": "EnCodec 12 kbps"
+        },
+        {
+          "value": "ec6",
+          "label": "EnCodec 6 kbps"
+        },
+        {
+          "value": "ec3",
+          "label": "EnCodec 3 kbps"
+        },
+        {
+          "value": "ec1.5",
+          "label": "EnCodec 1.5 kbps"
+        },
+        {
+          "value": "ec24x3",
+          "label": "EnCodec 24 kbps 连续三次"
+        }
+      ],
+      "required": true,
+      "help": "嵌入后对整段语音重编码，再进行检测。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "6 kbps 重编码后读回消息",
+      "description": "原消息为 1100010000100110。原音 9 秒，单独读取的三个窗口各有 1 位错误，平均逐位 logit 后 16 位全部恢复。",
+      "input": {
+        "src": "samples/speech_latent_watermark/input.wav",
+        "kind": "audio",
+        "label": "英文朗读 01"
+      },
+      "output": {
+        "src": "samples/speech_latent_watermark/ec6.wav",
+        "kind": "audio",
+        "label": "嵌入并经 EnCodec 6 kbps 重编码"
+      },
+      "parameters": {
+        "mode": "embed",
+        "bits": "1100010000100110",
+        "attack": "ec6"
+      }
+    },
+    {
+      "title": "只检测已重编码的录音",
+      "description": "不提供原始消息，检查能否读回 1100010000100110。右侧为同一 WAV 的实测检测结果，运行后下载 JSON 可核对各窗。",
+      "input": {
+        "src": "samples/speech_latent_watermark/ec6.wav",
+        "kind": "audio",
+        "label": "6 kbps 重编码语音"
+      },
+      "output": {
+        "src": "samples/speech_latent_watermark/blind.png",
+        "kind": "image",
+        "label": "盲检结果"
+      },
+      "parameters": {
+        "mode": "detect",
+        "bits": "",
+        "attack": "clean"
+      }
+    }
+  ]
+}
