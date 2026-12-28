@@ -1,0 +1,759 @@
+{
+  "sha": "c7b0ae79bc647ce911a50b61262d3d0906185584",
+  "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/c7b0ae79bc647ce911a50b61262d3d0906185584",
+  "tree": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95173ac479052dfe4e6bf19a92547527826d5a8a",
+      "size": 9093,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/95173ac479052dfe4e6bf19a92547527826d5a8a"
+    },
+    {
+      "path": "VC_inference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aac6ac95bb03f0ae98920a8080d9fdcc60753558",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/aac6ac95bb03f0ae98920a8080d9fdcc60753558"
+    },
+    {
+      "path": "VC_inference/FreeVC_inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fea00aeaf2bd65c9908c0b4e911076aff6275e5",
+      "size": 3995,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/7fea00aeaf2bd65c9908c0b4e911076aff6275e5"
+    },
+    {
+      "path": "VC_inference/TriAANVC_inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0be541069b1764c0442cd33d458efc62ef72cc07",
+      "size": 7580,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/0be541069b1764c0442cd33d458efc62ef72cc07"
+    },
+    {
+      "path": "VC_inference/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "VC_inference/__pycache__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "89f29ba2ad950e959af9f1641fe7c198772c9480",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/89f29ba2ad950e959af9f1641fe7c198772c9480"
+    },
+    {
+      "path": "VC_inference/__pycache__/FreeVC_inference.cpython-310.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dccdfce762893e8fbbc5e3ef9b95ad4fcbd2809a",
+      "size": 2669,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/dccdfce762893e8fbbc5e3ef9b95ad4fcbd2809a"
+    },
+    {
+      "path": "VC_inference/__pycache__/FreeVC_inference.cpython-311.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7706f9e50e41876da70c2a9a7ee34f3c76fb8f8f",
+      "size": 5999,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/7706f9e50e41876da70c2a9a7ee34f3c76fb8f8f"
+    },
+    {
+      "path": "VC_inference/__pycache__/PH_inference.cpython-311.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e25ee3354d8539d41d8753a62165c54275223b76",
+      "size": 7590,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e25ee3354d8539d41d8753a62165c54275223b76"
+    },
+    {
+      "path": "VC_inference/__pycache__/TriAANVC_inference.cpython-311.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "421fe33b8a46fb7cebb12ebc2296247b57de7721",
+      "size": 11897,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/421fe33b8a46fb7cebb12ebc2296247b57de7721"
+    },
+    {
+      "path": "VC_inference/__pycache__/TriAANVC_inference.cpython-39.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dccf424947ebbe2c6cf4a79fb7e9bdbce1b535d1",
+      "size": 5203,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/dccf424947ebbe2c6cf4a79fb7e9bdbce1b535d1"
+    },
+    {
+      "path": "data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "de546585a9e7bee7c8b0ec43997451b4447e27fd",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/de546585a9e7bee7c8b0ec43997451b4447e27fd"
+    },
+    {
+      "path": "data/FreeVC_test_pairs.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5291f2f055d6f28cc563b17c29ab8ec5f9884ef8",
+      "size": 142800,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/5291f2f055d6f28cc563b17c29ab8ec5f9884ef8"
+    },
+    {
+      "path": "data/FreeVC_test_pairs_adv.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a1ea17dcdea4a5f9925ff7b690cdfaf7798553c",
+      "size": 214200,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/5a1ea17dcdea4a5f9925ff7b690cdfaf7798553c"
+    },
+    {
+      "path": "data/TriAAN-VC_test_pairs.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ca458de4496d11a7c6757053b1682889c6b29cd",
+      "size": 142800,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/5ca458de4496d11a7c6757053b1682889c6b29cd"
+    },
+    {
+      "path": "data/TriAAN-VC_test_pairs_adv.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d964a95990e1129ac44515efceb350edad17e160",
+      "size": 214200,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/d964a95990e1129ac44515efceb350edad17e160"
+    },
+    {
+      "path": "data/test.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52476fb1071e8bf8e1b5350afd50b6b88eddf29d",
+      "size": 1155320,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/52476fb1071e8bf8e1b5350afd50b6b88eddf29d"
+    },
+    {
+      "path": "data/train.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "973300a0a42c76ac3eab23b5844eef8067fe88d5",
+      "size": 3719872,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/973300a0a42c76ac3eab23b5844eef8067fe88d5"
+    },
+    {
+      "path": "data/val.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27106d5db64b9e439ce356fe9398521ca138df9b",
+      "size": 1076984,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/27106d5db64b9e439ce356fe9398521ca138df9b"
+    },
+    {
+      "path": "data_processing",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7feb43f95243cab4f3c5646b59bfd43caa7f4b57",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/7feb43f95243cab4f3c5646b59bfd43caa7f4b57"
+    },
+    {
+      "path": "data_processing/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "data_processing/__pycache__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fe798f99d5e3c60e338858c00e7567ab07271f10",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/fe798f99d5e3c60e338858c00e7567ab07271f10"
+    },
+    {
+      "path": "data_processing/__pycache__/__init__.cpython-310.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efc7dd77bd40663cfe82a4bcf0a0bcf3a34d59e1",
+      "size": 150,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/efc7dd77bd40663cfe82a4bcf0a0bcf3a34d59e1"
+    },
+    {
+      "path": "data_processing/__pycache__/test_split.cpython-310.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e52e1aee56b73fc15ff7a36b55abc183149960c",
+      "size": 4061,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/8e52e1aee56b73fc15ff7a36b55abc183149960c"
+    },
+    {
+      "path": "data_processing/test_split.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "370648e535a419ad96b52957224c632c7d14e7c4",
+      "size": 7512,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/370648e535a419ad96b52957224c632c7d14e7c4"
+    },
+    {
+      "path": "data_processing/train_test_split.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "271472e41f01c48663b4f564377d70b3b6c5a5c2",
+      "size": 2481,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/271472e41f01c48663b4f564377d70b3b6c5a5c2"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8ce066839cc09f4dcb171419017b28ce349e9135",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/8ce066839cc09f4dcb171419017b28ce349e9135"
+    },
+    {
+      "path": "docs/audio",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "96d6d1d3bbc41d8a065736c0f7f37cbda82a59c9",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/96d6d1d3bbc41d8a065736c0f7f37cbda82a59c9"
+    },
+    {
+      "path": "docs/audio/BlackBox",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e39614233d08ecc481a269ce6d84d7ace34d71c3",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/e39614233d08ecc481a269ce6d84d7ace34d71c3"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample1",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "081e2bc94a81c63715d36121e9930a6d9b620151",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/081e2bc94a81c63715d36121e9930a6d9b620151"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample1/noisy_p246_295_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09549c226c09735bd09a4d1c4d0d052195616667",
+      "size": 249422,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/09549c226c09735bd09a4d1c4d0d052195616667"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample1/noisy_p246_295_mic2_p298_344_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da3ed4a636aff72d0a5f40e187037b4a1443f361",
+      "size": 142764,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/da3ed4a636aff72d0a5f40e187037b4a1443f361"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample1/p246_295_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5b48d99f82bdf13fab55afe52d0773fd7cab699",
+      "size": 249388,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e5b48d99f82bdf13fab55afe52d0773fd7cab699"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample1/p246_295_mic2_p298_344_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56fc1698dbecf50ec26eb5ab06199c22ca634be0",
+      "size": 142764,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/56fc1698dbecf50ec26eb5ab06199c22ca634be0"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a72b6b099275c2dd12dc81822bc6447feb26b255",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/a72b6b099275c2dd12dc81822bc6447feb26b255"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample2/noisy_p251_174_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d766a841bc9e881852a13d8349cd84bc47da045",
+      "size": 250154,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/9d766a841bc9e881852a13d8349cd84bc47da045"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample2/noisy_p251_174_mic1_p253_141_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd02ce6030261382f9c334fc1b695980d47478b4",
+      "size": 72364,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/cd02ce6030261382f9c334fc1b695980d47478b4"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample2/p251_174_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53254b649fd338fd743b2f4e0799cfc320084f01",
+      "size": 250120,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/53254b649fd338fd743b2f4e0799cfc320084f01"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample2/p251_174_mic1_p253_141_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abdcf1e2d4f4880a308c9c197e1c8623e96e25d1",
+      "size": 72364,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/abdcf1e2d4f4880a308c9c197e1c8623e96e25d1"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3ba0d39efc2c6358f133d859778f005c2e0acf09",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/3ba0d39efc2c6358f133d859778f005c2e0acf09"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample3/noisy_p282_058_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "886717d87aeed7533f0916d6ec030ca481a77ab5",
+      "size": 308874,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/886717d87aeed7533f0916d6ec030ca481a77ab5"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample3/noisy_p282_058_mic1_p246_258_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33ae051332709a9d8545910e4eb33aa9b53723de",
+      "size": 139564,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/33ae051332709a9d8545910e4eb33aa9b53723de"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample3/p282_058_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cb98c47b0f1d4a595eebc36d9da1b15db48b5ac",
+      "size": 308840,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/8cb98c47b0f1d4a595eebc36d9da1b15db48b5ac"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample3/p282_058_mic1_p246_258_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e688d78feac58cd8ea6b45c0ba9e6a05dc871c6c",
+      "size": 139564,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e688d78feac58cd8ea6b45c0ba9e6a05dc871c6c"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample4",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "198699b01724f196eeb41aefcdae288d461c577d",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/198699b01724f196eeb41aefcdae288d461c577d"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample4/noisy_p269_207_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc78eb11938a57504dc38ddc25bf5ebb5427b1d5",
+      "size": 328694,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/dc78eb11938a57504dc38ddc25bf5ebb5427b1d5"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample4/noisy_p269_207_mic1_p298_085_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77b208df173bc73fb80a22aa91f39c94b5369f88",
+      "size": 138924,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/77b208df173bc73fb80a22aa91f39c94b5369f88"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample4/p269_207_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76609898b0600f108e72938b8aa1e952c7d2f863",
+      "size": 328660,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/76609898b0600f108e72938b8aa1e952c7d2f863"
+    },
+    {
+      "path": "docs/audio/BlackBox/Sample4/p269_207_mic1_p298_085_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b8278054123ae0b1adb0be81ea88c3ef2e45352",
+      "size": 138924,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/6b8278054123ae0b1adb0be81ea88c3ef2e45352"
+    },
+    {
+      "path": "docs/audio/WhiteBox",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ecc3478ba7b5c79f36bfd0ba516df068b2d7d8c6",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/ecc3478ba7b5c79f36bfd0ba516df068b2d7d8c6"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample1",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0d7651de7b5cb9f6404bd4004481fd7c971a85f7",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/0d7651de7b5cb9f6404bd4004481fd7c971a85f7"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample1/noisy_p246_133_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a097072bfc313d0d0cc5d63dcc03f3055cacf85",
+      "size": 238090,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/7a097072bfc313d0d0cc5d63dcc03f3055cacf85"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample1/noisy_p246_133_mic1_p284_330_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd55e42ab3874d5edb5a0f8dfb92a0f2725f559e",
+      "size": 124204,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/cd55e42ab3874d5edb5a0f8dfb92a0f2725f559e"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample1/p246_133_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a09bfea6d145db13c4624fd242ec131a4afd49b",
+      "size": 238056,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/6a09bfea6d145db13c4624fd242ec131a4afd49b"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample1/p246_133_mic1_p284_330_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88eb40b24021fbd63aa7d2e9876752a5670e3d51",
+      "size": 124204,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/88eb40b24021fbd63aa7d2e9876752a5670e3d51"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eab50f54d892f1ac60943c70518b438507b70542",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/eab50f54d892f1ac60943c70518b438507b70542"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample2/noisy_p246_227_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebd4cb509c103ccb6ac470d15abcb30170ffc0d0",
+      "size": 319822,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/ebd4cb509c103ccb6ac470d15abcb30170ffc0d0"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample2/noisy_p246_227_mic2_p305_245_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "468be41dddf391bb2d6131021172fd5df3a79777",
+      "size": 101164,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/468be41dddf391bb2d6131021172fd5df3a79777"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample2/p246_227_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7314e0b60a6a4fb0775aeb1f94b446579928e3f9",
+      "size": 319788,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/7314e0b60a6a4fb0775aeb1f94b446579928e3f9"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample2/p246_227_mic2_p305_245_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4655d3914e14720ad04112c95c2d626b8388dcc1",
+      "size": 101164,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/4655d3914e14720ad04112c95c2d626b8388dcc1"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "224108a3653a5c1eb459512c57c848efd66dcc46",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/224108a3653a5c1eb459512c57c848efd66dcc46"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample3/noisy_p253_058_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de94c5fabbe26d0ebb068481370e6305d05e1d45",
+      "size": 323996,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/de94c5fabbe26d0ebb068481370e6305d05e1d45"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample3/noisy_p253_058_mic1_p335_162_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "617f5d8f6d74a16ab93a4cc1e2b76b078c2ed111",
+      "size": 83884,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/617f5d8f6d74a16ab93a4cc1e2b76b078c2ed111"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample3/p253_058_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d9e2adfb7cdac4c1af002d2bb60f9a927d199aa",
+      "size": 323962,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/4d9e2adfb7cdac4c1af002d2bb60f9a927d199aa"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample3/p253_058_mic1_p335_162_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f15d9fc10d37b3db842b04b570fa84796e1d8041",
+      "size": 83884,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/f15d9fc10d37b3db842b04b570fa84796e1d8041"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample4",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "76622a93555e1ca86561b175c3624838d15e078a",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/76622a93555e1ca86561b175c3624838d15e078a"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample4/noisy_p253_161_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e031652d05b4e1590a657164825e2b1f7fb2105",
+      "size": 180502,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/1e031652d05b4e1590a657164825e2b1f7fb2105"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample4/noisy_p253_161_mic1_p251_330_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe06cca03d6c3f1fb2b341e61014dbefde2fd058",
+      "size": 76204,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/fe06cca03d6c3f1fb2b341e61014dbefde2fd058"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample4/p253_161_mic1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1318ad57c0e02ed9ab0d5f6825863e7185bde9b3",
+      "size": 180468,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/1318ad57c0e02ed9ab0d5f6825863e7185bde9b3"
+    },
+    {
+      "path": "docs/audio/WhiteBox/Sample4/p253_161_mic1_p251_330_mic2.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aba41670205869e4abcbb187a50fc99cac7a51c",
+      "size": 76204,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/3aba41670205869e4abcbb187a50fc99cac7a51c"
+    },
+    {
+      "path": "docs/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f5fa6e32b154cc8ad3dc35faff3c769ba8938e5",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/3f5fa6e32b154cc8ad3dc35faff3c769ba8938e5"
+    },
+    {
+      "path": "docs/images/architecture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acf6f1f85e5cc7bfcd65ab2dd54a537e9e6f9cb6",
+      "size": 681758,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/acf6f1f85e5cc7bfcd65ab2dd54a537e9e6f9cb6"
+    },
+    {
+      "path": "docs/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "068dbfd6476a34f7aeb160e922ce552eaa7f9200",
+      "size": 29296,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/068dbfd6476a34f7aeb160e922ce552eaa7f9200"
+    },
+    {
+      "path": "evaluation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "adc21776141c825a58b1f18e5b84c170dcfbb6fb",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/adc21776141c825a58b1f18e5b84c170dcfbb6fb"
+    },
+    {
+      "path": "evaluation/__pycache__",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5fbe14d39898491cf19033c5cc93196e9269a5db",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/5fbe14d39898491cf19033c5cc93196e9269a5db"
+    },
+    {
+      "path": "evaluation/__pycache__/evaluation.cpython-310.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e83531d1118719c33b57842c1506d19a88865fb4",
+      "size": 10082,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e83531d1118719c33b57842c1506d19a88865fb4"
+    },
+    {
+      "path": "evaluation/__pycache__/evaluation.cpython-311.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02e936f1d4e714a33b12f1e3969408efbffa8564",
+      "size": 13144,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/02e936f1d4e714a33b12f1e3969408efbffa8564"
+    },
+    {
+      "path": "evaluation/__pycache__/evaluation.cpython-39.pyc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "839e334cac8536294b7b87bb614e3a74d6556b9f",
+      "size": 6856,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/839e334cac8536294b7b87bb614e3a74d6556b9f"
+    },
+    {
+      "path": "evaluation/calculate_threshold.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48cb510ad0324fad4322a5e1c8070ad473ef5cad",
+      "size": 6285,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/48cb510ad0324fad4322a5e1c8070ad473ef5cad"
+    },
+    {
+      "path": "evaluation/evaluation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8aacec801124898b2781a6ecdbae3dbb1e9e072e",
+      "size": 7096,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/8aacec801124898b2781a6ecdbae3dbb1e9e072e"
+    },
+    {
+      "path": "evaluation/pretrained_models",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "de624d1b22d3b54104a23784ee551f5d7f5e48c5",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/de624d1b22d3b54104a23784ee551f5d7f5e48c5"
+    },
+    {
+      "path": "evaluation/pretrained_models/asv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "657415aba5497790de7080f2a0bc5f41a0890e7b",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/657415aba5497790de7080f2a0bc5f41a0890e7b"
+    },
+    {
+      "path": "evaluation/pretrained_models/asv/classifier.ckpt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d24e0a0b80bdb96676e43e82420b382fc92d5b91",
+      "size": 5534328,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/d24e0a0b80bdb96676e43e82420b382fc92d5b91"
+    },
+    {
+      "path": "evaluation/pretrained_models/asv/embedding_model.ckpt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d7145a876a2c37795d6092380d4676a22949eb3",
+      "size": 83316686,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/8d7145a876a2c37795d6092380d4676a22949eb3"
+    },
+    {
+      "path": "evaluation/pretrained_models/asv/hyperparams.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99d49dbaf2c68699660d729649d87b80ebbd9b9d",
+      "size": 1920,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/99d49dbaf2c68699660d729649d87b80ebbd9b9d"
+    },
+    {
+      "path": "evaluation/pretrained_models/asv/label_encoder.ckpt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72c6fa7b170cbfd169df5e09326cd97febdf086a",
+      "size": 128619,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/72c6fa7b170cbfd169df5e09326cd97febdf086a"
+    },
+    {
+      "path": "evaluation/pretrained_models/asv/mean_var_norm_emb.ckpt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1978c5e7f20d5ffd14c8a932a7e85a09816f3da9",
+      "size": 1921,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/1978c5e7f20d5ffd14c8a932a7e85a09816f3da9"
+    },
+    {
+      "path": "model",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d93f6c14221fad800fc9bfcd715116a40f3c5126",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/d93f6c14221fad800fc9bfcd715116a40f3c5126"
+    },
+    {
+      "path": "model/checkpoints",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61cd9b90bb62b6b6aee32b277bd4e13417f1a4e5",
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/trees/61cd9b90bb62b6b6aee32b277bd4e13417f1a4e5"
+    },
+    {
+      "path": "model/checkpoints/generator_hubert.pth",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6353b78cf327a17b301562fce19b1fd96cc08cf0",
+      "size": 202584,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/6353b78cf327a17b301562fce19b1fd96cc08cf0"
+    },
+    {
+      "path": "model/checkpoints/generator_wavlm.pth",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fe1353ba83713d1102245d1614a19c90a128fa0",
+      "size": 202584,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/6fe1353ba83713d1102245d1614a19c90a128fa0"
+    },
+    {
+      "path": "model/inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d32b70e4463e561fe97dba54a53fa15357e616e6",
+      "size": 3079,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/d32b70e4463e561fe97dba54a53fa15357e616e6"
+    },
+    {
+      "path": "model/main.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f38bb6e6a233e2290587fe38130ab95495f5de9",
+      "size": 4205,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/0f38bb6e6a233e2290587fe38130ab95495f5de9"
+    },
+    {
+      "path": "model/model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "036a649ecec8158b751896ecbaf61fb6d8265d39",
+      "size": 1779,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/036a649ecec8158b751896ecbaf61fb6d8265d39"
+    },
+    {
+      "path": "model/single_audio_inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5d8194eac44b29f6c0ecdcc6a7c8204993697fb",
+      "size": 1678,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/e5d8194eac44b29f6c0ecdcc6a7c8204993697fb"
+    },
+    {
+      "path": "model/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "192eb79fcf80f92ac740fd8c3b9df0c157ae3b98",
+      "size": 4347,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/192eb79fcf80f92ac740fd8c3b9df0c157ae3b98"
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc4909c910c45dc3843116a9ee3856b4733264dd",
+      "size": 1160,
+      "url": "https://api.github.com/repos/yugwangyeol/Mimic-Blocker/git/blobs/cc4909c910c45dc3843116a9ee3856b4733264dd"
+    }
+  ],
+  "truncated": false
+}

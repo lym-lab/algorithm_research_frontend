@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "id": "local_safespeech",
+  "title": "SafeSpeech · 已标注语音保护",
+  "category": "主动防御",
+  "team": "第A018+A010+A002组 · VoiceShield",
+  "version": "1.0.0",
+  "runtime": "本地 CPU",
+  "summary": "对已完成文本和音素对齐的英文录音执行逐样本优化，返回 WAV 与实验报告。",
+  "description": "内置短句和长句两组真实输入及单步优化结果。SafeSpeech（USENIX Security 2025）。请选择已登记的原始 WAV（包括额外登记的英文样本）；服务按字节匹配已有标注，每次重新计算，不支持任意录音。1.98 秒样例支持 1 或 10 步，其他样例仅限 1 步。信噪比不代表保护成功率。取消等待不保证计算停止。下载链接保留最多 10 分钟或最近 12 次结果，重启失效；本地实验输出另存 results/A010，需手动清理。",
+  "inputs": [
+    {
+      "name": "audio",
+      "kind": "audio",
+      "label": "已标注的原始 WAV",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "max_mb": 1,
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "steps",
+      "type": "select",
+      "label": "优化步数",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 步（所有已登记样例）"
+        },
+        {
+          "value": "10",
+          "label": "10 步（仅短句）"
+        }
+      ],
+      "required": true,
+      "help": "切换展示后请重新点用样例试一试。CPU 同步执行，服务端优化子进程超时 180 秒。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "LibriTTS 短句 · 单步对照",
+      "description": "同一段 24 kHz 语音处理前后对比。样例来自 SafeSpeech 仓库 LibriTTS 5339，单步优化后 SNR 为 28.94 dB。",
+      "input": {
+        "src": "samples/local_safespeech/input.wav",
+        "kind": "audio",
+        "label": "原始短句"
+      },
+      "output": {
+        "src": "samples/local_safespeech/protected.wav",
+        "kind": "audio",
+        "label": "单步处理结果"
+      },
+      "parameters": {
+        "steps": "1"
+      }
+    },
+    {
+      "title": "LibriTTS 长句 · 单步对照",
+      "description": "9.07 秒，同一说话人的另一条标注。请重新载入长句样例，只选 1 步。对比停顿处的音频变化，单步优化后 SNR 为 27.20 dB。",
+      "input": {
+        "src": "samples/local_safespeech/long.wav",
+        "kind": "audio",
+        "label": "原始长句"
+      },
+      "output": {
+        "src": "samples/local_safespeech/long-protected.wav",
+        "kind": "audio",
+        "label": "长句单步结果"
+      },
+      "parameters": {
+        "steps": "1"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:7860/course/process"
+  }
+}

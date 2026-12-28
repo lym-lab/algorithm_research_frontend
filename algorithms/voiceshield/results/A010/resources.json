@@ -1,0 +1,160 @@
+[
+  {
+    "repo": "OedoSoldier/Bert-VITS2-2.3",
+    "index": "https://hf-mirror.com/api/models/OedoSoldier/Bert-VITS2-2.3/tree/main?recursive=true",
+    "files": [
+      {
+        "path": "DUR_0.pth",
+        "size": 14533561,
+        "oid": "cb55fb390ff01035eec1186949a151d1bde38c19",
+        "lfs": {
+          "oid": "b632d0701be898e0ce8737a055c2171e9afc1327aa3faa855c810076d9da73e7",
+          "size": 14533561,
+          "pointerSize": 133
+        }
+      },
+      {
+        "path": "D_0.pth",
+        "size": 561078330,
+        "oid": "3865c01380c14398863741bfa6bb5e64167b51c0",
+        "lfs": {
+          "oid": "ad31b5886cd4946f96818691ab06cc3f3ebbeb37d1ddffdd952557f0651c29ec",
+          "size": 561078330,
+          "pointerSize": 134
+        }
+      },
+      {
+        "path": "G_0.pth",
+        "size": 731623963,
+        "oid": "f655771b4df7157305409562c733f58f41724725",
+        "lfs": {
+          "oid": "b1ab38510fcad0602ea7ead17e47d4677545fb9c510a2d0596c961699949e0ed",
+          "size": 731623963,
+          "pointerSize": 134
+        }
+      },
+      {
+        "path": "WD_0.pth",
+        "size": 14098786,
+        "oid": "8f94ce29fc2d193a3cd6ffb38cd02ab890711ef7",
+        "lfs": {
+          "oid": "fbf240734fced2cad8a537cac78d6759894436d1f12a107949eca0c430620907",
+          "size": 14098786,
+          "pointerSize": 133
+        }
+      }
+    ],
+    "total": 1321334640
+  },
+  {
+    "repo": "microsoft/deberta-v3-large",
+    "index": "https://hf-mirror.com/api/models/microsoft/deberta-v3-large/tree/main?recursive=true",
+    "files": [
+      {
+        "path": "pytorch_model.bin",
+        "size": 873673253,
+        "oid": "58c54570f69df07db5d2ec51a8bd4c9572be61d4",
+        "lfs": {
+          "oid": "dd5b5d93e2db101aaf281df0ea1216c07ad73620ff59c5b42dccac4bf2eef5b5",
+          "size": 873673253,
+          "pointerSize": 134
+        }
+      },
+      {
+        "path": "pytorch_model.generator.bin",
+        "size": 571293153,
+        "oid": "957a63235477dff76387e73e70d95047f07b3b95",
+        "lfs": {
+          "oid": "ff85455c562822ea7001f810d026a68da8a24ffdae5a095081dfe7e84e27989d",
+          "size": 571293153,
+          "pointerSize": 134
+        }
+      },
+      {
+        "path": "spm.model",
+        "size": 2464616,
+        "oid": "b1b95e5b0fef33623979511f423eaeee465c46f0",
+        "lfs": {
+          "oid": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+          "size": 2464616,
+          "pointerSize": 132
+        }
+      }
+    ],
+    "total": 1447431022
+  },
+  {
+    "repo": "microsoft/wavlm-base-plus",
+    "index": "https://hf-mirror.com/api/models/microsoft/wavlm-base-plus/tree/main?recursive=true",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "size": 1175,
+        "oid": "6d34772f5ca361021038b404fb913ec8dc0b1a5a"
+      },
+      {
+        "path": "README.md",
+        "size": 3904,
+        "oid": "1192671605727eff94113d3b599161892688b9d5"
+      },
+      {
+        "path": "config.json",
+        "size": 2232,
+        "oid": "b7b4e5f6c410f71283a59e26250e40855ca99310"
+      },
+      {
+        "path": "preprocessor_config.json",
+        "size": 215,
+        "oid": "10f6def8c83d70a2b087a567dcf523b75152a80b"
+      },
+      {
+        "path": "pytorch_model.bin",
+        "size": 377617425,
+        "oid": "a8bf334ae0e26f3e95a5eb7e34cf45fe1369e753",
+        "lfs": {
+          "oid": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+          "size": 377617425,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "total": 377624951
+  },
+  {
+    "repo": "speechbrain/spkrec-ecapa-voxceleb",
+    "index": "https://hf-mirror.com/api/models/speechbrain/spkrec-ecapa-voxceleb/tree/main?recursive=true",
+    "files": [
+      {
+        "path": "classifier.ckpt",
+        "size": 5534328,
+        "oid": "d6f70f222826ea5490bfad657373af3d6d2a08ba",
+        "lfs": {
+          "oid": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535",
+          "size": 5534328,
+          "pointerSize": 132
+        }
+      },
+      {
+        "path": "embedding_model.ckpt",
+        "size": 83316686,
+        "oid": "8ba959669e5570dbbf8076bc6b8a79555a81d5c4",
+        "lfs": {
+          "oid": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+          "size": 83316686,
+          "pointerSize": 133
+        }
+      },
+      {
+        "path": "label_encoder.txt",
+        "size": 128619,
+        "oid": "72c6fa7b170cbfd169df5e09326cd97febdf086a"
+      },
+      {
+        "path": "mean_var_norm_emb.ckpt",
+        "size": 1921,
+        "oid": "1978c5e7f20d5ffd14c8a932a7e85a09816f3da9"
+      }
+    ],
+    "total": 88981554
+  }
+]

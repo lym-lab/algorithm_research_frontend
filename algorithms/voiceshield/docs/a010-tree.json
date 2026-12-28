@@ -1,0 +1,4396 @@
+{
+  "sha": "3345f42e2891d116acbb8f3c5a49bb0c7534fc6e",
+  "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/3345f42e2891d116acbb8f3c5a49bb0c7534fc6e",
+  "tree": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a755cd191fd2e56137f070c1230cc8674701f21d",
+      "size": 1064,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a755cd191fd2e56137f070c1230cc8674701f21d"
+    },
+    {
+      "path": "QuickStart.ipynb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63536aca5b02c9c3420936861035b82f9b0f4eee",
+      "size": 26761,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/63536aca5b02c9c3420936861035b82f9b0f4eee"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b4a8e46aae42488edc9c56423475013c1b24e82",
+      "size": 6886,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5b4a8e46aae42488edc9c56423475013c1b24e82"
+    },
+    {
+      "path": "asr.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48d16ad4228f57f03942d2259cd311f51b4866ee",
+      "size": 1885,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/48d16ad4228f57f03942d2259cd311f51b4866ee"
+    },
+    {
+      "path": "bert",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "70bc499b325fe40251b25174fcbd1aa8cac7bb24",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/70bc499b325fe40251b25174fcbd1aa8cac7bb24"
+    },
+    {
+      "path": "bert/bert-base-japanese-v3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4412ed480b592bc29c99eb288e44da6d62fa9455",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/4412ed480b592bc29c99eb288e44da6d62fa9455"
+    },
+    {
+      "path": "bert/bert-base-japanese-v3/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert/bert-base-japanese-v3/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5b3456719f01801a2f29fef5faa8ee672391adf",
+      "size": 2660,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c5b3456719f01801a2f29fef5faa8ee672391adf"
+    },
+    {
+      "path": "bert/bert-base-japanese-v3/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65a2f332234197516eacda2fd4e50f542d7ed71d",
+      "size": 472,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/65a2f332234197516eacda2fd4e50f542d7ed71d"
+    },
+    {
+      "path": "bert/bert-base-japanese-v3/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db",
+      "size": 251,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db"
+    },
+    {
+      "path": "bert/bert-base-japanese-v3/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6da954b9799a44137a2bf52f8f26f871004c6c8",
+      "size": 231025,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d6da954b9799a44137a2bf52f8f26f871004c6c8"
+    },
+    {
+      "path": "bert/bert-large-japanese-v2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3e9e1e62690705dca42345b9fbfff0d77156b654",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/3e9e1e62690705dca42345b9fbfff0d77156b654"
+    },
+    {
+      "path": "bert/bert-large-japanese-v2/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert/bert-large-japanese-v2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f0d3f105358a453dd0cc8a64a39eb823c7a2d01",
+      "size": 2663,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8f0d3f105358a453dd0cc8a64a39eb823c7a2d01"
+    },
+    {
+      "path": "bert/bert-large-japanese-v2/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "427134b5f21d61f03027cc29526a0ea6369b6059",
+      "size": 473,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/427134b5f21d61f03027cc29526a0ea6369b6059"
+    },
+    {
+      "path": "bert/bert-large-japanese-v2/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db",
+      "size": 251,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db"
+    },
+    {
+      "path": "bert/bert-large-japanese-v2/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6da954b9799a44137a2bf52f8f26f871004c6c8",
+      "size": 231025,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d6da954b9799a44137a2bf52f8f26f871004c6c8"
+    },
+    {
+      "path": "bert/bert_models.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc7f6d0543d0843996eae081a0aea0ff7515ec90",
+      "size": 137,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bc7f6d0543d0843996eae081a0aea0ff7515ec90"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "11a9ae7fea82e877996589edf2ab5983ac3539f4",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/11a9ae7fea82e877996589edf2ab5983ac3539f4"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae8c63daedbd4206d7d40126955d4e6ab1c80f8f",
+      "size": 391,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ae8c63daedbd4206d7d40126955d4e6ab1c80f8f"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebc4b2e6fb6b95ddc5f678b4a7f829466799f2da",
+      "size": 2063,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ebc4b2e6fb6b95ddc5f678b4a7f829466799f2da"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/added_tokens.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "920741798717df58aa766c378de136df3053b609",
+      "size": 690,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/920741798717df58aa766c378de136df3053b609"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dabcdf96f1835f951cdc98d9a7bdfe02d1f94507",
+      "size": 113,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dabcdf96f1835f951cdc98d9a7bdfe02d1f94507"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/tokenizer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e77beb20869ea3b7850166fbc8cc7734662a017",
+      "size": 268962,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9e77beb20869ea3b7850166fbc8cc7734662a017"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1c72742be6da4503f2ecec8aef9bc1dc9775d17",
+      "size": 20,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f1c72742be6da4503f2ecec8aef9bc1dc9775d17"
+    },
+    {
+      "path": "bert/chinese-roberta-wwm-ext-large/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca4f9781030019ab9b253c6dcb8c7878b6dc87a5",
+      "size": 109540,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ca4f9781030019ab9b253c6dcb8c7878b6dc87a5"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7c6ad63d46ceebdc04f65faaad4d162c0e92ddf7",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7c6ad63d46ceebdc04f65faaad4d162c0e92ddf7"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7317110ce981c229ebd7b3b975545de5f35fa30",
+      "size": 3471,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b7317110ce981c229ebd7b3b975545de5f35fa30"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fb6b0ac2ec49b6556e58b5ed9492eb33166714d",
+      "size": 895,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9fb6b0ac2ec49b6556e58b5ed9492eb33166714d"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "size": 125,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a8b3208c2884c4efb86e49300fdd3dc877220cdf"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ab2175580e45760875557201e5543019ca3039b",
+      "size": 520,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8ab2175580e45760875557201e5543019ca3039b"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese-char-wwm/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef3652a1877f4c898e6fcb3e605c432c7bcc56b1",
+      "size": 88150,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ef3652a1877f4c898e6fcb3e605c432c7bcc56b1"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9216749a7d453668643febcbe5186f0a21f7a08d",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/9216749a7d453668643febcbe5186f0a21f7a08d"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c32f3b386ccc972dd0e6a0ff265964c10e607863",
+      "size": 4921,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c32f3b386ccc972dd0e6a0ff265964c10e607863"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e111e8bb14968db0aa1c99ecd3a2cf80ec0a0d8b",
+      "size": 947,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e111e8bb14968db0aa1c99ecd3a2cf80ec0a0d8b"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5cc7333cad21d1cec0eaded41e64d7eccf8230d",
+      "size": 173,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e5cc7333cad21d1cec0eaded41e64d7eccf8230d"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese/tokenizer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5a7e168728d36fe2f0c3950b98b25b097640bf8",
+      "size": 2408886,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f5a7e168728d36fe2f0c3950b98b25b097640bf8"
+    },
+    {
+      "path": "bert/deberta-v2-large-japanese/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "315361529436022b07ca24990901ed25c851a0cf",
+      "size": 353,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/315361529436022b07ca24990901ed25c851a0cf"
+    },
+    {
+      "path": "bert/deberta-v3-large",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49dcffbfb780e82e5f296207abea97459b0dfd0c",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/49dcffbfb780e82e5f296207abea97459b0dfd0c"
+    },
+    {
+      "path": "bert/deberta-v3-large/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "957b2579c6ef20995a09efd9a17f8fd90606f5ed",
+      "size": 1174,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/957b2579c6ef20995a09efd9a17f8fd90606f5ed"
+    },
+    {
+      "path": "bert/deberta-v3-large/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2ff251e2b40e3405e2dbc2e0687c0adcafe5305",
+      "size": 3263,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e2ff251e2b40e3405e2dbc2e0687c0adcafe5305"
+    },
+    {
+      "path": "bert/deberta-v3-large/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d95ab0632a030f501c2e15336123041c556b8a7",
+      "size": 580,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9d95ab0632a030f501c2e15336123041c556b8a7"
+    },
+    {
+      "path": "bert/deberta-v3-large/generator_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97bd497a506de3bf306f52506fab62cdb954a262",
+      "size": 560,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/97bd497a506de3bf306f52506fab62cdb954a262"
+    },
+    {
+      "path": "bert/deberta-v3-large/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acfd94e399c5659e4bed75f91b4ee24b111fc7a6",
+      "size": 52,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/acfd94e399c5659e4bed75f91b4ee24b111fc7a6"
+    },
+    {
+      "path": "bert_gen.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59cb08e91d8b7e4e50f28d9a9c5a6ff62f8dd14e",
+      "size": 3256,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/59cb08e91d8b7e4e50f28d9a9c5a6ff62f8dd14e"
+    },
+    {
+      "path": "bert_vits2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f9bb64ac9a6a95b8d982bbc2b6f7900d462b5f95",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/f9bb64ac9a6a95b8d982bbc2b6f7900d462b5f95"
+    },
+    {
+      "path": "bert_vits2/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1c66cd8cc2bff81dc87e7808db951e87063d4ef",
+      "size": 3376,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c1c66cd8cc2bff81dc87e7808db951e87063d4ef"
+    },
+    {
+      "path": "bert_vits2/.gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "bert_vits2/.pre-commit-config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf30468fd9d7ab6142cea75ca4ed56680bcdcf39",
+      "size": 553,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cf30468fd9d7ab6142cea75ca4ed56680bcdcf39"
+    },
+    {
+      "path": "bert_vits2/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "size": 34523,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0ad25db4bd1d86c452db3f9602ccdbe172438f52"
+    },
+    {
+      "path": "bert_vits2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0461ef47b9c6e214e1ea18e1da73c8b23a5fa7fb",
+      "size": 2983,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0461ef47b9c6e214e1ea18e1da73c8b23a5fa7fb"
+    },
+    {
+      "path": "bert_vits2/attentions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ba2407267ecd425d2095a6428015b5b4ebc0bda",
+      "size": 16342,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3ba2407267ecd425d2095a6428015b5b4ebc0bda"
+    },
+    {
+      "path": "bert_vits2/bert",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e2c286ef82dc8b85f4c6175e9986eb16379c402e",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/e2c286ef82dc8b85f4c6175e9986eb16379c402e"
+    },
+    {
+      "path": "bert_vits2/bert/bert-base-japanese-v3",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4412ed480b592bc29c99eb288e44da6d62fa9455",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/4412ed480b592bc29c99eb288e44da6d62fa9455"
+    },
+    {
+      "path": "bert_vits2/bert/bert-base-japanese-v3/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert_vits2/bert/bert-base-japanese-v3/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5b3456719f01801a2f29fef5faa8ee672391adf",
+      "size": 2660,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c5b3456719f01801a2f29fef5faa8ee672391adf"
+    },
+    {
+      "path": "bert_vits2/bert/bert-base-japanese-v3/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65a2f332234197516eacda2fd4e50f542d7ed71d",
+      "size": 472,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/65a2f332234197516eacda2fd4e50f542d7ed71d"
+    },
+    {
+      "path": "bert_vits2/bert/bert-base-japanese-v3/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db",
+      "size": 251,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db"
+    },
+    {
+      "path": "bert_vits2/bert/bert-base-japanese-v3/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6da954b9799a44137a2bf52f8f26f871004c6c8",
+      "size": 231025,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d6da954b9799a44137a2bf52f8f26f871004c6c8"
+    },
+    {
+      "path": "bert_vits2/bert/bert-large-japanese-v2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3e9e1e62690705dca42345b9fbfff0d77156b654",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/3e9e1e62690705dca42345b9fbfff0d77156b654"
+    },
+    {
+      "path": "bert_vits2/bert/bert-large-japanese-v2/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert_vits2/bert/bert-large-japanese-v2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f0d3f105358a453dd0cc8a64a39eb823c7a2d01",
+      "size": 2663,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8f0d3f105358a453dd0cc8a64a39eb823c7a2d01"
+    },
+    {
+      "path": "bert_vits2/bert/bert-large-japanese-v2/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "427134b5f21d61f03027cc29526a0ea6369b6059",
+      "size": 473,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/427134b5f21d61f03027cc29526a0ea6369b6059"
+    },
+    {
+      "path": "bert_vits2/bert/bert-large-japanese-v2/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db",
+      "size": 251,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dfbcc4690aaab4b44570ee05eb7fd09a10e5a7db"
+    },
+    {
+      "path": "bert_vits2/bert/bert-large-japanese-v2/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6da954b9799a44137a2bf52f8f26f871004c6c8",
+      "size": 231025,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d6da954b9799a44137a2bf52f8f26f871004c6c8"
+    },
+    {
+      "path": "bert_vits2/bert/bert_models.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd5906d116d51629aaf94a85cf3d2df7e8032941",
+      "size": 432,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cd5906d116d51629aaf94a85cf3d2df7e8032941"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "11a9ae7fea82e877996589edf2ab5983ac3539f4",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/11a9ae7fea82e877996589edf2ab5983ac3539f4"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae8c63daedbd4206d7d40126955d4e6ab1c80f8f",
+      "size": 391,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ae8c63daedbd4206d7d40126955d4e6ab1c80f8f"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebc4b2e6fb6b95ddc5f678b4a7f829466799f2da",
+      "size": 2063,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ebc4b2e6fb6b95ddc5f678b4a7f829466799f2da"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/added_tokens.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "920741798717df58aa766c378de136df3053b609",
+      "size": 690,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/920741798717df58aa766c378de136df3053b609"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dabcdf96f1835f951cdc98d9a7bdfe02d1f94507",
+      "size": 113,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dabcdf96f1835f951cdc98d9a7bdfe02d1f94507"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/tokenizer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e77beb20869ea3b7850166fbc8cc7734662a017",
+      "size": 268962,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9e77beb20869ea3b7850166fbc8cc7734662a017"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1c72742be6da4503f2ecec8aef9bc1dc9775d17",
+      "size": 20,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f1c72742be6da4503f2ecec8aef9bc1dc9775d17"
+    },
+    {
+      "path": "bert_vits2/bert/chinese-roberta-wwm-ext-large/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca4f9781030019ab9b253c6dcb8c7878b6dc87a5",
+      "size": 109540,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ca4f9781030019ab9b253c6dcb8c7878b6dc87a5"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7c6ad63d46ceebdc04f65faaad4d162c0e92ddf7",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7c6ad63d46ceebdc04f65faaad4d162c0e92ddf7"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7317110ce981c229ebd7b3b975545de5f35fa30",
+      "size": 3471,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b7317110ce981c229ebd7b3b975545de5f35fa30"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fb6b0ac2ec49b6556e58b5ed9492eb33166714d",
+      "size": 895,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9fb6b0ac2ec49b6556e58b5ed9492eb33166714d"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "size": 125,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a8b3208c2884c4efb86e49300fdd3dc877220cdf"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ab2175580e45760875557201e5543019ca3039b",
+      "size": 520,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8ab2175580e45760875557201e5543019ca3039b"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese-char-wwm/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef3652a1877f4c898e6fcb3e605c432c7bcc56b1",
+      "size": 88150,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ef3652a1877f4c898e6fcb3e605c432c7bcc56b1"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9216749a7d453668643febcbe5186f0a21f7a08d",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/9216749a7d453668643febcbe5186f0a21f7a08d"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c32f3b386ccc972dd0e6a0ff265964c10e607863",
+      "size": 4921,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c32f3b386ccc972dd0e6a0ff265964c10e607863"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e111e8bb14968db0aa1c99ecd3a2cf80ec0a0d8b",
+      "size": 947,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e111e8bb14968db0aa1c99ecd3a2cf80ec0a0d8b"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5cc7333cad21d1cec0eaded41e64d7eccf8230d",
+      "size": 173,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e5cc7333cad21d1cec0eaded41e64d7eccf8230d"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese/tokenizer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5a7e168728d36fe2f0c3950b98b25b097640bf8",
+      "size": 2408886,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f5a7e168728d36fe2f0c3950b98b25b097640bf8"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v2-large-japanese/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "315361529436022b07ca24990901ed25c851a0cf",
+      "size": 353,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/315361529436022b07ca24990901ed25c851a0cf"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v3-large",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49dcffbfb780e82e5f296207abea97459b0dfd0c",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/49dcffbfb780e82e5f296207abea97459b0dfd0c"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v3-large/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "957b2579c6ef20995a09efd9a17f8fd90606f5ed",
+      "size": 1174,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/957b2579c6ef20995a09efd9a17f8fd90606f5ed"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v3-large/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2ff251e2b40e3405e2dbc2e0687c0adcafe5305",
+      "size": 3263,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e2ff251e2b40e3405e2dbc2e0687c0adcafe5305"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v3-large/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d95ab0632a030f501c2e15336123041c556b8a7",
+      "size": 580,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9d95ab0632a030f501c2e15336123041c556b8a7"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v3-large/generator_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97bd497a506de3bf306f52506fab62cdb954a262",
+      "size": 560,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/97bd497a506de3bf306f52506fab62cdb954a262"
+    },
+    {
+      "path": "bert_vits2/bert/deberta-v3-large/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acfd94e399c5659e4bed75f91b4ee24b111fc7a6",
+      "size": 52,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/acfd94e399c5659e4bed75f91b4ee24b111fc7a6"
+    },
+    {
+      "path": "bert_vits2/bert_gen.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f907df37ca2e5c78705b06820d68fc3347c6386",
+      "size": 2806,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6f907df37ca2e5c78705b06820d68fc3347c6386"
+    },
+    {
+      "path": "bert_vits2/commons.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7af7f66cb35b035a2487e0bd0738894943e41915",
+      "size": 4945,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7af7f66cb35b035a2487e0bd0738894943e41915"
+    },
+    {
+      "path": "bert_vits2/compress_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "901490c2bf5476e8950b8361551caad720ace5fa",
+      "size": 2417,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/901490c2bf5476e8950b8361551caad720ace5fa"
+    },
+    {
+      "path": "bert_vits2/config.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ba50d84275c6d693b48b5079b66cf9ded2bbddb",
+      "size": 9008,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5ba50d84275c6d693b48b5079b66cf9ded2bbddb"
+    },
+    {
+      "path": "bert_vits2/config.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75e6a2098e7613e1155d2f2d6f22f892c140e3f5",
+      "size": 5988,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/75e6a2098e7613e1155d2f2d6f22f892c140e3f5"
+    },
+    {
+      "path": "bert_vits2/configs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "97ede81f4d8e1b239717622c8c7450a4d9deb3c5",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/97ede81f4d8e1b239717622c8c7450a4d9deb3c5"
+    },
+    {
+      "path": "bert_vits2/configs/cmu_arctic_bert_vits2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc2dc7f18d477e714f72f5e58245a4cd0bd9a041",
+      "size": 2025,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cc2dc7f18d477e714f72f5e58245a4cd0bd9a041"
+    },
+    {
+      "path": "bert_vits2/configs/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f3c5cc3f429f032db158f6e9e44cd0c1fa40526",
+      "size": 24228,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6f3c5cc3f429f032db158f6e9e44cd0c1fa40526"
+    },
+    {
+      "path": "bert_vits2/configs/libritts_bert_vits2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa43ecfa8a4b9a80d1b85134b74513f6c69296fa",
+      "size": 2021,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/fa43ecfa8a4b9a80d1b85134b74513f6c69296fa"
+    },
+    {
+      "path": "bert_vits2/css",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7d70568a051f708e8bc4990a382d6e23c54ab91e",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7d70568a051f708e8bc4990a382d6e23c54ab91e"
+    },
+    {
+      "path": "bert_vits2/css/custom.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5066448e8f2f1c49a9727ca426bf967d3c96c074",
+      "size": 241,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5066448e8f2f1c49a9727ca426bf967d3c96c074"
+    },
+    {
+      "path": "bert_vits2/data_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e84eb2cf59a64c7abdce8ce0a07f94f18d2b87",
+      "size": 14343,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d5e84eb2cf59a64c7abdce8ce0a07f94f18d2b87"
+    },
+    {
+      "path": "bert_vits2/emotional",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0974b9281f32b8b52249d7e0bae275447c9417db",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/0974b9281f32b8b52249d7e0bae275447c9417db"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "66a11f7450257cc3b32885f89c34ea172d240ed3",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/66a11f7450257cc3b32885f89c34ea172d240ed3"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7d9f3332a950355d5a77d85000f05e6f45435ea"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9153cca1e30833467025c36c0d14d1cd9d4d9c37",
+      "size": 4430,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9153cca1e30833467025c36c0d14d1cd9d4d9c37"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7907d3cde2ed499c697371287e288aa2beded3f9",
+      "size": 5422,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7907d3cde2ed499c697371287e288aa2beded3f9"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/merges.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6636bda4a1fd7a63653dffb22683b8162c8de956",
+      "size": 456356,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6636bda4a1fd7a63653dffb22683b8162c8de956"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/preprocessor_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d439910a3317697a54f06ad5083af1810c27d803",
+      "size": 537,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d439910a3317697a54f06ad5083af1810c27d803"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5698132694f4f1bcff08fa7d937b1701812598e",
+      "size": 280,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d5698132694f4f1bcff08fa7d937b1701812598e"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/tokenizer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d192010b9fa42aebf86daf4d585098ab39e7f99",
+      "size": 2108747,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1d192010b9fa42aebf86daf4d585098ab39e7f99"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "058e2e071e2a76af9dc9a10940053477ce8329d3",
+      "size": 384,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/058e2e071e2a76af9dc9a10940053477ce8329d3"
+    },
+    {
+      "path": "bert_vits2/emotional/clap-htsat-fused/vocab.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf4a887f9c69a4c44c93582ddc2c80cd39b96ea",
+      "size": 798294,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3bf4a887f9c69a4c44c93582ddc2c80cd39b96ea"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "effc4450acaf54da95d0c392811e2f08d106ece1",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/effc4450acaf54da95d0c392811e2f08d106ece1"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64f23e0770da589d2949e1c24149405f5eda3d68",
+      "size": 1217,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/64f23e0770da589d2949e1c24149405f5eda3d68"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbe5ad1670406e4402217edfb82d2c56af7e8631",
+      "size": 20849,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cbe5ad1670406e4402217edfb82d2c56af7e8631"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc427705af2afa78332be8217e71c78a95762a10",
+      "size": 3699,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dc427705af2afa78332be8217e71c78a95762a10"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9596a6e736ce7ddf629657e6b22c1a3756a554d",
+      "size": 2344,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a9596a6e736ce7ddf629657e6b22c1a3756a554d"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim/preprocessor_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73caa151574001d3d495fae897e1d38968249712",
+      "size": 214,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/73caa151574001d3d495fae897e1d38968249712"
+    },
+    {
+      "path": "bert_vits2/emotional/wav2vec2-large-robust-12-ft-emotion-msp-dim/vocab.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "bert_vits2/export_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "498b0242fbd878b5326745dc628af7b51c99c79b",
+      "size": 488,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/498b0242fbd878b5326745dc628af7b51c99c79b"
+    },
+    {
+      "path": "bert_vits2/for_deploy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f61766203fe3e710cf80891fd03f2577e4a9beff",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/f61766203fe3e710cf80891fd03f2577e4a9beff"
+    },
+    {
+      "path": "bert_vits2/for_deploy/infer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d42b74b871dd7885678ea8637947da9bf185fb42",
+      "size": 12318,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d42b74b871dd7885678ea8637947da9bf185fb42"
+    },
+    {
+      "path": "bert_vits2/for_deploy/infer_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd00e4c9ca2227022855bd5fb8d6afb1ae76b229",
+      "size": 3382,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dd00e4c9ca2227022855bd5fb8d6afb1ae76b229"
+    },
+    {
+      "path": "bert_vits2/for_deploy/webui.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f813e513e07f29397103f3559da3019acfe4d11c",
+      "size": 19437,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f813e513e07f29397103f3559da3019acfe4d11c"
+    },
+    {
+      "path": "bert_vits2/hiyoriUI.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31604bd91b903eaee393aebd0666b1153be6c16",
+      "size": 30668,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e31604bd91b903eaee393aebd0666b1153be6c16"
+    },
+    {
+      "path": "bert_vits2/img",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5bb40e77f2d6a89c584fbf0df6e9e263a78456f6",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/5bb40e77f2d6a89c584fbf0df6e9e263a78456f6"
+    },
+    {
+      "path": "bert_vits2/img/yuyu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "498908386b096378101204b4a33a037fd03c052a",
+      "size": 246561,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/498908386b096378101204b4a33a037fd03c052a"
+    },
+    {
+      "path": "bert_vits2/img/参数说明.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62430379c78a89d5626240e79ab0bc13d86b4f16",
+      "size": 207017,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/62430379c78a89d5626240e79ab0bc13d86b4f16"
+    },
+    {
+      "path": "bert_vits2/img/宵宫.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a9a5d2c57dc58fb98a3aa7b277bb1be4e365c03",
+      "size": 345144,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8a9a5d2c57dc58fb98a3aa7b277bb1be4e365c03"
+    },
+    {
+      "path": "bert_vits2/img/微信图片_20231010105112.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77fe96f176f997aea9e1738bf99e47b48697fc6a",
+      "size": 237173,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/77fe96f176f997aea9e1738bf99e47b48697fc6a"
+    },
+    {
+      "path": "bert_vits2/img/神里绫华.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ac12023c7dd40db4524ec6e80dc98bb801b39b2",
+      "size": 287121,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6ac12023c7dd40db4524ec6e80dc98bb801b39b2"
+    },
+    {
+      "path": "bert_vits2/img/纳西妲.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80d2c2d8917b687bbb772b8e93b877569e4daf8a",
+      "size": 317514,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/80d2c2d8917b687bbb772b8e93b877569e4daf8a"
+    },
+    {
+      "path": "bert_vits2/infer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12a6cf0b2040bc193fb5fbab9550e7fea58d9ae8",
+      "size": 13523,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/12a6cf0b2040bc193fb5fbab9550e7fea58d9ae8"
+    },
+    {
+      "path": "bert_vits2/losses.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62982fcca79e476953e4c1661bac635585991a6e",
+      "size": 4473,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/62982fcca79e476953e4c1661bac635585991a6e"
+    },
+    {
+      "path": "bert_vits2/mel_processing.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "134d223a14380b828e4f2e19d8da65a62f66a7c5",
+      "size": 4083,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/134d223a14380b828e4f2e19d8da65a62f66a7c5"
+    },
+    {
+      "path": "bert_vits2/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acbb2a0f719e3a29c91454245c0abf3952229a80",
+      "size": 35031,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/acbb2a0f719e3a29c91454245c0abf3952229a80"
+    },
+    {
+      "path": "bert_vits2/models_noise.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6535f5074d39a2a711f11d2b67e41a84767033",
+      "size": 35121,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8e6535f5074d39a2a711f11d2b67e41a84767033"
+    },
+    {
+      "path": "bert_vits2/modules.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5c7e9a15c07c38fc7a1f77bd448ed5ae6147d1d",
+      "size": 18445,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a5c7e9a15c07c38fc7a1f77bd448ed5ae6147d1d"
+    },
+    {
+      "path": "bert_vits2/monotonic_align",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "935c1cb46353dcbf216fb05b7b246a2118de7c4a",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/935c1cb46353dcbf216fb05b7b246a2118de7c4a"
+    },
+    {
+      "path": "bert_vits2/monotonic_align/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aed94600a6b01f4322b371b0c57d5b05713c4dac",
+      "size": 547,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/aed94600a6b01f4322b371b0c57d5b05713c4dac"
+    },
+    {
+      "path": "bert_vits2/monotonic_align/core.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c962adea65543ef426034c4d53c4f0e615e8181",
+      "size": 1224,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7c962adea65543ef426034c4d53c4f0e615e8181"
+    },
+    {
+      "path": "bert_vits2/oldVersion",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2716fc6d0a0f5e8065758d4eb712ffbd7fdd1efe",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2716fc6d0a0f5e8065758d4eb712ffbd7fdd1efe"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d08c45aa3725ebbe378be22954dd45c7816ec010",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/d08c45aa3725ebbe378be22954dd45c7816ec010"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93842575261d5dec6d64d08a505f7e739379a466",
+      "size": 2181,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/93842575261d5dec6d64d08a505f7e739379a466"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37466500e3974a95adc27e4b4c05e1f68c17d623",
+      "size": 32245,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/37466500e3974a95adc27e4b4c05e1f68c17d623"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "04108c400bda058d44b6b00893622a6c0b2bfcfb",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/04108c400bda058d44b6b00893622a6c0b2bfcfb"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b8104f76cc946a8f44f10f0eb542800fa15aefd",
+      "size": 952,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2b8104f76cc946a8f44f10f0eb542800fa15aefd"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1ab415df487430a076cd0aaaeaf9ee7853bb196",
+      "size": 5742,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f1ab415df487430a076cd0aaaeaf9ee7853bb196"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f54c8dfaeeb04873cb77201784660d83e88ef955",
+      "size": 2274,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f54c8dfaeeb04873cb77201784660d83e88ef955"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e5ce61e50935e1bcf6d58832bcb9d9e2b2ca538",
+      "size": 837,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e5ce61e50935e1bcf6d58832bcb9d9e2b2ca538"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f9339c9ed771dab5136978eaaab194ec3fe2395",
+      "size": 4197,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0f9339c9ed771dab5136978eaaab194ec3fe2395"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b894ced5b6d619a18d6bdd7d7606ba9e6532050",
+      "size": 100,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3b894ced5b6d619a18d6bdd7d7606ba9e6532050"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07c2cc624531ad7ebb584db486fa5c33598c1b56",
+      "size": 2984,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/07c2cc624531ad7ebb584db486fa5c33598c1b56"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64737fa3cc25a46ed21c4e4b3059d48d2872d3af",
+      "size": 2191,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/64737fa3cc25a46ed21c4e4b3059d48d2872d3af"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V101/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62ad5eb7daaf393280c3f27829d5fb7a78937b86",
+      "size": 23441,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/62ad5eb7daaf393280c3f27829d5fb7a78937b86"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "38b7221b44cf3b0013911bc150c8326fe961527b",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/38b7221b44cf3b0013911bc150c8326fe961527b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03a9849e478d5c1ef9a91e467e094ff7ecc0fc7f",
+      "size": 2705,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/03a9849e478d5c1ef9a91e467e094ff7ecc0fc7f"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bc53ce0a7ab91d920d0d1e78d819e9b5e4c2720",
+      "size": 32568,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8bc53ce0a7ab91d920d0d1e78d819e9b5e4c2720"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "08caa85e235d4ee9c273cd8637ec10037cfaa1b8",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/08caa85e235d4ee9c273cd8637ec10037cfaa1b8"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb33012b4e3838516a6c75a950fc9d6a06e9b8dc",
+      "size": 1042,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bb33012b4e3838516a6c75a950fc9d6a06e9b8dc"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66150b653627eec9f09086209a83ffa101b03cd7",
+      "size": 5741,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/66150b653627eec9f09086209a83ffa101b03cd7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7607198f339076c0b2b9331dbe67b0dd481cab4",
+      "size": 2229,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a7607198f339076c0b2b9331dbe67b0dd481cab4"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7a08d9b316a5e90f589591ac2065acf5068a82f",
+      "size": 863,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a7a08d9b316a5e90f589591ac2065acf5068a82f"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fc11e9991d554c0be4a4c7ad5c7f29f84618bf1",
+      "size": 4194,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5fc11e9991d554c0be4a4c7ad5c7f29f84618bf1"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b894ced5b6d619a18d6bdd7d7606ba9e6532050",
+      "size": 100,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3b894ced5b6d619a18d6bdd7d7606ba9e6532050"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0da6395c77bebdb0c5b2cda4623b0dd42b713456",
+      "size": 13128,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0da6395c77bebdb0c5b2cda4623b0dd42b713456"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc104da47b34f7fda4460c7ca976063f0e82b73",
+      "size": 1135,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5cc104da47b34f7fda4460c7ca976063f0e82b73"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "161ae9f71275856a168cca1b8963a2aee875bb78",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/161ae9f71275856a168cca1b8963a2aee875bb78"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V110/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c",
+      "size": 23442,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2780e95532cc2c1f8581176c866d76a51aef1225",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2780e95532cc2c1f8581176c866d76a51aef1225"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c835cc2e05bcf78d6c3588bb68be3768892aea5",
+      "size": 5215,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2c835cc2e05bcf78d6c3588bb68be3768892aea5"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bc53ce0a7ab91d920d0d1e78d819e9b5e4c2720",
+      "size": 32568,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8bc53ce0a7ab91d920d0d1e78d819e9b5e4c2720"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "96b6aebf0e3bf0070967b196a94a7e20a88f4c08",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/96b6aebf0e3bf0070967b196a94a7e20a88f4c08"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5ad0e2dea3df53aabcb0e94f1d7ed82fc013488",
+      "size": 1439,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d5ad0e2dea3df53aabcb0e94f1d7ed82fc013488"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66150b653627eec9f09086209a83ffa101b03cd7",
+      "size": 5741,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/66150b653627eec9f09086209a83ffa101b03cd7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8159425df4bf7e577008b22f44e84f3147fdce14",
+      "size": 2312,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8159425df4bf7e577008b22f44e84f3147fdce14"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbe57a5ce390d31fffca75c3504bb2bb59ca203a",
+      "size": 1251,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dbe57a5ce390d31fffca75c3504bb2bb59ca203a"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fc11e9991d554c0be4a4c7ad5c7f29f84618bf1",
+      "size": 4194,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5fc11e9991d554c0be4a4c7ad5c7f29f84618bf1"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b894ced5b6d619a18d6bdd7d7606ba9e6532050",
+      "size": 100,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3b894ced5b6d619a18d6bdd7d7606ba9e6532050"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/fix",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6fb53c0a5cc08134205bc137fa6ac5880f8dec44",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/6fb53c0a5cc08134205bc137fa6ac5880f8dec44"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/fix/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/fix/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "287ed1333d2b3dd550c5056e7efe2125e1d04a89",
+      "size": 9519,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/287ed1333d2b3dd550c5056e7efe2125e1d04a89"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/fix/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d880860fd75c5471384a1ef7de65350a9428c08",
+      "size": 1992,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2d880860fd75c5471384a1ef7de65350a9428c08"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0da6395c77bebdb0c5b2cda4623b0dd42b713456",
+      "size": 13128,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0da6395c77bebdb0c5b2cda4623b0dd42b713456"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dd196483da4355746383253879190ce538b9df9",
+      "size": 1218,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5dd196483da4355746383253879190ce538b9df9"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "161ae9f71275856a168cca1b8963a2aee875bb78",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/161ae9f71275856a168cca1b8963a2aee875bb78"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V111/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c",
+      "size": 23442,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "92791fada8f96eab0a4728bf7aa1c469f0e6e5ad",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/92791fada8f96eab0a4728bf7aa1c469f0e6e5ad"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d4541fd16c86fffe846a64c5c00bcf5df34d803",
+      "size": 3041,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4d4541fd16c86fffe846a64c5c00bcf5df34d803"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e100f9781ad1bcaa5f537a94c11208f52885d3af",
+      "size": 32918,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e100f9781ad1bcaa5f537a94c11208f52885d3af"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "90046274be3e51da13aba1055725fb692f92068f",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/90046274be3e51da13aba1055725fb692f92068f"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2955f1625e79265f231027b563eca0b7a0eac60",
+      "size": 1590,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d2955f1625e79265f231027b563eca0b7a0eac60"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/bert_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e0c4a95e5d086726a1c684231cfe51ebd60aef4",
+      "size": 625,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7e0c4a95e5d086726a1c684231cfe51ebd60aef4"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66150b653627eec9f09086209a83ffa101b03cd7",
+      "size": 5741,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/66150b653627eec9f09086209a83ffa101b03cd7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36f1e2a09350584dfe5fca42b27402aa571aba3f",
+      "size": 2322,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/36f1e2a09350584dfe5fca42b27402aa571aba3f"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d7ed0491c9b1952959c3a778ad6ac594531694",
+      "size": 887,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/52d7ed0491c9b1952959c3a778ad6ac594531694"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/cmudict.rep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bc61ebd759c72458da28bb74e039298068fcc0b",
+      "size": 3969309,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9bc61ebd759c72458da28bb74e039298068fcc0b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/cmudict_cache.pickle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b382d8d98fd2cc0b434ff45069033e8c530c410",
+      "size": 6212655,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6b382d8d98fd2cc0b434ff45069033e8c530c410"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a71bdeedead188094ee9cbb677361a9b0f10698b",
+      "size": 8212,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a71bdeedead188094ee9cbb677361a9b0f10698b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4aba0fc1d534a8e7f01b00c2ddde5d6725043459",
+      "size": 1232,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4aba0fc1d534a8e7f01b00c2ddde5d6725043459"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85f18da48f97732026b4376a4332324182579f52",
+      "size": 11246,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/85f18da48f97732026b4376a4332324182579f52"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b84687937410b4a1b41e55fb5b4460d5423b5d15",
+      "size": 1984,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b84687937410b4a1b41e55fb5b4460d5423b5d15"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V200/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c",
+      "size": 23442,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fd8e71321f7246ca0409efcff372ead375fa827b",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/fd8e71321f7246ca0409efcff372ead375fa827b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e8b927a2c446896b9981d9adbf8125f50102848",
+      "size": 7105,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4e8b927a2c446896b9981d9adbf8125f50102848"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/emo_gen.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea48c989db2e58b6abe3f96364bae7ce056fabde",
+      "size": 3046,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ea48c989db2e58b6abe3f96364bae7ce056fabde"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60dffdcf58997932e464372a5c62100eb10676a1",
+      "size": 34319,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/60dffdcf58997932e464372a5c62100eb10676a1"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4585efeb157b942f56ff338cf6f770ee2ae825fc",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/4585efeb157b942f56ff338cf6f770ee2ae825fc"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e29856f98bfb0357186571f4b5e1dd7fcff46726",
+      "size": 1678,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e29856f98bfb0357186571f4b5e1dd7fcff46726"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/bert_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e0c4a95e5d086726a1c684231cfe51ebd60aef4",
+      "size": 625,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7e0c4a95e5d086726a1c684231cfe51ebd60aef4"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3caf5fa48498c9b1ea8e66f5bd213514f2bb55ef",
+      "size": 5755,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3caf5fa48498c9b1ea8e66f5bd213514f2bb55ef"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b60bb4fc9839f908098074eaa54ceef1dff1752",
+      "size": 3008,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1b60bb4fc9839f908098074eaa54ceef1dff1752"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d7ed0491c9b1952959c3a778ad6ac594531694",
+      "size": 887,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/52d7ed0491c9b1952959c3a778ad6ac594531694"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/cmudict.rep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bc61ebd759c72458da28bb74e039298068fcc0b",
+      "size": 3969309,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9bc61ebd759c72458da28bb74e039298068fcc0b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/cmudict_cache.pickle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b382d8d98fd2cc0b434ff45069033e8c530c410",
+      "size": 6212655,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6b382d8d98fd2cc0b434ff45069033e8c530c410"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d4a56e9671ee68b2f960254ccf84952c67bdb4b",
+      "size": 10389,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9d4a56e9671ee68b2f960254ccf84952c67bdb4b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3c9af3d2e9ea6035a6756817948d966bb75a42",
+      "size": 1953,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2f3c9af3d2e9ea6035a6756817948d966bb75a42"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f6eac564a94d790376599c0a2e6cef9bf4c44fb",
+      "size": 11994,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5f6eac564a94d790376599c0a2e6cef9bf4c44fb"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae4bfb8d2160b43d22e8a930d837f76ce52cf12d",
+      "size": 2095,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ae4bfb8d2160b43d22e8a930d837f76ce52cf12d"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V210/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c",
+      "size": 23442,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "88f82fbc15302f76f78133296408fb8d6f23bcdc",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/88f82fbc15302f76f78133296408fb8d6f23bcdc"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92e839ee4b3f98baf247115ba6865b0f6875c4b1",
+      "size": 7336,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/92e839ee4b3f98baf247115ba6865b0f6875c4b1"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/clap_gen.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8541ae9a51878f450d1f6532f6ed015d7f21f1b1",
+      "size": 2057,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8541ae9a51878f450d1f6532f6ed015d7f21f1b1"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/clap_wrapper.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1a99dbf24114f52481853c27eb8b1a4dfd818fb",
+      "size": 1420,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c1a99dbf24114f52481853c27eb8b1a4dfd818fb"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6257d8e216daa8a619738afe890df9ffc70dea7a",
+      "size": 35287,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6257d8e216daa8a619738afe890df9ffc70dea7a"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7aee4051631ae5d1f61dcd91c3f07c82bf1a5f08",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7aee4051631ae5d1f61dcd91c3f07c82bf1a5f08"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2eeb88876296baeb4334400074ac86128261ef7",
+      "size": 1871,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a2eeb88876296baeb4334400074ac86128261ef7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/bert_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e0c4a95e5d086726a1c684231cfe51ebd60aef4",
+      "size": 625,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7e0c4a95e5d086726a1c684231cfe51ebd60aef4"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3caf5fa48498c9b1ea8e66f5bd213514f2bb55ef",
+      "size": 5755,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3caf5fa48498c9b1ea8e66f5bd213514f2bb55ef"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b60bb4fc9839f908098074eaa54ceef1dff1752",
+      "size": 3008,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1b60bb4fc9839f908098074eaa54ceef1dff1752"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d7ed0491c9b1952959c3a778ad6ac594531694",
+      "size": 887,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/52d7ed0491c9b1952959c3a778ad6ac594531694"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/cmudict.rep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bc61ebd759c72458da28bb74e039298068fcc0b",
+      "size": 3969309,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9bc61ebd759c72458da28bb74e039298068fcc0b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/cmudict_cache.pickle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b382d8d98fd2cc0b434ff45069033e8c530c410",
+      "size": 6212655,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6b382d8d98fd2cc0b434ff45069033e8c530c410"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d4a56e9671ee68b2f960254ccf84952c67bdb4b",
+      "size": 10389,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9d4a56e9671ee68b2f960254ccf84952c67bdb4b"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3c9af3d2e9ea6035a6756817948d966bb75a42",
+      "size": 1953,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2f3c9af3d2e9ea6035a6756817948d966bb75a42"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f6eac564a94d790376599c0a2e6cef9bf4c44fb",
+      "size": 11994,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5f6eac564a94d790376599c0a2e6cef9bf4c44fb"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6e75f241773985d224a588a38653cba4492b9da",
+      "size": 2021,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b6e75f241773985d224a588a38653cba4492b9da"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/oldVersion/V220/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c",
+      "size": 23442,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c"
+    },
+    {
+      "path": "bert_vits2/oldVersion/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b828f927cbcb9a323efea4c5b43f0139d4de333",
+      "size": 36,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6b828f927cbcb9a323efea4c5b43f0139d4de333"
+    },
+    {
+      "path": "bert_vits2/onnx_infer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "389ecccec3db10f256418e576b9e888c2c6ba872",
+      "size": 1320,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/389ecccec3db10f256418e576b9e888c2c6ba872"
+    },
+    {
+      "path": "bert_vits2/onnx_modules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2bce17e189465b5f3ab91a1653e3a91ab5571863",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2bce17e189465b5f3ab91a1653e3a91ab5571863"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e6e4aaa852b4cd3c79907a2ab44c4c3142919c68",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/e6e4aaa852b4cd3c79907a2ab44c4c3142919c68"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec6b5b4015f61ca50007ba971a6e3368bf07929a",
+      "size": 31940,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ec6b5b4015f61ca50007ba971a6e3368bf07929a"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "527c64381731fc7afc23778cd7fd0a63a57e8bf8",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/527c64381731fc7afc23778cd7fd0a63a57e8bf8"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/bert_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e0c4a95e5d086726a1c684231cfe51ebd60aef4",
+      "size": 625,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7e0c4a95e5d086726a1c684231cfe51ebd60aef4"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66150b653627eec9f09086209a83ffa101b03cd7",
+      "size": 5741,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/66150b653627eec9f09086209a83ffa101b03cd7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36f1e2a09350584dfe5fca42b27402aa571aba3f",
+      "size": 2322,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/36f1e2a09350584dfe5fca42b27402aa571aba3f"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d7ed0491c9b1952959c3a778ad6ac594531694",
+      "size": 887,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/52d7ed0491c9b1952959c3a778ad6ac594531694"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a71bdeedead188094ee9cbb677361a9b0f10698b",
+      "size": 8212,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a71bdeedead188094ee9cbb677361a9b0f10698b"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4aba0fc1d534a8e7f01b00c2ddde5d6725043459",
+      "size": 1232,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4aba0fc1d534a8e7f01b00c2ddde5d6725043459"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85f18da48f97732026b4376a4332324182579f52",
+      "size": 11246,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/85f18da48f97732026b4376a4332324182579f52"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b84687937410b4a1b41e55fb5b4460d5423b5d15",
+      "size": 1984,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b84687937410b4a1b41e55fb5b4460d5423b5d15"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c",
+      "size": 23442,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd39296ac72e61b2d6ba5b2e9a8a5ebf0c41523c"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200_OnnxInference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bc436e7fc25b8eed6e062a5996faaf71828eeada",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/bc436e7fc25b8eed6e062a5996faaf71828eeada"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V200_OnnxInference/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "327dd1284d7beb3347521b81d4c3ed2ff37a0dbb",
+      "size": 4179,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/327dd1284d7beb3347521b81d4c3ed2ff37a0dbb"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7a67b3dce7186849337fe2395ee98e6bea5dee0e",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7a67b3dce7186849337fe2395ee98e6bea5dee0e"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6be05f1a0892c877a6b0b150de0db061fa023183",
+      "size": 33461,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6be05f1a0892c877a6b0b150de0db061fa023183"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2eb05336c2a721aad4c2d005f997877981c14288",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2eb05336c2a721aad4c2d005f997877981c14288"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210_OnnxInference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f40543c7aba57bf8c0f31e76e39b862ae905631f",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/f40543c7aba57bf8c0f31e76e39b862ae905631f"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V210_OnnxInference/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c51e03b5530083cf675464d51fe56acb7f5148fd",
+      "size": 4288,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c51e03b5530083cf675464d51fe56acb7f5148fd"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8bdae2d31d69e1e2561e46d4d85c2b3ec838075b",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/8bdae2d31d69e1e2561e46d4d85c2b3ec838075b"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d70814d95c358def14c2eb58a01e621c98f78dff",
+      "size": 34697,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d70814d95c358def14c2eb58a01e621c98f78dff"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2eb05336c2a721aad4c2d005f997877981c14288",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2eb05336c2a721aad4c2d005f997877981c14288"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_OnnxInference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7740cf0f5828d9af2416529b40c86990e2bfe4b1",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7740cf0f5828d9af2416529b40c86990e2bfe4b1"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_OnnxInference/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "175ee0d7218bf102aa56f8c497d2b4046b015dc9",
+      "size": 4239,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/175ee0d7218bf102aa56f8c497d2b4046b015dc9"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "18dddde8553dfc647490052b087a75d663cbd2d7",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/18dddde8553dfc647490052b087a75d663cbd2d7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0be615899edad1ba3f49da0ea0946be7443b2d25",
+      "size": 33697,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0be615899edad1ba3f49da0ea0946be7443b2d25"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2eb05336c2a721aad4c2d005f997877981c14288",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2eb05336c2a721aad4c2d005f997877981c14288"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V220_novq_dev/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb10e072ce50cc03dca5591db4470e0d9b7060f1",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/cb10e072ce50cc03dca5591db4470e0d9b7060f1"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22712c3236e7f7e3887444fe5a3947788a41fdb4",
+      "size": 33823,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/22712c3236e7f7e3887444fe5a3947788a41fdb4"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "42fc0bf2176b3d3a34160b48f47578cfcab8030f",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/42fc0bf2176b3d3a34160b48f47578cfcab8030f"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e489dd0daf8de5ca6529a69734c8e1ca35087ed7",
+      "size": 2236,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e489dd0daf8de5ca6529a69734c8e1ca35087ed7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230_OnnxInference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bc436e7fc25b8eed6e062a5996faaf71828eeada",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/bc436e7fc25b8eed6e062a5996faaf71828eeada"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V230_OnnxInference/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "327dd1284d7beb3347521b81d4c3ed2ff37a0dbb",
+      "size": 4179,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/327dd1284d7beb3347521b81d4c3ed2ff37a0dbb"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7928106004c894ae81e717331bf2b523fa89e316",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/7928106004c894ae81e717331bf2b523fa89e316"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d485d7c8b6861c3fb62e22a7a8d89653ceae2ffe",
+      "size": 34288,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d485d7c8b6861c3fb62e22a7a8d89653ceae2ffe"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2eb05336c2a721aad4c2d005f997877981c14288",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2eb05336c2a721aad4c2d005f997877981c14288"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "53e86041aacfed2ed4c4c45339dde49a005ab1eb",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/53e86041aacfed2ed4c4c45339dde49a005ab1eb"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7b4c783555c926f5b4e61ed5f4511ad54fcf66e",
+      "size": 34414,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a7b4c783555c926f5b4e61ed5f4511ad54fcf66e"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2eb05336c2a721aad4c2d005f997877981c14288",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2eb05336c2a721aad4c2d005f997877981c14288"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_JP/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_OnnxInference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "737bf6957108b0c9d6681bc3e8566d8a7dd56163",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/737bf6957108b0c9d6681bc3e8566d8a7dd56163"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_OnnxInference/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4daf871620eb60136864888c1acb986a547648d4",
+      "size": 4097,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4daf871620eb60136864888c1acb986a547648d4"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8ae2342214858b3d0db01a684c76fbca10629a87",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/8ae2342214858b3d0db01a684c76fbca10629a87"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90089ffbadbc73e96e38a8f2eae9542e184c2d5",
+      "size": 115,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e90089ffbadbc73e96e38a8f2eae9542e184c2d5"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH/attentions_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6243cd22de6d9e70f069f991c835283cb6c501",
+      "size": 13526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3e6243cd22de6d9e70f069f991c835283cb6c501"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH/models_onnx.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa35907f484240e329f71b4eb2d4911f1f48f769",
+      "size": 34356,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/fa35907f484240e329f71b4eb2d4911f1f48f769"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2eb05336c2a721aad4c2d005f997877981c14288",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/2eb05336c2a721aad4c2d005f997877981c14288"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e670aedef137ce1ddcebd447524fe3834211abc",
+      "size": 23,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e670aedef137ce1ddcebd447524fe3834211abc"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/V240_ZH/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/onnx_modules/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69c342dcc8f4c12410857d8b0421371e4c9b58c2",
+      "size": 2510,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/69c342dcc8f4c12410857d8b0421371e4c9b58c2"
+    },
+    {
+      "path": "bert_vits2/preprocess_text.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a21bf3ed01a19d071ffff01c8acf0748cd7856c",
+      "size": 5220,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8a21bf3ed01a19d071ffff01c8acf0748cd7856c"
+    },
+    {
+      "path": "bert_vits2/re_matching.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd464a5cca8fd00d2da35dfddf9a03295dd5b627",
+      "size": 2820,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/dd464a5cca8fd00d2da35dfddf9a03295dd5b627"
+    },
+    {
+      "path": "bert_vits2/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "306089df5b39782f086f61ca9e4f3055f84c9ecf",
+      "size": 375,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/306089df5b39782f086f61ca9e4f3055f84c9ecf"
+    },
+    {
+      "path": "bert_vits2/resample.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "678c352518a269aa2b4e1fd8acada6e2a00e1de1",
+      "size": 2002,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/678c352518a269aa2b4e1fd8acada6e2a00e1de1"
+    },
+    {
+      "path": "bert_vits2/resample_legacy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0d617558755f1e875be79c4ea5d5696d6bcf106",
+      "size": 1802,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a0d617558755f1e875be79c4ea5d5696d6bcf106"
+    },
+    {
+      "path": "bert_vits2/run_MnodesAndMgpus.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f89efc406f70eaa4fc4e85e5900f16ff87be2be7",
+      "size": 1083,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f89efc406f70eaa4fc4e85e5900f16ff87be2be7"
+    },
+    {
+      "path": "bert_vits2/spec_gen.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6715faff6fd9abdae8197fcc0e0aac1d50fde4a",
+      "size": 2747,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b6715faff6fd9abdae8197fcc0e0aac1d50fde4a"
+    },
+    {
+      "path": "bert_vits2/text",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "133a57c50ff20d25c426e88a8371e2a4ae752b90",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/133a57c50ff20d25c426e88a8371e2a4ae752b90"
+    },
+    {
+      "path": "bert_vits2/text/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98276d2a843d8f54252894c5e0a8c729b72b947b",
+      "size": 1875,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/98276d2a843d8f54252894c5e0a8c729b72b947b"
+    },
+    {
+      "path": "bert_vits2/text/bert_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e0c4a95e5d086726a1c684231cfe51ebd60aef4",
+      "size": 625,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7e0c4a95e5d086726a1c684231cfe51ebd60aef4"
+    },
+    {
+      "path": "bert_vits2/text/chinese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03a2877b955a769929420fa41530ff5d52c1e849",
+      "size": 5897,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/03a2877b955a769929420fa41530ff5d52c1e849"
+    },
+    {
+      "path": "bert_vits2/text/chinese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfa7f6032a3157c283a37881c91c7b9d0f6dba48",
+      "size": 3007,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cfa7f6032a3157c283a37881c91c7b9d0f6dba48"
+    },
+    {
+      "path": "bert_vits2/text/cleaner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1efda25b8618d7515517782074f711344c9c6da",
+      "size": 890,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f1efda25b8618d7515517782074f711344c9c6da"
+    },
+    {
+      "path": "bert_vits2/text/cmudict.rep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bc61ebd759c72458da28bb74e039298068fcc0b",
+      "size": 3969309,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9bc61ebd759c72458da28bb74e039298068fcc0b"
+    },
+    {
+      "path": "bert_vits2/text/cmudict_cache.pickle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b382d8d98fd2cc0b434ff45069033e8c530c410",
+      "size": 6212655,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6b382d8d98fd2cc0b434ff45069033e8c530c410"
+    },
+    {
+      "path": "bert_vits2/text/english.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bac997ab1a953644ca122df4c6cfc1ab72fdd7d",
+      "size": 11678,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0bac997ab1a953644ca122df4c6cfc1ab72fdd7d"
+    },
+    {
+      "path": "bert_vits2/text/english_bert_mock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3c9af3d2e9ea6035a6756817948d966bb75a42",
+      "size": 1953,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2f3c9af3d2e9ea6035a6756817948d966bb75a42"
+    },
+    {
+      "path": "bert_vits2/text/japanese.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8acad31eef8b12cd3eda4d11437897f430bfdddd",
+      "size": 18484,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8acad31eef8b12cd3eda4d11437897f430bfdddd"
+    },
+    {
+      "path": "bert_vits2/text/japanese_bert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c69f41923f69e1c47534b32fcf76022763854889",
+      "size": 2099,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c69f41923f69e1c47534b32fcf76022763854889"
+    },
+    {
+      "path": "bert_vits2/text/opencpop-strict.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bede89a429e34b1a58781ee570fc313b80c0aee",
+      "size": 4084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1bede89a429e34b1a58781ee570fc313b80c0aee"
+    },
+    {
+      "path": "bert_vits2/text/symbols.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "846de64584e9ba4b8d96aab36d4efbcefb1a11e7",
+      "size": 2233,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/846de64584e9ba4b8d96aab36d4efbcefb1a11e7"
+    },
+    {
+      "path": "bert_vits2/text/tone_sandhi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38f3137858bdb3b2b4da95fe72d8dce6c5c41fa1",
+      "size": 23553,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/38f3137858bdb3b2b4da95fe72d8dce6c5c41fa1"
+    },
+    {
+      "path": "bert_vits2/tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0228586783b040b35abaf205897e5256a327afb7",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/0228586783b040b35abaf205897e5256a327afb7"
+    },
+    {
+      "path": "bert_vits2/tools/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b68d332953ea3f5d49df8a76e23f1fafbbdcb695",
+      "size": 18,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b68d332953ea3f5d49df8a76e23f1fafbbdcb695"
+    },
+    {
+      "path": "bert_vits2/tools/classify_language.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b8a7ab420b7010776be0218ed87c675d4821a34",
+      "size": 4355,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2b8a7ab420b7010776be0218ed87c675d4821a34"
+    },
+    {
+      "path": "bert_vits2/tools/log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b57df08770821f4dd5aa91fd002242975142ca0",
+      "size": 328,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3b57df08770821f4dd5aa91fd002242975142ca0"
+    },
+    {
+      "path": "bert_vits2/tools/sentence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b66864ca0d183d54c935586acc529de41b9a911e",
+      "size": 6994,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b66864ca0d183d54c935586acc529de41b9a911e"
+    },
+    {
+      "path": "bert_vits2/tools/translate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be0f7ea459b8a56f298bbb6dab12941795f82e32",
+      "size": 2052,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/be0f7ea459b8a56f298bbb6dab12941795f82e32"
+    },
+    {
+      "path": "bert_vits2/train_ms.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f64038792b8b90f1e9144ae62c775206bd888886",
+      "size": 29938,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f64038792b8b90f1e9144ae62c775206bd888886"
+    },
+    {
+      "path": "bert_vits2/transforms.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a11f799e023864ff7082c1f49c0cc18351a13b47",
+      "size": 7253,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a11f799e023864ff7082c1f49c0cc18351a13b47"
+    },
+    {
+      "path": "bert_vits2/update_status.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ee18f1826d8895e78dce9fdd4ae2cecd34e23b8",
+      "size": 2999,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8ee18f1826d8895e78dce9fdd4ae2cecd34e23b8"
+    },
+    {
+      "path": "bert_vits2/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68fd148fe1725ebb92bccccad15ff4630a0d98ba",
+      "size": 13665,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/68fd148fe1725ebb92bccccad15ff4630a0d98ba"
+    },
+    {
+      "path": "bert_vits2/webui.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abd6840edf0d122e1199455121cbdabe323a1d5d",
+      "size": 18321,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/abd6840edf0d122e1199455121cbdabe323a1d5d"
+    },
+    {
+      "path": "bert_vits2/webui_preprocess.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0863ac1bef9db9e567c890555b5bd330baed5258",
+      "size": 7946,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0863ac1bef9db9e567c890555b5bd330baed5258"
+    },
+    {
+      "path": "data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6ab023338e624a43b3e31f84ddd715da3e8d8307",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/6ab023338e624a43b3e31f84ddd715da3e8d8307"
+    },
+    {
+      "path": "data/LibriTTS",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8a9b92cda7de90a7195dac557df880a1a6843a37",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/8a9b92cda7de90a7195dac557df880a1a6843a37"
+    },
+    {
+      "path": "data/LibriTTS/5339",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ae06f9975c8be1ab6b0f839298f4dbefbc2c44f8",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/ae06f9975c8be1ab6b0f839298f4dbefbc2c44f8"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000002_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "639463ccc01ad0afb5e91e63db85aa0df4405fd5",
+      "size": 1052684,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/639463ccc01ad0afb5e91e63db85aa0df4405fd5"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000002_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d17cc44d75770d4227c05cab80b8c98c1fc0355",
+      "size": 346124,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1d17cc44d75770d4227c05cab80b8c98c1fc0355"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000003_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72268866a085103e722e60c457526d84ddc81a24",
+      "size": 278444,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/72268866a085103e722e60c457526d84ddc81a24"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000004_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d6951cec90a637843b3d8ee9a142e9a001efc5d",
+      "size": 496364,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6d6951cec90a637843b3d8ee9a142e9a001efc5d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000004_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df96ab2a37f1eaaa1557b69c3a6595ecb64c1965",
+      "size": 436844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/df96ab2a37f1eaaa1557b69c3a6595ecb64c1965"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000004_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e069606ad7261b00458e9c1eab0c7d295af8bd09",
+      "size": 507404,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e069606ad7261b00458e9c1eab0c7d295af8bd09"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000005_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41938d234271b69a894121e2cfbf63b172d74a7a",
+      "size": 204044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/41938d234271b69a894121e2cfbf63b172d74a7a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000005_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b7906c753bb5157e357e8cb800bd46c0a83cbb7",
+      "size": 252044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2b7906c753bb5157e357e8cb800bd46c0a83cbb7"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000006_000005.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af5af17636b7b49f7ad84e3818ffe5f8eab2669a",
+      "size": 395084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/af5af17636b7b49f7ad84e3818ffe5f8eab2669a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000006_000006.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "873ee4a9a39157849e1457dc50446c5b8b577b78",
+      "size": 477164,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/873ee4a9a39157849e1457dc50446c5b8b577b78"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000006_000007.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e7e5c2c413cd7f361d9f1b22282c43a7b7ae43",
+      "size": 620204,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/65e7e5c2c413cd7f361d9f1b22282c43a7b7ae43"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000007_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "301ccaacf0caa0a364ed0e92bad38f87419e1b6d",
+      "size": 552524,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/301ccaacf0caa0a364ed0e92bad38f87419e1b6d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000007_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2328c23c814dbb40c448126c18059579cf6157a",
+      "size": 376844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e2328c23c814dbb40c448126c18059579cf6157a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000010_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f300316f4ffa76132d09248ef7715e9bcd89fa5",
+      "size": 189164,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2f300316f4ffa76132d09248ef7715e9bcd89fa5"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000013_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4039de8eb7474c4b71c32bc7a1b235d20a3aeb34",
+      "size": 435404,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4039de8eb7474c4b71c32bc7a1b235d20a3aeb34"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000013_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "829acf221e37225f376edfecaebf2b9fa8afcfc8",
+      "size": 282764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/829acf221e37225f376edfecaebf2b9fa8afcfc8"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000017_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be8a48d7af851a1bb980383d611130b0a99d088e",
+      "size": 254924,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/be8a48d7af851a1bb980383d611130b0a99d088e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000017_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c864c700efd9f0ef0435c131020023797a0136",
+      "size": 936526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a2c864c700efd9f0ef0435c131020023797a0136"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000017_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c6b8e7a1802d4ef8bae7457034b61e0eec0e8ce",
+      "size": 239082,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5c6b8e7a1802d4ef8bae7457034b61e0eec0e8ce"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000017_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f336a27793db9251fe8f2199dded7a1eb7463f1",
+      "size": 256366,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9f336a27793db9251fe8f2199dded7a1eb7463f1"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7305a0639fd5938cecad38b81175a5ae6f83d530",
+      "size": 340366,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7305a0639fd5938cecad38b81175a5ae6f83d530"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8eb1e58d34608b1115668a4f6a31d7dd2b01ff7",
+      "size": 826606,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d8eb1e58d34608b1115668a4f6a31d7dd2b01ff7"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2458b3c81e303173f9138e52aadc2cb72ac4288b",
+      "size": 320684,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2458b3c81e303173f9138e52aadc2cb72ac4288b"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25d24e5d207b599702b8e1dc58608da4519b54c3",
+      "size": 592364,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/25d24e5d207b599702b8e1dc58608da4519b54c3"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000006.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35b82ac5c8ac6567a282e457786c01d02d327014",
+      "size": 613962,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/35b82ac5c8ac6567a282e457786c01d02d327014"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000007.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "692f354fd253d124e3c9901cbbc76b5a172a698d",
+      "size": 445004,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/692f354fd253d124e3c9901cbbc76b5a172a698d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000008.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65ff79c2b91fbda1b71a8fc3b211f4d347598f9e",
+      "size": 653804,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/65ff79c2b91fbda1b71a8fc3b211f4d347598f9e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000018_000010.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8a111b068acd2d052847c5fde0a8714df5045e2",
+      "size": 60044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c8a111b068acd2d052847c5fde0a8714df5045e2"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000020_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d51fd2f8dda55d99c83eea5702863df63a0c12f",
+      "size": 106122,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9d51fd2f8dda55d99c83eea5702863df63a0c12f"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000020_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae479ee236ade58b3665ed8b9ad788c9e69012d6",
+      "size": 304362,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ae479ee236ade58b3665ed8b9ad788c9e69012d6"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000020_000005.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b34accafdbeb1e3e1aaea963c8430b55e18bb827",
+      "size": 504044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b34accafdbeb1e3e1aaea963c8430b55e18bb827"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000023_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42be9699d3eb40c822802e6300c8c8c24e7820a8",
+      "size": 101324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/42be9699d3eb40c822802e6300c8c8c24e7820a8"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000023_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c42a29781077ca3d9f33f038ae550cfa91a87c2",
+      "size": 36526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1c42a29781077ca3d9f33f038ae550cfa91a87c2"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000024_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ecee51b5b88cc8be21f683eca35701ccf46ec6a",
+      "size": 152204,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8ecee51b5b88cc8be21f683eca35701ccf46ec6a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000025_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84f863b426e3a312aa201c77d73e88244caf5d00",
+      "size": 52362,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/84f863b426e3a312aa201c77d73e88244caf5d00"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000025_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57f73da2fd34782e84e5bdff1f8f3c3d24d39d12",
+      "size": 396526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/57f73da2fd34782e84e5bdff1f8f3c3d24d39d12"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000026_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c45f25532bbb04e7480377f528465e7a4337a16d",
+      "size": 233324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c45f25532bbb04e7480377f528465e7a4337a16d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000026_000005.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ebd32fbea8a0725888d8301e305e695c2c68c61",
+      "size": 808844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2ebd32fbea8a0725888d8301e305e695c2c68c61"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000027_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c4e6d0850d7b0b72b09bb52157965a9dc083490",
+      "size": 138766,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6c4e6d0850d7b0b72b09bb52157965a9dc083490"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000028_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2822664663981e10bddf449e728d42ab610eadc",
+      "size": 465168,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b2822664663981e10bddf449e728d42ab610eadc"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000030_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70559ac005c96195a1598cfe5ea193dfe209cc0f",
+      "size": 167564,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/70559ac005c96195a1598cfe5ea193dfe209cc0f"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000034_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dddb5c2213a6f2191c0d389ceca846b12481c3e",
+      "size": 163726,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3dddb5c2213a6f2191c0d389ceca846b12481c3e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000034_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3abd1f01f71a1b11080d53c62df108734fe675ab",
+      "size": 686928,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3abd1f01f71a1b11080d53c62df108734fe675ab"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000035_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a618d48835e8f1122e77580fc3e1512e8d8fd528",
+      "size": 258764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a618d48835e8f1122e77580fc3e1512e8d8fd528"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000035_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5129c22969d35c677e74182a54de1447e8aa4a21",
+      "size": 469966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5129c22969d35c677e74182a54de1447e8aa4a21"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000036_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df492cbff9470ea0cccca20b7332de7857a9c13a",
+      "size": 50928,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/df492cbff9470ea0cccca20b7332de7857a9c13a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000037_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc30436624dc2de3eea7a9c776e95f8c51cbf9b7",
+      "size": 191084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bc30436624dc2de3eea7a9c776e95f8c51cbf9b7"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000037_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cfba5254282874371d7292d09919c6de48fd2bf",
+      "size": 110928,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8cfba5254282874371d7292d09919c6de48fd2bf"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000037_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "542ac6208841be2abed3a69b73d4615c920a7c93",
+      "size": 404686,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/542ac6208841be2abed3a69b73d4615c920a7c93"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000039_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dac85b594a8223f40dc841c55cf5dbd47343c78",
+      "size": 73966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5dac85b594a8223f40dc841c55cf5dbd47343c78"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000039_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69541267e013f60da4b8e3132dd14c29f6752d7",
+      "size": 111888,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b69541267e013f60da4b8e3132dd14c29f6752d7"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000040_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07a8ddc62619bb0f045dc0cf6b443e43dd5d70b3",
+      "size": 60524,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/07a8ddc62619bb0f045dc0cf6b443e43dd5d70b3"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000040_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8465b4a036163666d527749e866a8df7715d2048",
+      "size": 84044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8465b4a036163666d527749e866a8df7715d2048"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14133_000041_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b47c880b4962e3aea7201b518aa358d7742004ea",
+      "size": 217484,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b47c880b4962e3aea7201b518aa358d7742004ea"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000004_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6766e9a46f5ec62a6a612dc715f2e3cfd9c8b342",
+      "size": 59564,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6766e9a46f5ec62a6a612dc715f2e3cfd9c8b342"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000006_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "330ef5e32fd6fb6fab11cee6295cc47ee7b46e0b",
+      "size": 294764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/330ef5e32fd6fb6fab11cee6295cc47ee7b46e0b"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000007_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd77dd48fccd192453a8d002872bc598506fc3a7",
+      "size": 870764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/fd77dd48fccd192453a8d002872bc598506fc3a7"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000007_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a22fc73b7b5c39128a72ae012c88c6b4260b9596",
+      "size": 662924,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a22fc73b7b5c39128a72ae012c88c6b4260b9596"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000008_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f753bbfa30b2d943039cb039f9e6df78d837f89",
+      "size": 682124,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0f753bbfa30b2d943039cb039f9e6df78d837f89"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000009_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25d0c64124625dfdac8a71a5be3fe3978d77c982",
+      "size": 119564,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/25d0c64124625dfdac8a71a5be3fe3978d77c982"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000009_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "269c05e9d07b730cdb3c43a0a8a97d8135a41667",
+      "size": 288524,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/269c05e9d07b730cdb3c43a0a8a97d8135a41667"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000009_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e66f7cf60d17ca22b54d1955489d45842f459ac",
+      "size": 215084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0e66f7cf60d17ca22b54d1955489d45842f459ac"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000009_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8df6f609b7afb3b4367112364e111284cc0c6f3",
+      "size": 688844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a8df6f609b7afb3b4367112364e111284cc0c6f3"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000010_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "268ac9bcf54acd7ff9a1787ae29a14c00e06dffa",
+      "size": 173324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/268ac9bcf54acd7ff9a1787ae29a14c00e06dffa"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000010_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5aed12554411acc9e1c7ca3cd23e77d5c26b147",
+      "size": 298124,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d5aed12554411acc9e1c7ca3cd23e77d5c26b147"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000012_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c06c8d5b354bc1f0b109bc82a5cd18bcd1caa068",
+      "size": 180044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c06c8d5b354bc1f0b109bc82a5cd18bcd1caa068"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000013_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9e1bee7ffdc64794da45dd9686a4cee00410df8",
+      "size": 1154444,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c9e1bee7ffdc64794da45dd9686a4cee00410df8"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000013_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfe8011a80a705e17750cb172f696cd7881b4518",
+      "size": 161804,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bfe8011a80a705e17750cb172f696cd7881b4518"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000013_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "927f2edf084a141a972dcb88ccb126440a081d65",
+      "size": 673964,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/927f2edf084a141a972dcb88ccb126440a081d65"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000013_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc7d5418112f64df07cc342092a6780e110d9358",
+      "size": 631244,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cc7d5418112f64df07cc342092a6780e110d9358"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000013_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f787307ead6d5ca29d69bfc464f926443fc28811",
+      "size": 1149164,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f787307ead6d5ca29d69bfc464f926443fc28811"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000014_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09db4ea18a85490786f3c5ce20d3bf79a3147438",
+      "size": 659564,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/09db4ea18a85490786f3c5ce20d3bf79a3147438"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000016_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07576e64d7f7d6f44477cbf2bd53b2ac7d8b628f",
+      "size": 238124,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/07576e64d7f7d6f44477cbf2bd53b2ac7d8b628f"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000016_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3edf12c61497af7acd87dc08cf5aecf69c869202",
+      "size": 398924,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/3edf12c61497af7acd87dc08cf5aecf69c869202"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000016_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87450181aded9cd016d03157186cc8b21ebb2fd3",
+      "size": 231884,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/87450181aded9cd016d03157186cc8b21ebb2fd3"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000017_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc47c64ec49635d46451f881f69b75411a17bc3f",
+      "size": 327884,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cc47c64ec49635d46451f881f69b75411a17bc3f"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000017_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a6762cbb01d627cea3130845ef7412bbc464683",
+      "size": 511244,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2a6762cbb01d627cea3130845ef7412bbc464683"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000018_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "466390dbdbe13714f0236536d15dfa56f8c9174c",
+      "size": 522764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/466390dbdbe13714f0236536d15dfa56f8c9174c"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000018_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9e72e3a0a77755e18ffd6509e42dbdb4609e7f8",
+      "size": 926444,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e9e72e3a0a77755e18ffd6509e42dbdb4609e7f8"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000019_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "095b1d993c9490a6f4b4d3326df61f1b6def913a",
+      "size": 255884,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/095b1d993c9490a6f4b4d3326df61f1b6def913a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000019_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0015341fce769ae5582d79a06208f8c6d49ddf5",
+      "size": 294284,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a0015341fce769ae5582d79a06208f8c6d49ddf5"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000019_000005.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f6e020e8bd2134dd54517415323d37bb845eab5",
+      "size": 558764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1f6e020e8bd2134dd54517415323d37bb845eab5"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000021_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f6b856bd3c848ae91c226ac9cbb7a1ada8bc39",
+      "size": 116684,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/39f6b856bd3c848ae91c226ac9cbb7a1ada8bc39"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000022_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5137f58ec21f1a7b76f1a676b64e149cf8a19da",
+      "size": 54764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b5137f58ec21f1a7b76f1a676b64e149cf8a19da"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000024_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fff0ab863cda92f1e2e1de774e9c76bf72d6b0dd",
+      "size": 158924,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/fff0ab863cda92f1e2e1de774e9c76bf72d6b0dd"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000024_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f85bba0957112102f40ab677367852c718e5c872",
+      "size": 149804,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f85bba0957112102f40ab677367852c718e5c872"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000025_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a5f6c20b4493362ac720e80ca824804b4e45a19",
+      "size": 413804,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9a5f6c20b4493362ac720e80ca824804b4e45a19"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000030_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a7effd62a0b712b210743394accf74bfd9e6dae",
+      "size": 221322,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/2a7effd62a0b712b210743394accf74bfd9e6dae"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000031_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4769f845fa72f7c6c3fdca97e5cca2ca5d3e480",
+      "size": 735882,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e4769f845fa72f7c6c3fdca97e5cca2ca5d3e480"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000033_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6945c24fe6703b8ba10f41a678b9912e13762375",
+      "size": 225164,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6945c24fe6703b8ba10f41a678b9912e13762375"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000035_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e226f9100a41c73a58b4cfe3e8bccde3a5c27b4d",
+      "size": 283724,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/e226f9100a41c73a58b4cfe3e8bccde3a5c27b4d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000035_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47a3ce7a2e10046aaf031de3fd8295c975842f0b",
+      "size": 238124,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/47a3ce7a2e10046aaf031de3fd8295c975842f0b"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000037_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46d3ea98a2bba9fe0fbb0655cbae5c4d79fb0127",
+      "size": 342762,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/46d3ea98a2bba9fe0fbb0655cbae5c4d79fb0127"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000039_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7632512bac2832ce3c9df381d4dbc428edf0d09e",
+      "size": 107564,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/7632512bac2832ce3c9df381d4dbc428edf0d09e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000039_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "817cfdacb9eda1dc2f29fd8601cc2e3b3ababc7e",
+      "size": 137324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/817cfdacb9eda1dc2f29fd8601cc2e3b3ababc7e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000039_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61c856d7028b6950c36d4064f1eb1df07c88e3a2",
+      "size": 361966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/61c856d7028b6950c36d4064f1eb1df07c88e3a2"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000040_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "577cc2233c9c717aa49d7cdbbd0c323ecedb7417",
+      "size": 176684,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/577cc2233c9c717aa49d7cdbbd0c323ecedb7417"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddfc8b4f4a8066a1af51c4bc55e017f4c700d3bf",
+      "size": 223724,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ddfc8b4f4a8066a1af51c4bc55e017f4c700d3bf"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba75ea4ccb855e145e6b1c6f33e59172e35809db",
+      "size": 876044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ba75ea4ccb855e145e6b1c6f33e59172e35809db"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea51905e2aed4d2d1ba0d02e69ad6c3493c8de46",
+      "size": 341804,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ea51905e2aed4d2d1ba0d02e69ad6c3493c8de46"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff6ab22bda8361443d340ff0a4fdbbe6656b3f5c",
+      "size": 154126,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ff6ab22bda8361443d340ff0a4fdbbe6656b3f5c"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000005.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b3ae1c2c7a0f4beaaf79ff6881dca262b757269",
+      "size": 305324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5b3ae1c2c7a0f4beaaf79ff6881dca262b757269"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000006.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51d27645f2344cb60d896bbd51c3d4809f3640f6",
+      "size": 283244,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/51d27645f2344cb60d896bbd51c3d4809f3640f6"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000008.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d871e24a9dd0728c1d33b1929eda88adfc7e0a5a",
+      "size": 161804,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d871e24a9dd0728c1d33b1929eda88adfc7e0a5a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000009.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a83d8b60366b4494e1dec2d0f0228196e1fb891",
+      "size": 109964,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4a83d8b60366b4494e1dec2d0f0228196e1fb891"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000010.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68625737c30dc7852a34ae4d41865aae8629c91e",
+      "size": 134448,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/68625737c30dc7852a34ae4d41865aae8629c91e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000041_000011.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd98c85f3d9de632d676d04f2f8159050a192a6a",
+      "size": 565006,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bd98c85f3d9de632d676d04f2f8159050a192a6a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000042_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee34439c3c4500a8077baebaf4f9364bb141114e",
+      "size": 540524,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ee34439c3c4500a8077baebaf4f9364bb141114e"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000043_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f50f2c9debfd2946a4a336ff6322c2cbbac74fcc",
+      "size": 256844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f50f2c9debfd2946a4a336ff6322c2cbbac74fcc"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000047_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21655dc590f17871a084b3207d99f357229eca23",
+      "size": 111886,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/21655dc590f17871a084b3207d99f357229eca23"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000047_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dc3f302b08d8f7ea8047404d1455e9549750a0d",
+      "size": 78284,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/1dc3f302b08d8f7ea8047404d1455e9549750a0d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000051_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92c680eba530f2bce0d8c91a946e4c14ba381244",
+      "size": 329802,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/92c680eba530f2bce0d8c91a946e4c14ba381244"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000055_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c430c912309f90b795347db9ccf654f2352f493",
+      "size": 264526,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5c430c912309f90b795347db9ccf654f2352f493"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000055_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9999a481b72ba87d304689b947e6caae39b4b008",
+      "size": 218922,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9999a481b72ba87d304689b947e6caae39b4b008"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000056_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b08e716af8e0fbfca48f250928d313ddcc74095",
+      "size": 75882,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/8b08e716af8e0fbfca48f250928d313ddcc74095"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000056_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d23b2f9d759415f89c182604d4e0767114be05ee",
+      "size": 112362,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d23b2f9d759415f89c182604d4e0767114be05ee"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000058_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fe09abb3b0a57c7aea87cc011f795d5497b4b4b",
+      "size": 356686,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5fe09abb3b0a57c7aea87cc011f795d5497b4b4b"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000058_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f1876d65961a574ea0d03bdb97343e7ff231545",
+      "size": 278926,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4f1876d65961a574ea0d03bdb97343e7ff231545"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000060_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a353ae1d45100ee2fd17e0ce2b1c674c2a8987ca",
+      "size": 154604,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a353ae1d45100ee2fd17e0ce2b1c674c2a8987ca"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000062_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cdba554849c2238692ad6eff634dbd553d9dbb2",
+      "size": 290446,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9cdba554849c2238692ad6eff634dbd553d9dbb2"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000064_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "982cd8d17ff517c9622a5e93b9d041638ff56ced",
+      "size": 443562,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/982cd8d17ff517c9622a5e93b9d041638ff56ced"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000064_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ff83c2748d59f9434622aa5ab2e6d3c33e3ba7c",
+      "size": 169966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0ff83c2748d59f9434622aa5ab2e6d3c33e3ba7c"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000064_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4194ffac1e2c5fe46e1eeef93d18038a86c76071",
+      "size": 445960,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4194ffac1e2c5fe46e1eeef93d18038a86c76071"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000064_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25fda0cfe2d529f1c78bee01d09d111cc8e15243",
+      "size": 517480,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/25fda0cfe2d529f1c78bee01d09d111cc8e15243"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000064_000005.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3924ee449c96e1e157a202a3fdd40cc1f36ad79",
+      "size": 105162,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d3924ee449c96e1e157a202a3fdd40cc1f36ad79"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000067_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d21a35479fb6ea0c9fba58c171604eedc5c4068",
+      "size": 83084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/4d21a35479fb6ea0c9fba58c171604eedc5c4068"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000068_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3bf44e3a4da8d4c91187579109c0960697304e0",
+      "size": 205484,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b3bf44e3a4da8d4c91187579109c0960697304e0"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000068_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "699e626860e26b63f8d2f8a32468ed9a1945dc24",
+      "size": 912044,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/699e626860e26b63f8d2f8a32468ed9a1945dc24"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000069_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afcf099730da337eea1b40dea77af446c0c9b05c",
+      "size": 413322,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/afcf099730da337eea1b40dea77af446c0c9b05c"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000069_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea8a88b0a8e7ba4a6ec05280929715d7fe6a5c8d",
+      "size": 140686,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ea8a88b0a8e7ba4a6ec05280929715d7fe6a5c8d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000070_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22d8e45f8d0a3f5a55e511ee9dd6de3b4bf452a7",
+      "size": 310128,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/22d8e45f8d0a3f5a55e511ee9dd6de3b4bf452a7"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000071_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6612bd43025c76b961ef57d4158965aa572b123b",
+      "size": 426764,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6612bd43025c76b961ef57d4158965aa572b123b"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000072_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "424e8e1aaf415f5d67381cb6ab3e4ebe34b1fb56",
+      "size": 30766,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/424e8e1aaf415f5d67381cb6ab3e4ebe34b1fb56"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000075_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24ff9abe954ac0502c893f165e6c2c1672b98044",
+      "size": 255882,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/24ff9abe954ac0502c893f165e6c2c1672b98044"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000075_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9f4c494a37c456c6ce8d317f4b6f85bfa034492",
+      "size": 205966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c9f4c494a37c456c6ce8d317f4b6f85bfa034492"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000076_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0352d5324477a221b452c8fab049349989db5ec1",
+      "size": 123888,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0352d5324477a221b452c8fab049349989db5ec1"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000076_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1346baddbfb760face7422573aa36339aac5fa1",
+      "size": 102284,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/f1346baddbfb760face7422573aa36339aac5fa1"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000078_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad2530069d4fcbc80475194094675ef0974008c1",
+      "size": 137324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ad2530069d4fcbc80475194094675ef0974008c1"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000078_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9da42fdf2e01d7f421ef6b7c85d931701db30178",
+      "size": 111888,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9da42fdf2e01d7f421ef6b7c85d931701db30178"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000080_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0edaf9397c22feecba8389b21dd544d97d770c33",
+      "size": 157966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0edaf9397c22feecba8389b21dd544d97d770c33"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000082_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed6f702aeb31686315a753817b2c0980d8a9cb33",
+      "size": 91244,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/ed6f702aeb31686315a753817b2c0980d8a9cb33"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000082_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0b4301e6277152a1b7bfa5c591ca6d3801e059a",
+      "size": 146922,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c0b4301e6277152a1b7bfa5c591ca6d3801e059a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000083_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85b8bce173d7838eaa86e7683b6753645883e3da",
+      "size": 449324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/85b8bce173d7838eaa86e7683b6753645883e3da"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "718e6b36cd3dadd35fe68b452b0365b0723eafb1",
+      "size": 482926,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/718e6b36cd3dadd35fe68b452b0365b0723eafb1"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a5d0e3aaa2c5515be3a8ff73a0a5d01313e86bf",
+      "size": 169000,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0a5d0e3aaa2c5515be3a8ff73a0a5d01313e86bf"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "963e6d4ba4d6da369711a807fe3d32020243befe",
+      "size": 331240,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/963e6d4ba4d6da369711a807fe3d32020243befe"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b56c1ad7628efcf6318b9250008f4941b95d5c6a",
+      "size": 97966,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b56c1ad7628efcf6318b9250008f4941b95d5c6a"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000006.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7cc87272fde28b42318078ffef681555428dcf0",
+      "size": 187720,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/c7cc87272fde28b42318078ffef681555428dcf0"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000007.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ef926080ddd7cea2a45d3f258d8cdb261ad177",
+      "size": 95084,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b3ef926080ddd7cea2a45d3f258d8cdb261ad177"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000008.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdd34006a64ad3e06c859274ce216bebd2bf15e4",
+      "size": 157486,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/bdd34006a64ad3e06c859274ce216bebd2bf15e4"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000009.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60f859e7efbf826684eb994e4fc1f474a03094ca",
+      "size": 369648,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/60f859e7efbf826684eb994e4fc1f474a03094ca"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000091_000010.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0188ca1dec4219212cf5713ee6be28d56d1e3d37",
+      "size": 183402,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0188ca1dec4219212cf5713ee6be28d56d1e3d37"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443c7901aa95b50705b4c58d0117e09b041a3228",
+      "size": 29324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/443c7901aa95b50705b4c58d0117e09b041a3228"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89053db9dee43626117ec5b2b165ea1568e12242",
+      "size": 225166,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/89053db9dee43626117ec5b2b165ea1568e12242"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19ef3df4575844c4af468a028abb372238f6894c",
+      "size": 266446,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/19ef3df4575844c4af468a028abb372238f6894c"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000003.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e7dd2b0d0cab6ef04b99f87bca8b92b843b4f3f",
+      "size": 49006,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5e7dd2b0d0cab6ef04b99f87bca8b92b843b4f3f"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000004.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "036db3d20509d82805e1b8f121eae0227fcc5b3d",
+      "size": 36524,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/036db3d20509d82805e1b8f121eae0227fcc5b3d"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000006.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e3398c3ff2dfbcae6ae83d28325b6ea3c11948b",
+      "size": 55720,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6e3398c3ff2dfbcae6ae83d28325b6ea3c11948b"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000007.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3a6877f41f67767ab1c59faa032711493f25de6",
+      "size": 119562,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/d3a6877f41f67767ab1c59faa032711493f25de6"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000008.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "047cd3fef7e0878f97cd897cef4b8771e173c8ca",
+      "size": 208844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/047cd3fef7e0878f97cd897cef4b8771e173c8ca"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000092_000009.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26d113037926e4185a8bdf3c9309a36756bf4e70",
+      "size": 52844,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/26d113037926e4185a8bdf3c9309a36756bf4e70"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000093_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aaccb1e83842276671a86a6ca06397e95fcc847f",
+      "size": 36520,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/aaccb1e83842276671a86a6ca06397e95fcc847f"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000094_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d8e6c85bb23b6d4b557e1aaa5fdc9dd7af73141",
+      "size": 239088,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9d8e6c85bb23b6d4b557e1aaa5fdc9dd7af73141"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000095_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb97bea08ae490c027a14db464d5dec7c7d67999",
+      "size": 207406,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/cb97bea08ae490c027a14db464d5dec7c7d67999"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000096_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b059ab5c3032a2f7c7a8cd6b2b33149b2c5d76ee",
+      "size": 45160,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/b059ab5c3032a2f7c7a8cd6b2b33149b2c5d76ee"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000097_000000.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2b09239fc3a0b72358385372beaf11adbbf3b36",
+      "size": 125324,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/a2b09239fc3a0b72358385372beaf11adbbf3b36"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000097_000001.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b610af1494880d18e64e92a154f12fc07733289",
+      "size": 530440,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/9b610af1494880d18e64e92a154f12fc07733289"
+    },
+    {
+      "path": "data/LibriTTS/5339/5339_14134_000097_000002.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33cd8d222f0394a149ffafcce506753871e76f1f",
+      "size": 463246,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/33cd8d222f0394a149ffafcce506753871e76f1f"
+    },
+    {
+      "path": "download_models.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55caf8cd32ae0accb4d7ce8e137296bb65015bef",
+      "size": 1820,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/55caf8cd32ae0accb4d7ce8e137296bb65015bef"
+    },
+    {
+      "path": "encoders",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "93c626bd780ea3ca8199fef2f5f900fa4f5181eb",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/93c626bd780ea3ca8199fef2f5f900fa4f5181eb"
+    },
+    {
+      "path": "encoders/spkrec-ecapa-voxceleb",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fe133eaaed76a89b5898ebf104f576c05f63d2be",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/fe133eaaed76a89b5898ebf104f576c05f63d2be"
+    },
+    {
+      "path": "encoders/spkrec-ecapa-voxceleb/hyperparams.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99d49dbaf2c68699660d729649d87b80ebbd9b9d",
+      "size": 1920,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/99d49dbaf2c68699660d729649d87b80ebbd9b9d"
+    },
+    {
+      "path": "evaluate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "388463cb4c64866f558c326c0ebd246bb9cd3e16",
+      "size": 10369,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/388463cb4c64866f558c326c0ebd246bb9cd3e16"
+    },
+    {
+      "path": "filelists",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9678993dafc3d2d051fc2070bdcfbc023496b1e1",
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/trees/9678993dafc3d2d051fc2070bdcfbc023496b1e1"
+    },
+    {
+      "path": "filelists/libritts_test_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "046b0afd930abf3b1aab7eb77bb24dde5ab6f264",
+      "size": 3414,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/046b0afd930abf3b1aab7eb77bb24dde5ab6f264"
+    },
+    {
+      "path": "filelists/libritts_train_asr.txt.cleaned",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a47864fc76d8fe65e72ec379fb2cea2c32b5bd9",
+      "size": 46751,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5a47864fc76d8fe65e72ec379fb2cea2c32b5bd9"
+    },
+    {
+      "path": "filelists/libritts_train_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6623148268d2017c3a028ab9d713757cb8634fa7",
+      "size": 14697,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/6623148268d2017c3a028ab9d713757cb8634fa7"
+    },
+    {
+      "path": "filelists/libritts_train_text.txt.cleaned",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14eea5fbfe8969b230b9ec3d474cbd5cafe87de8",
+      "size": 47288,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/14eea5fbfe8969b230b9ec3d474cbd5cafe87de8"
+    },
+    {
+      "path": "preprocess_text.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0df2fb53f1e827b00c6ece413e5245804b4adf32",
+      "size": 1280,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/0df2fb53f1e827b00c6ece413e5245804b4adf32"
+    },
+    {
+      "path": "protect.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcda0e58e1cb920edcf71a74524f265b613187c5",
+      "size": 13391,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/fcda0e58e1cb920edcf71a74524f265b613187c5"
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50336aac808d681f4828280836ca07871605c1e2",
+      "size": 587,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/50336aac808d681f4828280836ca07871605c1e2"
+    },
+    {
+      "path": "save_audio.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43fae558b04437dab3765224dbe9415dc051409a",
+      "size": 4885,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/43fae558b04437dab3765224dbe9415dc051409a"
+    },
+    {
+      "path": "toolbox.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "245b2c5116d40b3d7dd205acd48857402ea3a612",
+      "size": 4443,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/245b2c5116d40b3d7dd205acd48857402ea3a612"
+    },
+    {
+      "path": "train.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5699a706d7941898c8eb4f79aca9ce7e304a05f9",
+      "size": 15048,
+      "url": "https://api.github.com/repos/wxzyd123/SafeSpeech/git/blobs/5699a706d7941898c8eb4f79aca9ce7e304a05f9"
+    }
+  ],
+  "truncated": false
+}
