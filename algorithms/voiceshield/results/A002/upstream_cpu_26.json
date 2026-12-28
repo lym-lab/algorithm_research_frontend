@@ -1,0 +1,46 @@
+{
+  "torch": "2.6.0+cpu",
+  "torchaudio": "2.6.0+cpu",
+  "results": [
+    {
+      "variant": "hubert",
+      "file": "resample_16k.wav",
+      "rate": 16000,
+      "frames": 240000,
+      "noise_min": -1.0,
+      "noise_max": -1.0,
+      "minus_one_count": 240000,
+      "mean_delta": -0.6998902559280396
+    },
+    {
+      "variant": "hubert",
+      "file": "5339_14134_000092_000000.wav",
+      "rate": 24000,
+      "frames": 14640,
+      "noise_min": -1.0,
+      "noise_max": -1.0,
+      "minus_one_count": 14640,
+      "mean_delta": -0.6952877044677734
+    },
+    {
+      "variant": "wavlm",
+      "file": "resample_16k.wav",
+      "rate": 16000,
+      "frames": 240000,
+      "noise_min": -1.0,
+      "noise_max": -1.0,
+      "minus_one_count": 240000,
+      "mean_delta": -0.6998902559280396
+    },
+    {
+      "variant": "wavlm",
+      "file": "5339_14134_000092_000000.wav",
+      "rate": 24000,
+      "frames": 14640,
+      "noise_min": -1.0,
+      "noise_max": -1.0,
+      "minus_one_count": 14640,
+      "mean_delta": -0.6952877044677734
+    }
+  ]
+}

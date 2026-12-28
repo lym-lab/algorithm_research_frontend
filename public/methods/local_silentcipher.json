@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "id": "local_silentcipher",
+  "title": "SilentCipher 音频水印",
+  "category": "内容水印",
+  "team": "第A018+A010+A002组 · VoiceShield",
+  "version": "1.0.0",
+  "runtime": "本地 CPU",
+  "summary": "写入五字节标识或独立检测 WAV 文件中的消息。",
+  "description": "SilentCipher: Deep Audio Watermarking（Interspeech 2024）。44.1 kHz 模型，接受 5–30 秒、8–48 kHz 非静音单声道 WAV。检测结果不证明版权归属。同步处理，取消等待不保证计算停止。结果仅留在服务内存，最多保留最近 12 次，10 分钟后不可访问，下次生成时清理，重启即失效。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "单声道 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "required": true,
+      "max_mb": 7
+    }
+  ],
+  "parameters": [
+    {
+      "name": "action",
+      "type": "select",
+      "label": "操作",
+      "required": true,
+      "default": "encode",
+      "options": [
+        {
+          "value": "encode",
+          "label": "写入并验证"
+        },
+        {
+          "value": "decode",
+          "label": "只检测"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "text",
+      "label": "消息",
+      "required": false,
+      "max_length": 19,
+      "default": "123 234 111 222 11",
+      "help": "写入时填写五个 0–255 整数，以空格分隔。检测时忽略。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "15 秒自制合成信号",
+      "description": "谐波扫频和噪声，无人声。保存后独立读回五字节正确，Confidence 0.6571，BER 0%。",
+      "input": {
+        "kind": "audio",
+        "src": "samples/local_silentcipher/input.wav",
+        "label": "原音"
+      },
+      "output": {
+        "kind": "audio",
+        "src": "samples/local_silentcipher/marked.wav",
+        "label": "写入后"
+      },
+      "parameters": {
+        "action": "encode",
+        "message": "123 234 111 222 11"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:7860/course/process"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "id": "local_mimic_blocker",
+  "title": "Mimic Blocker · 语音处理与诊断",
+  "category": "主动防御",
+  "team": "第A018+A010+A002组 · VoiceShield",
+  "version": "1.0.0",
+  "runtime": "本地 CPU",
+  "summary": "实时：官方生成器推理，返回处理后 WAV 和诊断 JSON。历史：七对官方处理音逐点复现与四指标复算。",
+  "description": "Mimic Blocker（Interspeech 2025）。实时输入为 1–30 秒、16 kHz 单声道非静音 WAV，模型可能产生近常量扰动、直流偏移和削波，请低音量试听；不代表防护成功。历史对照：白盒 2–4、黑盒 1–4 共 980,459 点，两套权重各自量化为 PCM16 后与作者处理音均 0 点不符；固定减 22,938 并在 −32,768 限幅也完全吻合，1,270 点削波。作者提供原音、处理音和两路转换音，本机复算（阈值 0.328）：PSR 7/7、ASR 6/7、PESQ-WB 3.7614、STOI 0.9412。非本次上传结果、非论文全测试集，未本地复现 FreeVC，不能证明普遍有效。取消等待不保证后台停止；内存最多保留最近 12 次结果，10 分钟后不可访问，下次生成时清理，重启即失效。",
+  "inputs": [
+    {
+      "name": "audio",
+      "kind": "audio",
+      "label": "单声道 WAV",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav"
+      ],
+      "max_mb": 7,
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "variant",
+      "type": "select",
+      "label": "生成器权重",
+      "default": "wavlm",
+      "required": true,
+      "options": [
+        {
+          "value": "wavlm",
+          "label": "WavLM"
+        },
+        {
+          "value": "hubert",
+          "label": "HuBERT"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "合成音的输出诊断",
+      "description": "输入为自制 6 秒 220 Hz 正弦音，输出为真实诊断报告截图。饱和比例不是保护成功率。",
+      "input": {
+        "src": "samples/local_mimic_blocker/tone.wav",
+        "kind": "audio",
+        "label": "合成音"
+      },
+      "output": {
+        "src": "samples/local_mimic_blocker/report.png",
+        "kind": "image",
+        "label": "诊断报告截图"
+      },
+      "parameters": {
+        "variant": "wavlm"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:7860/course/process"
+  }
+}

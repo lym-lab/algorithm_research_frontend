@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoiceShield · 水印实验</title>
+<style>body{margin:0;background:#f1f5f6;color:#162e3e;font:16px/1.7 system-ui}main{max-width:760px;margin:5vh auto;padding:20px}small{letter-spacing:.1em;color:#11665e}h1{margin:4px 0}section{background:white;margin-top:20px;border:1px solid #dce6e9;border-radius:18px;padding:24px}audio{display:block;width:100%;margin:16px 0}button,a{border:none;background:#11665e;color:white;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none}button+button{background:#253c52}button:disabled{opacity:.5}input{box-sizing:border-box;max-width:100%;font:inherit}input[type=text]{border:1px solid #adc3cb;padding:8px;border-radius:8px;display:block;margin:8px 0 18px;width:100%}p{color:#425c6f}#status{white-space:pre-wrap}</style>
+<main><nav><a href="/voice">声音保护与诊断 →</a></nav><br><small>VOICESHIELD　/　A018</small><h1>音频水印实验</h1>SilentCipher · 44.1 kHz 模型 · 本地 CPU
+<section><b>01　选择原音</b><p>默认使用 15 秒示例。也可选择自己的单声道 WAV（5–30 秒，8–48 kHz）。</p><input id="file" type="file" accept=".wav"><audio id="source" controls src="/sample"></audio>
+<label>02　水印消息 · 五个字节，每个 0–255<input id="msg" type="text" value="123 234 111 222 11"></label>
+<button id="encode">写入并验证</button> <button id="decode">只检测原音</button>
+<p>只检测时不会提交消息，也不会修改音频。</p></section>
+<section><b>03　实验结果</b><p id="status" role="status">等待实验。首次加载模型需要一些时间。</p><p><a hidden id="report" download="watermark-result.json">导出本次实验记录</a></p><div id="output" hidden><div id="plots"></div><small>横轴为秒，三图共用幅值范围。差值包含重采样及量化误差。</small><audio controls id="marked"></audio><a id="save" download="marked.wav">下载水印音频</a></div></section></main>
+<script>
+const el=id=>document.getElementById(id);let url;
+function drawWaves(j){
+ const peak=Math.max(1e-8,...j.waves.flat(2).map(Math.abs));
+ el('plots').innerHTML=j.waves.map((pairs,k)=>{
+ const path=pairs.map(([a,b],i)=>`M${i+.5} ${47-45*a/peak}V${47-45*b/peak}`).join('');
+ return `<b>${['原音','水印音频（保存后）','差值'][k]}</b> · 峰值 ${Math.max(...pairs.flat().map(Math.abs)).toFixed(5)}<svg style="display:block;width:100%" viewBox="0 0 640 118"><path d="M0 47H640" stroke="#cedde2"/><path d="${path}" stroke="${['#244e78','#11665e','#ba5120'][k]}" fill="none"/><text y="111">0</text><text x="320" text-anchor="middle" y="111">${(j.seconds/2).toFixed(2)}</text><text x="640" text-anchor="end" y="111">${j.seconds.toFixed(2)} s</text></svg>`;
+ }).join('');
+}
+function resetReport(){el('report').hidden=true;el('report').removeAttribute('href')}
+el('file').onchange=()=>{resetReport();if(url)URL.revokeObjectURL(url);const f=el('file').files[0];el('source').src=f?(url=URL.createObjectURL(f)):'/sample';el('output').hidden=true;el('status').textContent='已切换输入。'};
+for(const action of ['encode','decode'])el(action).onclick=async()=>{
+ resetReport();const data=new FormData(),f=el('file').files[0];data.append('action',action);if(f)data.append('audio',f);else data.append('sample','1');if(action==='encode')data.append('message',el('msg').value);
+ const fields=['encode','decode','file','msg'].map(el);fields.forEach(i=>i.disabled=true);el('output').hidden=true;el('status').textContent='正在处理…';
+ try{const r=await fetch('/watermark',{method:'POST',body:data});if(!r.headers.get('content-type')?.includes('application/json'))throw Error('处理失败，请检查输入及终端日志。');const j=await r.json();if(!r.ok)throw Error(j.error);
+ let text=j.message?`提取消息：${j.message.join(' ')}\n解码置信度：${j.confidence.toFixed(4)}`:'未检出消息';
+ if(j.audio){drawWaves(j);text+=`\n写入后读回：${j.match?'完全一致':'未匹配'}　保存前 SDR：${j.sdr.toFixed(2)} dB`;text+=j.ber===null?'\n未恢复完整消息，无法计算误码率。':`\n错误位：${j.bit_errors}/40　误码率：${(100*j.ber).toFixed(1)}%`;el('save').href=el('marked').src='data:audio/wav;base64,'+j.audio;el('output').hidden=false;}
+ const {audio,waves,...metrics}=j;
+ const completedAt=new Date().toISOString();
+ const record={model:'SilentCipher 44.1k',action,completedAt,source:f?'upload':'example',...metrics};
+ el('report').download=`watermark-${action}-${completedAt.replace(/[:.]/g,'-')}.json`;
+ if(action==='encode')record.payload=data.get('message').trim().split(/\s+/).map(Number);
+ el('report').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(record,null,2));el('report').hidden=false;
+ el('status').textContent=text;}catch(e){el('status').textContent=e.message}finally{fields.forEach(i=>i.disabled=false)}
+};</script></html>

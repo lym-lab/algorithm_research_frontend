@@ -1,4 +1,7 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "local_silentcipher.json",
+  "local_safespeech.json",
+  "local_mimic_blocker.json"
 ]

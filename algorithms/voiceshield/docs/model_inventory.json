@@ -1,0 +1,60 @@
+{
+  "scope": "Local CPU adapters only; excludes source, samples, environments and generated features",
+  "bytes": 1619916851,
+  "resources": [
+    {
+      "project": "A018",
+      "file": "weights/A018/Models/44_1_khz/73999_iteration/dec_c.ckpt",
+      "bytes": 2008794,
+      "sha256": "c23b57635172b2fbd3a8531d15ba76b5885a10d0fe902ccb823c521c56041b33"
+    },
+    {
+      "project": "A018",
+      "file": "weights/A018/Models/44_1_khz/73999_iteration/dec_m_0.ckpt",
+      "bytes": 9554818,
+      "sha256": "829540c058270d29788f05294894d45bf436e44add0e1099422242ebb94b7088"
+    },
+    {
+      "project": "A018",
+      "file": "weights/A018/Models/44_1_khz/73999_iteration/enc_c.ckpt",
+      "bytes": 184765,
+      "sha256": "ff64f80d2391fdfc888e4103c499be4a2c958e59626587a1eab6db93204814c7"
+    },
+    {
+      "project": "A018",
+      "file": "weights/A018/Models/44_1_khz/73999_iteration/hparams.yaml",
+      "bytes": 1474,
+      "sha256": "27735fd4db0c00c29fef7af872ad1e5efe854e48d530a86c75beac2b87f09ce3"
+    },
+    {
+      "project": "A002",
+      "file": "projects/Mimic-Blocker/model/checkpoints/generator_hubert.pth",
+      "bytes": 202584,
+      "sha256": "3b4fb806a441b1d667e791e49b6a666bfc2d955b4bc74c338833b67d85c9a85c"
+    },
+    {
+      "project": "A002",
+      "file": "projects/Mimic-Blocker/model/checkpoints/generator_wavlm.pth",
+      "bytes": 202584,
+      "sha256": "6bd216c3b679eff7ccff10751f5a7fdc24996a24470107c573a0772151c3a554"
+    },
+    {
+      "project": "A010",
+      "file": "projects/SafeSpeech/checkpoints/base_models/G_0.pth",
+      "bytes": 731623963,
+      "sha256": "b1ab38510fcad0602ea7ead17e47d4677545fb9c510a2d0596c961699949e0ed"
+    },
+    {
+      "project": "A010",
+      "file": "projects/SafeSpeech/bert/deberta-v3-large/pytorch_model.bin",
+      "bytes": 873673253,
+      "sha256": "dd5b5d93e2db101aaf281df0ea1216c07ad73620ff59c5b42dccac4bf2eef5b5"
+    },
+    {
+      "project": "A010",
+      "file": "projects/SafeSpeech/bert/deberta-v3-large/spm.model",
+      "bytes": 2464616,
+      "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+    }
+  ]
+}
