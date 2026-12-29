@@ -1,6 +1,6 @@
 # DiffAnon-Extended 算法源码
 
-本目录包含课程平台中 `group_019_diffanon` 方法的完整 Python 实现和 HTTP 适配层。仓库根 README 负责平台演示流程，本文件说明算法训练、离线推理与模型准备。
+本目录包含课程平台中 `a097_diffanon` 方法的完整 Python 实现和 HTTP 适配层。仓库根 README 负责平台演示流程，本文件说明算法训练、离线推理与模型准备。
 
 ## 目录
 
@@ -90,4 +90,4 @@ python anonymize_wav.py \
 python run_synthetic_experiment.py --output work/synthetic_run_repro
 ```
 
-三项扩展的完整命令见仓库根目录下的 `docs/group_019_diffanon/`。随附小模型和样例用于课程机制验证；真实语音隐私评估应使用正式语料与独立 ASV、ASR 和听测协议。
+三项扩展的完整命令见仓库根目录下的 `docs/a097_diffanon/`。随附小模型和样例用于课程机制验证；真实语音隐私评估应使用正式语料与独立 ASV、ASR 和听测协议。

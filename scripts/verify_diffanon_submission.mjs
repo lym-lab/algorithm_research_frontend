@@ -7,7 +7,7 @@ const fail = message => { throw new Error(message); };
 const readJson = relative => JSON.parse(readFileSync(path.join(root, relative), 'utf8'));
 
 const index = readJson('public/methods/index.json');
-const candidates = index.filter(name => /^group_(?:xx|\d+)_diffanon\.json$/.test(name));
+const candidates = index.filter(name => /^(?:group_(?:xx|\d+)|a097)_diffanon\.json$/.test(name));
 if (candidates.length !== 1) fail(`方法索引应包含一个 DiffAnon 配置，实际为：${candidates.join(', ')}`);
 const manifestName = candidates[0];
 const methodId = manifestName.replace(/\.json$/, '');

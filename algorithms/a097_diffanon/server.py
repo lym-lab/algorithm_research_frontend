@@ -30,7 +30,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
 
-METHOD_ID = "group_019_diffanon"
+METHOD_ID = "a097_diffanon"
 ROOT = Path(__file__).resolve().parent
 MANIFEST_PATH = ROOT / "models_manifest.json"
 MODEL_ROOT = Path(os.environ.get("DIFFANON_MODEL_DIR", ROOT / "models" / "base")).resolve()

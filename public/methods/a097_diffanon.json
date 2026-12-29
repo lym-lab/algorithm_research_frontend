@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "id": "group_019_diffanon",
+  "id": "a097_diffanon",
   "title": "DiffAnon 可控语音匿名化",
   "english": "DiffAnon: Controllable Voice Anonymization",
   "category": "主动防御",
   "summary": "分离语义、韵律与说话人身份，以条件扩散生成保持内容和表达性的匿名语音。",
   "description": "课程项目复现 DiffAnon 的 RVQ 语音编码、MPM 韵律建模、伪说话人池和条件扩散匿名化链路，并扩展音素/词级控制、韵律泄露归因与长对话时序匿名化。在线接口用于演示基础单段 WAV 匿名化；页面样例同时展示风险门控和长对话扩展。随附模型基于合成语料，仅用于课程机制验证。",
-  "team": "A019（暂定）· 把徐望独立完成",
+  "team": "A097 · 把徐望独立完成",
   "version": "1.0.0",
   "runtime": "Python / PyTorch · CPU 或 CUDA",
   "inputs": [
@@ -59,12 +59,12 @@
       "title": "基础 DiffAnon 单句匿名化",
       "description": "对比合成源语音与基础匿名化结果；内容保持一致，伪说话人和韵律引导由固定种子控制。",
       "input": {
-        "src": "samples/group_019_diffanon/base_source.wav",
+        "src": "samples/a097_diffanon/base_source.wav",
         "kind": "audio",
         "label": "原始合成语音"
       },
       "output": {
-        "src": "samples/group_019_diffanon/base_anonymized.wav",
+        "src": "samples/a097_diffanon/base_anonymized.wav",
         "kind": "audio",
         "label": "DiffAnon 匿名语音"
       },
@@ -78,12 +78,12 @@
       "title": "高风险韵律软门控",
       "description": "系统利用韵律攻击探针定位高风险 F0、能量和停顿模式，并衰减相应韵律条件。该页面提供已验证的输入输出对。",
       "input": {
-        "src": "samples/group_019_diffanon/leakage_source.wav",
+        "src": "samples/a097_diffanon/leakage_source.wav",
         "kind": "audio",
         "label": "归因分析源语音"
       },
       "output": {
-        "src": "samples/group_019_diffanon/leakage_anonymized.wav",
+        "src": "samples/a097_diffanon/leakage_anonymized.wav",
         "kind": "audio",
         "label": "风险门控匿名语音"
       },
@@ -97,12 +97,12 @@
       "title": "长对话与跨话轮时序匿名化",
       "description": "四说话人、八话轮合成对话示例；输出保持稳定伪身份，并重规划话轮时长和应答间隔。",
       "input": {
-        "src": "samples/group_019_diffanon/dialogue_source.wav",
+        "src": "samples/a097_diffanon/dialogue_source.wav",
         "kind": "audio",
         "label": "原始合成对话"
       },
       "output": {
-        "src": "samples/group_019_diffanon/dialogue_anonymized.wav",
+        "src": "samples/a097_diffanon/dialogue_anonymized.wav",
         "kind": "audio",
         "label": "匿名化长对话"
       },

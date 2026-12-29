@@ -1,15 +1,15 @@
-## DiffAnon 语音匿名化（暂定 A019）
+## DiffAnon 语音匿名化（A097）
 
-把徐望（@miTSuri-26）独立完成全部工作。A019 为暂定编号，尚待课程方确认。
+项目编号：A097（闭源选题）。把徐望（@miTSuri-26）独立完成 DiffAnon 单篇论文复现、扩展和平台接入。
 
 ### 成果入口
 
-- [根 README](https://github.com/miTSuri-26/algorithm_research_frontend/blob/group_019_submission/README.md)
-- 方法 ID：`group_019_diffanon`
-- 方法配置：`public/methods/group_019_diffanon.json`
-- 算法源码：`algorithms/group_019_diffanon/`
-- 样例目录：`public/samples/group_019_diffanon/`
-- 项目报告与答辩材料：`docs/group_019_diffanon/`、`slides/`
+- [根 README](https://github.com/miTSuri-26/algorithm_research_frontend/blob/a097_submission/README.md)
+- 方法 ID：`a097_diffanon`
+- 方法配置：`public/methods/a097_diffanon.json`
+- 算法源码：`algorithms/a097_diffanon/`
+- 样例目录：`public/samples/a097_diffanon/`
+- 项目报告与答辩材料：`docs/a097_diffanon/`、`slides/`
 
 ### 完成内容
 
@@ -21,7 +21,7 @@
 
 - [x] `npm test`（6 项通过）与 `npm run verify:diffanon`
 - [x] `npm run build`（Windows，Node.js 24.21.0）
-- [x] `python -m compileall -q algorithms/group_019_diffanon`
+- [x] `python -m compileall -q algorithms/a097_diffanon`
 - [x] 使用 `prepare_models.py --check --output` 校验本地模型目录，并以 PyTorch 2.5.1 CPU 完成样例 WAV 离线推理
 - [ ] HTTP 合约测试（本机缺少 FastAPI 和 pytest）
 - [ ] 在页面中使用自己的 WAV 完成一次真实处理并检查试听、下载与参数记录
