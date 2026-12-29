@@ -1,0 +1,255 @@
+{
+  "context_id": "c3d940799661e23fa735e121d4eec6e677fe42c0a341e48af3b6b785cb39ed84",
+  "context_names": [
+    "turn_position",
+    "speaker_change",
+    "target_response_gap",
+    "target_turn_duration",
+    "content_units",
+    "previous_turn_duration",
+    "next_speaker_change",
+    "same_speaker_run"
+  ],
+  "source_duration": 11.2895,
+  "target_duration": 12.145058922722818,
+  "source_speaker_profiles": {
+    "spk00": {
+      "turns": 2,
+      "median_duration": 0.8311562499999999,
+      "median_response_gap": 0.10000000000000053,
+      "median_content_rate": 13.153860342374193
+    },
+    "spk01": {
+      "turns": 2,
+      "median_duration": 1.1934062500000002,
+      "median_response_gap": 0.5199999999999998,
+      "median_content_rate": 9.18843214097603
+    },
+    "spk02": {
+      "turns": 2,
+      "median_duration": 0.9501562499999996,
+      "median_response_gap": 0.17999999999999972,
+      "median_content_rate": 11.62480076243343
+    },
+    "spk03": {
+      "turns": 2,
+      "median_duration": 1.2400312499999995,
+      "median_response_gap": 0.680000000000001,
+      "median_content_rate": 8.871859970638626
+    }
+  },
+  "target_speaker_profiles": {
+    "spk00": {
+      "turns": 2,
+      "median_duration": 0.9928229518464794,
+      "median_response_gap": 0.5199999999999996,
+      "median_content_rate": 11.057850397092281
+    },
+    "spk01": {
+      "turns": 2,
+      "median_duration": 1.1066823970328032,
+      "median_response_gap": 0.5199999999999996,
+      "median_content_rate": 9.929973621655787
+    },
+    "spk02": {
+      "turns": 2,
+      "median_duration": 1.0335284818308517,
+      "median_response_gap": 0.5199999999999996,
+      "median_content_rate": 10.655859862671221
+    },
+    "spk03": {
+      "turns": 2,
+      "median_duration": 1.1194956306512758,
+      "median_response_gap": 0.5199999999999996,
+      "median_content_rate": 9.826223784911734
+    }
+  },
+  "source_duration_dispersion": 0.16055763104141718,
+  "target_duration_dispersion": 0.04908637164138615,
+  "source_gap_dispersion": 0.6446951590203548,
+  "target_gap_dispersion": 0.0,
+  "turns": [
+    {
+      "id": "turn0000",
+      "speaker": "spk00",
+      "source_start": 0.0,
+      "source_end": 1.0388125,
+      "source_gap": 0.0,
+      "target_start": 0.0,
+      "target_end": 1.2568067897513024,
+      "target_gap": 0.0,
+      "stretch": 1.209849505807162,
+      "context": [
+        -1.0,
+        0.0,
+        0.0,
+        0.2589689791202545,
+        1.0,
+        0.0,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0001",
+      "speaker": "spk01",
+      "source_start": 1.5588125,
+      "source_end": 3.064375,
+      "source_gap": 0.52,
+      "target_start": 1.776806789751302,
+      "target_end": 3.1816148969606592,
+      "target_gap": 0.5199999999999996,
+      "stretch": 0.9330785717692603,
+      "context": [
+        -0.7142857313156128,
+        1.0,
+        1.1249295473098755,
+        0.3702954947948456,
+        1.0,
+        0.2589689791202545,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0002",
+      "speaker": "spk02",
+      "source_start": 3.244375,
+      "source_end": 4.46625,
+      "source_gap": 0.17999999999999972,
+      "target_start": 3.701614896960659,
+      "target_end": 5.021133149068113,
+      "target_gap": 0.5199999999999996,
+      "stretch": 1.0799126359958704,
+      "context": [
+        -0.4285714328289032,
+        1.0,
+        1.1249295473098755,
+        0.3076614737510681,
+        1.0,
+        0.3702954947948456,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0003",
+      "speaker": "spk03",
+      "source_start": 5.14625,
+      "source_end": 6.725,
+      "source_gap": 0.6800000000000006,
+      "target_start": 5.541133149068113,
+      "target_end": 6.966088896217805,
+      "target_gap": 0.5199999999999996,
+      "stretch": 0.9025847962943424,
+      "context": [
+        -0.1428571492433548,
+        1.0,
+        1.1249295473098755,
+        0.3845355212688446,
+        1.0,
+        0.3076614737510681,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0004",
+      "speaker": "spk00",
+      "source_start": 6.825,
+      "source_end": 7.4485,
+      "source_gap": 0.10000000000000053,
+      "target_start": 7.4860888962178045,
+      "target_end": 8.214928010159461,
+      "target_gap": 0.5199999999999996,
+      "stretch": 1.1689480576449982,
+      "context": [
+        0.1428571492433548,
+        1.0,
+        1.1249295473098755,
+        -0.28590747714042664,
+        0.8113677501678467,
+        0.3845355212688446,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0005",
+      "speaker": "spk01",
+      "source_start": 7.9685,
+      "source_end": 8.84975,
+      "source_gap": 0.5199999999999996,
+      "target_start": 8.73492801015946,
+      "target_end": 9.54348469701571,
+      "target_gap": 0.5199999999999996,
+      "stretch": 0.9175111340212752,
+      "context": [
+        0.4285714328289032,
+        1.0,
+        1.1249295473098755,
+        -0.18210971355438232,
+        0.8113677501678467,
+        -0.28590747714042664,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0006",
+      "speaker": "spk02",
+      "source_start": 9.02975,
+      "source_end": 9.7081875,
+      "source_gap": 0.17999999999999972,
+      "target_start": 10.06348469701571,
+      "target_end": 10.811023408569959,
+      "target_gap": 0.5199999999999996,
+      "stretch": 1.101853467053708,
+      "context": [
+        0.7142857313156128,
+        1.0,
+        1.1249295473098755,
+        -0.2605744004249573,
+        0.8113677501678467,
+        -0.18210971355438232,
+        1.0,
+        0.25
+      ]
+    },
+    {
+      "id": "turn0007",
+      "speaker": "spk03",
+      "source_start": 10.3881875,
+      "source_end": 11.2895,
+      "source_gap": 0.6800000000000015,
+      "target_start": 11.331023408569958,
+      "target_end": 12.145058922722818,
+      "target_gap": 0.5199999999999996,
+      "stretch": 0.9031667863841446,
+      "context": [
+        1.0,
+        1.0,
+        1.1249295473098755,
+        -0.17535650730133057,
+        0.8113677501678467,
+        -0.2605744004249573,
+        0.0,
+        0.25
+      ]
+    }
+  ],
+  "source": "work\\dialogue_smoke\\conversation.wav",
+  "sample_rate": 16000,
+  "timing_config": {
+    "duration_strength": 0.7,
+    "gap_strength": 1.0,
+    "min_stretch": 0.8,
+    "max_stretch": 1.25,
+    "response_gap": null,
+    "continuation_gap": null,
+    "minimum_gap": 0.04,
+    "maximum_gap": 1.2
+  },
+  "normalized_turn_audio": true,
+  "alignment_output": "alignments.jsonl"
+}

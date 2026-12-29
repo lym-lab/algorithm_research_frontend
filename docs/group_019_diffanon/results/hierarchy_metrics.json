@@ -1,0 +1,63 @@
+{
+  "note": "Synthetic-corpus diagnostics only; not official VoicePrivacy metrics.",
+  "speaker_validation_accuracy": 1.0,
+  "speaker_validation_count": 2,
+  "source_speaker": "spk00",
+  "pseudo_speaker": "spk01",
+  "source_pseudo_cosine": 0.6409270763397217,
+  "source_wav": "anonymous/source_spk00.wav",
+  "codec_only_wav": "anonymous/codec_only_spk00.wav",
+  "ddim_steps": 2,
+  "seed": 19,
+  "guidance": {
+    "0.0": {
+      "wav": "anonymous/anon_spk00_spk01_w0.wav",
+      "speaker_similarity_to_source": 0.22346915304660797,
+      "speaker_similarity_to_pseudo_reference": 0.5216169357299805,
+      "semantic_frame_cosine_to_source": 0.46357855200767517,
+      "normalized_log_f0_contour_correlation": null,
+      "samples": 21687
+    },
+    "1.0": {
+      "wav": "anonymous/anon_spk00_spk01_w1.wav",
+      "speaker_similarity_to_source": 0.2159622758626938,
+      "speaker_similarity_to_pseudo_reference": 0.5226719975471497,
+      "semantic_frame_cosine_to_source": 0.4473556876182556,
+      "normalized_log_f0_contour_correlation": null,
+      "samples": 21687
+    }
+  },
+  "held_out": {
+    "utterances": 2,
+    "codec_only": {
+      "source_cosine": 0.8116983473300934,
+      "target_pool_cosine": 0.8045937120914459,
+      "semantic_cosine": 0.775347113609314,
+      "f0_correlation": -0.2529275891793094,
+      "f0_valid_count": 1,
+      "snr_db": -1.5469736456871033
+    },
+    "guidance": {
+      "0.0": {
+        "source_cosine": 0.34504125267267227,
+        "target_pool_cosine": 0.548549085855484,
+        "semantic_cosine": 0.4564596861600876,
+        "f0_correlation": null,
+        "f0_valid_count": 0,
+        "rms_delta_vs_weight_zero": 0.0,
+        "paired_f0_count_vs_weight_zero": 0,
+        "paired_f0_delta_vs_weight_zero": null
+      },
+      "1.0": {
+        "source_cosine": 0.34404026716947556,
+        "target_pool_cosine": 0.5485289394855499,
+        "semantic_cosine": 0.4585087299346924,
+        "f0_correlation": null,
+        "f0_valid_count": 0,
+        "rms_delta_vs_weight_zero": 0.004467478254809976,
+        "paired_f0_count_vs_weight_zero": 0,
+        "paired_f0_delta_vs_weight_zero": null
+      }
+    }
+  }
+}

@@ -8,12 +8,15 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 const image = await readJson('../public/methods/image_watermark.json');
 const audio = await readJson('../public/methods/audio_marker.json');
 const video = await readJson('../public/templates/video_defense.json');
+const diffanon = await readJson('../public/methods/group_019_diffanon.json');
+const methodIndex = await readJson('../public/methods/index.json');
 
 test('内置方法、视频模板及参数默认值符合统一契约', () => {
-  for (const method of [image, audio, video]) {
+  for (const method of [image, audio, video, diffanon]) {
     assert.equal(validateManifest(method), method);
     assert.deepEqual(validateParameters(method, defaultsFor(method)), {});
   }
+  assert.ok(methodIndex.includes('group_019_diffanon.json'));
 });
 
 test('接入配置拒绝缺失样例、字段冲突、不安全地址和无效默认值', () => {

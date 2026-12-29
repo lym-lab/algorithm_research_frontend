@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffanon-extended"
+version = "1.0.0"
+description = "Course-project DiffAnon reproduction with hierarchical, leakage-attribution, and dialogue extensions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1", "soundfile>=0.12"]
+license = {file = "LICENSE"}
+keywords = [
+  "voice anonymization",
+  "diffusion",
+  "prosody",
+  "speech",
+  "attribution",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.optional-dependencies]
+ssl = ["transformers>=4.38"]
+slides = ["matplotlib>=3.8", "python-pptx>=0.6.23"]
+service = [
+  "fastapi>=0.115,<1",
+  "python-multipart>=0.0.12,<1",
+  "uvicorn[standard]>=0.30,<1",
+]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.5"]
+
+[tool.setuptools]
+packages = ["diffanon"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

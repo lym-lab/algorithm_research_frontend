@@ -1,0 +1,26 @@
+{
+  "version": "synthetic-demo-v1",
+  "description": "Course-scale synthetic DiffAnon checkpoints used by the HTTP demonstration service.",
+  "files": {
+    "codec.pt": {
+      "bytes": 895609,
+      "sha256": "529e27322d400102d8a3d790ed29b651e90921990ccfa3d92ee24ce8284acd3b"
+    },
+    "diffusion.pt": {
+      "bytes": 1052363,
+      "sha256": "ca40c5d884750dafa58d439eb4c9d3645f59a77fe7200aaed86c4bbef27c5ee3"
+    },
+    "mpm.pt": {
+      "bytes": 116644,
+      "sha256": "952efec19c7fc79aa5aabdbd2631dd2624548ad26c4e8295ae8677562ed535d7"
+    },
+    "pseudo_pool.npz": {
+      "bytes": 963,
+      "sha256": "3e57a9c9a240dc789ed03ef342e000c2cace242d981693b1a01f7417d62af0e1"
+    },
+    "speaker.pt": {
+      "bytes": 66257,
+      "sha256": "8a9da830d19b633518d333e6b2c77c8d2166945895f63be8fde848681e7241a0"
+    }
+  }
+}

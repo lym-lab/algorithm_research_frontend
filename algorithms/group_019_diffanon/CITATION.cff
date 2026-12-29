@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this course-project implementation, please cite the software and the original DiffAnon paper."
+title: "DiffAnon-Extended: Controllable and Interpretable Voice Anonymization"
+type: software
+authors:
+  - name: "DiffAnon-Extended contributors"
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+keywords:
+  - voice anonymization
+  - diffusion model
+  - prosody control
+  - attribution
+  - dialogue speech
+references:
+  - type: article
+    title: "DiffAnon: Diffusion-based Prosody Control for Voice Anonymization"
+    year: 2026
+    url: "https://arxiv.org/abs/2604.26281"
+

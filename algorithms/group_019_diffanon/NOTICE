@@ -1,0 +1,17 @@
+DiffAnon-Extended is an independent educational reimplementation and extension
+of the method described in:
+
+  DiffAnon: Diffusion-based Prosody Control for Voice Anonymization
+  arXiv:2604.26281v2
+
+Paper: https://arxiv.org/abs/2604.26281
+Official author repository: https://github.com/rsmlgen/diffanon
+
+The bundled codec, masked prosody model, speaker encoder, synthetic data, and
+course-project checkpoints are local substitute implementations. They are not
+the authors' official pretrained models and do not reproduce the paper's
+official VoicePrivacy evaluation protocol.
+
+Third-party papers, pretrained models, datasets, and evaluation tools retain
+their original licenses and terms of use.
+
