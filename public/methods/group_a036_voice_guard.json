@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "id": "group_a036_voice_guard",
+  "title": "Voice Guard 语音隐私主动防御",
+  "english": "Voice Guard: Proactive Voice Privacy Defense",
+  "category": "主动防御",
+  "summary": "上传一段单人录音，对比保护前后的原声和模仿音。可选择原始 VG、快速谱投影、合成反馈或自适应谱投影。",
+  "description": "原始 VG 开启快速模式时防住 4/46 组，关闭后按论文步数运行，防住 6/46 组。快速谱投影、加入合成反馈、再调预算分别防住 30、35、38 组。网页显示单次 ECAPA 声纹相似度，实验另用 GE2E、音质和转写评分。上传限 0.25–8 秒、30 MiB、8–96 kHz。取消仅停止等待，结果保留到管理员清理。",
+  "team": "A036 组（石锐杰、张书瑞）",
+  "version": "2.1.0",
+  "runtime": "算法服务 · GPU（CPU 可用但较慢）",
+  "inputs": [
+    {
+      "name": "defend_audio",
+      "label": "要保护的单人录音（0.25–8 秒）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/mpeg",
+        "audio/flac",
+        "audio/ogg"
+      ],
+      "required": true,
+      "max_mb": 30
+    },
+    {
+      "name": "adv_audio",
+      "label": "参考录音（可选，提供扰动方向和合成的新句子，留空自动选择）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/mpeg",
+        "audio/flac",
+        "audio/ogg"
+      ],
+      "required": false,
+      "max_mb": 30
+    }
+  ],
+  "parameters": [
+    {
+      "name": "method",
+      "label": "保护方法",
+      "type": "select",
+      "default": "vg-adaptive",
+      "required": true,
+      "options": [
+        {
+          "value": "vg",
+          "label": "原始 VG"
+        },
+        {
+          "value": "vg-fast",
+          "label": "快速谱投影"
+        },
+        {
+          "value": "vg-feedback",
+          "label": "谱投影 + 合成反馈"
+        },
+        {
+          "value": "vg-adaptive",
+          "label": "自适应谱投影 + 合成反馈（推荐）"
+        }
+      ],
+      "help": "快速谱投影适合先试听。合成反馈会试合成并检查声纹，自适应方案还会按需调整扰动强度，耗时更长。"
+    },
+    {
+      "name": "target_speaker",
+      "label": "已注册说话人编号（选填）",
+      "type": "text",
+      "default": "",
+      "required": false,
+      "max_length": 16,
+      "help": "自带录音请留空，用原音作本次声纹参考。只有已知注册身份时才填写编号。"
+    },
+    {
+      "name": "fast_mode",
+      "label": "快速模式（300/200 步）",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "help": "开启时优化 300 步、隐蔽阶段每轮最多 200 步。关闭后为 3000 和 1500 步。反馈和预算调整各按需追加 60 步。"
+    },
+    {
+      "name": "preserve_context",
+      "label": "保留完整音频",
+      "type": "boolean",
+      "default": true,
+      "help": "接回录音首尾，减少轻声词被误剪的情况。"
+    },
+    {
+      "name": "eps",
+      "label": "扰动强度 ε",
+      "type": "number",
+      "default": 0.05,
+      "min": 0.02,
+      "max": 0.3,
+      "step": 0.01,
+      "required": true,
+      "help": "扰动幅度上限为 2ε。建议先用 0.05。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "模仿结果 · p234",
+      "description": "两段说的是同一句话。留意后半句 “a big toy frog for the kids”，右边的声音更低沉。模仿音与本人的声纹相似度从 0.579 降到 0.065，两个版本的转写都正确。",
+      "input": {
+        "src": "samples/group_a036_voice_guard/p234-clean-vc.wav",
+        "kind": "audio",
+        "label": "用原音合成 · 匹配 p234"
+      },
+      "output": {
+        "src": "samples/group_a036_voice_guard/p234-protected-vc.wav",
+        "kind": "audio",
+        "label": "用保护音合成 · 匹配 p231"
+      },
+      "parameters": {
+        "target_speaker": "p234",
+        "method": "vg-adaptive",
+        "fast_mode": true,
+        "preserve_context": true,
+        "eps": 0.05
+      },
+      "run_inputs": {
+        "defend_audio": "samples/group_a036_voice_guard/p234-input.wav",
+        "adv_audio": "samples/group_a036_voice_guard/p226-content.wav"
+      }
+    },
+    {
+      "title": "本人录音 · p234",
+      "description": "这是「模仿结果」中用的参考录音。保护前后都匹配 p234，声纹相似度分别为 0.823 和 0.800。点「用样例试一试」会载入本人原音和要模仿的句子。",
+      "input": {
+        "src": "samples/group_a036_voice_guard/p234-input.wav",
+        "kind": "audio",
+        "label": "发布前 · p234"
+      },
+      "output": {
+        "src": "samples/group_a036_voice_guard/p234-defended.wav",
+        "kind": "audio",
+        "label": "自适应保护后 · p234"
+      },
+      "parameters": {
+        "target_speaker": "p234",
+        "method": "vg-adaptive",
+        "fast_mode": true,
+        "preserve_context": true,
+        "eps": 0.05
+      },
+      "run_inputs": {
+        "defend_audio": "samples/group_a036_voice_guard/p234-input.wav",
+        "adv_audio": "samples/group_a036_voice_guard/p226-content.wav"
+      }
+    },
+    {
+      "title": "谱投影 · p225",
+      "description": "左侧是 p225 的原音，右侧为早期额外细化 1,000 步的试听样例。点击「用样例试一试」会用快速谱投影重新计算。",
+      "input": {
+        "src": "samples/group_a036_voice_guard/input.wav",
+        "kind": "audio",
+        "label": "原始裁剪音频 p225_040"
+      },
+      "output": {
+        "src": "samples/group_a036_voice_guard/output_defended.wav",
+        "kind": "audio",
+        "label": "谱投影优化后音频（PCM16）"
+      },
+      "parameters": {
+        "eps": 0.05,
+        "fast_mode": true,
+        "target_speaker": "p225",
+        "method": "vg-fast",
+        "preserve_context": true
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "https://121.36.97.231/api/process"
+  }
+}

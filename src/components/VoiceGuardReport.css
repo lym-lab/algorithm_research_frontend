@@ -1,0 +1,11 @@
+.vg-report { background: var(--surface); padding: clamp(16px, 3vw, 28px); margin: 0 0 24px; border: 1px solid var(--line); border-radius: 14px; font-variant-numeric: tabular-nums; }
+.vg-heading, .vg-report dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.vg-heading strong { color: var(--green); font-size: 18px; }
+.vg-heading span, .vg-report p { font-size: 14px; color: #495f51; line-height: 1.7; margin: 8px 0; }
+.vg-report table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.vg-report caption { text-align: left; font-size: 15px; margin-bottom: 10px; }
+.vg-report th, .vg-report td { text-align: right; padding: 10px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.vg-report thead { background: var(--light); }
+.vg-report th:first-child { text-align: left; }
+.vg-report summary { cursor: pointer; padding-top: 8px; color: var(--green); font-weight: 600; }
+.vg-report dl { max-width: 480px; line-height: 1.9; margin-top: 12px; }

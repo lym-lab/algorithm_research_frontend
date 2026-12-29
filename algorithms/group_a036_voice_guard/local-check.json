@@ -1,0 +1,56 @@
+{
+  "stages": [
+    "录音预处理",
+    "音色优化",
+    "谱投影",
+    "合成对照音频",
+    "声纹对比"
+  ],
+  "artifacts": [
+    {
+      "file": "original_trimmed.wav",
+      "bytes": 42028
+    },
+    {
+      "file": "defended.wav",
+      "bytes": 42028
+    },
+    {
+      "file": "delta.wav",
+      "bytes": 42028
+    },
+    {
+      "file": "conv_from_clean.wav",
+      "bytes": 47444
+    },
+    {
+      "file": "conv_from_defended.wav",
+      "bytes": 47444
+    },
+    {
+      "file": "report.json",
+      "bytes": 4294
+    }
+  ],
+  "similarities": {
+    "original": 0.696,
+    "defended": 0.648,
+    "conv_clean": 0.187,
+    "conv_def": 0.198
+  },
+  "sample": "public/samples/group_a036_voice_guard/input.wav",
+  "parameters": {
+    "method": "vg-fast",
+    "target_speaker": "p225",
+    "fast_mode": true,
+    "eps": 0.05,
+    "preserve_context": true
+  },
+  "backend": "00e852f74177bc1630d0c1c3b51f25c22269f782",
+  "environment": "Windows 11 x64, Intel i5-1240P, Python 3.12.14, torch 2.5.1+cpu, Node 26.14.0, Edge",
+  "inference_s": 566.7,
+  "external_request_policy": "Browser blocked non-loopback requests",
+  "verdict": "Clean conversion did not match p225. This run verifies local inference and delivery only.",
+  "elapsed_with_downloads_s": 568.7,
+  "external_browser_requests": []
+}

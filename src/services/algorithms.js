@@ -83,7 +83,27 @@ async function markAudio(file, parameters, signal) {
   } finally { await context.close(); }
 }
 
-export async function runAlgorithm(method, files, values, signal) {
+function watchProgress(endpoint, body, onStage) {
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
+  body.append('progress_token', token);
+  const controller = new AbortController();
+  const url = new URL(`./progress/${token}`, endpoint);
+  let timer;
+  async function poll() {
+    try {
+      const response = await fetch(url, { signal: controller.signal, cache: 'no-store', credentials: 'omit' });
+      if (response.ok) {
+        const { stage } = await response.json();
+        if (!controller.signal.aborted && typeof stage === 'string') onStage(stage);
+      }
+    } catch { /* Progress is optional. The POST owns completion and errors. */ }
+    if (!controller.signal.aborted) timer = setTimeout(poll, 1800);
+  }
+  timer = setTimeout(poll, 850);
+  return () => { clearTimeout(timer); controller.abort(); };
+}
+
+export async function runAlgorithm(method, files, values, signal, onStage) {
   const parameters = normalizeParameters(method, values);
   if (method.adapter.type === 'browser') {
     if (method.adapter.handler === 'image_watermark') return watermarkImage(files.image, parameters, signal);
@@ -93,12 +113,19 @@ export async function runAlgorithm(method, files, values, signal) {
   Object.entries(files).forEach(([name, file]) => { if (file) body.append(name, file, file.name); });
   body.append('method_id', method.id);
   body.append('parameters', JSON.stringify(parameters));
+  const stop = method.id === 'group_a036_voice_guard' && onStage
+    ? watchProgress(method.adapter.endpoint, body, onStage) : null;
   let response;
   try { response = await fetch(method.adapter.endpoint, { method: 'POST', body, signal, credentials: 'omit' }); }
   catch (error) {
     if (error.name === 'AbortError') throw error;
+    if (method.id === 'group_a036_voice_guard') {
+      const health = new URL('./health', method.adapter.endpoint);
+      throw new Error(`无法连接推理服务。请检查后端、端口转发和 ${health.href}。`);
+    }
     throw new Error('无法连接算法接口，请确认服务已启动、允许跨域，且接口协议与网页一致。');
   }
+  finally { stop?.(); }
   if (!response.ok) {
     const detail = await response.json().catch(() => ({}));
     throw new Error(typeof detail.error === 'string' ? detail.error.slice(0, 500) : `算法服务返回 HTTP ${response.status}。`);
@@ -109,5 +136,5 @@ export async function runAlgorithm(method, files, values, signal) {
     if (!['image', 'audio', 'video', 'json', 'text'].includes(artifact.kind)) throw new Error('接口返回了不支持的结果类型。');
     return { ...artifact, url: safeUrl(artifact.url, method.adapter.endpoint), filename: typeof artifact.filename === 'string' ? artifact.filename.replace(/[\\/]/g, '_') : 'result', label: typeof artifact.label === 'string' ? artifact.label : '处理结果' };
   });
-  return { artifacts, message: typeof result.message === 'string' ? result.message : '算法处理完成。' };
+  return { artifacts, meta: result.meta, message: typeof result.message === 'string' ? result.message : '算法处理完成。' };
 }

@@ -1,0 +1,18 @@
+# Inference service only. The Gradio UI and offline paper evaluators are optional.
+setuptools==75.8.2
+torch==2.5.1
+torchaudio==2.5.1
+numpy==1.26.4
+scipy==1.14.1
+librosa==0.10.2.post1
+soundfile==0.12.1
+PyYAML==6.0.2
+tqdm==4.67.1
+speechbrain==1.0.2
+huggingface-hub==0.25.2
+fastapi==0.112.4
+starlette==0.37.2
+pydantic==2.9.2
+uvicorn==0.30.6
+python-multipart==0.0.18
+requests>=2.31,<3

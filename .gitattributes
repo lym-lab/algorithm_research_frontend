@@ -1,0 +1,6 @@
+algorithms/group_a036_voice_guard/*.sh text eol=lf
+*.wav binary
+*.pptx binary
+*.pdf binary
+algorithms/group_a036_voice_guard/*.py text eol=lf
+algorithms/group_a036_voice_guard/**/*.py text eol=lf

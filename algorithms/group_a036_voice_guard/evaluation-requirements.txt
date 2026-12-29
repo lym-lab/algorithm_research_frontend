@@ -1,0 +1,4 @@
+-r requirements.txt
+h5py>=3.10,<4
+Resemblyzer==0.1.4
+openai-whisper==20240930
