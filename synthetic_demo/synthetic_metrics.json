@@ -1,0 +1,81 @@
+{
+  "note": "Synthetic-corpus diagnostics only; not official VoicePrivacy metrics.",
+  "speaker_validation_accuracy": 0.7083333333333334,
+  "speaker_validation_count": 24,
+  "source_speaker": "spk00",
+  "pseudo_speaker": "spk01",
+  "source_pseudo_cosine": 0.722929835319519,
+  "source_wav": "anonymous/source_spk00.wav",
+  "codec_only_wav": "anonymous/codec_only_spk00.wav",
+  "ddim_steps": 32,
+  "seed": 23,
+  "guidance": {
+    "0.0": {
+      "wav": "anonymous/anon_spk00_spk01_w0.wav",
+      "speaker_similarity_to_source": 0.627630352973938,
+      "speaker_similarity_to_pseudo_reference": 0.8126221895217896,
+      "semantic_frame_cosine_to_source": 0.7832056283950806,
+      "normalized_log_f0_contour_correlation": 0.08070618293708887,
+      "samples": 16410
+    },
+    "0.5": {
+      "wav": "anonymous/anon_spk00_spk01_w0.5.wav",
+      "speaker_similarity_to_source": 0.6249303221702576,
+      "speaker_similarity_to_pseudo_reference": 0.8089200258255005,
+      "semantic_frame_cosine_to_source": 0.7779379487037659,
+      "normalized_log_f0_contour_correlation": 0.08070618293708887,
+      "samples": 16410
+    },
+    "1.0": {
+      "wav": "anonymous/anon_spk00_spk01_w1.wav",
+      "speaker_similarity_to_source": 0.6225669384002686,
+      "speaker_similarity_to_pseudo_reference": 0.8058297634124756,
+      "semantic_frame_cosine_to_source": 0.7661301493644714,
+      "normalized_log_f0_contour_correlation": 0.08070618293708887,
+      "samples": 16410
+    }
+  },
+  "held_out": {
+    "utterances": 24,
+    "codec_only": {
+      "source_cosine": 0.6737724828223387,
+      "target_pool_cosine": 0.4109809814641873,
+      "semantic_cosine": 0.7677716910839081,
+      "f0_correlation": 0.213600713960304,
+      "f0_valid_count": 16,
+      "snr_db": -1.345430535574754
+    },
+    "guidance": {
+      "0.0": {
+        "source_cosine": 0.6678752141694227,
+        "target_pool_cosine": 0.40716897944609326,
+        "semantic_cosine": 0.7970823620756468,
+        "f0_correlation": 0.023460118491594104,
+        "f0_valid_count": 17,
+        "rms_delta_vs_weight_zero": 0.0,
+        "paired_f0_count_vs_weight_zero": 17,
+        "paired_f0_delta_vs_weight_zero": 0.0
+      },
+      "0.5": {
+        "source_cosine": 0.6693339236080647,
+        "target_pool_cosine": 0.41208552072445553,
+        "semantic_cosine": 0.7942558651169142,
+        "f0_correlation": 0.029263698149127715,
+        "f0_valid_count": 17,
+        "rms_delta_vs_weight_zero": 0.0031085217487998307,
+        "paired_f0_count_vs_weight_zero": 17,
+        "paired_f0_delta_vs_weight_zero": 0.005803579657533601
+      },
+      "1.0": {
+        "source_cosine": 0.670086644589901,
+        "target_pool_cosine": 0.41801295274247724,
+        "semantic_cosine": 0.7916462744275728,
+        "f0_correlation": 0.0004781036472073022,
+        "f0_valid_count": 16,
+        "rms_delta_vs_weight_zero": 0.006175481093426545,
+        "paired_f0_count_vs_weight_zero": 16,
+        "paired_f0_delta_vs_weight_zero": -0.044304775216946646
+      }
+    }
+  }
+}

@@ -1,0 +1,1421 @@
+{
+  "probe": "work\\leakage_smoke\\probe.pt",
+  "method": "integrated_gradients",
+  "steps": 4,
+  "target": "predicted",
+  "threshold": 0.5,
+  "strength": 1.0,
+  "preserve_patterns": [],
+  "probe_accuracy": 1.0,
+  "labelled_utterances": 16,
+  "aggregate_pattern_importance": {
+    "f0_level": 0.43251681327819824,
+    "f0_slope": 0.004984694067388773,
+    "f0_curvature": 0.006443324964493513,
+    "f0_local_range": 0.01787063479423523,
+    "energy_level": 0.06416323781013489,
+    "energy_slope": 0.22546833753585815,
+    "voiced": 0.16942790150642395,
+    "pause": 0.0016469127731397748,
+    "pause_onset": 0.002791556529700756,
+    "pause_run_length": 0.0022532774601131678,
+    "word_duration": 0.02303425967693329,
+    "preceding_pause": 0.049399010837078094
+  },
+  "aggregate_top_patterns": [
+    {
+      "name": "f0_level",
+      "share": 0.43251681327819824
+    },
+    {
+      "name": "energy_slope",
+      "share": 0.22546833753585815
+    },
+    {
+      "name": "voiced",
+      "share": 0.16942790150642395
+    },
+    {
+      "name": "energy_level",
+      "share": 0.06416323781013489
+    },
+    {
+      "name": "preceding_pause",
+      "share": 0.049399010837078094
+    },
+    {
+      "name": "word_duration",
+      "share": 0.02303425967693329
+    }
+  ],
+  "utterances": [
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk00_utt000.wav",
+      "label": "spk00",
+      "predicted_speaker": "spk00",
+      "attribution_target": "spk00",
+      "prediction_confidence": 0.5666290521621704,
+      "pattern_importance": {
+        "f0_level": 0.597146213054657,
+        "f0_slope": 0.0016176359495148063,
+        "f0_curvature": 0.00020545467850752175,
+        "f0_local_range": 0.0003957223379984498,
+        "energy_level": 0.06516461819410324,
+        "energy_slope": 0.26806631684303284,
+        "voiced": 0.013846342451870441,
+        "pause": 0.0,
+        "pause_onset": 0.0,
+        "pause_run_length": 0.0,
+        "word_duration": 0.012002182193100452,
+        "preceding_pause": 0.0415555015206337
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.597146213054657
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.26806631684303284
+        },
+        {
+          "name": "energy_level",
+          "share": 0.06516461819410324
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.0415555015206337
+        },
+        {
+          "name": "voiced",
+          "share": 0.013846342451870441
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 13,
+          "end_frame": 14,
+          "start_seconds": 0.26,
+          "end_seconds": 0.28,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 28,
+          "start_seconds": 0.5,
+          "end_seconds": 0.56,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 38,
+          "end_frame": 44,
+          "start_seconds": 0.76,
+          "end_seconds": 0.88,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 53,
+          "end_frame": 60,
+          "start_seconds": 1.06,
+          "end_seconds": 1.2,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 3,
+          "end_frame": 11,
+          "start_seconds": 0.06,
+          "end_seconds": 0.22,
+          "mean_risk": 0.9969010353088379,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3452121615409851,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk00_utt001.wav",
+      "label": "spk00",
+      "predicted_speaker": "spk00",
+      "attribution_target": "spk00",
+      "prediction_confidence": 0.5647038221359253,
+      "pattern_importance": {
+        "f0_level": 0.5301494598388672,
+        "f0_slope": 0.004841839428991079,
+        "f0_curvature": 0.0053278738632798195,
+        "f0_local_range": 0.006726780906319618,
+        "energy_level": 0.0807449147105217,
+        "energy_slope": 0.3127031624317169,
+        "voiced": 0.022590067237615585,
+        "pause": 0.0,
+        "pause_onset": 0.0,
+        "pause_run_length": 0.0,
+        "word_duration": 0.020214850082993507,
+        "preceding_pause": 0.016701022163033485
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.5301494598388672
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.3127031624317169
+        },
+        {
+          "name": "energy_level",
+          "share": 0.0807449147105217
+        },
+        {
+          "name": "voiced",
+          "share": 0.022590067237615585
+        },
+        {
+          "name": "word_duration",
+          "share": 0.020214850082993507
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 3,
+          "end_frame": 10,
+          "start_seconds": 0.06,
+          "end_seconds": 0.2,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 12,
+          "start_seconds": 0.22,
+          "end_seconds": 0.24,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 16,
+          "start_seconds": 0.28,
+          "end_seconds": 0.32,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 34,
+          "start_seconds": 0.58,
+          "end_seconds": 0.68,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 17,
+          "end_frame": 27,
+          "start_seconds": 0.34,
+          "end_seconds": 0.54,
+          "mean_risk": 0.9805160760879517,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3054295480251312,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk00_utt002.wav",
+      "label": "spk00",
+      "predicted_speaker": "spk00",
+      "attribution_target": "spk00",
+      "prediction_confidence": 0.5562735795974731,
+      "pattern_importance": {
+        "f0_level": 0.6179048418998718,
+        "f0_slope": 0.002684200881049037,
+        "f0_curvature": 0.00023737903393339366,
+        "f0_local_range": 0.0005982992006465793,
+        "energy_level": 0.048187874257564545,
+        "energy_slope": 0.2495458871126175,
+        "voiced": 0.017857303842902184,
+        "pause": 0.0,
+        "pause_onset": 0.0,
+        "pause_run_length": 0.0,
+        "word_duration": 0.025110751390457153,
+        "preceding_pause": 0.037873465567827225
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.6179048418998718
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.2495458871126175
+        },
+        {
+          "name": "energy_level",
+          "share": 0.048187874257564545
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.037873465567827225
+        },
+        {
+          "name": "word_duration",
+          "share": 0.025110751390457153
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 3,
+          "end_frame": 9,
+          "start_seconds": 0.06,
+          "end_seconds": 0.18,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 15,
+          "end_frame": 22,
+          "start_seconds": 0.3,
+          "end_seconds": 0.44,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 38,
+          "start_seconds": 0.6,
+          "end_seconds": 0.76,
+          "mean_risk": 0.9590807557106018,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 29,
+          "start_seconds": 0.5,
+          "end_seconds": 0.58,
+          "mean_risk": 0.9438995718955994,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 14,
+          "start_seconds": 0.24,
+          "end_seconds": 0.28,
+          "mean_risk": 0.8100109100341797,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3429263234138489,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk00_utt003.wav",
+      "label": "spk00",
+      "predicted_speaker": "spk00",
+      "attribution_target": "spk00",
+      "prediction_confidence": 0.5834260582923889,
+      "pattern_importance": {
+        "f0_level": 0.6081114411354065,
+        "f0_slope": 0.0022896460723131895,
+        "f0_curvature": 0.00013598585792351514,
+        "f0_local_range": 0.0009135775617323816,
+        "energy_level": 0.05503600463271141,
+        "energy_slope": 0.28201472759246826,
+        "voiced": 0.016389567404985428,
+        "pause": 0.0,
+        "pause_onset": 0.0,
+        "pause_run_length": 0.0,
+        "word_duration": 0.0036804417613893747,
+        "preceding_pause": 0.03142851963639259
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.6081114411354065
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.28201472759246826
+        },
+        {
+          "name": "energy_level",
+          "share": 0.05503600463271141
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.03142851963639259
+        },
+        {
+          "name": "voiced",
+          "share": 0.016389567404985428
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 11,
+          "end_frame": 12,
+          "start_seconds": 0.22,
+          "end_seconds": 0.24,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 22,
+          "start_seconds": 0.28,
+          "end_seconds": 0.44,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 36,
+          "start_seconds": 0.6,
+          "end_seconds": 0.72,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 37,
+          "end_frame": 38,
+          "start_seconds": 0.74,
+          "end_seconds": 0.76,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 39,
+          "end_frame": 45,
+          "start_seconds": 0.78,
+          "end_seconds": 0.9,
+          "mean_risk": 0.9977626800537109,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.32981982827186584,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk01_utt000.wav",
+      "label": "spk01",
+      "predicted_speaker": "spk01",
+      "attribution_target": "spk01",
+      "prediction_confidence": 0.656921923160553,
+      "pattern_importance": {
+        "f0_level": 0.46098071336746216,
+        "f0_slope": 0.010145949199795723,
+        "f0_curvature": 0.031191449612379074,
+        "f0_local_range": 0.05380168929696083,
+        "energy_level": 0.028369851410388947,
+        "energy_slope": 0.20927952229976654,
+        "voiced": 0.13362202048301697,
+        "pause": 0.0006245378172025084,
+        "pause_onset": 0.002931479597464204,
+        "pause_run_length": 0.00039029831532388926,
+        "word_duration": 0.01895834691822529,
+        "preceding_pause": 0.04970414564013481
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.46098071336746216
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.20927952229976654
+        },
+        {
+          "name": "voiced",
+          "share": 0.13362202048301697
+        },
+        {
+          "name": "f0_local_range",
+          "share": 0.05380168929696083
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.04970414564013481
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 9,
+          "end_frame": 10,
+          "start_seconds": 0.18,
+          "end_seconds": 0.2,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 11,
+          "end_frame": 13,
+          "start_seconds": 0.22,
+          "end_seconds": 0.26,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 37,
+          "start_seconds": 0.6,
+          "end_seconds": 0.74,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 2,
+          "end_frame": 8,
+          "start_seconds": 0.04,
+          "end_seconds": 0.16,
+          "mean_risk": 0.993213951587677,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 52,
+          "start_seconds": 0.96,
+          "end_seconds": 1.04,
+          "mean_risk": 0.9763522148132324,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.30360615253448486,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk01_utt001.wav",
+      "label": "spk01",
+      "predicted_speaker": "spk01",
+      "attribution_target": "spk01",
+      "prediction_confidence": 0.6348204016685486,
+      "pattern_importance": {
+        "f0_level": 0.3862048089504242,
+        "f0_slope": 0.013589730486273766,
+        "f0_curvature": 0.024958327412605286,
+        "f0_local_range": 0.03847532346844673,
+        "energy_level": 0.031788814812898636,
+        "energy_slope": 0.28715792298316956,
+        "voiced": 0.16358697414398193,
+        "pause": 0.0,
+        "pause_onset": 0.0,
+        "pause_run_length": 0.0,
+        "word_duration": 0.020514845848083496,
+        "preceding_pause": 0.03372332081198692
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.3862048089504242
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.28715792298316956
+        },
+        {
+          "name": "voiced",
+          "share": 0.16358697414398193
+        },
+        {
+          "name": "f0_local_range",
+          "share": 0.03847532346844673
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.03372332081198692
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 26,
+          "end_frame": 35,
+          "start_seconds": 0.52,
+          "end_seconds": 0.7,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 2,
+          "end_frame": 13,
+          "start_seconds": 0.04,
+          "end_seconds": 0.26,
+          "mean_risk": 0.9197063446044922,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 25,
+          "start_seconds": 0.28,
+          "end_seconds": 0.5,
+          "mean_risk": 0.9041306972503662,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.2465440183877945,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk01_utt002.wav",
+      "label": "spk01",
+      "predicted_speaker": "spk01",
+      "attribution_target": "spk01",
+      "prediction_confidence": 0.6416564583778381,
+      "pattern_importance": {
+        "f0_level": 0.4185330271720886,
+        "f0_slope": 0.0023710511159151793,
+        "f0_curvature": 0.0003452109231147915,
+        "f0_local_range": 0.003124861977994442,
+        "energy_level": 0.040023766458034515,
+        "energy_slope": 0.30051374435424805,
+        "voiced": 0.14419451355934143,
+        "pause": 0.0007413354469463229,
+        "pause_onset": 0.0030837657395750284,
+        "pause_run_length": 0.0004183888959232718,
+        "word_duration": 0.056766703724861145,
+        "preceding_pause": 0.029883544892072678
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.4185330271720886
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.30051374435424805
+        },
+        {
+          "name": "voiced",
+          "share": 0.14419451355934143
+        },
+        {
+          "name": "word_duration",
+          "share": 0.056766703724861145
+        },
+        {
+          "name": "energy_level",
+          "share": 0.040023766458034515
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 10,
+          "end_frame": 11,
+          "start_seconds": 0.2,
+          "end_seconds": 0.22,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 14,
+          "start_seconds": 0.24,
+          "end_seconds": 0.28,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 26,
+          "end_frame": 30,
+          "start_seconds": 0.52,
+          "end_seconds": 0.6,
+          "mean_risk": 0.9994739294052124,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 31,
+          "end_frame": 37,
+          "start_seconds": 0.62,
+          "end_seconds": 0.74,
+          "mean_risk": 0.9494407773017883,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 2,
+          "end_frame": 9,
+          "start_seconds": 0.04,
+          "end_seconds": 0.18,
+          "mean_risk": 0.949012815952301,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3247165381908417,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk01_utt003.wav",
+      "label": "spk01",
+      "predicted_speaker": "spk01",
+      "attribution_target": "spk01",
+      "prediction_confidence": 0.6851171255111694,
+      "pattern_importance": {
+        "f0_level": 0.41655707359313965,
+        "f0_slope": 0.01557586994022131,
+        "f0_curvature": 0.012927503325045109,
+        "f0_local_range": 0.034105800092220306,
+        "energy_level": 0.023952050134539604,
+        "energy_slope": 0.2583674192428589,
+        "voiced": 0.17036664485931396,
+        "pause": 0.00019087364489678293,
+        "pause_onset": 0.0013250727206468582,
+        "pause_run_length": 0.0001861503260442987,
+        "word_duration": 0.0057039083912968636,
+        "preceding_pause": 0.06074166297912598
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.41655707359313965
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.2583674192428589
+        },
+        {
+          "name": "voiced",
+          "share": 0.17036664485931396
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.06074166297912598
+        },
+        {
+          "name": "f0_local_range",
+          "share": 0.034105800092220306
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 24,
+          "end_frame": 28,
+          "start_seconds": 0.48,
+          "end_seconds": 0.56,
+          "mean_risk": 0.9901736974716187,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 22,
+          "start_seconds": 0.32,
+          "end_seconds": 0.44,
+          "mean_risk": 0.9728782773017883,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 39,
+          "end_frame": 46,
+          "start_seconds": 0.78,
+          "end_seconds": 0.92,
+          "mean_risk": 0.971724808216095,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 29,
+          "end_frame": 38,
+          "start_seconds": 0.58,
+          "end_seconds": 0.76,
+          "mean_risk": 0.9378359317779541,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 3,
+          "end_frame": 11,
+          "start_seconds": 0.06,
+          "end_seconds": 0.22,
+          "mean_risk": 0.9292737245559692,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3009951114654541,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk02_utt000.wav",
+      "label": "spk02",
+      "predicted_speaker": "spk02",
+      "attribution_target": "spk02",
+      "prediction_confidence": 0.7093236446380615,
+      "pattern_importance": {
+        "f0_level": 0.18912170827388763,
+        "f0_slope": 0.0048601976595819,
+        "f0_curvature": 0.006325140129774809,
+        "f0_local_range": 0.021808840334415436,
+        "energy_level": 0.10044089704751968,
+        "energy_slope": 0.24315252900123596,
+        "voiced": 0.28591033816337585,
+        "pause": 0.002880651503801346,
+        "pause_onset": 0.009232373908162117,
+        "pause_run_length": 0.005972953047603369,
+        "word_duration": 0.025538086891174316,
+        "preceding_pause": 0.10475628077983856
+      },
+      "top_patterns": [
+        {
+          "name": "voiced",
+          "share": 0.28591033816337585
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.24315252900123596
+        },
+        {
+          "name": "f0_level",
+          "share": 0.18912170827388763
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.10475628077983856
+        },
+        {
+          "name": "energy_level",
+          "share": 0.10044089704751968
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 12,
+          "end_frame": 13,
+          "start_seconds": 0.24,
+          "end_seconds": 0.26,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 23,
+          "start_seconds": 0.28,
+          "end_seconds": 0.46,
+          "mean_risk": 0.9684261679649353,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 50,
+          "end_frame": 64,
+          "start_seconds": 1.0,
+          "end_seconds": 1.28,
+          "mean_risk": 0.9548630714416504,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 34,
+          "start_seconds": 0.48,
+          "end_seconds": 0.68,
+          "mean_risk": 0.9315889477729797,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 2,
+          "end_frame": 10,
+          "start_seconds": 0.04,
+          "end_seconds": 0.2,
+          "mean_risk": 0.9146240949630737,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.5795214176177979,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 0.9043400883674622
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk02_utt001.wav",
+      "label": "spk02",
+      "predicted_speaker": "spk02",
+      "attribution_target": "spk02",
+      "prediction_confidence": 0.6963693499565125,
+      "pattern_importance": {
+        "f0_level": 0.2662162780761719,
+        "f0_slope": 0.0014505664585158229,
+        "f0_curvature": 0.0005403210525400937,
+        "f0_local_range": 0.005735787097364664,
+        "energy_level": 0.09501169621944427,
+        "energy_slope": 0.2946811616420746,
+        "voiced": 0.25206753611564636,
+        "pause": 0.000497371016535908,
+        "pause_onset": 0.00657553831115365,
+        "pause_run_length": 0.0007442436763085425,
+        "word_duration": 0.03405596688389778,
+        "preceding_pause": 0.04242357984185219
+      },
+      "top_patterns": [
+        {
+          "name": "energy_slope",
+          "share": 0.2946811616420746
+        },
+        {
+          "name": "f0_level",
+          "share": 0.2662162780761719
+        },
+        {
+          "name": "voiced",
+          "share": 0.25206753611564636
+        },
+        {
+          "name": "energy_level",
+          "share": 0.09501169621944427
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.04242357984185219
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 26,
+          "end_frame": 28,
+          "start_seconds": 0.52,
+          "end_seconds": 0.56,
+          "mean_risk": 0.9669800996780396,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 25,
+          "start_seconds": 0.28,
+          "end_seconds": 0.5,
+          "mean_risk": 0.9563241600990295,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 2,
+          "end_frame": 13,
+          "start_seconds": 0.04,
+          "end_seconds": 0.26,
+          "mean_risk": 0.9474560022354126,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 32,
+          "end_frame": 33,
+          "start_seconds": 0.64,
+          "end_seconds": 0.66,
+          "mean_risk": 0.6552667021751404,
+          "max_risk": 0.6552667021751404
+        }
+      ],
+      "mean_prosody_gate": 0.37807920575141907,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk02_utt002.wav",
+      "label": "spk02",
+      "predicted_speaker": "spk02",
+      "attribution_target": "spk02",
+      "prediction_confidence": 0.699453592300415,
+      "pattern_importance": {
+        "f0_level": 0.20545123517513275,
+        "f0_slope": 0.012989232316613197,
+        "f0_curvature": 0.014894608408212662,
+        "f0_local_range": 0.06432133167982101,
+        "energy_level": 0.08810406923294067,
+        "energy_slope": 0.15842904150485992,
+        "voiced": 0.2863065302371979,
+        "pause": 0.0017233513062819839,
+        "pause_onset": 0.004687409847974777,
+        "pause_run_length": 0.005692295264452696,
+        "word_duration": 0.05546898394823074,
+        "preceding_pause": 0.10193195939064026
+      },
+      "top_patterns": [
+        {
+          "name": "voiced",
+          "share": 0.2863065302371979
+        },
+        {
+          "name": "f0_level",
+          "share": 0.20545123517513275
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.15842904150485992
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.10193195939064026
+        },
+        {
+          "name": "energy_level",
+          "share": 0.08810406923294067
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 26,
+          "end_frame": 42,
+          "start_seconds": 0.52,
+          "end_seconds": 0.84,
+          "mean_risk": 0.9528387784957886,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 22,
+          "start_seconds": 0.32,
+          "end_seconds": 0.44,
+          "mean_risk": 0.9040200114250183,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 2,
+          "end_frame": 10,
+          "start_seconds": 0.04,
+          "end_seconds": 0.2,
+          "mean_risk": 0.8908090591430664,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.6333873271942139,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 0.9135509729385376
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk02_utt003.wav",
+      "label": "spk02",
+      "predicted_speaker": "spk02",
+      "attribution_target": "spk02",
+      "prediction_confidence": 0.6813288927078247,
+      "pattern_importance": {
+        "f0_level": 0.26079079508781433,
+        "f0_slope": 0.003470843890681863,
+        "f0_curvature": 0.0012792327906936407,
+        "f0_local_range": 0.012082000263035297,
+        "energy_level": 0.11966771632432938,
+        "energy_slope": 0.22795994579792023,
+        "voiced": 0.25594258308410645,
+        "pause": 0.0032374851871281862,
+        "pause_onset": 0.0053059798665344715,
+        "pause_run_length": 0.007000667043030262,
+        "word_duration": 0.014141847379505634,
+        "preceding_pause": 0.08912093192338943
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.26079079508781433
+        },
+        {
+          "name": "voiced",
+          "share": 0.25594258308410645
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.22795994579792023
+        },
+        {
+          "name": "energy_level",
+          "share": 0.11966771632432938
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.08912093192338943
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 3,
+          "end_frame": 9,
+          "start_seconds": 0.06,
+          "end_seconds": 0.18,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 24,
+          "start_seconds": 0.32,
+          "end_seconds": 0.48,
+          "mean_risk": 0.9864971041679382,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 36,
+          "start_seconds": 0.54,
+          "end_seconds": 0.72,
+          "mean_risk": 0.9775794148445129,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 48,
+          "end_frame": 51,
+          "start_seconds": 0.96,
+          "end_seconds": 1.02,
+          "mean_risk": 0.8854900002479553,
+          "max_risk": 0.9673281311988831
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 14,
+          "start_seconds": 0.24,
+          "end_seconds": 0.28,
+          "mean_risk": 0.8683748245239258,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.5363132953643799,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 0.9116181135177612
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk03_utt000.wav",
+      "label": "spk03",
+      "predicted_speaker": "spk03",
+      "attribution_target": "spk03",
+      "prediction_confidence": 0.6938887238502502,
+      "pattern_importance": {
+        "f0_level": 0.46060091257095337,
+        "f0_slope": 0.0010602109832689166,
+        "f0_curvature": 0.0009370616753585637,
+        "f0_local_range": 0.00837013404816389,
+        "energy_level": 0.0802362710237503,
+        "energy_slope": 0.13494867086410522,
+        "voiced": 0.23215855658054352,
+        "pause": 0.005166496150195599,
+        "pause_onset": 0.0035408709663897753,
+        "pause_run_length": 0.006481425371021032,
+        "word_duration": 0.007227479480206966,
+        "preceding_pause": 0.059271905571222305
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.46060091257095337
+        },
+        {
+          "name": "voiced",
+          "share": 0.23215855658054352
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.13494867086410522
+        },
+        {
+          "name": "energy_level",
+          "share": 0.0802362710237503
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.059271905571222305
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 2,
+          "end_frame": 9,
+          "start_seconds": 0.04,
+          "end_seconds": 0.18,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 15,
+          "end_frame": 21,
+          "start_seconds": 0.3,
+          "end_seconds": 0.42,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 32,
+          "end_frame": 40,
+          "start_seconds": 0.64,
+          "end_seconds": 0.8,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 44,
+          "end_frame": 50,
+          "start_seconds": 0.88,
+          "end_seconds": 1.0,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 60,
+          "end_frame": 68,
+          "start_seconds": 1.2,
+          "end_seconds": 1.36,
+          "mean_risk": 0.9839829206466675,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3698452413082123,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 0.98470538854599
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk03_utt001.wav",
+      "label": "spk03",
+      "predicted_speaker": "spk03",
+      "attribution_target": "spk03",
+      "prediction_confidence": 0.6895333528518677,
+      "pattern_importance": {
+        "f0_level": 0.48234134912490845,
+        "f0_slope": 0.0008713304414413869,
+        "f0_curvature": 0.001484125037677586,
+        "f0_local_range": 0.017113378271460533,
+        "energy_level": 0.07660676538944244,
+        "energy_slope": 0.12513887882232666,
+        "voiced": 0.21405984461307526,
+        "pause": 0.00620264420285821,
+        "pause_onset": 0.0029474818147718906,
+        "pause_run_length": 0.007353790570050478,
+        "word_duration": 0.032826971262693405,
+        "preceding_pause": 0.0330534428358078
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.48234134912490845
+        },
+        {
+          "name": "voiced",
+          "share": 0.21405984461307526
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.12513887882232666
+        },
+        {
+          "name": "energy_level",
+          "share": 0.07660676538944244
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.0330534428358078
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 2,
+          "end_frame": 9,
+          "start_seconds": 0.04,
+          "end_seconds": 0.18,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 31,
+          "end_frame": 37,
+          "start_seconds": 0.62,
+          "end_seconds": 0.74,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 25,
+          "start_seconds": 0.32,
+          "end_seconds": 0.5,
+          "mean_risk": 0.9675930738449097,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 26,
+          "end_frame": 29,
+          "start_seconds": 0.52,
+          "end_seconds": 0.58,
+          "mean_risk": 0.8213173747062683,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 14,
+          "start_seconds": 0.24,
+          "end_seconds": 0.28,
+          "mean_risk": 0.8108907341957092,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.3647453784942627,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 0.9981551766395569
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk03_utt002.wav",
+      "label": "spk03",
+      "predicted_speaker": "spk03",
+      "attribution_target": "spk03",
+      "prediction_confidence": 0.6617646217346191,
+      "pattern_importance": {
+        "f0_level": 0.4881970286369324,
+        "f0_slope": 0.0010193336056545377,
+        "f0_curvature": 0.0009824462467804551,
+        "f0_local_range": 0.008042741566896439,
+        "energy_level": 0.047886207699775696,
+        "energy_slope": 0.1294555962085724,
+        "voiced": 0.2577332556247711,
+        "pause": 0.0015017734840512276,
+        "pause_onset": 0.0028215269558131695,
+        "pause_run_length": 0.00038182223215699196,
+        "word_duration": 0.03181345760822296,
+        "preceding_pause": 0.03016473725438118
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.4881970286369324
+        },
+        {
+          "name": "voiced",
+          "share": 0.2577332556247711
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.1294555962085724
+        },
+        {
+          "name": "energy_level",
+          "share": 0.047886207699775696
+        },
+        {
+          "name": "word_duration",
+          "share": 0.03181345760822296
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 2,
+          "end_frame": 9,
+          "start_seconds": 0.04,
+          "end_seconds": 0.18,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 14,
+          "end_frame": 22,
+          "start_seconds": 0.28,
+          "end_seconds": 0.44,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 30,
+          "end_frame": 37,
+          "start_seconds": 0.6,
+          "end_seconds": 0.74,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 25,
+          "end_frame": 28,
+          "start_seconds": 0.5,
+          "end_seconds": 0.56,
+          "mean_risk": 0.9354970455169678,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 12,
+          "end_frame": 13,
+          "start_seconds": 0.24,
+          "end_seconds": 0.26,
+          "mean_risk": 0.6358181238174438,
+          "max_risk": 0.6358181238174438
+        }
+      ],
+      "mean_prosody_gate": 0.3619328737258911,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    },
+    {
+      "path": "work\\leakage_smoke\\corpus\\valid\\spk03_utt003.wav",
+      "label": "spk03",
+      "predicted_speaker": "spk03",
+      "attribution_target": "spk03",
+      "prediction_confidence": 0.7300097942352295,
+      "pattern_importance": {
+        "f0_level": 0.5319631099700928,
+        "f0_slope": 0.0009174662991426885,
+        "f0_curvature": 0.001321073155850172,
+        "f0_local_range": 0.010313854552805424,
+        "energy_level": 0.04539036750793457,
+        "energy_slope": 0.1260785460472107,
+        "voiced": 0.2442142516374588,
+        "pause": 0.003584084566682577,
+        "pause_onset": 0.0022134045138955116,
+        "pause_run_length": 0.001430401811376214,
+        "word_duration": 0.004523345269262791,
+        "preceding_pause": 0.028050122782588005
+      },
+      "top_patterns": [
+        {
+          "name": "f0_level",
+          "share": 0.5319631099700928
+        },
+        {
+          "name": "voiced",
+          "share": 0.2442142516374588
+        },
+        {
+          "name": "energy_slope",
+          "share": 0.1260785460472107
+        },
+        {
+          "name": "energy_level",
+          "share": 0.04539036750793457
+        },
+        {
+          "name": "preceding_pause",
+          "share": 0.028050122782588005
+        }
+      ],
+      "top_risk_spans": [
+        {
+          "start_frame": 3,
+          "end_frame": 10,
+          "start_seconds": 0.06,
+          "end_seconds": 0.2,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 16,
+          "end_frame": 24,
+          "start_seconds": 0.32,
+          "end_seconds": 0.48,
+          "mean_risk": 1.0,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 44,
+          "end_frame": 52,
+          "start_seconds": 0.88,
+          "end_seconds": 1.04,
+          "mean_risk": 0.9709339737892151,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 32,
+          "end_frame": 42,
+          "start_seconds": 0.64,
+          "end_seconds": 0.84,
+          "mean_risk": 0.969183623790741,
+          "max_risk": 1.0
+        },
+        {
+          "start_frame": 27,
+          "end_frame": 31,
+          "start_seconds": 0.54,
+          "end_seconds": 0.62,
+          "mean_risk": 0.8319915533065796,
+          "max_risk": 1.0
+        }
+      ],
+      "mean_prosody_gate": 0.34765002131462097,
+      "mean_duration_gate": 1.0,
+      "mean_pause_gate": 1.0
+    }
+  ]
+}

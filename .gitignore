@@ -13,3 +13,14 @@ models/
 *.pt
 *.pth
 *.safetensors
+*.npz
+
+# DiffAnon Python environment and generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+algorithms/a097_diffanon/outputs/
