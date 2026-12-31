@@ -1,0 +1,27 @@
+{
+  "dataset_id": "n038-41-50e81ab97663d2ae",
+  "partition_id": "record-group-v1-dd0fb50d7079",
+  "counts": {
+    "train": 29,
+    "validation": 6,
+    "test": 6
+  },
+  "metadata_sha256": {
+    "partitions_v1.json": "ee1ac106cd90bb43db11c50ba6d3144894e6e1e732a6ea62473a40f44f7f1cd0",
+    "prepared_audio_manifest.json": "bf10d02a04dc462fa34f993a47a617d6b564728bd80d59bed682a9138fa2e153"
+  },
+  "source_sha256_matches_previous_inventory": 41,
+  "train_and_selection_protocol": "A48 compact, 60-64 s training, 130-134 s selection",
+  "payload_recipe": "two/formal_a.py message + two/compact.py run, seeded BCC project convention",
+  "training_pcm_sha256": "fe5a0b869ab2c0b5c9def14e85b3e91db5a86ba127d7160a89c54a1c013cf823",
+  "verified_exports": 35,
+  "validation_differences": [],
+  "archive_inputs_byte_identical": true,
+  "local_paired_validation_ready": true,
+  "local_full_replay_counts_identical": false,
+  "old_B_usage_of_A_test": {
+    "train": 5,
+    "validation": 1
+  },
+  "test_audio_read_this_run": false
+}

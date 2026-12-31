@@ -1,0 +1,27 @@
+version: b-baselines-v3-pcm16
+sample_rate: 16000
+payload:
+  bits: 32
+  bitorder: big
+  seed: 3801
+qim:
+  frame_length: 1024
+  hop_length: 1024
+  repetitions: 5
+  bin_index: 96
+  delta_ratio: 0.08
+  delta_floor: 0.075
+ssaw:
+  frame_length: 2048
+  hop_length: 2048
+  repetitions: 7
+  strength: 0.04
+  seed: 3802
+phase:
+  frame_length: 2048
+  hop_length: 2048
+  repetitions: 5
+  bin_a: 80
+  bin_b: 96
+  phase_offset: 1.5707963267948966
+

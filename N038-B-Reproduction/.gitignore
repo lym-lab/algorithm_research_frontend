@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.tools/
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Local raw audio, binary data and A's handoff (not redistributed)
+raw/
+data/cache/
+external/a48_*/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.pt
+*.pth
+*.npz
+
+# Large per-run results / caches that are not part of the public snapshot
+results/a48_exact/runs/
+results/a48_exact/replay/
+results/a48_exact/test/seed*.json
+results/a48_exact/budget/*/seed*/
+results/a48_exact/robustness/
+results/a48_exact/extended/
+results/a48_exact/mos/listeners/
+results/a48_exact/mos/*.json
+results/a48_exact/timing/
+tmp/
+finish.log
+N038_B_exact_results.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

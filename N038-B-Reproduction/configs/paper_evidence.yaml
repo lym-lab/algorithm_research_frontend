@@ -1,0 +1,82 @@
+version: paper-evidence-v1
+paper:
+  file: s11042-026-21865-8.pdf
+  sha256: 22b71e72c219980c45401aec89f3972b6335b13e54d66280991e0ddcba1cba31
+  doi: 10.1007/s11042-026-21865-8
+  pages: 47
+  values_role: literature_reported_not_local_measurements
+table_1:
+  pdf_page: 23
+  sample_rate: 16000
+  window_length: 512
+  hop_length: 256
+  wavelet: haar
+  wavelet_level: 1
+  edge_mode: periodization
+  thresholding: hard
+  noise_estimate: mad
+  input_shape_hwc: [128, 128, 1]
+  conv_filters: [32, 64]
+  conv_kernel: [3, 3]
+  dense_neurons: 128
+  batch_size: 32
+  learning_rate: 0.001
+  epochs_min: 10
+  epochs_max: 100
+  patience: 10
+  optimizer: custom_gradient_free_undefined_update
+table_8:
+  pdf_page: 31
+  units: percent
+  columns: [accuracy, precision, recall, f1]
+  attack_strengths: not_reported
+  mp3:
+    proposed: [95.2, 95.96, 95.12, 95.75]
+    dcnn: [92.6, 93.15, 92.94, 93.42]
+    ssaw: [90.65, 91.09, 91.24, 91.56]
+    qim: [88.17, 89.32, 89.54, 89.34]
+    phase: [87.09, 88.15, 88.64, 87.49]
+  time_scale:
+    proposed: [94.39, 94.63, 94.86, 94.51]
+    dcnn: [92.63, 91.86, 92.09, 92.63]
+    ssaw: [90.85, 89.36, 89.94, 89.41]
+    qim: [88.14, 88.63, 87.96, 87.25]
+    phase: [87.17, 87.54, 87.09, 86.94]
+  filtering:
+    proposed: [95.63, 95.16, 94.98, 94.43]
+    dcnn: [93.09, 92.82, 92.45, 92.69]
+    ssaw: [91.94, 91.46, 90.94, 90.45]
+    qim: [88.39, 88.19, 88.65, 88.88]
+    phase: [86.18, 87.09, 87.29, 87.96]
+table_11:
+  pdf_page: 36
+  columns: [accuracy_percent, training_ms]
+  proposed_sgelu: [97.58, 2760.337]
+  dcnn_relu: [96.39, 3896.147]
+  dcnn_swish: [94.39, 4520.369]
+  dcnn_sigmoid: [92.18, 5789.654]
+  dcnn_tangent: [90.39, 7741.259]
+  tangent_definition: not_reported
+  sgelu_eta: not_reported
+table_18:
+  pdf_page: 39
+  columns: [accuracy_percent, ber, training_ms]
+  sgd: [94.12, 0.0618, 7214]
+  adam: [96.83, 0.0447, 7038]
+  gradient_free: [98.0, 0.0323, 6863.333]
+  adam_training_ms_in_page_38_prose: 6863
+  conflict: table_and_prose_differ
+statistics:
+  pdf_page: 32
+  independent_repeats: 10
+  confidence_level: 0.95
+  paired_test: t_test
+  table_9_values: internally_inconsistent_do_not_use_as_computed_results
+listening:
+  pdf_page: 41
+  listeners: 20
+  sample_count: 82
+  scale: [1, 2, 3, 4, 5]
+  randomized: true
+  blind: true
+  significance_level: 0.05

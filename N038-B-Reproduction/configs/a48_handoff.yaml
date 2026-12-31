@@ -1,0 +1,57 @@
+version: b-a48-integration-v1
+handoff:
+  directory: external/a48_fe76de8180ba
+  archive_sha256: fe76de8180baaf680e3b14b9f140e1b88dd3e59f0d6a0f0ce2ab18a5388aa388
+  protocol: n038-a48-10epoch-v1
+  dataset_id_required: n038-41-50e81ab97663d2ae
+  partition_id_required: record-group-v1-dd0fb50d7079
+  seeds: [121, 122, 123, 124, 125, 126, 127, 128, 129, 130]
+interface:
+  sample_rate: 16000
+  input_audio: mono_pcm16_or_normalized_float
+  ciphertext_bits: 1024
+  blocks_per_payload: 32
+  bits_per_block: 32
+  shape_nchw: [1, 128, 128]
+  window_length: 1024
+  hop_length: 512
+  public_side_information: [frame_indices, sites]
+optimizer_comparison:
+  model: a48_torch_selected_v1
+  weight_arrays: 9
+  initialization: fresh_A_network_init_per_seed
+  activation: sgelu
+  eta: 0.5
+  loss: mean_squared_error_on_sigmoid_probabilities_valid_bits
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 10
+  selection: minimum_validation_MSE
+  min_epochs: 10
+  early_stopping: false_at_fixed_10_epochs
+  optimizers: [sgd, adam]
+  sgd_momentum: 0.9
+  adam_betas: [0.9, 0.999]
+  adam_eps: 1.0e-8
+  adam_weight_decay: 0
+  status: local_paired_validation
+  selection_seconds: [130, 134]
+  training_seconds: [60, 64]
+  full_validation_segments: 344
+  overlap_excluded_segments: 332
+  byte_matched_validation_files: 6
+  differing_validation_file: null
+  replacement_verified: freesound-686528.wav
+  output_directory: results/a48_exact
+  batch_permutation: torch_generator_seed_plus_1057
+  selection_loss: mse
+  optimizer_hyperparameter_source: B_explicit_implementation_choice
+attack_alignment:
+  mp3_bitrate_kbps: 64
+  filter_cutoff_hz: 4000
+  filter_order: 4
+  filter_phase: zero_phase
+  time_scale_rate: 1.05
+  time_scale_algorithm: A_scipy_phase_vocoder_nfft512_hop128
+  time_scale_length_policy: trim_or_end_zero_pad
+  truth_based_alignment: forbidden
