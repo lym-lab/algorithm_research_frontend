@@ -1,68 +1,52 @@
-# 算法研究平台
+# 第A111组　基于 OHNN 的说话人匿名化
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+聂之翔（[@nzx34982](https://github.com/nzx34982)）独立完成算法复现、训练、音频实验和平台接入。方法 ID 为 `ohnn_voice`。[本组 Fork](https://github.com/nzx34982/algorithm_research_frontend) 的提交分支为 [ohnn-submission](https://github.com/nzx34982/algorithm_research_frontend/tree/ohnn-submission)。
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+同一段英语短句，分别使用原始和变换后的说话人向量进行重建，观察音色变化和内容保留。可先下载[原声](public/samples/ohnn_voice/input.wav)与[匿名化语音](public/samples/ohnn_voice/output.wav)试听，无需启动服务。
 
-## 文档导航
+## 方法来源与本组工作
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+根据 Miao、Wang、Cooper、Yamagishi 和 Tomashenko 的 [Speaker Anonymization Using Orthogonal Householder Neural Network](https://arxiv.org/abs/2305.18823)（2023）实现可学习 Householder 反射。未取得 SSL-SAS 的完整配套权重，音频转换改用 [OpenVoice V2 固定源码](https://github.com/myshell-ai/OpenVoice/tree/74a1d147b17a8c3092dd5430504bd83ef6c7eb23)（MyShell，[MIT 许可](https://github.com/myshell-ai/OpenVoice/blob/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/LICENSE)）。没有训练合成器。
 
-## 本地运行
+- [LOH 和损失函数](algorithms/ohnn_voice/loh.py)实现 12 层、每层 50 次反射及双向配对 w-AAM。[单元测试](algorithms/ohnn_voice/test_loh.py)对照显式矩阵并检查梯度。
+- [训练脚本](algorithms/ohnn_voice/train.py)只更新 LOH 和分类头。早期向量实验采用 192 维 ECAPA。音频实验按[原始划分](algorithms/ohnn_voice/manifest.json)重新提取 256 维 OpenVoice 特征并训练，避免混用不同编码器。
+- [本地服务](algorithms/ohnn_voice/service.py)校验模型与预处理来源，处理上传录音并返回两个下载地址。[平台配置](public/methods/ohnn_voice.json)已加入[目录索引](public/methods/index.json)。
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+## 运行环境与模型准备
 
-```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
-cd algorithm_research_frontend
-npm install
-npm run dev
+实测 Windows 11、i7-14650HX、32 GB 内存，Python 3.14、PyTorch 2.12 CPU、Node.js 24.11.1。无需 CUDA。以下 PowerShell 命令从本分支根目录执行。仓库不含权重，第一次需要准备转换器和训练本组模型。第三方文件放在忽略的目录中。
+
+```powershell
+npm.cmd install --no-package-lock
+cd algorithms/ohnn_voice
+python -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+git clone https://github.com/myshell-ai/OpenVoice.git third_party/OpenVoice-main
+git -C third_party/OpenVoice-main checkout 74a1d147b17a8c3092dd5430504bd83ef6c7eb23
+New-Item -ItemType Directory -Force weights/openvoice
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+[依赖清单](algorithms/ohnn_voice/requirements.txt)。从 [ModelScope OpenVoiceV2](https://modelscope.cn/models/myshell-ai/OpenVoiceV2/files) 下载 converter 下的 config.json 和 checkpoint.pth，直接放到 weights/openvoice/。本次使用的文件版本为 f63dce148ca3568d01d391f6f9616a8cd32c0552，服务会检查两个文件的 SHA-256。
 
-```bash
-npm run build
-npm run preview
+从 [OpenSLR 12](https://www.openslr.org/12/) 获取 LibriSpeech dev-clean 并解压到 data/LibriSpeech/dev-clean/，保留录音文件名。样例来自 Panayotov 等人的 LibriSpeech，编号 8297-275155-0007，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。输入由 FLAC 转为 WAV，输出经 OHNN 和 OpenVoice 转换。
+
+```powershell
+& $py service.py --cache data/LibriSpeech/dev-clean
+& $py train.py --cache openvoice.npz --output runs/penalty/w80 --epochs 80 --cosine-weight 80 --device cpu
+& $py service.py
 ```
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+如已有对应版本的 third_party、weights 和 runs 目录，可直接运行 `python service.py --base 项目根目录`。服务只监听本机，未提供公网推理。另开终端在前端根目录运行 `npm.cmd run dev -- --strictPort`，进入 [本地方法页](http://127.0.0.1:5173/#/methods/ohnn_voice)，点击“用样例试一试”，再点“开始处理”。可在结果区播放和下载两个文件。
 
-## 使用流程
+## 输入输出与限制
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+向 `http://127.0.0.1:8111/process` 发送 multipart POST，包含 method_id=ohnn_voice、parameters={} 和必填文件 audio。仅支持 WAV，1 至 20 秒、最多 5 MB、单双声道、8 至 48 kHz。无需额外参数。固定随机种子 50，转换器 tau 为 0.3。结果为 22.05 kHz 单声道 PCM16 的 reconstruction.wav（普通重建）和 anonymous.wav（匿名化）。仅使用有权处理的录音。
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+服务串行处理。取消前端等待不会中断已开始的计算。最近 20 个输出文件留在内存，结束服务后清空。仅允许本机 5173 和 4173 端口的前端跨域访问。
 
-## 接入方法
+## 验证结果与附加资料
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+平台 `npm test` 通过 6 项，`npm run build` 成功。使用已有权重实测 8297 和 6295 两条录音，HTTP 处理约 3.4 至 4.1 秒，四份返回音频与离线结果逐采样最大相差一个 PCM16 量化单位。缺少输入返回 400。未在全新环境从头训练验证。
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
-
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
-
-## 目录
-
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
-
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+[实验报告 PDF](algorithms/ohnn_voice/A111-Report.pdf)和[六句音频评估表](algorithms/ohnn_voice/summary.csv)记录了实验条件。独立 ECAPA 测得，原声与普通重建的平均余弦相似度为 0.7969，与匿名化语音为 0.5226。对应 STOI 从 0.9337 降到 0.7819。五个人的六句话同时用于选模型和展示，部分说话人仍可辨认，不能据此保证隐私安全。
