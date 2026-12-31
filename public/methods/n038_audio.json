@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "id": "n038_audio",
+  "title": "音频水印 · CSVD 选帧与 V4、V5 对照",
+  "summary": "给短音频嵌入可复现的二值图像，对照变速、滤波或压缩后的提取效果。",
+  "description": "基于 Patil 等（2026）的 SC-SGELU-DCNN 音频水印论文（DOI 10.1007/s11042-026-21865-8）自行实现。每次生成 16×16 测试图像，嵌入后立即提取并给出报告。主模型按奇异值选帧，V4 和 V5 采用时频选位和纠错。仅支持 4 秒至不足 8 秒的 16 kHz 单声道 PCM16 WAV。变速和低通可能导致恢复失败。仅用于功能验证。需先启动本机服务，结果最多保留 15 分钟或最近 32 次，取消等待不一定中止计算。",
+  "category": "内容水印",
+  "team": "N038 音频水印小组",
+  "version": "1.0.0",
+  "runtime": "CPU · Python 3.12",
+  "inputs": [
+    {
+      "name": "input_file",
+      "label": "原始音频（16 kHz 单声道 PCM16 WAV）",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave"
+      ],
+      "required": true,
+      "max_mb": 1
+    }
+  ],
+  "parameters": [
+    {
+      "name": "profile",
+      "label": "算法版本",
+      "type": "select",
+      "default": "csvd_select",
+      "required": true,
+      "help": "固定种子和扰动，切换算法进行对照。",
+      "options": [
+        {
+          "value": "csvd_select",
+          "label": "主模型 · CSVD 选帧"
+        },
+        {
+          "value": "raw_coefficient_matrix",
+          "label": "关闭 CSVD 选帧"
+        },
+        {
+          "value": "main",
+          "label": "A48 基线"
+        },
+        {
+          "value": "energy_guided",
+          "label": "能量引导选位"
+        },
+        {
+          "value": "v4",
+          "label": "V4 · 变速对齐与纠错"
+        },
+        {
+          "value": "v5",
+          "label": "V5 · 低频带与纠错"
+        }
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "label": "随机种子",
+      "default": 121,
+      "min": 121,
+      "max": 130,
+      "step": 1,
+      "required": true,
+      "help": "选择测试图像和对应的第 20 轮网络权重。"
+    },
+    {
+      "name": "condition",
+      "label": "提取前的音频处理",
+      "type": "select",
+      "default": "clean",
+      "required": true,
+      "help": "MP3 需要服务端安装带 libmp3lame 的 FFmpeg。",
+      "options": [
+        {
+          "value": "clean",
+          "label": "无扰动"
+        },
+        {
+          "value": "speed105",
+          "label": "1.05 倍变速"
+        },
+        {
+          "value": "lowpass4k",
+          "label": "4 kHz 低通"
+        },
+        {
+          "value": "mp3_64k",
+          "label": "MP3 64 kbps"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "主模型 · 无扰动提取",
+      "description": "试听嵌入后的音频。本段实测错误位 0/1024，水印图像完整恢复。复跑可下载完整报告。",
+      "input": {
+        "src": "samples/n038_audio/input.wav",
+        "kind": "audio",
+        "label": "原始合成音频"
+      },
+      "output": {
+        "src": "samples/n038_audio/csvd_select.wav",
+        "kind": "audio",
+        "label": "嵌入水印后的音频"
+      },
+      "parameters": {
+        "profile": "csvd_select",
+        "seed": 121,
+        "condition": "clean"
+      }
+    },
+    {
+      "title": "V4 · 1.05 倍变速",
+      "description": "试听处理后的接收音频。本段实测错误位 0/1024，水印图像完整恢复。复跑可下载完整报告。",
+      "input": {
+        "src": "samples/n038_audio/input.wav",
+        "kind": "audio",
+        "label": "原始合成音频"
+      },
+      "output": {
+        "src": "samples/n038_audio/v4.wav",
+        "kind": "audio",
+        "label": "扰动后的接收音频"
+      },
+      "parameters": {
+        "profile": "v4",
+        "seed": 121,
+        "condition": "speed105"
+      }
+    },
+    {
+      "title": "V5 · 4 kHz 低通",
+      "description": "试听处理后的接收音频。本段实测错误位 0/1024，水印图像完整恢复。复跑可下载完整报告。",
+      "input": {
+        "src": "samples/n038_audio/input.wav",
+        "kind": "audio",
+        "label": "原始合成音频"
+      },
+      "output": {
+        "src": "samples/n038_audio/v5.wav",
+        "kind": "audio",
+        "label": "扰动后的接收音频"
+      },
+      "parameters": {
+        "profile": "v5",
+        "seed": 121,
+        "condition": "lowpass4k"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8038/process"
+  }
+}
