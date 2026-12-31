@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "id": "group_lcxzhy_f0_anonymization",
+  "title": "F0 合成说话人匿名化",
+  "english": "F0 Synthesis-based Speaker Anonymization",
+  "category": "主动防御",
+  "summary": "由 B6 基模的 VQ 前 BN 特征与目标说话人 one-hot 回归预测每帧 F0，再用冻结 B6 HiFi-GAN 重新合成语音，实现说话人匿名化；输入一段语音，输出匿名化语音与帧级 F0 报告。",
+  "description": "复现论文《Deep Learning-based F0 Synthesis for Speaker Anonymization》(arXiv:2306.16860v1)。当前成品版：VPC 2024 B6 基线的组件全部冻结（ASR-BN bn_tdnnf_600h_vq_64、HiFi-GAN hifigan_bn_tdnnf_600h_vq_48_v1、Torch YAAPT），只训练一个逐帧 F0 回归器 FrameF0（4 层全连接 256→64→32→16 + ELU，约 14.8 万参数）。回归器输入 = B6 ASR-BN 在 VQ 量化之前的 256 维特征（20 ms/帧，逐维全局标准化）+ 目标说话人 247 维 one-hot（共 503 维）；输出每 10 ms 帧的 F0 与清浊；训练标签为 YAAPT，损失 L1 + 28.112·BCE，NAdam lr=1e-3，batch 32，12,000 步（LibriTTS train-clean-100，31,393 训 / 1,823 验，闭集）。验证集：VDA 93.09%、GPE 23.81%、FPE 19.65%、MAE 23.20 Hz、logr 0.808。VPC 2024 官方评测件（libri_test 1,496 句 / 35,042 词）：ASR WER 6.87%（2407 错词），asv_orig EER 44.59%（F 43.07 / M 46.10，简化半知情口径，未重训官方 ASV_eval_anon）；同目标 A/B：B6 原生源 F0 为 EER 44.90% / WER 7.04%，本方法为 44.59% / 6.87%。匿名目标说话人 = SA HiFi-GAN 的 247 人池按 seed 随机选取。输出匿名化语音（16 kHz WAV）与 JSON 报告（源/预测/输出 F0 中位值、清浊统计、目标说话人、源/匿名说话人余弦相似度）。限制：未复现官方的逐句 F0 归一化改写（B6 声码器入口 f0_norm），未做 IEMOCAP SER。",
+  "team": "论文复现组（F0 合成说话人匿名化）",
+  "version": "3.0.0",
+  "runtime": "算法服务 · GPU（无 GPU 自动回退 CPU）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "seed",
+      "label": "匿名目标说话人种子",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "required": true,
+      "help": "决定从 SA HiFi-GAN 的 247 人说话人池中选哪位匿名目标说话人（随机、性别混用不分组）；同一输入同一 seed 结果可复现。"
+    },
+    {
+      "name": "pitch_strength",
+      "label": "F0 替换强度",
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.0,
+      "step": 0.05,
+      "required": true,
+      "help": "1.0 表示完全使用回归器预测的 F0；低于 1.0 时预测 F0 与源语音原始 F0 在 log 域混合（更接近原音高）。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "样例 1：女声原始语音 → F0 合成匿名化",
+      "description": "输入为 LibriSpeech test-clean 的 女声原始语音（uid 3729/6852/3729-6852-0044.flac，6.98 秒）；seed=42 时目标说话人池 #22（1578）。实测：源 F0 中位 171.6 Hz → 输出 205.1 Hz，回归器预测 191.7 Hz；清浊音一致率 84.5%；源/匿名说话人余弦相似度 0.017。",
+      "input": {
+        "src": "samples/group_lcxzhy_f0_anonymization/input_1.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_lcxzhy_f0_anonymization/output_1.wav",
+        "kind": "audio",
+        "label": "匿名化语音（F0 合成）"
+      },
+      "parameters": {
+        "seed": 42,
+        "pitch_strength": 1.0
+      }
+    },
+    {
+      "title": "样例 2：女声原始语音 → F0 合成匿名化",
+      "description": "输入为 LibriSpeech test-clean 的 女声原始语音（uid 4507/16021/4507-16021-0035.flac，7.54 秒）；seed=43 时目标说话人池 #124（4406）。实测：源 F0 中位 202.9 Hz → 输出 164.9 Hz，回归器预测 150.4 Hz；清浊音一致率 84.6%；源/匿名说话人余弦相似度 0.135。",
+      "input": {
+        "src": "samples/group_lcxzhy_f0_anonymization/input_2.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_lcxzhy_f0_anonymization/output_2.wav",
+        "kind": "audio",
+        "label": "匿名化语音（F0 合成）"
+      },
+      "parameters": {
+        "seed": 43,
+        "pitch_strength": 1.0
+      }
+    },
+    {
+      "title": "样例 3：男声原始语音 → F0 合成匿名化",
+      "description": "输入为 LibriSpeech test-clean 的 男声原始语音（uid 8455/210777/8455-210777-0033.flac，7.51 秒）；seed=44 时目标说话人池 #164（6019）。实测：源 F0 中位 118.8 Hz → 输出 176.8 Hz，回归器预测 146.6 Hz；清浊音一致率 81.2%；源/匿名说话人余弦相似度 0.035。",
+      "input": {
+        "src": "samples/group_lcxzhy_f0_anonymization/input_3.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_lcxzhy_f0_anonymization/output_3.wav",
+        "kind": "audio",
+        "label": "匿名化语音（F0 合成）"
+      },
+      "parameters": {
+        "seed": 44,
+        "pitch_strength": 1.0
+      }
+    },
+    {
+      "title": "样例 4：男声原始语音 → F0 合成匿名化",
+      "description": "输入为 LibriSpeech test-clean 的 男声原始语音（uid 672/122797/672-122797-0055.flac，8.23 秒）；seed=45 时目标说话人池 #228（839）。实测：源 F0 中位 126.0 Hz → 输出 183.9 Hz，回归器预测 149.3 Hz；清浊音一致率 85.0%；源/匿名说话人余弦相似度 0.060。",
+      "input": {
+        "src": "samples/group_lcxzhy_f0_anonymization/input_4.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/group_lcxzhy_f0_anonymization/output_4.wav",
+        "kind": "audio",
+        "label": "匿名化语音（F0 合成）"
+      },
+      "parameters": {
+        "seed": 45,
+        "pitch_strength": 1.0
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process"
+  }
+}

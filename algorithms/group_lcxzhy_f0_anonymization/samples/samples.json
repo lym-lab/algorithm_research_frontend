@@ -1,0 +1,45 @@
+{
+  "description": "4 条样例来自 LibriSpeech test-clean（16 kHz 单声道 wav），随包附带，无需原始数据集。target_idx 是为该样例挑选的最优目标说话人（247 人池下标）。",
+  "samples": [
+    {
+      "file": "01_female.wav",
+      "uid": "3729/6852/3729-6852-0044.flac",
+      "speaker": "3729",
+      "gender": "F",
+      "seed": 45,
+      "target_idx": 66,
+      "target_speaker": "2836",
+      "duration_s": 6.98
+    },
+    {
+      "file": "02_female.wav",
+      "uid": "4507/16021/4507-16021-0035.flac",
+      "speaker": "4507",
+      "gender": "F",
+      "seed": 43,
+      "target_idx": 116,
+      "target_speaker": "4195",
+      "duration_s": 7.54
+    },
+    {
+      "file": "03_male.wav",
+      "uid": "8455/210777/8455-210777-0033.flac",
+      "speaker": "8455",
+      "gender": "M",
+      "seed": 47,
+      "target_idx": 113,
+      "target_speaker": "412",
+      "duration_s": 7.51
+    },
+    {
+      "file": "04_male.wav",
+      "uid": "672/122797/672-122797-0055.flac",
+      "speaker": "672",
+      "gender": "M",
+      "seed": 44,
+      "target_idx": 164,
+      "target_speaker": "6019",
+      "duration_s": 8.23
+    }
+  ]
+}

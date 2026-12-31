@@ -13,3 +13,15 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+# --- 本组追加：权重、第三方权重包与运行产物不入库 ---
+SA-toolkit/
+*.ckpt
+*.bin
+*.onnx
+*.part
+__pycache__/
+*.pyc
+.venv/
+venv/
+server_outputs/

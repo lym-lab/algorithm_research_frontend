@@ -1,0 +1,19 @@
+# 推理运行环境：Python 3.10 / 3.11，Linux 或 Windows，CPU 或 NVIDIA GPU（无 CUDA 自动回退 CPU）
+# 注：torch / torchaudio 按平台和 CUDA 版本单独安装（版本必须配对），不写在这里，避免 pip 覆盖已装好的 CPU 轮子：
+#   CPU（上交镜像）: pip install torch==2.6.0+cpu torchaudio==2.6.0+cpu --index-url https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/
+#   GPU（官方源）:   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+numpy
+scipy
+pandas
+scikit-learn
+librosa
+tqdm
+requests
+soundfile>=0.12
+praat-parselmouth>=0.4
+speechbrain>=1.0,<1.1.2
+# speechbrain 1.1.2 要求 torch>=2.7.1；固定到 1.1.1 才能和 CPU 版 torch 2.6.0 配对
+# T8 语音匿名化（推理程序/t8_anon）新增：Whisper-VITS 分支用 faster-whisper 转写、Piper 合成
+# 同时会装 ctranslate2 / onnxruntime / av / tokenizers，不涉及 torch 版本
+faster-whisper==1.2.1
+piper-tts==1.9.2

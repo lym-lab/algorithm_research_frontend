@@ -1,0 +1,56 @@
+{
+ "method": "t8_speaker_anonymization",
+ "model": "T8（HLTCOE/JHU）复现",
+ "system": "admix",
+ "p": 0.4,
+ "samples": [
+  {
+   "index": 1,
+   "input": "input_1.wav",
+   "output": "output_1.wav",
+   "seed": 42,
+   "src_duration_s": 6.98,
+   "out_duration_s": 6.96,
+   "branch": "kNN-VC（T8-2）",
+   "target_pool_index": 21,
+   "vits_voice": null,
+   "text": null
+  },
+  {
+   "index": 2,
+   "input": "input_2.wav",
+   "output": "output_2.wav",
+   "seed": 43,
+   "src_duration_s": 7.54,
+   "out_duration_s": 7.52,
+   "branch": "kNN-VC（T8-2）",
+   "target_pool_index": 124,
+   "vits_voice": null,
+   "text": null
+  },
+  {
+   "index": 3,
+   "input": "input_3.wav",
+   "output": "output_3.wav",
+   "seed": 44,
+   "src_duration_s": 7.51,
+   "out_duration_s": 5.51,
+   "branch": "Whisper-VITS（T8-1）",
+   "target_pool_index": null,
+   "vits_voice": 602,
+   "text": "But your power is so superior to any that I can advance, as to make us here feel that there is no disgrace in yielding to it."
+  },
+  {
+   "index": 4,
+   "input": "input_4.wav",
+   "output": "output_4.wav",
+   "seed": 45,
+   "src_duration_s": 8.23,
+   "out_duration_s": 8.22,
+   "branch": "kNN-VC（T8-2）",
+   "target_pool_index": 228,
+   "vits_voice": null,
+   "text": null
+  }
+ ]
+}
