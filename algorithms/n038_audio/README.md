@@ -2,7 +2,7 @@
 
 [方法配置](../../public/methods/n038_audio.json) · [音频样例](../../public/samples/n038_audio) · [验证汇总](results/summary.csv) · [逐种子记录](results/by_seed.csv)
 
-本模块与仓库中的 N038-V4-V5 共用 SC-SGELU-DCNN 网络、信号处理前端、GFEVO 搜索和 V4/V5 编解码器。论文为 A. Patil、R. Shelke、D. Hiran（2026）的 [A robust audio watermarking system with SC-SGELU-DCNN and BCC algorithm for security](https://doi.org/10.1007/s11042-026-21865-8)。本组按论文自行实现，保留项目对未披露细节的具体处理。平台基于 [lym-lab 的算法研究前端](https://github.com/lym-lab/algorithm_research_frontend/tree/bc0f3995608f42b1b225e087f8062287e32376b7)，第三方依赖遵循各自许可。
+本模块与仓库中的 N038-V4-V5 共用 SC-SGELU-DCNN 网络、信号处理前端、GFEVO 搜索和 V4/V5 编解码器。论文为 A. Patil、R. Shelke、D. Hiran（2026）的 [A robust audio watermarking system with SC-SGELU-DCNN and BCC algorithm for security](https://doi.org/10.1007/s11042-026-21865-8)。本组按论文自行实现，保留项目对未披露细节的具体处理。平台基于 [lym-lab 的算法研究前端](https://github.com/lym-lab/algorithm_research_frontend)，第三方依赖遵循各自许可。
 
 ## 模型与验证
 
@@ -63,7 +63,7 @@ npm run dev
 | V4，1.05 倍变速 | [接收音频](../../public/samples/n038_audio/v4.wav) | [0 位错误](../../public/samples/n038_audio/v4.json) |
 | V5，4 kHz 低通 | [接收音频](../../public/samples/n038_audio/v5.wav) | [0 位错误](../../public/samples/n038_audio/v5.json) |
 
-本地接口一次处理一段，结果仅放在内存，最多 32 次，15 分钟后不可访问，重启即清空。取消等待后计算可能继续。服务只面向本机 HTTP 前端，未部署公网服务。已测试 Python 收发与表单接口、跨域结果下载和异常参数。前端构建、浏览器预览及小组仓库联调需另行验证。样例只验证这段音频，其他音频可能出现误码。
+本地接口一次处理一段，结果仅放在内存，最多 32 次，15 分钟后不可访问，重启即清空。取消等待后计算可能继续。服务只面向本机 HTTP 前端，未部署公网服务。已测试 Python 收发与表单接口、跨域结果下载和异常参数。前端测试、构建和浏览器联调结果见[根目录验证记录](../../README.md#checks)。样例只验证这段音频，其他音频可能出现误码。
 
 ## 重新训练
 

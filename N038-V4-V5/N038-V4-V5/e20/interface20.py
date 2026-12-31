@@ -34,7 +34,15 @@ def shared_model(seed):
     if table["version"] != VERSION or table["epoch"] != 20:
         raise ValueError("Incorrect model index")
     row = table["models"]["main"][str(seed)]
-    return row, load_weights(ROOT / row["path"], row["sha256"])
+    # Use the same external E20 store as the HTTP service.
+    store = Path(os.environ.get("N038_MODEL_DIR", Path.home() / ".n038" / "e20"))
+    path = store / row["path"]
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing E20 checkpoint: {path}. Run algorithms/n038_audio/e20/"
+            "install_weights.py with the external E20 ZIP from the repository root."
+        )
+    return row, load_weights(path, row["sha256"])
 
 
 def model(group, seed):
