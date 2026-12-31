@@ -1,0 +1,21 @@
+{
+  "original_local_sha256": "bf89eea2985a83e1ffbe204db8cc0a27440e4c56723e817f283f8fbae525b992",
+  "verified_sha256": "cabbea41068c069162cabf14d70f8068a8dd02e899d0ab08a70779ed6aec2239",
+  "samples": 3516673,
+  "different": 165,
+  "max_difference": 1,
+  "affected_intervals": 32,
+  "selection_different": 6,
+  "changed_selection_blocks": {
+    "121": 13,
+    "122": 15,
+    "123": 15,
+    "124": 17,
+    "125": 14,
+    "126": 13,
+    "127": 15,
+    "128": 14,
+    "129": 15,
+    "130": 14
+  }
+}

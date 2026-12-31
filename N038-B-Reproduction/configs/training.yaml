@@ -1,0 +1,19 @@
+version: b-training-v2-development
+status: development_not_frozen_for_formal_comparison
+sample_rate: 16000
+input_shape: [1, 128, 128]
+payload_bits: 32
+batch_size: 32
+epochs: 100
+learning_rate: 0.001
+early_stopping_patience: 10
+optimizer: adam
+activation: relu
+sgelu_eta_candidate: 0.5
+rbm_epochs_per_layer: 5
+rbm_cd_steps: 1
+rbm_learning_rate: 0.001
+models: [dcnn, cnn, dbn, dnn]
+optimizers: [adam, sgd]
+seeds: [3801, 3802, 3803, 3804, 3805, 3806, 3807, 3808, 3809, 3810]
+

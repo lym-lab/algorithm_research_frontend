@@ -1,0 +1,839 @@
+{
+  "split": "test_synth_v1",
+  "sample_rate": 16000,
+  "format": "pcm_s16le",
+  "channels": 1,
+  "segment_stop": "exclusive",
+  "files": [
+    {
+      "id": "NX01_speech_slt",
+      "file": "audio/NX01_speech_slt.wav",
+      "sha256": "228764c39c769550a566355c0c76c0ae956a473e23a4e9f1bce9d371586aa717",
+      "pcm_sha256": "dbe3d99b8547fa1b680033928e1100846977bf0f97f5688d57556a6dd0f1228e",
+      "seconds": 64,
+      "category": "speech",
+      "origin": "synthetic",
+      "model_evaluated": false
+    },
+    {
+      "id": "NX02_speech_rms",
+      "file": "audio/NX02_speech_rms.wav",
+      "sha256": "fefdf0dbf9488d3ed9497f16300c4645b14fccaa0b7e5ebb0a69a5044c150029",
+      "pcm_sha256": "ad183f73f75535b9c228e683c1d70715761517c0c0c3ca67b1d81ce49b11ba46",
+      "seconds": 64,
+      "category": "speech",
+      "origin": "synthetic",
+      "model_evaluated": false
+    },
+    {
+      "id": "NX03_music_plucked",
+      "file": "audio/NX03_music_plucked.wav",
+      "sha256": "f04353d273f9d8da3a2d136cb05293b9fbc568ecd23d8fd7138b623a83002144",
+      "pcm_sha256": "2fb0f80517c689d414ae5b49652fbdf6a41b2b31f91a34373749f151db5c4ab2",
+      "seconds": 64,
+      "category": "music",
+      "origin": "synthetic",
+      "model_evaluated": false
+    },
+    {
+      "id": "NX04_music_beat",
+      "file": "audio/NX04_music_beat.wav",
+      "sha256": "0b0bbd6b37e69a4968cc48b2f5335da0712f7d07ae3aedeb949facbc59fa6093",
+      "pcm_sha256": "6e9a26abadbc88e4fdcd920c2ad2aec91b70f1fb62dde4a58a186d748161c352",
+      "seconds": 64,
+      "category": "music",
+      "origin": "synthetic",
+      "model_evaluated": false
+    },
+    {
+      "id": "NX05_ambient_rain",
+      "file": "audio/NX05_ambient_rain.wav",
+      "sha256": "4f558939455527a68d8531221ba83940a35ab6bfc2aaa994cb5d96334fda482e",
+      "pcm_sha256": "e66aa7698c38cebe995f32ea3c95ba7c964d35c6aec223ba5dfb084e8dc8f5d6",
+      "seconds": 64,
+      "category": "ambient",
+      "origin": "synthetic",
+      "model_evaluated": false
+    },
+    {
+      "id": "NX06_ambient_birds",
+      "file": "audio/NX06_ambient_birds.wav",
+      "sha256": "d3a3b260b4dfc863ae3486b0f910cfb171d29d66c06b7eb7ebf1df932432aac7",
+      "pcm_sha256": "e3bdf7a8c65345675d2aea90276db38efb73bcdaf1b5cd736b0d9bcc79da0c02",
+      "seconds": 64,
+      "category": "ambient",
+      "origin": "synthetic",
+      "model_evaluated": false
+    }
+  ],
+  "segments": [
+    {
+      "idx": 0,
+      "id": "NX01_speech_slt",
+      "start": 0,
+      "stop": 64000,
+      "pcm_sha256": "7f96542cbe6630d70d0e92753d79f2b3f09608c22f4257f44fa566de80fa76ab",
+      "rms_dbfs": -12.6788
+    },
+    {
+      "idx": 1,
+      "id": "NX01_speech_slt",
+      "start": 64000,
+      "stop": 128000,
+      "pcm_sha256": "9e2b1930e395b4ca86e02075cbd6048ba7a9ae7baf3bc8f15092d3d7a50f363b",
+      "rms_dbfs": -14.1335
+    },
+    {
+      "idx": 2,
+      "id": "NX01_speech_slt",
+      "start": 128000,
+      "stop": 192000,
+      "pcm_sha256": "88ce8fe9cdfbb13298407971e738cdc2d2149f963a4cf2c2f8e0061f561ad5a9",
+      "rms_dbfs": -14.0908
+    },
+    {
+      "idx": 3,
+      "id": "NX01_speech_slt",
+      "start": 192000,
+      "stop": 256000,
+      "pcm_sha256": "3b7079f9d617c710bbab8d13a10b1e1f7beecad4f82e40f1fff5d8eeef76438c",
+      "rms_dbfs": -15.2307
+    },
+    {
+      "idx": 4,
+      "id": "NX01_speech_slt",
+      "start": 256000,
+      "stop": 320000,
+      "pcm_sha256": "705d9015b82cdbaaa379ac2dfdf53069923dae136a41ef9a71c2b40c8b825097",
+      "rms_dbfs": -14.277
+    },
+    {
+      "idx": 5,
+      "id": "NX01_speech_slt",
+      "start": 320000,
+      "stop": 384000,
+      "pcm_sha256": "a1903e24463403ca3196cdf8b7b8d214f0018ad9e5bfd907c5ab4c5c75b46355",
+      "rms_dbfs": -14.7272
+    },
+    {
+      "idx": 6,
+      "id": "NX01_speech_slt",
+      "start": 384000,
+      "stop": 448000,
+      "pcm_sha256": "149f63aefa89de710084329b0dd90c8dba952d8c6c6971af7fdff08eb0b24db1",
+      "rms_dbfs": -14.4735
+    },
+    {
+      "idx": 7,
+      "id": "NX01_speech_slt",
+      "start": 448000,
+      "stop": 512000,
+      "pcm_sha256": "4abeb05cee911ef850c882fd186341718644b21a43000f82c6379d2e455ae8e8",
+      "rms_dbfs": -14.7775
+    },
+    {
+      "idx": 8,
+      "id": "NX01_speech_slt",
+      "start": 512000,
+      "stop": 576000,
+      "pcm_sha256": "ba688d3b32dd051214f4d302081971248c2deb2a0da797dd5b41a134b275f617",
+      "rms_dbfs": -13.444
+    },
+    {
+      "idx": 9,
+      "id": "NX01_speech_slt",
+      "start": 576000,
+      "stop": 640000,
+      "pcm_sha256": "ffdecd2f1efd0e4d98d629bc6d1e001b5f12e4b9f42d30d45a0cadc78b45e403",
+      "rms_dbfs": -14.4416
+    },
+    {
+      "idx": 10,
+      "id": "NX01_speech_slt",
+      "start": 640000,
+      "stop": 704000,
+      "pcm_sha256": "7bb3d76cafcaaaad08bfbb6983ae69df8c59e698d703ddafb6182e6f25c429a3",
+      "rms_dbfs": -14.5848
+    },
+    {
+      "idx": 11,
+      "id": "NX01_speech_slt",
+      "start": 704000,
+      "stop": 768000,
+      "pcm_sha256": "6d226a4ebb2b623544684821a86716a7e65ce888716226e16babc306e5deb6ba",
+      "rms_dbfs": -14.3149
+    },
+    {
+      "idx": 12,
+      "id": "NX01_speech_slt",
+      "start": 768000,
+      "stop": 832000,
+      "pcm_sha256": "d02dd7364c230c8c699ebf9131b269628a6303147143439959fe31fb0a20f61b",
+      "rms_dbfs": -15.0088
+    },
+    {
+      "idx": 13,
+      "id": "NX01_speech_slt",
+      "start": 832000,
+      "stop": 896000,
+      "pcm_sha256": "0c884e5cb4f714864542c6d268412682d65bab3599306fbf808d6cac4992c8b6",
+      "rms_dbfs": -15.3331
+    },
+    {
+      "idx": 14,
+      "id": "NX01_speech_slt",
+      "start": 896000,
+      "stop": 960000,
+      "pcm_sha256": "b29c6a7fbf04ba305e90908cd1f055f1376459d12dd8b802dc56318eef4a0c0e",
+      "rms_dbfs": -13.9634
+    },
+    {
+      "idx": 15,
+      "id": "NX01_speech_slt",
+      "start": 960000,
+      "stop": 1024000,
+      "pcm_sha256": "803a4957c6646325ad95c7dacbdec0c34ed13e77c29d7d633d7095e78f78a9b8",
+      "rms_dbfs": -14.7987
+    },
+    {
+      "idx": 16,
+      "id": "NX02_speech_rms",
+      "start": 0,
+      "stop": 64000,
+      "pcm_sha256": "2b9fb6d21ef2af37cf0a536013b60f5ae64c1a3f452fe9e24c1d11565ddd6b9f",
+      "rms_dbfs": -17.1546
+    },
+    {
+      "idx": 17,
+      "id": "NX02_speech_rms",
+      "start": 64000,
+      "stop": 128000,
+      "pcm_sha256": "23200c3874e9b407c081bc80ca9ae1f153302a53b1a51a04d3580e0903678824",
+      "rms_dbfs": -17.066
+    },
+    {
+      "idx": 18,
+      "id": "NX02_speech_rms",
+      "start": 128000,
+      "stop": 192000,
+      "pcm_sha256": "a3bc3053dc1ee0b0643713274966764e2269572c6c5c3c123522f7f54f6b5e51",
+      "rms_dbfs": -19.2224
+    },
+    {
+      "idx": 19,
+      "id": "NX02_speech_rms",
+      "start": 192000,
+      "stop": 256000,
+      "pcm_sha256": "912674542139eb113af2a60c03f650f0fd01da625ae411c7800aebabf1bcc405",
+      "rms_dbfs": -18.6012
+    },
+    {
+      "idx": 20,
+      "id": "NX02_speech_rms",
+      "start": 256000,
+      "stop": 320000,
+      "pcm_sha256": "25176961cea13802895df520006193e7a0a4e2762fba4b1bd899b639e5baf7a6",
+      "rms_dbfs": -17.466
+    },
+    {
+      "idx": 21,
+      "id": "NX02_speech_rms",
+      "start": 320000,
+      "stop": 384000,
+      "pcm_sha256": "7cb672badabbc6b129f6d957567095011350c4c09ea24a493dfd6767ed97cc3c",
+      "rms_dbfs": -19.4838
+    },
+    {
+      "idx": 22,
+      "id": "NX02_speech_rms",
+      "start": 384000,
+      "stop": 448000,
+      "pcm_sha256": "0f7b3f829641c61bbe33310c9fdf785e7caf42f0b9b25dff30b7a1a9700ef287",
+      "rms_dbfs": -19.3016
+    },
+    {
+      "idx": 23,
+      "id": "NX02_speech_rms",
+      "start": 448000,
+      "stop": 512000,
+      "pcm_sha256": "6d319187088d75b1d697b011687e1fd8898749ec1719c7ba0c497037a68013a8",
+      "rms_dbfs": -17.747
+    },
+    {
+      "idx": 24,
+      "id": "NX02_speech_rms",
+      "start": 512000,
+      "stop": 576000,
+      "pcm_sha256": "e65cf5e5697b604fb9fd17ad6c23eb15b87230d2005e7dc85224c9db4f4c1910",
+      "rms_dbfs": -19.4038
+    },
+    {
+      "idx": 25,
+      "id": "NX02_speech_rms",
+      "start": 576000,
+      "stop": 640000,
+      "pcm_sha256": "7304737e022a2c69663c97703dc1e739228b9073f4f04f227892b51d9aa07f9c",
+      "rms_dbfs": -19.0856
+    },
+    {
+      "idx": 26,
+      "id": "NX02_speech_rms",
+      "start": 640000,
+      "stop": 704000,
+      "pcm_sha256": "17a736589b2b5246ba3885c66470e66835846475c3b1422453066aa7a3fb5721",
+      "rms_dbfs": -17.0243
+    },
+    {
+      "idx": 27,
+      "id": "NX02_speech_rms",
+      "start": 704000,
+      "stop": 768000,
+      "pcm_sha256": "d1159d88db7d3ea2d4bb4bdc6713e9144a116c922f123dc90de32c85c33e23d9",
+      "rms_dbfs": -18.4617
+    },
+    {
+      "idx": 28,
+      "id": "NX02_speech_rms",
+      "start": 768000,
+      "stop": 832000,
+      "pcm_sha256": "d75f635b3ec3c6d3efc468ba644e663e011018d1a02b8460ad73116a88e78291",
+      "rms_dbfs": -18.5122
+    },
+    {
+      "idx": 29,
+      "id": "NX02_speech_rms",
+      "start": 832000,
+      "stop": 896000,
+      "pcm_sha256": "a1951db75ade4b4a6e6b66847bed52a1bba3459513a861e0686e1e2988a6c78a",
+      "rms_dbfs": -17.6115
+    },
+    {
+      "idx": 30,
+      "id": "NX02_speech_rms",
+      "start": 896000,
+      "stop": 960000,
+      "pcm_sha256": "488acf4d4eef281d8d0e6752044551bc82f31b04f327fc107f2a0f535f5112b5",
+      "rms_dbfs": -17.0034
+    },
+    {
+      "idx": 31,
+      "id": "NX02_speech_rms",
+      "start": 960000,
+      "stop": 1024000,
+      "pcm_sha256": "0a54b0c8177ff71ffb913d6dd83cb7f1760749d2a0088fc80f8c53817fd02858",
+      "rms_dbfs": -18.0902
+    },
+    {
+      "idx": 32,
+      "id": "NX03_music_plucked",
+      "start": 0,
+      "stop": 64000,
+      "pcm_sha256": "4a0cf3e7e3038d140a14b9b29c38a972549fdc462b493bea4c4952ac9d6c1472",
+      "rms_dbfs": -14.198
+    },
+    {
+      "idx": 33,
+      "id": "NX03_music_plucked",
+      "start": 64000,
+      "stop": 128000,
+      "pcm_sha256": "3e123d14d65e4903bf8d0d08d8b742a37daca933d0421f89602b9e1972b8eefd",
+      "rms_dbfs": -14.2651
+    },
+    {
+      "idx": 34,
+      "id": "NX03_music_plucked",
+      "start": 128000,
+      "stop": 192000,
+      "pcm_sha256": "08a8a66b93b0df4a1dde71c8d5a1b9698b7eb882abb13c903ab10c559c58bdd2",
+      "rms_dbfs": -14.3724
+    },
+    {
+      "idx": 35,
+      "id": "NX03_music_plucked",
+      "start": 192000,
+      "stop": 256000,
+      "pcm_sha256": "2126baec61e6dcf20a55c33b703652ba3b1563bc0851c97ec9e7eca90ed9b75c",
+      "rms_dbfs": -14.541
+    },
+    {
+      "idx": 36,
+      "id": "NX03_music_plucked",
+      "start": 256000,
+      "stop": 320000,
+      "pcm_sha256": "1b29ee3fe41fe74f0254bf604cbd665c6c824b6bbfbcf181596311ed60c3d67f",
+      "rms_dbfs": -14.1309
+    },
+    {
+      "idx": 37,
+      "id": "NX03_music_plucked",
+      "start": 320000,
+      "stop": 384000,
+      "pcm_sha256": "85dc5c2497d5d78e47104a69606d1b88c02e9012a2f8bafa8def774efc4f7ade",
+      "rms_dbfs": -14.3249
+    },
+    {
+      "idx": 38,
+      "id": "NX03_music_plucked",
+      "start": 384000,
+      "stop": 448000,
+      "pcm_sha256": "b22d1b1e7d0c140008e4da0574178f206a17ad4821dab22b8503c7944d19a32e",
+      "rms_dbfs": -14.1347
+    },
+    {
+      "idx": 39,
+      "id": "NX03_music_plucked",
+      "start": 448000,
+      "stop": 512000,
+      "pcm_sha256": "ada712e4678bf38c88f7c26ca54098e8773027d517bf5661152c76de0b0892d9",
+      "rms_dbfs": -14.3575
+    },
+    {
+      "idx": 40,
+      "id": "NX03_music_plucked",
+      "start": 512000,
+      "stop": 576000,
+      "pcm_sha256": "a248f8910ee660e7716bc9c28030634db66818e0ccd1b1bf5b6747fae29ce153",
+      "rms_dbfs": -13.9019
+    },
+    {
+      "idx": 41,
+      "id": "NX03_music_plucked",
+      "start": 576000,
+      "stop": 640000,
+      "pcm_sha256": "cdd0e901dbbde2f0f222de2f139267abad999b6929fec90a812d065891489dcd",
+      "rms_dbfs": -14.2546
+    },
+    {
+      "idx": 42,
+      "id": "NX03_music_plucked",
+      "start": 640000,
+      "stop": 704000,
+      "pcm_sha256": "1145f92bc35d3bbef261236ab45bdfa8f5661de05f532caf1d9f92307d1c3343",
+      "rms_dbfs": -14.0945
+    },
+    {
+      "idx": 43,
+      "id": "NX03_music_plucked",
+      "start": 704000,
+      "stop": 768000,
+      "pcm_sha256": "fb16238db3f07f683d57fc1eba9b76a9470e73cd4450350a90001c2901023c71",
+      "rms_dbfs": -14.4584
+    },
+    {
+      "idx": 44,
+      "id": "NX03_music_plucked",
+      "start": 768000,
+      "stop": 832000,
+      "pcm_sha256": "25f5f0231ca67e16b2b9f21fc4e7c42548339229f5617e50d3c88e1bb935b29c",
+      "rms_dbfs": -14.2065
+    },
+    {
+      "idx": 45,
+      "id": "NX03_music_plucked",
+      "start": 832000,
+      "stop": 896000,
+      "pcm_sha256": "2e6dc7753d6b3eb4184419c8e6614e4872fc3370677f58b30bc9a6077698d9a8",
+      "rms_dbfs": -14.1654
+    },
+    {
+      "idx": 46,
+      "id": "NX03_music_plucked",
+      "start": 896000,
+      "stop": 960000,
+      "pcm_sha256": "56f75c6ed28078ccc6bf3e04373692d29547ff82a98e112e3081c9e70cf7cce6",
+      "rms_dbfs": -14.1993
+    },
+    {
+      "idx": 47,
+      "id": "NX03_music_plucked",
+      "start": 960000,
+      "stop": 1024000,
+      "pcm_sha256": "8e4cba207aa677a97fddf88594ef4c9d2e624e9406f0150296c0f97150058848",
+      "rms_dbfs": -14.532
+    },
+    {
+      "idx": 48,
+      "id": "NX04_music_beat",
+      "start": 0,
+      "stop": 64000,
+      "pcm_sha256": "240b48474dd4a3ee7e90d8ba2ef83f193eb8168e1a52946b6c69df7be5fb17ee",
+      "rms_dbfs": -15.043
+    },
+    {
+      "idx": 49,
+      "id": "NX04_music_beat",
+      "start": 64000,
+      "stop": 128000,
+      "pcm_sha256": "5ba4514becf8f22bb28b726a6a066ffb70c8aaa3c9bb0abcf5471b5f286bc4d4",
+      "rms_dbfs": -14.8954
+    },
+    {
+      "idx": 50,
+      "id": "NX04_music_beat",
+      "start": 128000,
+      "stop": 192000,
+      "pcm_sha256": "78190ed0ed1366ce26724e9b4fbb41b6bf80981af1304060761564b9f5e3f97c",
+      "rms_dbfs": -14.882
+    },
+    {
+      "idx": 51,
+      "id": "NX04_music_beat",
+      "start": 192000,
+      "stop": 256000,
+      "pcm_sha256": "2f0dc6d4abb0c5f66131ab752642ea625fc6211d65b8bbc9958fc70ceeaa48fe",
+      "rms_dbfs": -14.8964
+    },
+    {
+      "idx": 52,
+      "id": "NX04_music_beat",
+      "start": 256000,
+      "stop": 320000,
+      "pcm_sha256": "df9d799cd1e0063ddbbeb467a2be0ce48644c83e2afeaff57fc46f96aaeed3a1",
+      "rms_dbfs": -14.8849
+    },
+    {
+      "idx": 53,
+      "id": "NX04_music_beat",
+      "start": 320000,
+      "stop": 384000,
+      "pcm_sha256": "ddc8b9f34afadd75b42226337dc7b6dfc37537b7f8a4a0f646b621aab5e1b8d8",
+      "rms_dbfs": -14.8953
+    },
+    {
+      "idx": 54,
+      "id": "NX04_music_beat",
+      "start": 384000,
+      "stop": 448000,
+      "pcm_sha256": "4052325f2a5b7d0be0cd3780a0dfabe2643b69d93554c401c526bb0e8eeb8b6b",
+      "rms_dbfs": -14.8863
+    },
+    {
+      "idx": 55,
+      "id": "NX04_music_beat",
+      "start": 448000,
+      "stop": 512000,
+      "pcm_sha256": "5109f6cd31aeae877565835cfb66407405f9a828d9763959e33d85cbf13b45b2",
+      "rms_dbfs": -14.8982
+    },
+    {
+      "idx": 56,
+      "id": "NX04_music_beat",
+      "start": 512000,
+      "stop": 576000,
+      "pcm_sha256": "74bca804c0a825430821ee9ad8a49fa8a5139992f3ee8a042a967588d652bbeb",
+      "rms_dbfs": -14.8808
+    },
+    {
+      "idx": 57,
+      "id": "NX04_music_beat",
+      "start": 576000,
+      "stop": 640000,
+      "pcm_sha256": "34f22a693565fb60b50b1441650d4778a39b33327760bba036b45e18c94d394b",
+      "rms_dbfs": -14.8991
+    },
+    {
+      "idx": 58,
+      "id": "NX04_music_beat",
+      "start": 640000,
+      "stop": 704000,
+      "pcm_sha256": "a4e038023f17668d0603979777e3db0bb87aae282ac179c1d361cd1813981226",
+      "rms_dbfs": -14.8845
+    },
+    {
+      "idx": 59,
+      "id": "NX04_music_beat",
+      "start": 704000,
+      "stop": 768000,
+      "pcm_sha256": "1889f97a47eafdfdae2e16967419141d188d8e6291579d34e48187b240e94745",
+      "rms_dbfs": -14.8986
+    },
+    {
+      "idx": 60,
+      "id": "NX04_music_beat",
+      "start": 768000,
+      "stop": 832000,
+      "pcm_sha256": "9c2d746d36602a1f29032d2acde09b5da4d5bc99639d12aefbbc73e9963219fa",
+      "rms_dbfs": -14.8873
+    },
+    {
+      "idx": 61,
+      "id": "NX04_music_beat",
+      "start": 832000,
+      "stop": 896000,
+      "pcm_sha256": "0e2e8e49f9c58ae5b8cb86fde0c81f8fc08b5747cd402b5d9dd35646acba6541",
+      "rms_dbfs": -14.8976
+    },
+    {
+      "idx": 62,
+      "id": "NX04_music_beat",
+      "start": 896000,
+      "stop": 960000,
+      "pcm_sha256": "4127a35ba41a91eddc62a83a5eeb627b7dfd14e956fe368b99cc40d906878906",
+      "rms_dbfs": -14.8811
+    },
+    {
+      "idx": 63,
+      "id": "NX04_music_beat",
+      "start": 960000,
+      "stop": 1024000,
+      "pcm_sha256": "e40361398135dd65d0cf988d617f279a92283c8250b5c9d4a74cc44c24e7caed",
+      "rms_dbfs": -14.9311
+    },
+    {
+      "idx": 64,
+      "id": "NX05_ambient_rain",
+      "start": 0,
+      "stop": 64000,
+      "pcm_sha256": "fd953efa3c5addc56733147e4f27f7a2b3137fcfb0c7970dfb02810847ca3853",
+      "rms_dbfs": -17.6906
+    },
+    {
+      "idx": 65,
+      "id": "NX05_ambient_rain",
+      "start": 64000,
+      "stop": 128000,
+      "pcm_sha256": "b9676147bf593852d1d18274578e73d106aad24e40e6ddbac54c20e6d6448e1a",
+      "rms_dbfs": -20.1113
+    },
+    {
+      "idx": 66,
+      "id": "NX05_ambient_rain",
+      "start": 128000,
+      "stop": 192000,
+      "pcm_sha256": "dff7512e8a5a79e4e324a22f3b73f520f8cedbfabb3366885d1fddd01443ea21",
+      "rms_dbfs": -18.5587
+    },
+    {
+      "idx": 67,
+      "id": "NX05_ambient_rain",
+      "start": 192000,
+      "stop": 256000,
+      "pcm_sha256": "f2af525ad6061fff28872b22b2e73580fee80fa8cf96d630c0519d500162fb71",
+      "rms_dbfs": -18.3842
+    },
+    {
+      "idx": 68,
+      "id": "NX05_ambient_rain",
+      "start": 256000,
+      "stop": 320000,
+      "pcm_sha256": "a44223a6e777ddbfdb4f7600b0144aa877abcf3497788274c48ac3eba7d5fbab",
+      "rms_dbfs": -20.2384
+    },
+    {
+      "idx": 69,
+      "id": "NX05_ambient_rain",
+      "start": 320000,
+      "stop": 384000,
+      "pcm_sha256": "6366deca9fbf251aa86518c75b47174f7aea08091ba8c80bf93804d0cb87a0f8",
+      "rms_dbfs": -18.152
+    },
+    {
+      "idx": 70,
+      "id": "NX05_ambient_rain",
+      "start": 384000,
+      "stop": 448000,
+      "pcm_sha256": "f475e6999d0b87c1c18790ef82335137389b87640653388b386741a5f09a696d",
+      "rms_dbfs": -19.3206
+    },
+    {
+      "idx": 71,
+      "id": "NX05_ambient_rain",
+      "start": 448000,
+      "stop": 512000,
+      "pcm_sha256": "bff37097ddf9d1afc856fabbdd9884397b750166144c8035ba04a04e5460d795",
+      "rms_dbfs": -19.1146
+    },
+    {
+      "idx": 72,
+      "id": "NX05_ambient_rain",
+      "start": 512000,
+      "stop": 576000,
+      "pcm_sha256": "0e929765f4f133054cd4c8c9c8b421a532704fc031bfeb3f89c5ad4d5bc85624",
+      "rms_dbfs": -18.9224
+    },
+    {
+      "idx": 73,
+      "id": "NX05_ambient_rain",
+      "start": 576000,
+      "stop": 640000,
+      "pcm_sha256": "6f8471a2dab82a6482b97e0304f0918695a37fde11163009f8cca90d4cff25f4",
+      "rms_dbfs": -18.7111
+    },
+    {
+      "idx": 74,
+      "id": "NX05_ambient_rain",
+      "start": 640000,
+      "stop": 704000,
+      "pcm_sha256": "4d21cabc5c9057b8c0873455611186183de630d493b4146901b6e823bb1a8dc3",
+      "rms_dbfs": -19.3842
+    },
+    {
+      "idx": 75,
+      "id": "NX05_ambient_rain",
+      "start": 704000,
+      "stop": 768000,
+      "pcm_sha256": "26253517508a2630524bc852fbfcb07cb8eb9c475ba6cff60f7dc954fd51fb2f",
+      "rms_dbfs": -18.3102
+    },
+    {
+      "idx": 76,
+      "id": "NX05_ambient_rain",
+      "start": 768000,
+      "stop": 832000,
+      "pcm_sha256": "b83c0a25745a383de49600a823c7ac06f70c8635657852f71f2f82ef59b78775",
+      "rms_dbfs": -20.2726
+    },
+    {
+      "idx": 77,
+      "id": "NX05_ambient_rain",
+      "start": 832000,
+      "stop": 896000,
+      "pcm_sha256": "677333a77a13e0a449a3d0fd709d5597ed142f47a622c1bd123e1f05670ca7ae",
+      "rms_dbfs": -18.6526
+    },
+    {
+      "idx": 78,
+      "id": "NX05_ambient_rain",
+      "start": 896000,
+      "stop": 960000,
+      "pcm_sha256": "7f0aafd6eeb00e9090d71bcf4da64a2e39be9e2b84a3406968509e6264924623",
+      "rms_dbfs": -18.5686
+    },
+    {
+      "idx": 79,
+      "id": "NX05_ambient_rain",
+      "start": 960000,
+      "stop": 1024000,
+      "pcm_sha256": "3b10ba999236ebcfb741f83135b23b81680d6c524317de6412aeceb738eccf70",
+      "rms_dbfs": -20.8086
+    },
+    {
+      "idx": 80,
+      "id": "NX06_ambient_birds",
+      "start": 0,
+      "stop": 64000,
+      "pcm_sha256": "81cc88779db92c7cfe2869d2a2b28131001bd3d71033a0bf7c1a6fe78354de2a",
+      "rms_dbfs": -15.5362
+    },
+    {
+      "idx": 81,
+      "id": "NX06_ambient_birds",
+      "start": 64000,
+      "stop": 128000,
+      "pcm_sha256": "ae3890e7d006eb379d334f2e2118ef00d8ce57d3e53afab43a33ba6b59605887",
+      "rms_dbfs": -21.1672
+    },
+    {
+      "idx": 82,
+      "id": "NX06_ambient_birds",
+      "start": 128000,
+      "stop": 192000,
+      "pcm_sha256": "07d26ef1f5d0f470a14f110c5986e4c93dbccd521012a5eae3ef2442353b15c6",
+      "rms_dbfs": -15.6102
+    },
+    {
+      "idx": 83,
+      "id": "NX06_ambient_birds",
+      "start": 192000,
+      "stop": 256000,
+      "pcm_sha256": "92826a11b7e265b8727df4fdb3b8c58bd5a5c77fe9ee96c461f157fe403ad783",
+      "rms_dbfs": -20.9588
+    },
+    {
+      "idx": 84,
+      "id": "NX06_ambient_birds",
+      "start": 256000,
+      "stop": 320000,
+      "pcm_sha256": "07302c858e58cd8a22a5b1f0b49bac535be1b671a3866913ac01694a528ae0bd",
+      "rms_dbfs": -15.827
+    },
+    {
+      "idx": 85,
+      "id": "NX06_ambient_birds",
+      "start": 320000,
+      "stop": 384000,
+      "pcm_sha256": "2b4100c95a002ec0093d4674cc9888ea861c2d8911636d6747c9f7927c43a469",
+      "rms_dbfs": -20.3198
+    },
+    {
+      "idx": 86,
+      "id": "NX06_ambient_birds",
+      "start": 384000,
+      "stop": 448000,
+      "pcm_sha256": "4c60ad5c980e3bc9f62bb98dc08ead12a86c80118f8d08be1a04b6df5831cbbb",
+      "rms_dbfs": -16.238
+    },
+    {
+      "idx": 87,
+      "id": "NX06_ambient_birds",
+      "start": 448000,
+      "stop": 512000,
+      "pcm_sha256": "68ca943e9036095dd49e398ad30abcd0f3b68b57a1a079170080ad55a1f38aae",
+      "rms_dbfs": -19.3738
+    },
+    {
+      "idx": 88,
+      "id": "NX06_ambient_birds",
+      "start": 512000,
+      "stop": 576000,
+      "pcm_sha256": "ca7863369139177fac67374a8d33f7cd27241d70c1b504f6e3dc660bd3de4e86",
+      "rms_dbfs": -16.4624
+    },
+    {
+      "idx": 89,
+      "id": "NX06_ambient_birds",
+      "start": 576000,
+      "stop": 640000,
+      "pcm_sha256": "bf4e49ded1d45c1b614e514cdd398bf9952808bc480f4260364d5d4a4e903f0d",
+      "rms_dbfs": -18.7943
+    },
+    {
+      "idx": 90,
+      "id": "NX06_ambient_birds",
+      "start": 640000,
+      "stop": 704000,
+      "pcm_sha256": "b25c5917c8e8bc2df225f3e975fbf822fb8e2d45eb50e99901844f617ece6f4c",
+      "rms_dbfs": -16.8309
+    },
+    {
+      "idx": 91,
+      "id": "NX06_ambient_birds",
+      "start": 704000,
+      "stop": 768000,
+      "pcm_sha256": "db2fade6bdb2fb675f1729f0f336dac0522ab7c00a487abd284bb1c03608612b",
+      "rms_dbfs": -17.563
+    },
+    {
+      "idx": 92,
+      "id": "NX06_ambient_birds",
+      "start": 768000,
+      "stop": 832000,
+      "pcm_sha256": "972635786d83ec7cb9515ac98066a18a98e592820a8413dffd48850a058b6fed",
+      "rms_dbfs": -17.4334
+    },
+    {
+      "idx": 93,
+      "id": "NX06_ambient_birds",
+      "start": 832000,
+      "stop": 896000,
+      "pcm_sha256": "2afe9b55354a3006485ba832a0eb0c20f8d7bd59b65a67d280529f2dc31982cc",
+      "rms_dbfs": -16.9808
+    },
+    {
+      "idx": 94,
+      "id": "NX06_ambient_birds",
+      "start": 896000,
+      "stop": 960000,
+      "pcm_sha256": "a6deb776b3e0c6e2133d2ea5beffa036ca108dd082f3776c4a7b680f415572a4",
+      "rms_dbfs": -18.2445
+    },
+    {
+      "idx": 95,
+      "id": "NX06_ambient_birds",
+      "start": 960000,
+      "stop": 1024000,
+      "pcm_sha256": "3a1bbe1506a0fb7e7ca387953a25335edd5860b8d6a32afce15a256de1b60b9a",
+      "rms_dbfs": -16.8744
+    }
+  ]
+}

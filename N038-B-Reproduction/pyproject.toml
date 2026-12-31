@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n038-reproduction-b"
+version = "0.1.0"
+description = "Role-B code, baselines, attacks, evaluation, and cross-end verification for the N038 audio-watermarking reproduction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "PyWavelets>=1.5",
+  "scikit-learn>=1.4",
+  "cryptography>=42",
+  "PyYAML>=6",
+  "pandas>=2",
+  "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+audio = ["soundfile>=0.12", "librosa>=0.10", "imageio-ffmpeg>=0.6"]
+training = ["torch>=2.2"]
+quality = ["pesq>=0.0.4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+n038b = "n038b.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

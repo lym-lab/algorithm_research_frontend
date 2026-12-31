@@ -1,0 +1,34 @@
+[
+  {
+    "wav": "demo20/v4_121.wav",
+    "public": "demo20/v4_121.json",
+    "prediction_sha256": "c8257210eaf436fe954026bda90f4254c616f4354cfd96d20a8d563643b26a02",
+    "raw_sha256": "c8257210eaf436fe954026bda90f4254c616f4354cfd96d20a8d563643b26a02",
+    "errors": 0,
+    "residual": 0
+  },
+  {
+    "wav": "demo20/v5_121.wav",
+    "public": "demo20/v5_121.json",
+    "prediction_sha256": "c8257210eaf436fe954026bda90f4254c616f4354cfd96d20a8d563643b26a02",
+    "raw_sha256": "c8257210eaf436fe954026bda90f4254c616f4354cfd96d20a8d563643b26a02",
+    "errors": 0,
+    "residual": 0
+  },
+  {
+    "wav": "demo20/v4_129.wav",
+    "public": "demo20/v4_129.json",
+    "prediction_sha256": "d83d7a3af49ff2f737361fa965866b5f06303016310d35771c05a8fea1cc63e8",
+    "raw_sha256": "d83d7a3af49ff2f737361fa965866b5f06303016310d35771c05a8fea1cc63e8",
+    "errors": 0,
+    "residual": 0
+  },
+  {
+    "wav": "demo20/v5_129.wav",
+    "public": "demo20/v5_129.json",
+    "prediction_sha256": "d83d7a3af49ff2f737361fa965866b5f06303016310d35771c05a8fea1cc63e8",
+    "raw_sha256": "d83d7a3af49ff2f737361fa965866b5f06303016310d35771c05a8fea1cc63e8",
+    "errors": 0,
+    "residual": 0
+  }
+]

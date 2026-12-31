@@ -13,3 +13,4 @@ models/
 *.pt
 *.pth
 *.safetensors
+/N038-V4-V5/N038-V4-V5/e20/weights/
