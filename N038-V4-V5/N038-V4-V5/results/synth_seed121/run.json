@@ -1,0 +1,17 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "seeds": [
+    121
+  ],
+  "conditions": [
+    "clean",
+    "speed105",
+    "lowpass4k",
+    "mp3_64k"
+  ],
+  "complete": true,
+  "rows": 768
+}

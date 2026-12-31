@@ -1,0 +1,10 @@
+{
+  "map": "005fbff004ffff001ffff000ffff001f7ff000cfff003ffff003ffff001ffff0017cff001ffff003fbff00177ef00bbf6f003bfff003bbff00bbfff005ffff00dffff01fdfbf01ddfff00dcfbf01ddfdf00dfffd00dffff01cfffd00cffff002ffff006ffff006ffff002f7ff002ffff002efff001fffd0007dff0017fff003fbff00277ff0037eff0013fcd001bf7d0013fff000bfff001bde7005bdff007beff007bfbf0079bff007f7b7006ffff013dfff012dfff013ffff013ffef007dfff017ffff003cfff001cfff003ffff000efff001bfff0063fff002edf7001efbf000f7ff00077ff001f7ef000ebef000f7fb00277ef000f7fb000e7ff000bbfd000ffff001fbbf001ebff005dbff0055bff005fdff005dfff005fdfe001fdff001bdfd009edfc009ffff009bdff001f5bf001ffff000fefe000f6fe000feff001effa000fcff000feff000faff0007fef",
+  "profile": "N038-E20-lowband-96-v1",
+  "version": "N038-A-E20-v1",
+  "epoch": 20,
+  "seed": 129,
+  "group": "v5",
+  "model_sha256": "f96282cc56ef0d2e5176d3a2661366500c0a2d640872cc2300cb1b6e6f28418b",
+  "csvd_frame_selection": false
+}
