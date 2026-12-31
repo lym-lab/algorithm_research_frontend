@@ -1,0 +1,16 @@
+{
+  "summary.csv": 42,
+  "by_seed.csv": 420,
+  "by_recording.csv": 840,
+  "attack_summary.csv": 60,
+  "attack_by_seed.csv": 600,
+  "extended_summary.csv": 120,
+  "extended_by_seed.csv": 1200,
+  "test/summary.csv": 17,
+  "test/by_seed.csv": 170,
+  "timing.csv": 60,
+  "mos/quality.csv": 41,
+  "roundtrips.csv": 50,
+  "reused_neural_intervals": 0,
+  "test_model_count": 130
+}
