@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "ohnn_voice",
+  "title": "基于 OHNN 的说话人匿名化",
+  "category": "主动防御",
+  "team": "A111",
+  "version": "1.0.0",
+  "runtime": "本机 CPU",
+  "summary": "对同一段 WAV 生成普通重建和匿名化语音，比较音色与语句内容。",
+  "description": "复现 Miao 等人（2023）的正交 Householder 变换，使用 OpenVoice V2 合成。适合 1 至 20 秒的单人短句，部分说话人仍可辨认。需在本机启动服务。",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始 WAV",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave"
+      ],
+      "required": true,
+      "max_mb": 5
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "LibriSpeech 8297",
+      "description": "比较同一句英语的音色和停顿。匿名化后独立 ECAPA 与原声的余弦为 0.5193。",
+      "input": {
+        "src": "samples/ohnn_voice/input.wav",
+        "kind": "audio",
+        "label": "原声"
+      },
+      "output": {
+        "src": "samples/ohnn_voice/output.wav",
+        "kind": "audio",
+        "label": "匿名化"
+      },
+      "parameters": {}
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8111/process"
+  }
+}
