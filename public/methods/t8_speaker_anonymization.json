@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "id": "t8_speaker_anonymization",
+  "title": "T8 语音匿名化（HLTCOE/JHU）",
+  "english": "T8 Speaker Anonymization (VoicePrivacy 2024)",
+  "category": "主动防御",
+  "summary": "复现 VPC 2024 T8 的语音匿名化：kNN-VC、Whisper-VITS、Admixture p=0.4，以及自训的 WavLMConv（base / +Adv / +Adv+Disc）。上传一段语音，选系统和 seed，输出匿名化语音与 JSON 报告。",
+  "description": "按 T8 论文《HLTCOE JHU Submission to the VoicePrivacy Challenge 2024》复现。kNN-VC 用 WavLM-Large 第 6 层特征在 245 人 LibriTTS 参考池里逐帧取 k=4 近邻，经 prematch HiFi-GAN 合成；Whisper-VITS 先用 faster-whisper medium.en 转写，再用 Piper LibriTTS（904 音色）合成；Admixture p=0.4 按 seed 把每句以 40% 概率分给 Whisper-VITS、60% 分给 kNN-VC；WavLMConv 三个权重是本次自训（固定目标说话人 #145 + FastSpeech2 风格解码器）。论文里的目标说话人与分支按 utt id 的 md5 抽，上传文件没有 utt id，这里用 seed 代替，同输入同 seed 结果一致。本地实测（libri-test 1,496 句，官方 ASR WER / lazy asv_orig EER）：Whisper-VITS 3.767% / 50.82%，kNN-VC 4.443% / 45.94%，Admixture 4.121% / 48.71%，WavLMConv base 3.285% / 38.71%，+Adv 3.650% / 43.22%，+Adv+Disc 4.015% / 41.64%。EER 为 lazy 口径，不能与论文官方半知情 EER 直接比；参考池用 LibriTTS 245 人（每人约 40 s），不是论文的 VoxCeleb 5 分钟级。",
+  "team": "论文复现组（T8 语音匿名化）",
+  "version": "1.0.0",
+  "runtime": "算法服务 · GPU（无 GPU 自动回退 CPU，推理会慢一些）",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "system",
+      "label": "匿名化系统",
+      "type": "select",
+      "default": "admix",
+      "required": true,
+      "options": [
+        {
+          "value": "admix",
+          "label": "T8-5 Admixture p=0.4（推荐）"
+        },
+        {
+          "value": "knn",
+          "label": "T8-2 kNN-VC"
+        },
+        {
+          "value": "tts",
+          "label": "T8-1 Whisper-VITS"
+        },
+        {
+          "value": "conv_base",
+          "label": "WavLMConv base（自训 ID5）"
+        },
+        {
+          "value": "conv_adv",
+          "label": "WavLMConv + Adv（自训 ID6）"
+        },
+        {
+          "value": "conv_adv_disc",
+          "label": "WavLMConv + Adv + Discrete（自训 ID8）"
+        }
+      ],
+      "help": "Admixture 按 seed 决定分支（seed 的随机数小于 0.4 走 Whisper-VITS，否则 kNN-VC）；kNN-VC / WavLMConv 按 seed 从 245 人池选目标说话人；Whisper-VITS 按 seed 从 904 个音色里选。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子（目标/音色/分支）",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "required": true,
+      "help": "控制目标说话人、VITS 音色或 Admixture 分支；同一输入同一 seed 结果可复现。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "样例 1：女声 → Admixture（kNN-VC 分支）",
+      "description": "源语音 6.98 秒；seed=42 时 seed 的随机数大于 0.4，走 kNN-VC 分支，目标说话人池 #21；输出 6.96 秒，时长基本不变。",
+      "input": {
+        "src": "samples/t8_speaker_anonymization/input_1.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/t8_speaker_anonymization/output_1.wav",
+        "kind": "audio",
+        "label": "匿名化语音（T8 Admixture）"
+      },
+      "parameters": {
+        "system": "admix",
+        "seed": 42
+      }
+    },
+    {
+      "title": "样例 2：女声 → Admixture（kNN-VC 分支）",
+      "description": "源语音 7.54 秒；seed=43，kNN-VC 分支，目标说话人池 #124；输出 7.52 秒。",
+      "input": {
+        "src": "samples/t8_speaker_anonymization/input_2.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/t8_speaker_anonymization/output_2.wav",
+        "kind": "audio",
+        "label": "匿名化语音（T8 Admixture）"
+      },
+      "parameters": {
+        "system": "admix",
+        "seed": 43
+      }
+    },
+    {
+      "title": "样例 3：男声 → Admixture（Whisper-VITS 分支）",
+      "description": "源语音 7.51 秒；seed=44 走 Whisper-VITS 分支，Whisper 转写后由 Piper 的音色 #602 重合成；输出 5.51 秒（TTS 时长与源不同）。",
+      "input": {
+        "src": "samples/t8_speaker_anonymization/input_3.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/t8_speaker_anonymization/output_3.wav",
+        "kind": "audio",
+        "label": "匿名化语音（T8 Admixture）"
+      },
+      "parameters": {
+        "system": "admix",
+        "seed": 44
+      }
+    },
+    {
+      "title": "样例 4：男声 → Admixture（kNN-VC 分支）",
+      "description": "源语音 8.23 秒；seed=45，kNN-VC 分支，目标说话人池 #228；输出 8.22 秒。",
+      "input": {
+        "src": "samples/t8_speaker_anonymization/input_4.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/t8_speaker_anonymization/output_4.wav",
+        "kind": "audio",
+        "label": "匿名化语音（T8 Admixture）"
+      },
+      "parameters": {
+        "system": "admix",
+        "seed": 45
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:8765/process_t8"
+  }
+}

@@ -1,4 +1,6 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "group_lcxzhy_f0_anonymization.json",
+  "t8_speaker_anonymization.json"
 ]
