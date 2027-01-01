@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音频水印恢复｜声印实验室 Soundprint Lab</title><style>/*CSS*/</style></head>
+<body><header>
+<div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><strong>声印实验室</strong><span class="brand">Soundprint Lab</span>
+<h1>音频水印恢复</h1><span class="sub">Timbre 水印实验</span>
+<span id="status" role="status"></span>
+<button id="export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>导出 JSON</button>
+</header>
+<main>
+<aside class="panel">
+<fieldset id="controls">
+<div class="row"><h2>实验配置</h2><button class="action" id="reset">载入样例</button></div>
+<div class="selector">恢复模型预设<div class="segments" role="group" aria-label="恢复模型预设"><button data-model="encodec">EnCodec</button><button data-model="dac">DAC</button></div></div>
+<div class="selector">水印长度<div class="segments" role="group" aria-label="水印长度"><button data-size="10">10 bit</button><button data-size="30">30 bit</button></div></div>
+<select id="version" aria-label="恢复模型轮次"></select>
+<label for="file">输入音频</label>
+<input id="file" type="file" accept=".wav,.flac">
+<button id="upload"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6"/></svg><b id="filename">选择或拖入音频</b><small>WAV / FLAC · 60 秒内 · ≤12 MB</small></button>
+<audio id="preview" controls hidden></audio>
+<div class="row"><label for="message">水印消息</label><button class="link" id="shuffle">随机生成</button></div>
+<input id="message" maxlength="30" spellcheck="false" autocomplete="off">
+<label for="codec">测试压缩器</label>
+<select id="codec"><option value="encodec">EnCodec · 6 kbps</option><option value="dac">DAC · 8 kbps</option></select>
+<label for="blend">频谱恢复权重</label>
+<select id="blend"><option value="0.25">25% · 混合恢复</option><option value="1">100% · 仅恢复谱</option></select>
+<button id="run">运行实验</button>
+</fieldset>
+<p id="notice" role="status"></p>
+</aside>
+<article>
+<section class="signal">
+<div class="row"><h2 id="sourceName"></h2><span id="mode"></span></div>
+<div class="row trackbar"><div class="tabs" aria-label="试听阶段" role="group"><button data-audio="source">原音频</button><button data-audio="marked">嵌入水印</button><button data-audio="compressed">压缩后</button></div>
+<div class="tools"><button id="less" aria-label="缩小波形">−</button><output id="zoom">1×</output><button id="more" aria-label="放大波形">+</button></div></div>
+<div id="scope"><canvas id="wave" aria-label="音频波形，点击定位"></canvas><div id="cursor"></div></div>
+<div class="transport"><button id="play" aria-label="播放">▶</button><span id="time"></span><input type="range" id="seek" min="0" max="10000" value="0" aria-label="播放位置"><audio id="audio"></audio></div>
+</section>
+<section class="metrics">
+<div>压缩后位准确率<strong id="before"></strong><span id="beforeHits"></span></div>
+<div>恢复后位准确率<strong id="after"></strong><span id="afterHits"></span></div>
+<div>位准确率增益<strong id="delta"></strong><span>个百分点</span></div>
+</section>
+<output id="summary" aria-live="polite"></output>
+<section class="spectra">
+<div class="row specbar"><h2>幅度谱对照</h2>
+<div class="segments"><button id="normal" aria-pressed="true">幅度谱</button><button id="diff" title="第三图为恢复与压缩的绝对 dB 差，悬浮 Δ 为恢复减压缩" aria-pressed="false">差值谱</button></div>
+<div class="tools"><button id="out" aria-label="缩小频谱">−</button><output id="factor">1×</output><button id="in" aria-label="放大频谱">+</button></div>
+<div class="scale" title="幅度参考值为 1，按 20 log₁₀ 计算。读数来自量化后的幅度谱。">−65 <span></span> +30 dB</div></div>
+<div class="charts">
+<figure><figcaption>嵌入水印后</figcaption></figure>
+<figure><figcaption>压缩后</figcaption></figure>
+<figure><figcaption>恢复后</figcaption></figure>
+</div>
+<div class="probe"><output id="readout"></output><span id="range" title="恢复网络处理前 512 个频点，奈奎斯特频点沿用压缩谱。恢复比例为幅度混合权重。"></span></div>
+</section>
+</article>
+<section class="right">
+<div class="row"><h2>逐位比对</h2><div class="legend"><span>✓ 正确</span><span>× 错误</span></div></div>
+<div id="bits" tabindex="0" role="group" aria-label="逐位比对，左右方向键定位"></div>
+<output id="bitInfo"></output>
+<div class="result"><h2>单条实验结果</h2><dl>
+<dt>恢复后</dt><dd id="outcome"></dd>
+<dt>比特错误率 BER</dt><dd id="ber"></dd>
+
+<dt>扩展解码</dt><dd id="extended"></dd>
+<dt>恢复模型</dt><dd id="actual"></dd><dt id="routeLabel">模型选择</dt><dd id="expert"></dd>
+</dl></div>
+<section class="migration"><h2>错误位迁移分析</h2>
+<table><thead><tr><th scope="col">压缩后 ↓</th><th>恢复后正确</th><th>恢复后错误</th></tr></thead>
+<tbody><tr><th>正确</th><td><button data-group="kept" aria-label="保持正确"></button></td><td><button data-group="added" aria-label="新增错误"></button></td></tr>
+<tr><th>错误</th><td><button data-group="fixed" aria-label="成功修正"></button></td><td><button data-group="remaining" aria-label="持续错误"></button></td></tr></tbody></table></section>
+</section>
+</main>
+
+<details class="panel"><summary>实验结果对照</summary><div class="comparisons"><table><caption>10 位</caption><thead><tr><th>方法</th><th>位准确率</th><th>全对数</th></tr></thead><tbody><tr><td>DAC · 直接</td><td>86.67%</td><td>8/30</td></tr><tr><td>DAC · 恢复</td><td>79.33%</td><td>2/30</td></tr><tr><td>DAC · 混合 25%</td><td>88.33%</td><td>8/30</td></tr><tr><td>EnCodec · 直接</td><td>56.33%</td><td>0/30</td></tr><tr><td>EnCodec · 恢复</td><td>56.0%</td><td>0/30</td></tr><tr><td>EnCodec · 混合 25%</td><td>59.33%</td><td>0/30</td></tr></tbody></table><table><caption>30 位</caption><thead><tr><th>方法</th><th>位准确率</th><th>全对数</th></tr></thead><tbody><tr><td>DAC · 直接</td><td>76.14%</td><td>0/1310</td></tr><tr><td>DAC · 扩展</td><td>85.6%</td><td>444/1310</td></tr><tr><td>EnCodec · 直接</td><td>60.56%</td><td>0/1310</td></tr><tr><td>EnCodec · 扩展</td><td>71.42%</td><td>0/1310</td></tr></tbody></table></div></details>
+<footer><span id="meta"></span><span id="runInfo"></span></footer>
+<!--records--><script>/*APP*/</script></body></html>

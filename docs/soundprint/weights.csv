@@ -1,0 +1,13 @@
+﻿位数,压缩器,轮次,模型相对outputs/local-demo的路径,SHA256,默认,样例压缩正确位,样例恢复正确位,扩展解码正确位
+10,encodec,13,full10/encodec/best-exact.pt,af6ea8ca84dcbbe2cf16ae596efdcfb9345204e6db36bfab346d5a2f2e431993,否,6,6,—
+10,encodec,14,full10/encodec/best-blend.pt,005d2f2f765bc708c50b8d196c07f09818f46e6f9f84ebce5704d0587ca385f1,否,6,7,—
+10,encodec,20,full10/encodec/l1_20.pt,e76d355ee803c9f35a8fe4534f7dc1babf933a5afe66e1d02b53510e719ccaa8,是,6,5,—
+10,dac,6,full10/dac/best-blend.pt,0454491eabb0b7dc8ca967719449f55d6da2cb72037075a456d62803717b0d99,否,9,10,—
+10,dac,16,full10/dac/l1_16.pt,3545821e714908cfa1f96bf3f7a5c1cd108ccf5984b7fa4608eccf43325199b1,否,9,10,—
+10,dac,20,full10/dac/l1_20.pt,3e911e8f35b61ba03241fe189791a841be6071c38e9587d94888b1cd2bbb3c3f,是,9,9,—
+30,encodec,5,codex-ljspeech-full/l1-stage5/models/encodec.pt,2c3a2e20ce4b34986879fa3a5de725392f17b9300b15bce6ab6932345eff7e02,是,21,22,23
+30,encodec,20,codex-ljspeech-full/paper-track/encodec/archive-20-5370ff33f903.pt,5370ff33f9033950efe0f0d8ba94ec11fbfaffe1b05b54c1c577e6df021b2b82,否,21,22,23
+30,encodec,26,codex-ljspeech-full/paper-track/encodec/best-before-close.pt,20ff368ab5d2bc4ecba1ce2449eb61706aee550789ccd893553594935d7099f6,否,21,24,23
+30,dac,1,codex-ljspeech-full/first-epoch/models/dac.pt,0413d1406ba919fb685e3f3f22cb1b23644f4499b9727c021675905f913c8ce3,否,23,24,29
+30,dac,5,codex-ljspeech-full/l1-stage5/models/dac.pt,829443cea21a358efde56decfbdafaf23908bed73135213dadf4d89392e18cf2,是,23,22,29
+30,dac,20,dac20.pt,ddff03edcea0c7684e776298b3c99b2f642328937d17d8806ad69aee7cc3811c,否,23,24,29

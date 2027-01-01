@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "id": "soundprint",
+  "title": "声印实验室 · 神经音频压缩后的水印恢复",
+  "english": "Countering Neural Audio Codec Distortions in Watermarking with Adaptive Restorations",
+  "category": "内容水印",
+  "summary": "对比 EnCodec 与 DAC 压缩前后的水印读回结果，定位恢复过程修正和新增的错误位。",
+  "description": "依据 Park 等人的 Interspeech 2026 论文（park26d）实现幅度谱恢复，比较两种位长、两种压缩器和 12 组权重。支持 WAV / FLAC，至多 60 秒。模型仅分析前 5.93 秒，短音频补零。恢复作用于解码特征，不合成恢复后音频。单条全对不能代表测试集成功率。",
+  "team": "N009 · 何昊东",
+  "version": "1.0.0",
+  "runtime": "本地 HTTP · PyTorch CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始音频",
+      "kind": "audio",
+      "accept": [
+        "audio/wav",
+        "audio/x-wav",
+        "audio/flac",
+        "audio/x-flac"
+      ],
+      "max_mb": 12,
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "name": "profile",
+      "label": "压缩器、位长与恢复轮次",
+      "type": "select",
+      "options": [
+        {
+          "value": "dac_10_20",
+          "label": "DAC · 10 位 · 第 20 轮"
+        },
+        {
+          "value": "dac_10_16",
+          "label": "DAC · 10 位 · 第 16 轮"
+        },
+        {
+          "value": "dac_10_6",
+          "label": "DAC · 10 位 · 第 6 轮"
+        },
+        {
+          "value": "encodec_10_20",
+          "label": "EnCodec · 10 位 · 第 20 轮"
+        },
+        {
+          "value": "encodec_10_14",
+          "label": "EnCodec · 10 位 · 第 14 轮"
+        },
+        {
+          "value": "encodec_10_13",
+          "label": "EnCodec · 10 位 · 第 13 轮"
+        },
+        {
+          "value": "dac_30_5",
+          "label": "DAC · 30 位 · 第 5 轮"
+        },
+        {
+          "value": "dac_30_20",
+          "label": "DAC · 30 位 · 第 20 轮"
+        },
+        {
+          "value": "dac_30_1",
+          "label": "DAC · 30 位 · 第 1 轮"
+        },
+        {
+          "value": "encodec_30_5",
+          "label": "EnCodec · 30 位 · 第 5 轮"
+        },
+        {
+          "value": "encodec_30_20",
+          "label": "EnCodec · 30 位 · 第 20 轮"
+        },
+        {
+          "value": "encodec_30_26",
+          "label": "EnCodec · 30 位 · 第 26 轮"
+        }
+      ],
+      "default": "dac_10_16",
+      "required": true
+    },
+    {
+      "name": "message",
+      "label": "二进制水印",
+      "type": "text",
+      "max_length": 30,
+      "help": "与所选位长一致。30 位可用 011011001101010011001010100110。",
+      "default": "1001111000",
+      "required": true
+    },
+    {
+      "name": "blend",
+      "label": "预测幅度谱权重",
+      "type": "select",
+      "options": [
+        {
+          "label": "25% · 混合恢复",
+          "value": "0.25"
+        },
+        {
+          "label": "100% · 直接恢复",
+          "value": "1"
+        }
+      ],
+      "default": "0.25",
+      "required": true
+    }
+  ],
+  "examples": [
+    {
+      "title": "合成音经 DAC 压缩后的逐位读回",
+      "description": "使用平台合成测试音。对照目标行检查压缩后与恢复后每一位，绿色表示正确，橙色表示错误。",
+      "input": {
+        "src": "samples/soundprint/input.wav",
+        "kind": "audio",
+        "label": "合成测试音"
+      },
+      "output": {
+        "src": "samples/soundprint/bits.png",
+        "kind": "image",
+        "label": "实际逐位结果"
+      },
+      "parameters": {
+        "profile": "dac_10_16",
+        "message": "1001111000",
+        "blend": "0.25"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://127.0.0.1:18768/process"
+  }
+}

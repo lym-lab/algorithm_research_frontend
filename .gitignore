@@ -13,3 +13,11 @@ models/
 *.pt
 *.pth
 *.safetensors
+
+/algorithms/soundprint/runtime/
+__pycache__/
+*.py[cod]
+.venv/
+*.th
+*.pth.tar
+*.zip

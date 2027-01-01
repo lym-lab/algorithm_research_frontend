@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" fill="#e2e6ec">
+<rect width="100%" height="100%" fill="#191e25"/>
+<text x="28" y="38" font-size="23" fill="#e2e6ec" text-anchor="start">验证集完整解码率   /   25% 混合</text>
+<text x="670" y="38" font-size="18" fill="#81b6d9" text-anchor="start">频谱 L1</text>
+<text x="800" y="38" font-size="18" fill="#dca27b" text-anchor="start">联合损失</text>
+<text x="75" y="83" font-size="21" fill="#e2e6ec" text-anchor="start">DAC</text>
+<text x="445" y="83" font-size="16" fill="#e2e6ec" text-anchor="end">第 14 轮后分支</text>
+<path d="M75 290 L445 290" stroke="#3b4552"/>
+<text x="66" y="295" font-size="15" fill="#e2e6ec" text-anchor="end">0%</text>
+<path d="M75 245 L445 245" stroke="#3b4552"/>
+<text x="66" y="250" font-size="15" fill="#e2e6ec" text-anchor="end">7.5%</text>
+<path d="M75 200 L445 200" stroke="#3b4552"/>
+<text x="66" y="205" font-size="15" fill="#e2e6ec" text-anchor="end">15%</text>
+<path d="M75 155 L445 155" stroke="#3b4552"/>
+<text x="66" y="160" font-size="15" fill="#e2e6ec" text-anchor="end">22.5%</text>
+<path d="M75 110 L445 110" stroke="#3b4552"/>
+<text x="66" y="115" font-size="15" fill="#e2e6ec" text-anchor="end">30%</text>
+<text x="75.0" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">1</text>
+<text x="152.89473684210526" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">5</text>
+<text x="250.26315789473685" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">10</text>
+<text x="328.1578947368421" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">14</text>
+<text x="445.0" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">20</text>
+<path d="M328.1578947368421 110 L328.1578947368421 290" stroke="#3b4552"/>
+<polyline fill="none" stroke="#81b6d9" stroke-width="3" points="75.00,159.01 94.47,164.05 113.95,157.63 133.42,162.67 152.89,158.09 172.37,148.47 191.84,153.05 211.32,148.93 230.79,151.22 250.26,153.05 269.74,155.34 289.21,150.31 308.68,149.85 328.16,154.43 347.63,152.60 367.11,150.31 386.58,153.51 406.05,153.05 425.53,154.89 445.00,156.26"/>
+<polyline fill="none" stroke="#dca27b" stroke-width="3" points="328.16,154.43 347.63,171.83 367.11,178.70 386.58,215.34 406.05,223.59 425.53,224.50 445.00,236.41"/>
+<text x="545" y="83" font-size="21" fill="#e2e6ec" text-anchor="start">EnCodec</text>
+<text x="915" y="83" font-size="16" fill="#e2e6ec" text-anchor="end">第 14 轮后分支</text>
+<path d="M545 290 L915 290" stroke="#3b4552"/>
+<text x="536" y="295" font-size="15" fill="#e2e6ec" text-anchor="end">0%</text>
+<path d="M545 245 L915 245" stroke="#3b4552"/>
+<text x="536" y="250" font-size="15" fill="#e2e6ec" text-anchor="end">0.5%</text>
+<path d="M545 200 L915 200" stroke="#3b4552"/>
+<text x="536" y="205" font-size="15" fill="#e2e6ec" text-anchor="end">1%</text>
+<path d="M545 155 L915 155" stroke="#3b4552"/>
+<text x="536" y="160" font-size="15" fill="#e2e6ec" text-anchor="end">1.5%</text>
+<path d="M545 110 L915 110" stroke="#3b4552"/>
+<text x="536" y="115" font-size="15" fill="#e2e6ec" text-anchor="end">2%</text>
+<text x="545.0" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">1</text>
+<text x="622.8947368421052" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">5</text>
+<text x="720.2631578947369" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">10</text>
+<text x="798.1578947368421" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">14</text>
+<text x="915.0" y="320" font-size="16" fill="#e2e6ec" text-anchor="middle">20</text>
+<path d="M798.1578947368421 110 L798.1578947368421 290" stroke="#3b4552"/>
+<polyline fill="none" stroke="#81b6d9" stroke-width="3" points="545.00,228.17 564.47,235.04 583.95,235.04 603.42,221.30 622.89,241.91 642.37,248.78 661.84,241.91 681.32,255.65 700.79,235.04 720.26,221.30 739.74,221.30 759.21,235.04 778.68,221.30 798.16,200.69 817.63,235.04 837.11,248.78 856.58,241.91 876.05,235.04 895.53,235.04 915.00,241.91"/>
+<polyline fill="none" stroke="#dca27b" stroke-width="3" points="798.16,200.69 817.63,214.43 837.11,193.82 856.58,186.95 876.05,193.82 895.53,221.30 915.00,207.56"/>
+<text x="480" y="343" font-size="15" fill="#e2e6ec" text-anchor="middle">训练轮次</text>
+</svg>
