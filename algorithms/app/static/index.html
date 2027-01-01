@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>语音生成内容保护平台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">VG</div>
+      <div>
+        <h1>语音生成内容保护平台</h1>
+        <p>语音识别与合成 · 三篇开源论文统一演示</p>
+      </div>
+    </div>
+    <div class="device" id="device-badge">
+      <span class="dot"></span><span id="device-text">连接中…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <p class="rail-title">保护方法</p>
+      <div id="method-list" class="method-list"></div>
+
+      <div class="rail-note">
+        <p>统一流程</p>
+        <ol>
+          <li>上传一段语音</li>
+          <li>选择保护方法并设置参数</li>
+          <li>下载受保护音频</li>
+          <li>用任务号回传验证</li>
+        </ol>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="method-head">
+        <div>
+          <div class="method-title-row">
+            <h2 id="method-name">—</h2>
+            <span id="method-status" class="chip">—</span>
+          </div>
+          <p id="method-subtitle" class="method-subtitle"></p>
+          <p id="method-desc" class="method-desc"></p>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="protect">保护</button>
+        <button class="tab" data-tab="verify">验证 / 溯源</button>
+      </nav>
+
+      <section id="tab-protect" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>1 · 上传音频</h3>
+            <span class="hint">wav / mp3 / m4a / flac / ogg，≤ 20 MB，≤ 30 秒</span>
+          </div>
+          <label id="dropzone" class="dropzone" for="file-input">
+            <input id="file-input" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*" hidden />
+            <span class="drop-icon">↑</span>
+            <span class="drop-title">点击选择或拖入音频文件</span>
+            <span class="drop-sub">推荐 22.05 kHz 单声道语音，其他格式会自动重采样</span>
+          </label>
+          <div id="file-meta" class="file-meta" hidden></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>2 · 参数</h3>
+            <span class="hint" id="params-hint"></span>
+          </div>
+          <div id="param-fields" class="param-grid"></div>
+          <div class="actions">
+            <button id="protect-btn" class="primary" disabled>开始保护</button>
+            <span id="protect-state" class="state"></span>
+          </div>
+        </div>
+
+        <div id="result-card" class="card result-card" hidden>
+          <div class="card-head">
+            <h3>3 · 结果</h3>
+            <span id="simulated-badge" class="chip warn" hidden>演示数据 · 推理未接入</span>
+          </div>
+          <div id="result-body"></div>
+        </div>
+      </section>
+
+      <section id="tab-verify" class="panel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>回传音频验证</h3>
+            <span class="hint" id="verify-hint">使用保护时生成的原始 Mel 做非盲解码</span>
+          </div>
+          <div class="verify-form">
+            <label class="field">
+              <span>任务号</span>
+              <input id="verify-job" type="text" placeholder="例如 3f9c2a1b7d4e" />
+            </label>
+            <label class="field">
+              <span>待验证音频</span>
+              <input id="verify-file" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*" />
+            </label>
+            <button id="verify-btn" class="primary" disabled>开始验证</button>
+            <span id="verify-state" class="state"></span>
+          </div>
+          <div id="verify-result" class="verify-result" hidden></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    MelShield · POP · AWARE — 课程大作业演示环境，所有推理在本机服务端完成。
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

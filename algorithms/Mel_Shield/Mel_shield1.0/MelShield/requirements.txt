@@ -1,0 +1,10 @@
+# Core MelShield + DiffWave inference.
+# Install matching torch/torchaudio builds for your CPU or CUDA environment.
+numpy>=1.24
+scipy>=1.10
+torch>=2.0
+torchaudio>=2.0
+
+# Optional WavMark example: pip install wavmark soundfile
+# Optional attackers/metrics: pip install soundfile pystoi pesq torchmetrics onnxruntime librosa requests
+# MP3/AAC attacks also require ffmpeg on PATH.
