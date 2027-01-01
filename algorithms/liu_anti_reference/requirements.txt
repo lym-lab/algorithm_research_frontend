@@ -1,0 +1,13 @@
+torch
+diffusers
+huggingface_hub
+numpy
+pyyaml
+matplotlib
+fastapi
+uvicorn[standard]
+pillow
+python-multipart
+# 注意：transformers/peft 非必需（本工程不使用文本编码器），请勿安装。
+# 若 import torch 报"应用程序控制策略已阻止此文件"，是学校机器的软件
+# 限制策略拦了新装环境的 DLL，换一台无此限制的机器即可，与代码无关。
