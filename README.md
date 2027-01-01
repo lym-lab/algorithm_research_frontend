@@ -1,68 +1,60 @@
-# 算法研究平台
+# A086 · 基于 VQ-VAE 与韵律参数的说话人匿名化
 
-用于展示与体验内容水印、主动防御方法的统一前端。用户可以查看方法样例，上传图像、音频或视频，填写方法参数，预览并下载处理结果。算法贡献者通过方法配置和 HTTP 接口接入自己的算法。
+输入一段语音，换掉说话人的音色，尽量保留说话内容、停顿和语调。先对比[原声](public/samples/a086_speaker_anonymization/input.wav)和[匿名结果](public/samples/a086_speaker_anonymization/output.wav)，再按下面的步骤，用同一条语音调用华为云模型。
 
-**小组提交流程：Fork 本仓库 → 在本组仓库完成接入并重写根目录 README → 发起 PR。** PR 标题格式为 `第XX组-选题名称`，XX 填写本组实际组号，选题填写本组实际选题。提交后保持打开，用于集中查看与反馈，默认不合并。详见[算法提交指南](docs/算法提交指南.md)与[小组 README 模板](docs/小组README模板.md)。
+- 选题：[Exploring VQ-VAE with Prosody Parameters for Speaker Anonymization](https://www.isca-archive.org/spsc_2024/leang24_spsc.html)，Leang 等，SPSC 2024，DOI 10.21437/SPSC.2024-21。
+- 第 A086 组：孙鼎（1120241810，[@EXIAXXX](https://github.com/EXIAXXX)）负责实现、训练、调试、评测和部署。谭子聪负责论文调研与资料整理，未提供 GitHub 用户名。
+- [小组 Fork](https://github.com/EXIAXXX/algorithm_research_frontend) · [提交分支](https://github.com/EXIAXXX/algorithm_research_frontend/tree/group_A086_a086_submission) · [成果 PR #82](https://github.com/lym-lab/algorithm_research_frontend/pull/82)
+- 方法 ID：`a086_speaker_anonymization`。[方法配置](public/methods/a086_speaker_anonymization.json) · [索引](public/methods/index.json) · [接口代码](algorithms/a086_speaker_anonymization/platform_api.py) · [模型源码与版本](https://github.com/EXIAXXX/speech-recognition-course/tree/ddef6bbff3b1477afa9a7e675e5a8bab1a52ad89)
 
-## 文档导航
+## 答辩材料
 
-| 你要做什么 | 阅读文档 |
-| --- | --- |
-| 选择方法、上传素材、获取结果 | [使用说明](docs/使用说明.md) |
-| 定义素材、参数、样例与算法接口 | [算法接入规范](docs/算法接入规范.md) |
-| Fork 仓库、编写小组 README、提交 PR | [算法提交指南](docs/算法提交指南.md) |
-| 准备本组成果说明与附加文档入口 | [小组 README 模板](docs/小组README模板.md) |
-| 检查方法是否已具备使用条件 | [接入自查清单](docs/接入自查清单.md) |
+[下载项目验收汇报 PPT（增强版 V4，15 页）](https://github.com/EXIAXXX/algorithm_research_frontend/raw/refs/heads/group_A086_a086_submission/docs/A086_defense_v4.pptx) · [仓库内查看文件](docs/A086_defense_v4.pptx)
 
-## 本地运行
+PPT 第 11 页介绍的是答辩现场使用的 SSH 隧道。通过本平台运行模型时，浏览器直接连接华为云 HTTPS 接口，无需配置隧道。
 
-准备 Node.js 22 或更新的 LTS 版本和 Git：
+## 第一次运行（调用已部署的模型）
+
+准备 Git、Node.js 22 和 npm。在终端执行以下命令，不需要安装 Python 或下载权重。
 
 ```bash
-git clone https://github.com/lym-lab/algorithm_research_frontend.git
+git clone --branch group_A086_a086_submission --single-branch https://github.com/EXIAXXX/algorithm_research_frontend.git
 cd algorithm_research_frontend
 npm install
 npm run dev
 ```
 
-在浏览器打开终端打印的地址。构建与预览命令：
+打开终端显示的地址，在“方法集合”进入“基于 VQ-VAE 与韵律参数的说话人匿名化”。点“用样例试一试”，保留“随机音高”和种子 42，说话人标签留空，点击“开始处理”。结果出现后可试听和下载 `anonymous.wav`。比较说话人的音色、词语清晰度和停顿，再改用“保留原音高”作对照。输入和静态样例在本分支，在线处理依赖云服务。
 
-```bash
-npm run build
-npm run preview
-```
+[检查云端状态](https://123.249.42.150/health) · [本地安装模型、启动服务和命令行验证](UPLOAD_GUIDE.md) · [推理权重与试听材料](https://github.com/EXIAXXX/speech-recognition-course/releases/tag/a086-course)。健康检查只确认服务响应和主要权重存在，完整验证需要实际处理样音。
 
-`npm test` 运行接口契约与处理逻辑测试，`npm run samples` 重新生成内置样例素材。
+## 输入、参数与结果
 
-## 使用流程
+上传一个 WAV 或 FLAC，0.25–30 秒、最多 25 MiB、8–192 kHz、单声道或双声道。返回一个 16 kHz、16 位、单声道 WAV。接口为 `POST https://123.249.42.150/process`，不是网页地址。
 
-1. 在“方法集合”搜索或筛选方法。
-2. 查看方法详情中的输入、输出样例和效果说明。
-3. 选择素材，填写该方法的参数，点击“开始处理”。
-4. 预览结果，下载结果文件及本次参数记录。
+| 参数 | 默认值 | 用法 |
+| --- | --- | --- |
+| `f0_strategy` | `random` | `original` 保留原音高，`random` 把整句音高乘以 0.8–1.2 的随机系数，`target_mean` 将有声帧平均音高对齐目标均值。三者都替换身份。 |
+| `seed` | `42` | 0–2147483647 的整数，控制伪身份抽样及随机音高系数。 |
+| `source_speaker` | 留空 | 可选，最多 120 个可打印字符。已知语料 ID 时用于从候选池排除同一 ID，不要填真实姓名。 |
 
-平台附带图像可见文字水印和音频可听周期标记两个浏览器基础样例，用于体验上传、参数设置与结果下载。论文方法的功能和效果由各方法说明及其算法接口决定。
+只上传有权处理的非敏感录音。浏览器将文件发送到本组华为云 ECS。服务一次处理一个请求，忙时返回 429。取消等待只中断浏览器请求，已启动的推理仍可能运行，子进程上限 180 秒。处理结束后清理临时输入与元数据。结果缓存在内存，持有链接的人可访问，最多保留 30 分钟、至多 32 条，重启后失效。请及时下载。
 
-## 接入方法
+## 方法和实验边界
 
-每个方法使用一份 JSON 配置定义输入、参数、样例和 HTTP 接口。前端根据配置生成页面与表单，支持多素材输入和多个结果文件。CPU / GPU 算法均可通过相同接口接入，算法运行环境由各自服务管理。
+本组根据论文独立实现。VQ-VAE 编码语音内容，双向 GRU 编码基频和能量，ECAPA 提供说话人特征。推理从距离较远的 200 名候选者中随机抽取 100 人，平均其向量形成伪身份，再由条件 HiFi-GAN 合成语音。
 
-在“接入算法”页面填写或导入配置，可先登记到当前浏览器测试。每组在自己的 Fork 中添加方法配置、目录索引和样例，并通过 PR 提交成果。根目录 `README.md` 必须介绍本组实际完成的工作，不能直接沿用平台或 baseline 的介绍。
+训练使用 LibriSpeech train-clean-100 的内部划分，训练侧 201 人、约 80.33 小时，规模小于原论文。加入相位对齐的八谐波基频激励，目标均值策略是近似实现。平台适配器负责参数校验、调用模型、临时文件清理和结果下载。没有复现原论文的全部数据条件，也不主张性能等同。
 
-提交 PR 后，方法可在本组 Fork 中运行，公共仓库通过 PR 集中查看成果。正式加入公共平台目录时，由维护者另外整理已确认的方法配置与样例，保留平台的根目录 README。
+| 25 人开发集 | 原声 | 随机音高匿名化 |
+| --- | ---: | ---: |
+| Whisper base.en 词错率 WER ↓ | 2.74% | 25.03% |
+| 固定 ECAPA 等错误率 EER ↑ | 0.00% | 16.67% |
 
-## 目录
+固定验证器更难关联原身份，但识别错误增加。低音气泡音、金属感和清晰度损失仍可能出现。该实验不保证抵御其他识别器，也不保证任意上传的语音都能匿名。更多细节见[课程报告](https://github.com/EXIAXXX/speech-recognition-course/blob/ddef6bbff3b1477afa9a7e675e5a8bab1a52ad89/docs/delivery/report.md)和[配对评测记录](https://github.com/EXIAXXX/speech-recognition-course/tree/ddef6bbff3b1477afa9a7e675e5a8bab1a52ad89/docs/delivery/results)。
 
-```text
-public/methods/      方法配置与目录索引
-public/samples/      输入、输出样例
-public/templates/    方法配置模板
-src/components/      素材预览、参数表单、处理工作区
-src/pages/           集合、详情、接入与指南页面
-src/services/        浏览器处理与 HTTP 调用
-src/lib/             配置校验、目录加载与本机登记
-docs/                使用与算法接入文档
-tests/               接口契约与处理逻辑测试
-```
+## 接入验证与来源
 
-技术栈为 React、Vite、JavaScript 和 CSS。方法页面统一使用 `#/methods/方法ID` 路径。
+2026-12-31 在本分支的平台前端与 Ubuntu 22.04 云端 CPU 上联调。6.96 秒 WAV 经公网处理约 8.4 秒，浏览器预览、下载成功，结果与直接请求的文件逐字节一致。另上传 4 秒 FLAC，目标平均音高、种子 77，约 5.7 秒完成。耗时随机器和网络变化。平台检查命令为 `npm test` 和 `npm run build`。
+
+样例来自 Panayotov 等的 [LibriSpeech / OpenSLR 12](https://www.openslr.org/12/)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。输入经过重采样和去直流，输出由本组模型生成。说话人编码器来自 [SpeechBrain ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb)，模型与第三方代码遵循各自上游许可。平台源自 [lym-lab/algorithm_research_frontend](https://github.com/lym-lab/algorithm_research_frontend)。

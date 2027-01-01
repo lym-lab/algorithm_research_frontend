@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "id": "a086_speaker_anonymization",
+  "title": "基于 VQ-VAE 与韵律参数的说话人匿名化",
+  "english": "Speaker Anonymization with VQ-VAE and Prosody Parameters",
+  "category": "主动防御",
+  "summary": "上传 0.25–30 秒的 WAV 或 FLAC，替换说话人音色并尽量保留语音内容和韵律。",
+  "description": "课程项目 A086 的语音匿名化复现实验。系统将输入语音分解为内容、F0/能量韵律和说话人条件，推理时替换说话人条件后由条件声码器合成匿名语音。方法参考 2024 年 SPSC 论文《Exploring VQ-VAE with Prosody Parameters for Speaker Anonymization》。支持 8–192 kHz 单声道或双声道，文件上限 25 MiB。录音会发送至本组华为云服务器，请仅上传已获授权的非敏感语音。页面取消不会立即停止云端推理。处理结束后删除临时输入，输出凭链接访问，最多保留 30 分钟。当前实现使用约 80.3 小时训练数据，并加入相位对齐的 F0 谐波激励扩展。输出用于课程展示和研究复现，不承诺对所有攻击者提供匿名保证，低音气泡音、金属感和清晰度损失仍是已知限制。",
+  "team": "A086 课程项目组",
+  "version": "1.0.0",
+  "runtime": "华为云 ECS · CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始语音",
+      "kind": "audio",
+      "accept": ["audio/wav", "audio/x-wav", "audio/flac"],
+      "required": true,
+      "max_mb": 25
+    }
+  ],
+  "parameters": [
+    {
+      "name": "f0_strategy",
+      "label": "音高策略",
+      "type": "select",
+      "default": "random",
+      "required": true,
+      "options": [
+        { "value": "original", "label": "保留原音高" },
+        { "value": "random", "label": "随机音高" },
+        { "value": "target_mean", "label": "目标平均音高" }
+      ],
+      "help": "选择匿名推理时使用的 F0 条件。"
+    },
+    {
+      "name": "seed",
+      "label": "随机种子",
+      "type": "integer",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "required": true,
+      "help": "固定种子便于复现实验结果。"
+    },
+    {
+      "name": "source_speaker",
+      "label": "说话人标签（可选）",
+      "type": "text",
+      "required": false,
+      "max_length": 120,
+      "help": "已知来源身份时用于从候选池排除该说话人。可留空，请勿填写真实姓名。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "6.96 秒语音的匿名化对照",
+      "description": "使用同一条原声，选择随机音高和固定种子 42。观察词语可懂度、语调变化和说话人音色变化。",
+      "input": {
+        "src": "samples/a086_speaker_anonymization/input.wav",
+        "kind": "audio",
+        "label": "原始语音"
+      },
+      "output": {
+        "src": "samples/a086_speaker_anonymization/output.wav",
+        "kind": "audio",
+        "label": "匿名语音"
+      },
+      "parameters": {
+        "f0_strategy": "random",
+        "seed": 42
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "https://123.249.42.150/process"
+  }
+}
